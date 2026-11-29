@@ -109,6 +109,54 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">הך דמקרבא לבית דין</strong> - ההולכת אחרונה:"
   },
+  "Rashi on Shevuot 15b:15:1": {
+    "costUsd": 0.0533506,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T03:07:52.295Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 15b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וקדשה לה</strong> - ראשונה קידשה את המקום וכשנכנסה אחרונה לשם לא נפסלה ביוצא שלא עברה במקום חול אלא במקום מקודש:"
+  },
+  "Rashi on Shevuot 15b:15:2": {
+    "costUsd": 0.1631038,
+    "dependsOn": [],
+    "failureReason": "The proposed Hebrew inserts the explanatory word ולכן in a span but leaves the original 'או' before 'שתיהן יאכלו', which makes the sentence ungrammatical and misleading; it also adds a comma. English '[and therefore]' is unsupported by the original structure.",
+    "generatedAt": "2026-11-29T03:08:14.049Z",
+    "model": "claude-sonnet-5-5",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 15b:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי הדדי נינהו</strong> - שתיהן מקדשות יחד או שתיהן יאכלו או שתיהן ישרפו:"
+  },
+  "Rashi on Shevuot 15b:16:1": {
+    "costUsd": 0.1927357,
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-11-29T03:09:01.046Z",
+    "model": "claude-sonnet-5-5",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 15b:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חדא מי מקדשא</strong> - את המקום הא אנן תנן כל שלא נעשית בכל אלו הנכנס לשם אין חייבין עליה אלמא כולהו בעינן:"
+  },
+  "Rashi on Shevuot 15b:16:2": {
+    "costUsd": 0.054930599999999996,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T03:09:06.583Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 15b:16:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אפילו למאן דאמר</strong> - לקמן דכל אלו דמתני' אחת מכולן קאמר או מלך או כהן גדול או נביא או סנהדרין או שתי תודות הני שתי תודות מיהא תרוייהו בעינן דתרוייהו חדא מילתא היא:"
+  },
   "Rashi on Shevuot 15b:1:1": {
     "costUsd": 0.0568526,
     "dependsOn": [],
@@ -275,6 +323,28 @@
       "Tosafot on Shevuot 15b:11:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אסור להתרפאות בדברי תורה</strong> - והדאמר במסכת שבת <span class=\"parenthesized\">(דף סז.)</span> לאישתא בת יומא לימא הכי וירא מלאך ה' אליו וגו' סכנתא שאני:"
+  },
+  "Tosafot on Shevuot 15b:15:1": {
+    "costUsd": 0.0843266,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T03:08:25.747Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Shevuot 15b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמטו להכי פנימית נאכלת</strong> - לעיל <span class=\"rashi-quotation\">פירש בקונטרס</span> ואעמידה שתי תודות גדולות אצל החומה מבחוץ וקשיא אם כן פנימית אמאי נאכלת והא נפסלה ביוצא דלא מצינו שיהא קדוש חוץ לחומה ובפרק בתרא דמכות <span class=\"parenthesized\">(דף יט:)</span> נמי אמר במעשר שני טהור שפודין אותו בפסיעה אחת חוץ לחומה ונראה דבפנים היו מהלכין ואע\"ג דקרי פנימה להך דלהדי חומה ולפי זה היא יותר חיצונה שהיא כלפי חוץ לעיר מכל מקום קרי לה פנימה לפי שיש דבר אצלה והדתנן בפ' כיצד צולין <span class=\"parenthesized\">(פסחים פה: ושם)</span> החלונות ועובי החומה כלפנים אע\"פ שהלכו מבפנים היה מתקדש כל מה שהיה בלבם לקדש דלא אפשר לילך בענין אחר ועוד דמסקינן התם דוקא בשוה לקרקע ולשם היה אפשר להלך:"
+  },
+  "Tosafot on Shevuot 15b:15:2": {
+    "costUsd": 0.0758066,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T03:08:34.306Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Shevuot 15b:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דקדשה לה ראשונה</strong> - ואם תאמר אדרבה ראשונה נמי תאכל דכל זמן שלא קידשה העיר אף על פי שקדשה העזרה נאכלין קדשים בכל הרואה כדתנן בפרק בתרא דזבחים <span class=\"parenthesized\">(דף קיב:)</span> בשילה ונוב וגבעון שנאכלין בכל הרואה לפי שאין חומת העיר קדושה ויש לומר דמכיון שהלכה התודה כל שהוא הויא לה יוצא במקום שמהלכת:"
   },
   "Tosafot on Shevuot 15b:3:1": {
     "costUsd": 0.0726306,
