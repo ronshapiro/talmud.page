@@ -14,6 +14,7 @@ import {Book, books, internalLinkableRef} from "./books";
 import {ALL_COMMENTARIES, CommentaryType} from "./commentaries";
 import {readUtf8} from "./files";
 import {hadranSegments, isHadran} from "./precomputed/hadran";
+import {chavrutaForAmud, ChavrutaIntro, ChavrutaTractateIntro} from "./precomputed/chavruta";
 import {
   stripHebrewNonletters,
   stripHebrewNonlettersOrVowels,
@@ -1996,8 +1997,135 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
         this.logger.error(e);
       }
     }
+    try {
+      this.addChavrutaData(segments);
+    } catch (e) {
+      this.logger.error(e);
+    }
 
     return segments;
+  }
+
+  private addChavrutaFootnotes(
+    commentary: InternalCommentary,
+    parentRef: string,
+    footnotes: Record<string, string>,
+  ) {
+    const orderedFootnoteEntries = Object.entries(footnotes).sort(
+      ([firstKey], [secondKey]) => Number(firstKey) - Number(secondKey),
+    );
+    if (orderedFootnoteEntries.length === 0) {
+      return;
+    }
+    const nestedCommentary = commentary.nestedCommentary(parentRef);
+    for (const [footnoteNumber, footnoteHtml] of orderedFootnoteEntries) {
+      nestedCommentary.addComment(new Comment(
+        "Footnotes",
+        `<sup>${footnoteNumber}</sup> ${footnoteHtml}`,
+        "",
+        `Footnote ${footnoteNumber} on ${parentRef}`,
+        `Footnote ${footnoteNumber}`,
+        `הערה ${footnoteNumber}`,
+      ));
+    }
+  }
+
+  private formatChavrutaIntroTitle(intro: ChavrutaIntro): string {
+    if (intro.title && intro.perek && intro.title === "הקדמה") {
+      return `${intro.title} - ${intro.perek}`;
+    }
+    return intro.title ?? intro.perek ?? "הקדמת חברותא";
+  }
+
+  private addChavrutaTractateIntro(
+    segment: InternalSegment,
+    tractateIntro: ChavrutaTractateIntro,
+  ) {
+    const paragraphs: string[] = [];
+    const footnotes: Record<string, string> = {};
+    if (tractateIntro.subsections) {
+      for (const subsection of tractateIntro.subsections) {
+        if (subsection.title) {
+          paragraphs.push(`<strong class="section-header">${subsection.title}</strong>`);
+        }
+        paragraphs.push(...subsection.paragraphs);
+        Object.assign(footnotes, subsection.footnotes);
+      }
+    } else {
+      paragraphs.push(...(tractateIntro.paragraphs ?? []));
+      Object.assign(footnotes, tractateIntro.footnotes ?? {});
+    }
+    if (paragraphs.length === 0) {
+      return;
+    }
+    const introRef = `Chavruta Intro ${tractateIntro.id}`;
+    segment.commentary.addComment(new Comment(
+      "Chavruta Intro",
+      paragraphs,
+      "",
+      introRef,
+      tractateIntro.title,
+      tractateIntro.title,
+    ));
+    this.addChavrutaFootnotes(segment.commentary, introRef, footnotes);
+  }
+
+  private addChavrutaData(segments: InternalSegment[]) {
+    const chavrutaData = chavrutaForAmud(this.bookName, this.page);
+    if (!chavrutaData) {
+      return;
+    }
+
+    const segmentsByRef = new Map(
+      chavrutaData.amud.segments.map(segmentData => [segmentData.ref, segmentData]),
+    );
+
+    if (this.page === this.book().start && segments.length > 0) {
+      for (const tractateIntro of chavrutaData.tractateIntros) {
+        this.addChavrutaTractateIntro(segments[0], tractateIntro);
+      }
+    }
+
+    for (const segment of segments) {
+      if (segment.hadran) {
+        continue;
+      }
+      const segmentData = segmentsByRef.get(segment.ref);
+      if (!segmentData) {
+        continue;
+      }
+
+      for (const introId of segmentData.introIdsBefore ?? []) {
+        const intro = chavrutaData.introsById[introId];
+        if (!intro || intro.paragraphs.length === 0) {
+          continue;
+        }
+        const introRef = `Chavruta Intro ${intro.id}`;
+        const introTitle = this.formatChavrutaIntroTitle(intro);
+        segment.commentary.addComment(new Comment(
+          "Chavruta Intro",
+          intro.paragraphs,
+          "",
+          introRef,
+          introTitle,
+          introTitle,
+        ));
+        this.addChavrutaFootnotes(segment.commentary, introRef, intro.footnotes);
+      }
+
+      if (segmentData.paragraphs.length > 0) {
+        const chavrutaRef = `Chavruta on ${segment.ref}`;
+        segment.commentary.addComment(new Comment(
+          "Chavruta",
+          segmentData.paragraphs,
+          "",
+          chavrutaRef,
+          chavrutaRef,
+          "חברותא",
+        ));
+        this.addChavrutaFootnotes(segment.commentary, chavrutaRef, segmentData.footnotes);
+      }
+    }
   }
 
   private addSteinsaltzData(steinsaltzResult: any, amud: string, segments: InternalSegment[]) {

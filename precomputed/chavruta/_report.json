@@ -1,0 +1,1676 @@
+{
+  "totalTimeSeconds": 385.1,
+  "totalTractates": 37,
+  "totalAmudim": 5349,
+  "totalSegments": 81793,
+  "totalEmptySegments": 135,
+  "totalIntros": 166,
+  "totalTractateIntros": 10,
+  "totalAppendices": 1,
+  "totalFootnotes": 58810,
+  "totalFlaggedAmudim": 113,
+  "totalSizeMB": 136.19,
+  "tractates": [
+    {
+      "tractate": "Berakhot",
+      "amudim": 125,
+      "missingAmudim": [],
+      "segments": 2749,
+      "emptySegments": 6,
+      "sefCov": 0.9677,
+      "boldCov": 0.9615,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 3415,
+      "flaggedAmudim": [
+        {
+          "ref": "Berakhot 11a",
+          "sefCov": 0.9289,
+          "boldCov": 0.9187,
+          "maxSkip": 6,
+          "emptySegments": [
+            12
+          ]
+        },
+        {
+          "ref": "Berakhot 13a",
+          "sefCov": 0.9806,
+          "boldCov": 0.9773,
+          "maxSkip": 2,
+          "emptySegments": [
+            6
+          ]
+        },
+        {
+          "ref": "Berakhot 31b",
+          "sefCov": 0.976,
+          "boldCov": 0.9512,
+          "maxSkip": 2,
+          "emptySegments": [
+            16
+          ]
+        },
+        {
+          "ref": "Berakhot 43a",
+          "sefCov": 0.9705,
+          "boldCov": 0.9915,
+          "maxSkip": 7,
+          "emptySegments": [
+            11
+          ]
+        },
+        {
+          "ref": "Berakhot 48a",
+          "sefCov": 0.8837,
+          "boldCov": 0.9852,
+          "maxSkip": 34,
+          "emptySegments": [
+            9
+          ]
+        },
+        {
+          "ref": "Berakhot 61a",
+          "sefCov": 0.9697,
+          "boldCov": 0.9616,
+          "maxSkip": 2,
+          "emptySegments": [
+            1
+          ]
+        }
+      ],
+      "sizeKB": 5246,
+      "elapsedS": 111.5
+    },
+    {
+      "tractate": "Shabbat",
+      "amudim": 312,
+      "missingAmudim": [],
+      "segments": 3778,
+      "emptySegments": 7,
+      "sefCov": 0.9644,
+      "boldCov": 0.9615,
+      "intros": 9,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 2796,
+      "flaggedAmudim": [
+        {
+          "ref": "Shabbat 2b",
+          "sefCov": 0.9476,
+          "boldCov": 0.93,
+          "maxSkip": 5,
+          "emptySegments": [
+            3
+          ]
+        },
+        {
+          "ref": "Shabbat 12b",
+          "sefCov": 0.9108,
+          "boldCov": 0.9682,
+          "maxSkip": 28,
+          "emptySegments": [
+            8
+          ]
+        },
+        {
+          "ref": "Shabbat 48a",
+          "sefCov": 0.95,
+          "boldCov": 0.9623,
+          "maxSkip": 4,
+          "emptySegments": [
+            13
+          ]
+        },
+        {
+          "ref": "Shabbat 97a",
+          "sefCov": 0.9363,
+          "boldCov": 0.9215,
+          "maxSkip": 4,
+          "emptySegments": [
+            8
+          ]
+        },
+        {
+          "ref": "Shabbat 108b",
+          "sefCov": 0.9817,
+          "boldCov": 0.99,
+          "maxSkip": 4,
+          "emptySegments": [
+            5
+          ]
+        },
+        {
+          "ref": "Shabbat 129a",
+          "sefCov": 0.9501,
+          "boldCov": 0.9683,
+          "maxSkip": 13,
+          "emptySegments": [
+            15
+          ]
+        },
+        {
+          "ref": "Shabbat 138a",
+          "sefCov": 0.9502,
+          "boldCov": 0.9829,
+          "maxSkip": 7,
+          "emptySegments": [
+            16
+          ]
+        }
+      ],
+      "sizeKB": 7153,
+      "elapsedS": 168.0
+    },
+    {
+      "tractate": "Eruvin",
+      "amudim": 207,
+      "missingAmudim": [],
+      "segments": 3646,
+      "emptySegments": 7,
+      "sefCov": 0.9699,
+      "boldCov": 0.9665,
+      "intros": 6,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 886,
+      "flaggedAmudim": [
+        {
+          "ref": "Eruvin 17b",
+          "sefCov": 0.9808,
+          "boldCov": 0.9692,
+          "maxSkip": 1,
+          "emptySegments": [
+            20
+          ]
+        },
+        {
+          "ref": "Eruvin 80a",
+          "sefCov": 0.856,
+          "boldCov": 0.9725,
+          "maxSkip": 41,
+          "emptySegments": [
+            18,
+            19
+          ]
+        },
+        {
+          "ref": "Eruvin 101a",
+          "sefCov": 0.6875,
+          "boldCov": 0.9737,
+          "maxSkip": 93,
+          "emptySegments": [
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "sizeKB": 3943,
+      "elapsedS": 89.9
+    },
+    {
+      "tractate": "Pesachim",
+      "amudim": 240,
+      "missingAmudim": [],
+      "segments": 3519,
+      "emptySegments": 6,
+      "sefCov": 0.9711,
+      "boldCov": 0.9719,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1935,
+      "flaggedAmudim": [
+        {
+          "ref": "Pesachim 21b",
+          "sefCov": 0.9909,
+          "boldCov": 0.9879,
+          "maxSkip": 1,
+          "emptySegments": [
+            2,
+            5,
+            6,
+            7,
+            9,
+            10
+          ]
+        }
+      ],
+      "sizeKB": 5929,
+      "elapsedS": 111.3
+    },
+    {
+      "tractate": "Rosh Hashanah",
+      "amudim": 67,
+      "missingAmudim": [],
+      "segments": 1025,
+      "emptySegments": 0,
+      "sefCov": 0.9766,
+      "boldCov": 0.9707,
+      "intros": 0,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 750,
+      "flaggedAmudim": [],
+      "sizeKB": 1709,
+      "elapsedS": 31.2
+    },
+    {
+      "tractate": "Yoma",
+      "amudim": 173,
+      "missingAmudim": [],
+      "segments": 2271,
+      "emptySegments": 3,
+      "sefCov": 0.9744,
+      "boldCov": 0.9771,
+      "intros": 2,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1298,
+      "flaggedAmudim": [
+        {
+          "ref": "Yoma 21b",
+          "sefCov": 0.9362,
+          "boldCov": 0.9859,
+          "maxSkip": 10,
+          "emptySegments": [
+            14
+          ]
+        },
+        {
+          "ref": "Yoma 37b",
+          "sefCov": 0.8819,
+          "boldCov": 1.0,
+          "maxSkip": 14,
+          "emptySegments": [
+            5
+          ]
+        },
+        {
+          "ref": "Yoma 41a",
+          "sefCov": 0.9442,
+          "boldCov": 0.9912,
+          "maxSkip": 11,
+          "emptySegments": [
+            9
+          ]
+        }
+      ],
+      "sizeKB": 3508,
+      "elapsedS": 79.7
+    },
+    {
+      "tractate": "Sukkah",
+      "amudim": 110,
+      "missingAmudim": [],
+      "segments": 1361,
+      "emptySegments": 0,
+      "sefCov": 0.9792,
+      "boldCov": 0.9772,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 801,
+      "flaggedAmudim": [],
+      "sizeKB": 2218,
+      "elapsedS": 42.1
+    },
+    {
+      "tractate": "Beitzah",
+      "amudim": 78,
+      "missingAmudim": [],
+      "segments": 1151,
+      "emptySegments": 2,
+      "sefCov": 0.9813,
+      "boldCov": 0.9787,
+      "intros": 0,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 549,
+      "flaggedAmudim": [
+        {
+          "ref": "Beitzah 11b",
+          "sefCov": 0.9919,
+          "boldCov": 0.9973,
+          "maxSkip": 1,
+          "emptySegments": [
+            7
+          ]
+        },
+        {
+          "ref": "Beitzah 12b",
+          "sefCov": 0.9835,
+          "boldCov": 0.9801,
+          "maxSkip": 2,
+          "emptySegments": [
+            19
+          ]
+        }
+      ],
+      "sizeKB": 2257,
+      "elapsedS": 31.8
+    },
+    {
+      "tractate": "Taanit",
+      "amudim": 59,
+      "missingAmudim": [],
+      "segments": 895,
+      "emptySegments": 0,
+      "sefCov": 0.9813,
+      "boldCov": 0.9757,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1781,
+      "flaggedAmudim": [],
+      "sizeKB": 2354,
+      "elapsedS": 42.5
+    },
+    {
+      "tractate": "Megillah",
+      "amudim": 61,
+      "missingAmudim": [],
+      "segments": 1213,
+      "emptySegments": 1,
+      "sefCov": 0.9794,
+      "boldCov": 0.9645,
+      "intros": 0,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1258,
+      "flaggedAmudim": [
+        {
+          "ref": "Megillah 12b",
+          "sefCov": 0.9368,
+          "boldCov": 0.9799,
+          "maxSkip": 31,
+          "emptySegments": [
+            20
+          ]
+        }
+      ],
+      "sizeKB": 1749,
+      "elapsedS": 47.5
+    },
+    {
+      "tractate": "Moed Katan",
+      "amudim": 55,
+      "missingAmudim": [],
+      "segments": 1026,
+      "emptySegments": 0,
+      "sefCov": 0.985,
+      "boldCov": 0.9621,
+      "intros": 0,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 778,
+      "flaggedAmudim": [],
+      "sizeKB": 1855,
+      "elapsedS": 36.3
+    },
+    {
+      "tractate": "Chagigah",
+      "amudim": 51,
+      "missingAmudim": [],
+      "segments": 735,
+      "emptySegments": 4,
+      "sefCov": 0.9769,
+      "boldCov": 0.9709,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 489,
+      "flaggedAmudim": [
+        {
+          "ref": "Chagigah 8b",
+          "sefCov": 0.703,
+          "boldCov": 0.9686,
+          "maxSkip": 87,
+          "emptySegments": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "sizeKB": 1131,
+      "elapsedS": 30.4
+    },
+    {
+      "tractate": "Yevamot",
+      "amudim": 242,
+      "missingAmudim": [],
+      "segments": 3869,
+      "emptySegments": 3,
+      "sefCov": 0.9749,
+      "boldCov": 0.9713,
+      "intros": 16,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 1757,
+      "flaggedAmudim": [
+        {
+          "ref": "Yevamot 71a",
+          "sefCov": 0.9375,
+          "boldCov": 0.9896,
+          "maxSkip": 15,
+          "emptySegments": [
+            2
+          ]
+        },
+        {
+          "ref": "Yevamot 73b",
+          "sefCov": 0.9293,
+          "boldCov": 0.9391,
+          "maxSkip": 7,
+          "emptySegments": [
+            12
+          ]
+        },
+        {
+          "ref": "Yevamot 113a",
+          "sefCov": 0.9205,
+          "boldCov": 0.9734,
+          "maxSkip": 6,
+          "emptySegments": [
+            14
+          ]
+        }
+      ],
+      "sizeKB": 5743,
+      "elapsedS": 121.1
+    },
+    {
+      "tractate": "Ketubot",
+      "amudim": 222,
+      "missingAmudim": [],
+      "segments": 3038,
+      "emptySegments": 2,
+      "sefCov": 0.9806,
+      "boldCov": 0.9788,
+      "intros": 9,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 2108,
+      "flaggedAmudim": [
+        {
+          "ref": "Ketubot 63a",
+          "sefCov": 0.8994,
+          "boldCov": 0.978,
+          "maxSkip": 27,
+          "emptySegments": [
+            8
+          ]
+        },
+        {
+          "ref": "Ketubot 82a",
+          "sefCov": 0.8897,
+          "boldCov": 0.9455,
+          "maxSkip": 20,
+          "emptySegments": [
+            13
+          ]
+        }
+      ],
+      "sizeKB": 4854,
+      "elapsedS": 61.3
+    },
+    {
+      "tractate": "Nedarim",
+      "amudim": 180,
+      "missingAmudim": [],
+      "segments": 1509,
+      "emptySegments": 4,
+      "sefCov": 0.9725,
+      "boldCov": 0.9777,
+      "intros": 3,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 799,
+      "flaggedAmudim": [
+        {
+          "ref": "Nedarim 7b",
+          "sefCov": 0.9667,
+          "boldCov": 0.9716,
+          "maxSkip": 5,
+          "emptySegments": [
+            9
+          ]
+        },
+        {
+          "ref": "Nedarim 25a",
+          "sefCov": 0.8259,
+          "boldCov": 0.9968,
+          "maxSkip": 64,
+          "emptySegments": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "Nedarim 48a",
+          "sefCov": 0.8713,
+          "boldCov": 0.9832,
+          "maxSkip": 37,
+          "emptySegments": [
+            4
+          ]
+        }
+      ],
+      "sizeKB": 2326,
+      "elapsedS": 46.4
+    },
+    {
+      "tractate": "Nazir",
+      "amudim": 129,
+      "missingAmudim": [],
+      "segments": 1299,
+      "emptySegments": 3,
+      "sefCov": 0.9552,
+      "boldCov": 0.9549,
+      "intros": 0,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 1653,
+      "flaggedAmudim": [
+        {
+          "ref": "Nazir 30a",
+          "sefCov": 0.7987,
+          "boldCov": 0.8435,
+          "maxSkip": 10,
+          "emptySegments": []
+        },
+        {
+          "ref": "Nazir 37b",
+          "sefCov": 0.9459,
+          "boldCov": 0.946,
+          "maxSkip": 2,
+          "emptySegments": [
+            18
+          ]
+        },
+        {
+          "ref": "Nazir 45a",
+          "sefCov": 0.7508,
+          "boldCov": 0.9881,
+          "maxSkip": 38,
+          "emptySegments": [
+            11,
+            13
+          ]
+        }
+      ],
+      "sizeKB": 2934,
+      "elapsedS": 35.1
+    },
+    {
+      "tractate": "Sotah",
+      "amudim": 96,
+      "missingAmudim": [],
+      "segments": 1635,
+      "emptySegments": 4,
+      "sefCov": 0.9706,
+      "boldCov": 0.9657,
+      "intros": 2,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1073,
+      "flaggedAmudim": [
+        {
+          "ref": "Sotah 14a",
+          "sefCov": 0.976,
+          "boldCov": 0.8092,
+          "maxSkip": 5,
+          "emptySegments": [
+            11
+          ]
+        },
+        {
+          "ref": "Sotah 23b",
+          "sefCov": 0.9228,
+          "boldCov": 0.9341,
+          "maxSkip": 5,
+          "emptySegments": [
+            13
+          ]
+        },
+        {
+          "ref": "Sotah 32a",
+          "sefCov": 0.9746,
+          "boldCov": 0.9935,
+          "maxSkip": 5,
+          "emptySegments": [
+            4
+          ]
+        },
+        {
+          "ref": "Sotah 41b",
+          "sefCov": 0.958,
+          "boldCov": 0.9616,
+          "maxSkip": 7,
+          "emptySegments": [
+            12
+          ]
+        }
+      ],
+      "sizeKB": 2449,
+      "elapsedS": 66.1
+    },
+    {
+      "tractate": "Gittin",
+      "amudim": 178,
+      "missingAmudim": [],
+      "segments": 2992,
+      "emptySegments": 4,
+      "sefCov": 0.9673,
+      "boldCov": 0.9662,
+      "intros": 6,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1993,
+      "flaggedAmudim": [
+        {
+          "ref": "Gittin 12b",
+          "sefCov": 0.9457,
+          "boldCov": 0.9355,
+          "maxSkip": 7,
+          "emptySegments": [
+            7
+          ]
+        },
+        {
+          "ref": "Gittin 32a",
+          "sefCov": 0.9615,
+          "boldCov": 0.9775,
+          "maxSkip": 5,
+          "emptySegments": [
+            2
+          ]
+        },
+        {
+          "ref": "Gittin 86a",
+          "sefCov": 0.8481,
+          "boldCov": 0.947,
+          "maxSkip": 18,
+          "emptySegments": [
+            20
+          ]
+        },
+        {
+          "ref": "Gittin 86b",
+          "sefCov": 0.9472,
+          "boldCov": 0.9837,
+          "maxSkip": 14,
+          "emptySegments": [
+            28
+          ]
+        }
+      ],
+      "sizeKB": 4995,
+      "elapsedS": 92.1
+    },
+    {
+      "tractate": "Kiddushin",
+      "amudim": 162,
+      "missingAmudim": [],
+      "segments": 2406,
+      "emptySegments": 2,
+      "sefCov": 0.9738,
+      "boldCov": 0.9741,
+      "intros": 3,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 2948,
+      "flaggedAmudim": [
+        {
+          "ref": "Kiddushin 40a",
+          "sefCov": 0.9399,
+          "boldCov": 0.9917,
+          "maxSkip": 23,
+          "emptySegments": [
+            21
+          ]
+        },
+        {
+          "ref": "Kiddushin 40b",
+          "sefCov": 0.8723,
+          "boldCov": 1.0,
+          "maxSkip": 17,
+          "emptySegments": [
+            14
+          ]
+        }
+      ],
+      "sizeKB": 5903,
+      "elapsedS": 86.6
+    },
+    {
+      "tractate": "Bava Kamma",
+      "amudim": 236,
+      "missingAmudim": [],
+      "segments": 4314,
+      "emptySegments": 4,
+      "sefCov": 0.9751,
+      "boldCov": 0.9706,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 3706,
+      "flaggedAmudim": [
+        {
+          "ref": "Bava Kamma 17b",
+          "sefCov": 0.8966,
+          "boldCov": 0.9768,
+          "maxSkip": 36,
+          "emptySegments": [
+            16
+          ]
+        },
+        {
+          "ref": "Bava Kamma 36b",
+          "sefCov": 0.9495,
+          "boldCov": 0.9693,
+          "maxSkip": 9,
+          "emptySegments": [
+            10
+          ]
+        },
+        {
+          "ref": "Bava Kamma 62b",
+          "sefCov": 0.9598,
+          "boldCov": 0.9848,
+          "maxSkip": 4,
+          "emptySegments": [
+            6
+          ]
+        },
+        {
+          "ref": "Bava Kamma 104b",
+          "sefCov": 0.9187,
+          "boldCov": 0.9971,
+          "maxSkip": 18,
+          "emptySegments": [
+            17
+          ]
+        }
+      ],
+      "sizeKB": 7977,
+      "elapsedS": 118.7
+    },
+    {
+      "tractate": "Bava Metzia",
+      "amudim": 235,
+      "missingAmudim": [],
+      "segments": 3660,
+      "emptySegments": 11,
+      "sefCov": 0.9721,
+      "boldCov": 0.972,
+      "intros": 11,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 3078,
+      "flaggedAmudim": [
+        {
+          "ref": "Bava Metzia 12b",
+          "sefCov": 0.9867,
+          "boldCov": 1.0,
+          "maxSkip": 3,
+          "emptySegments": [
+            23
+          ]
+        },
+        {
+          "ref": "Bava Metzia 66b",
+          "sefCov": 0.8361,
+          "boldCov": 0.9671,
+          "maxSkip": 66,
+          "emptySegments": [
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "ref": "Bava Metzia 82b",
+          "sefCov": 0.8008,
+          "boldCov": 0.9845,
+          "maxSkip": 37,
+          "emptySegments": [
+            2
+          ]
+        },
+        {
+          "ref": "Bava Metzia 91a",
+          "sefCov": 0.7868,
+          "boldCov": 0.9862,
+          "maxSkip": 55,
+          "emptySegments": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "Bava Metzia 95b",
+          "sefCov": 0.806,
+          "boldCov": 0.9538,
+          "maxSkip": 72,
+          "emptySegments": [
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "ref": "Bava Metzia 116a",
+          "sefCov": 0.9876,
+          "boldCov": 1.0,
+          "maxSkip": 3,
+          "emptySegments": [
+            9
+          ]
+        }
+      ],
+      "sizeKB": 7266,
+      "elapsedS": 124.8
+    },
+    {
+      "tractate": "Bava Batra",
+      "amudim": 350,
+      "missingAmudim": [],
+      "segments": 3804,
+      "emptySegments": 3,
+      "sefCov": 0.9755,
+      "boldCov": 0.9775,
+      "intros": 8,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 3693,
+      "flaggedAmudim": [
+        {
+          "ref": "Bava Batra 129a",
+          "sefCov": 0.9645,
+          "boldCov": 0.9856,
+          "maxSkip": 6,
+          "emptySegments": [
+            9
+          ]
+        },
+        {
+          "ref": "Bava Batra 130a",
+          "sefCov": 0.9765,
+          "boldCov": 0.9808,
+          "maxSkip": 2,
+          "emptySegments": [
+            1
+          ]
+        },
+        {
+          "ref": "Bava Batra 168b",
+          "sefCov": 0.9505,
+          "boldCov": 0.9422,
+          "maxSkip": 4,
+          "emptySegments": [
+            1
+          ]
+        }
+      ],
+      "sizeKB": 7303,
+      "elapsedS": 152.4
+    },
+    {
+      "tractate": "Sanhedrin",
+      "amudim": 224,
+      "missingAmudim": [],
+      "segments": 4171,
+      "emptySegments": 5,
+      "sefCov": 0.9729,
+      "boldCov": 0.9731,
+      "intros": 9,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 3150,
+      "flaggedAmudim": [
+        {
+          "ref": "Sanhedrin 28a",
+          "sefCov": 0.969,
+          "boldCov": 0.9821,
+          "maxSkip": 3,
+          "emptySegments": [
+            2
+          ]
+        },
+        {
+          "ref": "Sanhedrin 31b",
+          "sefCov": 0.9566,
+          "boldCov": 0.9744,
+          "maxSkip": 4,
+          "emptySegments": [
+            21
+          ]
+        },
+        {
+          "ref": "Sanhedrin 67a",
+          "sefCov": 0.8778,
+          "boldCov": 0.9865,
+          "maxSkip": 43,
+          "emptySegments": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "Sanhedrin 108a",
+          "sefCov": 0.951,
+          "boldCov": 0.9799,
+          "maxSkip": 22,
+          "emptySegments": [
+            2
+          ]
+        },
+        {
+          "ref": "Sanhedrin 113b",
+          "sefCov": 0.6929,
+          "boldCov": 0.9888,
+          "maxSkip": 38,
+          "emptySegments": []
+        }
+      ],
+      "sizeKB": 6449,
+      "elapsedS": 189.1
+    },
+    {
+      "tractate": "Makkot",
+      "amudim": 46,
+      "missingAmudim": [],
+      "segments": 709,
+      "emptySegments": 1,
+      "sefCov": 0.966,
+      "boldCov": 0.9567,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 620,
+      "flaggedAmudim": [
+        {
+          "ref": "Makkot 10a",
+          "sefCov": 0.9756,
+          "boldCov": 0.9636,
+          "maxSkip": 5,
+          "emptySegments": [
+            19
+          ]
+        }
+      ],
+      "sizeKB": 1521,
+      "elapsedS": 26.7
+    },
+    {
+      "tractate": "Shevuot",
+      "amudim": 96,
+      "missingAmudim": [],
+      "segments": 1555,
+      "emptySegments": 6,
+      "sefCov": 0.9661,
+      "boldCov": 0.966,
+      "intros": 7,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 629,
+      "flaggedAmudim": [
+        {
+          "ref": "Shevuot 28b",
+          "sefCov": 0.9004,
+          "boldCov": 0.9591,
+          "maxSkip": 12,
+          "emptySegments": [
+            8
+          ]
+        },
+        {
+          "ref": "Shevuot 29b",
+          "sefCov": 0.8657,
+          "boldCov": 0.9541,
+          "maxSkip": 38,
+          "emptySegments": [
+            4,
+            5
+          ]
+        },
+        {
+          "ref": "Shevuot 35a",
+          "sefCov": 0.9628,
+          "boldCov": 0.9853,
+          "maxSkip": 7,
+          "emptySegments": [
+            9
+          ]
+        },
+        {
+          "ref": "Shevuot 35b",
+          "sefCov": 0.9282,
+          "boldCov": 0.9164,
+          "maxSkip": 6,
+          "emptySegments": [
+            22
+          ]
+        },
+        {
+          "ref": "Shevuot 39a",
+          "sefCov": 0.9187,
+          "boldCov": 0.9724,
+          "maxSkip": 22,
+          "emptySegments": [
+            4
+          ]
+        }
+      ],
+      "sizeKB": 2214,
+      "elapsedS": 44.8
+    },
+    {
+      "tractate": "Avodah Zarah",
+      "amudim": 150,
+      "missingAmudim": [],
+      "segments": 2131,
+      "emptySegments": 1,
+      "sefCov": 0.9684,
+      "boldCov": 0.9532,
+      "intros": 21,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1647,
+      "flaggedAmudim": [
+        {
+          "ref": "Avodah Zarah 35a",
+          "sefCov": 0.938,
+          "boldCov": 0.8945,
+          "maxSkip": 4,
+          "emptySegments": [
+            15
+          ]
+        }
+      ],
+      "sizeKB": 3744,
+      "elapsedS": 84.4
+    },
+    {
+      "tractate": "Horayot",
+      "amudim": 25,
+      "missingAmudim": [],
+      "segments": 451,
+      "emptySegments": 0,
+      "sefCov": 0.9629,
+      "boldCov": 0.9681,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 406,
+      "flaggedAmudim": [],
+      "sizeKB": 1422,
+      "elapsedS": 18.3
+    },
+    {
+      "tractate": "Zevachim",
+      "amudim": 238,
+      "missingAmudim": [],
+      "segments": 3817,
+      "emptySegments": 5,
+      "sefCov": 0.9553,
+      "boldCov": 0.9525,
+      "intros": 6,
+      "tractateIntros": 0,
+      "appendices": 1,
+      "footnotes": 2020,
+      "flaggedAmudim": [
+        {
+          "ref": "Zevachim 9b",
+          "sefCov": 0.9805,
+          "boldCov": 0.969,
+          "maxSkip": 1,
+          "emptySegments": [
+            24
+          ]
+        },
+        {
+          "ref": "Zevachim 16b",
+          "sefCov": 0.949,
+          "boldCov": 0.9941,
+          "maxSkip": 11,
+          "emptySegments": [
+            18
+          ]
+        },
+        {
+          "ref": "Zevachim 36b",
+          "sefCov": 0.9347,
+          "boldCov": 0.9882,
+          "maxSkip": 15,
+          "emptySegments": [
+            14
+          ]
+        },
+        {
+          "ref": "Zevachim 105a",
+          "sefCov": 0.9331,
+          "boldCov": 0.9164,
+          "maxSkip": 4,
+          "emptySegments": [
+            16
+          ]
+        },
+        {
+          "ref": "Zevachim 107b",
+          "sefCov": 0.8747,
+          "boldCov": 0.8522,
+          "maxSkip": 19,
+          "emptySegments": [
+            3
+          ]
+        }
+      ],
+      "sizeKB": 6541,
+      "elapsedS": 122.2
+    },
+    {
+      "tractate": "Menachot",
+      "amudim": 217,
+      "missingAmudim": [],
+      "segments": 3783,
+      "emptySegments": 14,
+      "sefCov": 0.9578,
+      "boldCov": 0.9717,
+      "intros": 4,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 2304,
+      "flaggedAmudim": [
+        {
+          "ref": "Menachot 4b",
+          "sefCov": 0.9044,
+          "boldCov": 0.9922,
+          "maxSkip": 18,
+          "emptySegments": [
+            5
+          ]
+        },
+        {
+          "ref": "Menachot 6b",
+          "sefCov": 0.9355,
+          "boldCov": 0.9447,
+          "maxSkip": 5,
+          "emptySegments": [
+            24
+          ]
+        },
+        {
+          "ref": "Menachot 8b",
+          "sefCov": 0.8435,
+          "boldCov": 0.9817,
+          "maxSkip": 31,
+          "emptySegments": [
+            7
+          ]
+        },
+        {
+          "ref": "Menachot 19a",
+          "sefCov": 0.931,
+          "boldCov": 0.9553,
+          "maxSkip": 9,
+          "emptySegments": [
+            11
+          ]
+        },
+        {
+          "ref": "Menachot 35b",
+          "sefCov": 0.8616,
+          "boldCov": 0.9121,
+          "maxSkip": 25,
+          "emptySegments": [
+            9
+          ]
+        },
+        {
+          "ref": "Menachot 51a",
+          "sefCov": 0.9522,
+          "boldCov": 0.9634,
+          "maxSkip": 7,
+          "emptySegments": [
+            1
+          ]
+        },
+        {
+          "ref": "Menachot 62b",
+          "sefCov": 0.8136,
+          "boldCov": 0.9897,
+          "maxSkip": 42,
+          "emptySegments": [
+            4
+          ]
+        },
+        {
+          "ref": "Menachot 65b",
+          "sefCov": 0.9184,
+          "boldCov": 0.9826,
+          "maxSkip": 10,
+          "emptySegments": [
+            7
+          ]
+        },
+        {
+          "ref": "Menachot 74a",
+          "sefCov": 0.9639,
+          "boldCov": 0.9972,
+          "maxSkip": 6,
+          "emptySegments": [
+            9
+          ]
+        },
+        {
+          "ref": "Menachot 87b",
+          "sefCov": 0.9561,
+          "boldCov": 0.9732,
+          "maxSkip": 4,
+          "emptySegments": [
+            10
+          ]
+        },
+        {
+          "ref": "Menachot 88a",
+          "sefCov": 0.9408,
+          "boldCov": 0.988,
+          "maxSkip": 10,
+          "emptySegments": [
+            4
+          ]
+        },
+        {
+          "ref": "Menachot 92b",
+          "sefCov": 0.9064,
+          "boldCov": 0.9845,
+          "maxSkip": 23,
+          "emptySegments": [
+            13
+          ]
+        },
+        {
+          "ref": "Menachot 100a",
+          "sefCov": 0.9555,
+          "boldCov": 0.9973,
+          "maxSkip": 7,
+          "emptySegments": [
+            19
+          ]
+        },
+        {
+          "ref": "Menachot 106b",
+          "sefCov": 0.9608,
+          "boldCov": 0.9728,
+          "maxSkip": 8,
+          "emptySegments": [
+            13
+          ]
+        }
+      ],
+      "sizeKB": 5800,
+      "elapsedS": 127.4
+    },
+    {
+      "tractate": "Chullin",
+      "amudim": 281,
+      "missingAmudim": [],
+      "segments": 4393,
+      "emptySegments": 3,
+      "sefCov": 0.9757,
+      "boldCov": 0.9746,
+      "intros": 5,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 2147,
+      "flaggedAmudim": [
+        {
+          "ref": "Chullin 19b",
+          "sefCov": 0.9866,
+          "boldCov": 0.9919,
+          "maxSkip": 2,
+          "emptySegments": [
+            4
+          ]
+        },
+        {
+          "ref": "Chullin 51b",
+          "sefCov": 0.887,
+          "boldCov": 0.9245,
+          "maxSkip": 23,
+          "emptySegments": [
+            10
+          ]
+        },
+        {
+          "ref": "Chullin 55b",
+          "sefCov": 0.9223,
+          "boldCov": 0.9906,
+          "maxSkip": 16,
+          "emptySegments": [
+            7
+          ]
+        }
+      ],
+      "sizeKB": 6686,
+      "elapsedS": 136.3
+    },
+    {
+      "tractate": "Bekhorot",
+      "amudim": 119,
+      "missingAmudim": [],
+      "segments": 1957,
+      "emptySegments": 3,
+      "sefCov": 0.9586,
+      "boldCov": 0.9458,
+      "intros": 5,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1147,
+      "flaggedAmudim": [
+        {
+          "ref": "Bekhorot 10b",
+          "sefCov": 0.9719,
+          "boldCov": 0.9704,
+          "maxSkip": 6,
+          "emptySegments": [
+            23
+          ]
+        },
+        {
+          "ref": "Bekhorot 30b",
+          "sefCov": 0.9518,
+          "boldCov": 0.9271,
+          "maxSkip": 8,
+          "emptySegments": [
+            10
+          ]
+        },
+        {
+          "ref": "Bekhorot 31a",
+          "sefCov": 0.9585,
+          "boldCov": 1.0,
+          "maxSkip": 7,
+          "emptySegments": [
+            13
+          ]
+        }
+      ],
+      "sizeKB": 2879,
+      "elapsedS": 87.3
+    },
+    {
+      "tractate": "Arakhin",
+      "amudim": 65,
+      "missingAmudim": [],
+      "segments": 1183,
+      "emptySegments": 1,
+      "sefCov": 0.9577,
+      "boldCov": 0.9531,
+      "intros": 2,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 585,
+      "flaggedAmudim": [
+        {
+          "ref": "Arakhin 30b",
+          "sefCov": 0.9304,
+          "boldCov": 0.9305,
+          "maxSkip": 17,
+          "emptySegments": [
+            8
+          ]
+        }
+      ],
+      "sizeKB": 1638,
+      "elapsedS": 51.1
+    },
+    {
+      "tractate": "Temurah",
+      "amudim": 65,
+      "missingAmudim": [],
+      "segments": 1150,
+      "emptySegments": 5,
+      "sefCov": 0.9349,
+      "boldCov": 0.8456,
+      "intros": 7,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 1632,
+      "flaggedAmudim": [
+        {
+          "ref": "Temurah 5a",
+          "sefCov": 0.9109,
+          "boldCov": 0.9188,
+          "maxSkip": 24,
+          "emptySegments": [
+            14
+          ]
+        },
+        {
+          "ref": "Temurah 17a",
+          "sefCov": 0.8176,
+          "boldCov": 0.93,
+          "maxSkip": 35,
+          "emptySegments": [
+            20
+          ]
+        },
+        {
+          "ref": "Temurah 29b",
+          "sefCov": 0.8102,
+          "boldCov": 0.9146,
+          "maxSkip": 71,
+          "emptySegments": [
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "sizeKB": 2055,
+      "elapsedS": 69.4
+    },
+    {
+      "tractate": "Keritot",
+      "amudim": 54,
+      "missingAmudim": [],
+      "segments": 1211,
+      "emptySegments": 6,
+      "sefCov": 0.9543,
+      "boldCov": 0.9413,
+      "intros": 2,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 493,
+      "flaggedAmudim": [
+        {
+          "ref": "Keritot 3a",
+          "sefCov": 0.8858,
+          "boldCov": 0.9299,
+          "maxSkip": 41,
+          "emptySegments": [
+            6
+          ]
+        },
+        {
+          "ref": "Keritot 4a",
+          "sefCov": 0.8682,
+          "boldCov": 0.9295,
+          "maxSkip": 57,
+          "emptySegments": [
+            22
+          ]
+        },
+        {
+          "ref": "Keritot 15b",
+          "sefCov": 0.8222,
+          "boldCov": 0.8724,
+          "maxSkip": 51,
+          "emptySegments": [
+            19
+          ]
+        },
+        {
+          "ref": "Keritot 18b",
+          "sefCov": 0.9892,
+          "boldCov": 0.9807,
+          "maxSkip": 2,
+          "emptySegments": [
+            20
+          ]
+        },
+        {
+          "ref": "Keritot 27b",
+          "sefCov": 0.9465,
+          "boldCov": 0.9679,
+          "maxSkip": 19,
+          "emptySegments": [
+            8,
+            21
+          ]
+        }
+      ],
+      "sizeKB": 1973,
+      "elapsedS": 49.8
+    },
+    {
+      "tractate": "Meilah",
+      "amudim": 41,
+      "missingAmudim": [],
+      "segments": 515,
+      "emptySegments": 2,
+      "sefCov": 0.9444,
+      "boldCov": 0.9032,
+      "intros": 8,
+      "tractateIntros": 1,
+      "appendices": 0,
+      "footnotes": 812,
+      "flaggedAmudim": [
+        {
+          "ref": "Meilah 4b",
+          "sefCov": 0.9744,
+          "boldCov": 0.9648,
+          "maxSkip": 1,
+          "emptySegments": [
+            12
+          ]
+        },
+        {
+          "ref": "Meilah 14b",
+          "sefCov": 0.9609,
+          "boldCov": 0.969,
+          "maxSkip": 1,
+          "emptySegments": [
+            7
+          ]
+        }
+      ],
+      "sizeKB": 1388,
+      "elapsedS": 12.7
+    },
+    {
+      "tractate": "Tamid",
+      "amudim": 17,
+      "missingAmudim": [],
+      "segments": 207,
+      "emptySegments": 2,
+      "sefCov": 0.9292,
+      "boldCov": 0.9078,
+      "intros": 1,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 170,
+      "flaggedAmudim": [
+        {
+          "ref": "Tamid 29a",
+          "sefCov": 0.9271,
+          "boldCov": 0.9405,
+          "maxSkip": 14,
+          "emptySegments": [
+            10
+          ]
+        },
+        {
+          "ref": "Tamid 30b",
+          "sefCov": 0.7971,
+          "boldCov": 0.8085,
+          "maxSkip": 47,
+          "emptySegments": [
+            8
+          ]
+        }
+      ],
+      "sizeKB": 357,
+      "elapsedS": 10.5
+    },
+    {
+      "tractate": "Niddah",
+      "amudim": 143,
+      "missingAmudim": [],
+      "segments": 2665,
+      "emptySegments": 5,
+      "sefCov": 0.9744,
+      "boldCov": 0.9655,
+      "intros": 6,
+      "tractateIntros": 0,
+      "appendices": 0,
+      "footnotes": 1504,
+      "flaggedAmudim": [
+        {
+          "ref": "Niddah 29a",
+          "sefCov": 0.9257,
+          "boldCov": 0.974,
+          "maxSkip": 21,
+          "emptySegments": [
+            6
+          ]
+        },
+        {
+          "ref": "Niddah 33a",
+          "sefCov": 0.961,
+          "boldCov": 0.9852,
+          "maxSkip": 10,
+          "emptySegments": [
+            2
+          ]
+        },
+        {
+          "ref": "Niddah 46a",
+          "sefCov": 0.9741,
+          "boldCov": 0.9562,
+          "maxSkip": 1,
+          "emptySegments": [
+            20
+          ]
+        },
+        {
+          "ref": "Niddah 47a",
+          "sefCov": 0.969,
+          "boldCov": 0.9719,
+          "maxSkip": 2,
+          "emptySegments": [
+            5
+          ]
+        },
+        {
+          "ref": "Niddah 51b",
+          "sefCov": 0.9797,
+          "boldCov": 0.9898,
+          "maxSkip": 2,
+          "emptySegments": [
+            1
+          ]
+        }
+      ],
+      "sizeKB": 3986,
+      "elapsedS": 51.5
+    }
+  ]
+}
