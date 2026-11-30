@@ -1433,19 +1433,17 @@ export abstract class AbstractApiRequestHandler {
       }
     } else if (book?.isMishna()) {
       if (link.ref.includes(":")) {
-        const expandedRefs = expandRef(link.ref);
-        if (expandedRefs) {
-          const chapterContext = fullChapterRefsForMishna(expandedRefs);
-          if (chapterContext) {
-            const isAlreadyFullChapter = chapterContext.expandedChapterRefs.every(
-              chapterSegmentRef => expandedRefs.includes(chapterSegmentRef));
-            if (isAlreadyFullChapter) {
-              link.expandedRefsAfterRewriting = expandedRefs;
-            } else {
-              link.originalRefsBeforeRewriting = expandedRefs;
-              link.expandedRefsAfterRewriting = chapterContext.expandedChapterRefs;
-              link.expandedContextRef = chapterContext.chapterRef;
-            }
+        const expandedRefs = expandRef(link.ref) ?? [];
+        const chapterContext = fullChapterRefsForMishna(expandedRefs);
+        if (chapterContext) {
+          const isAlreadyFullChapter = chapterContext.expandedChapterRefs.every(
+            chapterSegmentRef => expandedRefs.includes(chapterSegmentRef));
+          if (isAlreadyFullChapter) {
+            link.expandedRefsAfterRewriting = expandedRefs;
+          } else {
+            link.originalRefsBeforeRewriting = expandedRefs;
+            link.expandedRefsAfterRewriting = chapterContext.expandedChapterRefs;
+            link.expandedContextRef = chapterContext.chapterRef;
           }
         }
       } else {
@@ -1812,8 +1810,12 @@ export abstract class AbstractApiRequestHandler {
 
       const nestedCommentary = commentary.nestedCommentary(linkRef);
 
-      const {comment, footnotes} = FootnotesExtractor.extract(
+      // When text was fetched at the chapter level (expandedContextRef), restore link.ref so the
+      // comment, its footnotes, and its nestedCommentary lookup keep the specific mishna ref
+      // (avoiding collisions when multiple mishnayot from the same chapter appear on one segment).
+      const responseForLink = (
         link.expandedContextRef ? {...linkResponse, ref: link.ref} : linkResponse);
+      const {comment, footnotes} = FootnotesExtractor.extract(responseForLink);
       commentary.addComment(Comment.create(link, comment, commentaryType.englishName, this.logger));
       if (commentaryType.englishName === "Verses") {
         const context = llmGeneratedTopicForLink(link)?.surroundingContext;
