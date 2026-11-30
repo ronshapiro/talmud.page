@@ -1813,9 +1813,8 @@ export abstract class AbstractApiRequestHandler {
       // When text was fetched at the chapter level (expandedContextRef), restore link.ref so the
       // comment, its footnotes, and its nestedCommentary lookup keep the specific mishna ref
       // (avoiding collisions when multiple mishnayot from the same chapter appear on one segment).
-      const responseForLink = (
+      const {comment, footnotes} = FootnotesExtractor.extract(
         link.expandedContextRef ? {...linkResponse, ref: link.ref} : linkResponse);
-      const {comment, footnotes} = FootnotesExtractor.extract(responseForLink);
       commentary.addComment(Comment.create(link, comment, commentaryType.englishName, this.logger));
       if (commentaryType.englishName === "Verses") {
         const context = llmGeneratedTopicForLink(link)?.surroundingContext;
