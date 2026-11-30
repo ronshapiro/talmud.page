@@ -1,4 +1,4 @@
-import {readAndParseGzippedJsonFile} from "../files";
+import {readUtf8} from "../files";
 
 export interface ChavrutaSegmentData {
   ref: string;
@@ -77,9 +77,7 @@ function loadTractate(tractate: string): CachedTractateEntry | undefined {
 
   let data: ChavrutaTractateData;
   try {
-    data = readAndParseGzippedJsonFile<ChavrutaTractateData>(
-      `precomputed/chavruta/${tractate}.json.gz`,
-    );
+    data = JSON.parse(readUtf8(`precomputed/chavruta/${tractate}.json`)) as ChavrutaTractateData;
   } catch {
     CHAVRUTA_CACHE[tractate] = undefined;
     return undefined;
