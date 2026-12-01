@@ -69,6 +69,56 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ומטמא בשל קטנית</strong> - דשומר הוא דדקים הן ואין יכולין לנקרן וניחא ליה שיהו באותם שרביטין ואל יתערב בהן פסולת:"
   },
+  "Rashi on Chullin 119a:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T10:23:40.483Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Chullin 119a:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">במשמישן</strong> - שממשמש בהן על ידי השרביטין. ורישא דהך מתניתין הכי שרביט שריקנו טהור שייר בו גרגיר אחד טמא שיש שרביטין הרבה וכגון שיש בין השרביט והפול כביצה ר' אלעזר בן עזריה מטהר בשל פול דאין שומר מצטרף לו לכביצה ומטמא בשל קטניות. אלמא יש שומר לפחות מכפול:"
+  },
+  "Rashi on Chullin 119a:17:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T10:24:03.195Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Chullin 119a:17:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בקולחא</strong> - הא דמטמא בשל קטנית לאו בשרביט ומשום שומר אלא בקלח נגעה טומאה ומשום יד דהשתא הוי האי יד יד לדבר חשוב שהוא יותר מכזית שהרי כל השרביטים מחוברין בו ובפול הואיל וגסים הן לא איכפת ליה דליהוי להו יד:"
+  },
+  "Rashi on Chullin 119a:17:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T10:24:19.428Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Chullin 119a:17:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בתשמישן</strong> - שמטלטלן באותו קלח ואותו קלח תשמיש לאוכל:"
+  },
+  "Rashi on Chullin 119a:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T10:24:35.186Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Chullin 119a:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עדשים בקליפתן</strong> - אלמא יש שומר לפחות מכפול:"
+  },
+  "Rashi on Chullin 119a:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T10:24:56.813Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Chullin 119a:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בריה שאני</strong> - וכי קאמר רב שאין שומר לפחות מכפול כגון חצי פול שאין ברייתו שלמה או בשר שיעור חצי פול ועור עליו שמשלימו לכביצה. ולעיל נמי גבי שרביטין מצי לתרוצי בריה שאני:"
+  },
   "Rashi on Chullin 119a:1:1": {
     "dependsOn": [
       "Chullin 119a:1"
@@ -247,6 +297,31 @@
       "Tosafot on Chullin 119a:15:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">שרביט שריקנו</strong> - <span class=\"rashi-quotation\">פירש בקונטרס</span> קופא קוש\"ט ולא משמע כן דהא כתיב בכל הספרים שייר גרגיר אחד בכל שומר טמא מכלל דשרביט לאו היינו קופא שהוא שומר עצמו אלא הוא הקלח שהשומרים דבוקים בו שקורין ריי\"ס שריקנו שהוציא האוכל מן השומרים טהור:"
+  },
+  "Tosafot on Chullin 119a:15:2": {
+    "dependsOn": [
+      "Chullin 119a:15"
+    ],
+    "generatedAt": "2026-12-01T10:22:30.101Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Chullin 119a:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שייר גרגיר אחד לכל שומר ושומר טמא</strong> - וקס\"ד המקשה דמיירי כשנגע טומאה בשומר וכל הגרגרין שבשאר שומרים מצטרפין לכביצה אלמא יש שומר לפחות מכפול וקשיא לרבי חנינא דאמר הרי זה שיעור ואע\"ג דאליבא דאחרים קאמר מ\"מ פריך ה\"ל לפרושי מלתייהו כמו שמפרש רבי יוחנן דאין זה שיעור ולא לפלוגי אחרים אהך ברייתא ומשני בקולחא דנגע בקולחא ומשום יד ולא בשומר ולפי מה שפי' מייתי מינה שפיר ראייה לקמן גבי אוכל דקס\"ד דמיירי כגון שנגע בשומרים ומשום שומר ומצטרפין כל השומרים יחד אבל לפירוש <span class=\"rashi-quotation\">הקונטרס</span> דגריס שייר בה גרגיר אחד טמא צ\"ל דלקמן ס\"ד דמיירי בהרבה שרביטים <span class=\"rashi-quotation\">כדפירש בקונטרס</span> לקמן דאי לא מיירי אלא בחד א\"כ לא איירי מידי בצירוף דלא איירי אלא בשומר אחד:"
+  },
+  "Tosafot on Chullin 119a:16:1": {
+    "dependsOn": [
+      "Chullin 119a:16",
+      "Mishnah Oktzin 1:5"
+    ],
+    "generatedAt": "2026-12-01T10:23:12.445Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Chullin 119a:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא נמי בקולחא ומשום יד</strong> - ואם תאמר א\"כ מ\"ל ריקנו ומה לי לא ריקנו כיון דקולחא הוי יד ליותר מכזית דלמאי דס\"ד מעיקרא ניחא דקמשמע לן דאף על גב דליכא כפול הוי שומר ויש לומר דקמשמע לן דאף על גב דליכא כזית במקום אחד אלא כאן גרגיר וכאן גרגיר הוי קולחא יד:"
   },
   "Tosafot on Chullin 119a:1:1": {
     "dependsOn": [],
