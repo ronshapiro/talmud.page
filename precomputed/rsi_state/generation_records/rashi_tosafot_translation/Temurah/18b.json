@@ -164,6 +164,38 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">לנדבה</strong> - לשופרות שקריבין מדמיהן נדבת צבור:"
   },
+  "Rashi on Temurah 18b:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T14:08:30.138Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 18b:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ימותו</strong> - דאית ליה כחטאת כאשם בריש מס' זבחים <span class=\"parenthesized\">(דף י:)</span>:"
+  },
+  "Rashi on Temurah 18b:18:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T14:08:43.407Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 18b:18:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יביא בדמיהן עולה</strong> - דמותרות לנדבת יחיד אזלי:"
+  },
+  "Rashi on Temurah 18b:18:3": {
+    "dependsOn": [
+      "Temurah 18b:18"
+    ],
+    "generatedAt": "2026-12-01T14:09:11.123Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 18b:18:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הוא עצמו</strong> - ולד תמורה לא. אלמא כיון דאימיה לא חזיא להקרבת עולה דאין נקבה קריבה עולה ועוד דאפילו הואי זכר גמירי דתמורת אשם רועה הילכך ולד נמי לא קרב ובולד עולת נקבה אמאי קאמר דקרב:"
+  },
   "Rashi on Temurah 18b:1:1": {
     "costUsd": 0.0537226,
     "dependsOn": [],
@@ -174,6 +206,16 @@
       "Rashi on Temurah 18b:1:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">כשב</strong> - משמע ולד טלה:"
+  },
+  "Rashi on Temurah 18b:20:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T14:11:02.750Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 18b:20:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דאיכא שם עולה על אמו</strong> - המפריש בהמה לעולה איכא עלה שם עולה דהא לעולה אקדשה ואי משום דנקבה היא אפ\"ה שם עולה עלה שהרי מצינו נקבה בעולת העוף ועוד דהא לכשתמכר דמיה עולה דהיינו לשם עולה:"
   },
   "Rashi on Temurah 18b:2:1": {
     "costUsd": 0.0536846,
@@ -296,6 +338,26 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אבל גבי ולד תמורה דאימיה נמי קרבה</strong> - לאו אימיה ממש אלא הקדש ראשון שבאו אלו מכחן והוא קרב דזכר הוא:"
   },
+  "Tosafot on Temurah 18b:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T14:09:42.218Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Temurah 18b:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בדמיהן אין הוא עצמו לא</strong> - וא\"ת מאי קמ\"ל דלמא שאני הכא דלא קרב דכל שבחטאת מתה באשם רועה וולד חטאת מתה ומש\"ה באשם ירעה אבל הוא עצמו לא יקרב וי\"ל דלא נגמרה באשם רועה אלא בהני דשייכי כהלכתו באשם כגון מתו בעליו או נתכפרו או תמורה או עברה שנתה דכל הני ד' דשייכי באשם כהלכתו אבל ולד אשם דלאו כהלכתו הוא דאשם זכר הוא ולא שייך ביה ולד בהא לא נגמרה ההלכה:"
+  },
+  "Tosafot on Temurah 18b:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T14:10:40.906Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Temurah 18b:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא לדידכו דאמריתו לא קרב</strong> - וא\"ת תיקשה מרבנן לרבנן לפי הא דאמר רבא לעיל דהיכא דאימיה קרבה אפילו רבנן מודו דולד נמי קרב והכא בולד תמורת אשם אימיה קרבה א\"כ הוה להו למימר דולד עצמו יקרב וי\"ל דרב חסדא דהכא לית ליה האי שינויא דרבא דלעיל אלא ס\"ל כדמשני רבה בר בר חנה במחלוקת שנויה ור\"א היא ורבא דמשני לעיל דהיכא דאימיה קרבה אפילו רבנן מודו משני הכא שינויא אחרינא כדאיתא בסמוך דרבא משני שינויא אחרינא ומורי הרמ\"ר פי' דלעולם מצי למימר דרב חסדא נמי אית ליה שינויא דרבא דלעיל דהא דאמר דהיכא דאימיה קרבה אפילו רבנן מודו ה\"מ גבי ולד תמורת עולה דעיקר תחילת הקדש קרב עולה ומש\"ה דין הוא שיהא הולד עצמו קרב עולה אבל הכא גבי ולד תמורת אשם דעיקר תחילת הקדש קרב אשם ולא עולה אין דין שיהא הולד קרב עולה וה\"נ קאמר לר\"א במפריש נקבה לעולה וילדה דאין עיקר קרב עולה אלא רועה הולד עצמו קרב הכי נמי ה\"ל למימר בולד תמורת אשם ואע\"ג דאין עיקר ההקדש קרב עולה הולד עצמו קרב. מורי הרמ\"ר:"
+  },
   "Tosafot on Temurah 18b:1:1": {
     "costUsd": 0.1589132,
     "dependsOn": [],
@@ -306,6 +368,16 @@
       "Tosafot on Temurah 18b:1:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">תני רבי חייא לסיועי לר' יהושע בן לוי אם כשב הוא מקדיש ולד ראשון הוא קרב ולד שני אינו קרב</strong> - והיינו ע\"כ כרבנן דאי לר\"א ולד ראשון אינו קרב כלל והך דרשה אינה אלא אסמכתא בעלמא דהא ודאי הא דולד שני אינו קרב היינו מדרבנן שמא יגדל ממנו עדרים עדרים ובפסחים <span class=\"parenthesized\">(דף צו:)</span> מוקי לה להאי לדרשא אחרינא:"
+  },
+  "Tosafot on Temurah 18b:20:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-01T14:11:28.472Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Temurah 18b:20:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא בדמפריש נקבה לעולה</strong> - דאיכא שם עולה על אמו לשון רש\"י דהא לעולה אקדשה ואי משום דנקבה היא אפילו הכי שם עולה עלה שהרי מצינו נקבה בעולת העוף ועוד דהא דלכשימכרו דמיה עולה דהיינו שם עולה אבל ולד תמורת אשם אין שם עולה עלה דאמו לא היא ולא דמיה עכ\"ל ולשון ראשון דשם עולת העוף על אמו אי אפשר להעמידה בסוגיא דלקמן ובמקומו אפרשנה:"
   },
   "Tosafot on Temurah 18b:7:1": {
     "costUsd": 0.07179060000000001,
