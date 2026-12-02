@@ -165,8 +165,10 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">לנדבה</strong> - לשופרות שקריבין מדמיהן נדבת צבור:"
   },
   "Rashi on Temurah 18b:18:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T14:08:30.138Z",
+    "dependsOn": [
+      "Temurah 18b:18"
+    ],
+    "generatedAt": "2026-12-02T04:35:34.245Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -176,7 +178,7 @@
   },
   "Rashi on Temurah 18b:18:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:08:43.407Z",
+    "generatedAt": "2026-12-02T04:35:49.843Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -188,7 +190,7 @@
     "dependsOn": [
       "Temurah 18b:18"
     ],
-    "generatedAt": "2026-12-01T14:09:11.123Z",
+    "generatedAt": "2026-12-02T04:36:17.383Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -209,7 +211,7 @@
   },
   "Rashi on Temurah 18b:20:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:11:02.750Z",
+    "generatedAt": "2026-12-02T04:38:45.284Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -340,7 +342,7 @@
   },
   "Tosafot on Temurah 18b:18:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:09:42.218Z",
+    "generatedAt": "2026-12-02T04:36:45.975Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -350,7 +352,7 @@
   },
   "Tosafot on Temurah 18b:19:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:10:40.906Z",
+    "generatedAt": "2026-12-02T04:38:27.447Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -371,7 +373,7 @@
   },
   "Tosafot on Temurah 18b:20:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:11:28.472Z",
+    "generatedAt": "2026-12-02T04:39:12.621Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

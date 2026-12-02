@@ -1,7 +1,9 @@
 {
   "Rashi on Temurah 28a:10:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T17:19:03.665Z",
+    "dependsOn": [
+      "Temurah 28a:10"
+    ],
+    "generatedAt": "2026-12-02T07:37:29.116Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +13,7 @@
   },
   "Rashi on Temurah 28a:10:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:19:22.912Z",
+    "generatedAt": "2026-12-02T07:37:49.402Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +23,7 @@
   },
   "Rashi on Temurah 28a:11:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:19:36.903Z",
+    "generatedAt": "2026-12-02T07:38:02.411Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +33,7 @@
   },
   "Rashi on Temurah 28a:11:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:19:55.193Z",
+    "generatedAt": "2026-12-02T07:38:19.708Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -44,7 +46,7 @@
       "Temurah 28a:12",
       "Rashi on Temurah 28a:12:2"
     ],
-    "generatedAt": "2026-12-01T17:20:36.473Z",
+    "generatedAt": "2026-12-02T07:39:03.424Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -54,11 +56,9 @@
   },
   "Rashi on Temurah 28a:12:2": {
     "dependsOn": [
-      "Rashi on Temurah 28a:12:1",
-      "Temurah 28a:12",
-      "Temurah 28a:10"
+      "Rashi on Temurah 28a:12:1"
     ],
-    "generatedAt": "2026-12-01T17:21:25.885Z",
+    "generatedAt": "2026-12-02T07:39:49.539Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -68,7 +68,7 @@
   },
   "Rashi on Temurah 28a:14:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:21:40.278Z",
+    "generatedAt": "2026-12-02T07:40:01.916Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -78,7 +78,7 @@
   },
   "Rashi on Temurah 28a:15:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:21:56.163Z",
+    "generatedAt": "2026-12-02T07:40:16.139Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -88,7 +88,7 @@
   },
   "Rashi on Temurah 28a:16:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:22:10.338Z",
+    "generatedAt": "2026-12-02T07:40:32.804Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -98,7 +98,7 @@
   },
   "Rashi on Temurah 28a:18:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:22:46.321Z",
+    "generatedAt": "2026-12-02T07:41:14.391Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -108,7 +108,7 @@
   },
   "Rashi on Temurah 28a:18:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:23:04.462Z",
+    "generatedAt": "2026-12-02T07:41:40.225Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -118,7 +118,7 @@
   },
   "Rashi on Temurah 28a:19:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:24:06.796Z",
+    "generatedAt": "2026-12-02T07:42:36.915Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -127,8 +127,14 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">על פי עד אחד או על פי הבעלים</strong> - דליכא מיתה מנין לך שאסור לגבוה אי לאו קרא:"
   },
   "Rashi on Temurah 28a:1:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T17:14:01.357Z",
+    "dependsOn": [
+      "Zevachim 74b:11",
+      "Zevachim 74b:12",
+      "Zevachim 74b:13",
+      "Zevachim 74b:14",
+      "Zevachim 74b:15"
+    ],
+    "generatedAt": "2026-12-02T07:32:29.505Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -138,7 +144,7 @@
   },
   "Rashi on Temurah 28a:20:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:24:19.689Z",
+    "generatedAt": "2026-12-02T07:42:48.918Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -148,7 +154,7 @@
   },
   "Rashi on Temurah 28a:20:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:24:35.912Z",
+    "generatedAt": "2026-12-02T07:43:04.004Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -158,7 +164,7 @@
   },
   "Rashi on Temurah 28a:20:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:24:50.348Z",
+    "generatedAt": "2026-12-02T07:43:16.536Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -168,7 +174,7 @@
   },
   "Rashi on Temurah 28a:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:14:39.191Z",
+    "generatedAt": "2026-12-02T07:33:08.709Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -177,8 +183,10 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">וקשיא לן</strong> - התם מאי אפי' דקאמר דהא קתני כל הזבחים שנתערבו בחטאות המתות דמשמע אחד מן הזבחים נתערב בהרבה חטאות המתות ואפי' אחד דהיתר ברבוא דאיסור כולן ימותו ומאי קאמר פשיטא לן דכ\"ש דכי הוי איסורא יותר טפי <span class=\"parenthesized\">(גבי איסור)</span> פשיטא דימותו דהא איסור רובא:"
   },
   "Rashi on Temurah 28a:5:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T17:14:58.323Z",
+    "dependsOn": [
+      "Temurah 28a:5"
+    ],
+    "generatedAt": "2026-12-02T07:33:36.522Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -188,7 +196,7 @@
   },
   "Rashi on Temurah 28a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:15:12.697Z",
+    "generatedAt": "2026-12-02T07:33:50.199Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -198,7 +206,7 @@
   },
   "Rashi on Temurah 28a:6:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:15:27.572Z",
+    "generatedAt": "2026-12-02T07:34:04.259Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -208,7 +216,7 @@
   },
   "Rashi on Temurah 28a:6:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:15:57.571Z",
+    "generatedAt": "2026-12-02T07:34:37.878Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -218,7 +226,7 @@
   },
   "Rashi on Temurah 28a:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:16:53.158Z",
+    "generatedAt": "2026-12-02T07:35:27.419Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -228,7 +236,7 @@
   },
   "Rashi on Temurah 28a:8:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:18:04.566Z",
+    "generatedAt": "2026-12-02T07:36:43.280Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -238,7 +246,7 @@
   },
   "Rashi on Temurah 28a:9:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:18:40.632Z",
+    "generatedAt": "2026-12-02T07:37:05.758Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -247,8 +255,10 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אבל</strong> - הכא גבי חולין דלא מאיסי בשעת תערובות דלא שייך בהו חלק גבוה אימא ליבטלן וכי מקדיש להו קדשי שפיר דהא כבר איבטיל ליה איסור וליקרבו קמ\"ל: <br>ובזבחים קפריך ניתני הא דתמורה ולא בעי הא דזבחים ומשני הכא תקנתא איצטריכא ליה להכי הדר תנא לה הכא בזבחים דהתם בתמורה תנא אוסרין בכל שהן ולא תנא תקנתא והכא תנא תקנתא ימכרו ויביא בדמי יפה שבהן מאותו המין:"
   },
   "Tosafot on Temurah 28a:16:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T17:22:33.488Z",
+    "dependsOn": [
+      "Temurah 28a:16"
+    ],
+    "generatedAt": "2026-12-02T07:40:59.350Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -257,11 +267,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">חורש בשור וחמור יוכיח שנעבדה בו עבירה ומותר למזבח</strong> - כדדרשינן מאלה אי אתה מקריב אבל אתה מקריב קדשים שנתעבדה בהן עבירה:"
   },
   "Tosafot on Temurah 28a:18:1": {
-    "dependsOn": [
-      "Rashi on Temurah 28a:18:1",
-      "Rashi on Temurah 28a:18:2"
-    ],
-    "generatedAt": "2026-12-01T17:23:54.029Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T07:42:22.190Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -271,7 +278,7 @@
   },
   "Tosafot on Temurah 28a:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:14:17.570Z",
+    "generatedAt": "2026-12-02T07:32:44.174Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -281,7 +288,7 @@
   },
   "Tosafot on Temurah 28a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:16:25.677Z",
+    "generatedAt": "2026-12-02T07:35:03.051Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -291,9 +298,10 @@
   },
   "Tosafot on Temurah 28a:7:1": {
     "dependsOn": [
-      "Temurah 28a:7"
+      "Temurah 28a:7",
+      "Rashi on Temurah 28a:7:1"
     ],
-    "generatedAt": "2026-12-01T17:17:45.033Z",
+    "generatedAt": "2026-12-02T07:36:25.011Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

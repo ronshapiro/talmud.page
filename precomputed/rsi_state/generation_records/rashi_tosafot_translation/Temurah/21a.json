@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 21a:12:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:55:11.744Z",
+    "generatedAt": "2026-12-02T05:20:55.438Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,13 +11,9 @@
   },
   "Rashi on Temurah 21a:12:2": {
     "dependsOn": [
-      "Temurah 21a:12",
-      "Rashi on Temurah 21a:12:1",
-      "Temurah 21a:18",
-      "Temurah 21a:19",
-      "Temurah 21a:20"
+      "Temurah 21a:12"
     ],
-    "generatedAt": "2026-12-01T14:55:48.503Z",
+    "generatedAt": "2026-12-02T05:21:22.181Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -27,7 +23,7 @@
   },
   "Rashi on Temurah 21a:13:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:56:02.239Z",
+    "generatedAt": "2026-12-02T05:21:34.543Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -39,7 +35,7 @@
     "dependsOn": [
       "Temurah 21a:14"
     ],
-    "generatedAt": "2026-12-01T14:56:35.740Z",
+    "generatedAt": "2026-12-02T05:21:59.117Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -49,7 +45,7 @@
   },
   "Rashi on Temurah 21a:14:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:56:50.606Z",
+    "generatedAt": "2026-12-02T05:22:14.087Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -59,7 +55,7 @@
   },
   "Rashi on Temurah 21a:15:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:57:07.985Z",
+    "generatedAt": "2026-12-02T05:22:30.686Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -69,7 +65,7 @@
   },
   "Rashi on Temurah 21a:16:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:57:22.964Z",
+    "generatedAt": "2026-12-02T05:22:45.559Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -79,7 +75,7 @@
   },
   "Rashi on Temurah 21a:18:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:57:42.207Z",
+    "generatedAt": "2026-12-02T05:23:08.497Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -91,7 +87,7 @@
     "dependsOn": [
       "Temurah 21a:1"
     ],
-    "generatedAt": "2026-12-01T14:51:41.288Z",
+    "generatedAt": "2026-12-02T05:17:33.414Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -101,9 +97,10 @@
   },
   "Rashi on Temurah 21a:1:2": {
     "dependsOn": [
-      "Temurah 21a:2"
+      "Temurah 21a:1",
+      "Rashi on Temurah 21a:1:1"
     ],
-    "generatedAt": "2026-12-01T14:52:15.159Z",
+    "generatedAt": "2026-12-02T05:18:06.592Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -113,7 +110,7 @@
   },
   "Rashi on Temurah 21a:20:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:57:59.600Z",
+    "generatedAt": "2026-12-02T05:23:22.431Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -123,7 +120,7 @@
   },
   "Rashi on Temurah 21a:20:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:58:15.789Z",
+    "generatedAt": "2026-12-02T05:23:59.205Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -133,7 +130,7 @@
   },
   "Rashi on Temurah 21a:20:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:58:34.772Z",
+    "generatedAt": "2026-12-02T05:24:19.507Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -143,7 +140,7 @@
   },
   "Rashi on Temurah 21a:21:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:59:29.759Z",
+    "generatedAt": "2026-12-02T05:25:13.584Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -153,7 +150,7 @@
   },
   "Rashi on Temurah 21a:2:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:52:30.231Z",
+    "generatedAt": "2026-12-02T05:18:23.748Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -163,7 +160,7 @@
   },
   "Rashi on Temurah 21a:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:52:46.041Z",
+    "generatedAt": "2026-12-02T05:18:36.929Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -173,7 +170,7 @@
   },
   "Rashi on Temurah 21a:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:53:02.874Z",
+    "generatedAt": "2026-12-02T05:18:52.879Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -183,7 +180,7 @@
   },
   "Rashi on Temurah 21a:4:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:53:18.962Z",
+    "generatedAt": "2026-12-02T05:19:07.019Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -193,7 +190,7 @@
   },
   "Rashi on Temurah 21a:5:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:53:38.022Z",
+    "generatedAt": "2026-12-02T05:19:28.692Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -203,7 +200,7 @@
   },
   "Rashi on Temurah 21a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:53:53.244Z",
+    "generatedAt": "2026-12-02T05:19:42.162Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -213,7 +210,7 @@
   },
   "Rashi on Temurah 21a:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:54:39.872Z",
+    "generatedAt": "2026-12-02T05:20:24.810Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -223,7 +220,7 @@
   },
   "Rashi on Temurah 21a:8:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:54:54.025Z",
+    "generatedAt": "2026-12-02T05:20:36.767Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -233,7 +230,7 @@
   },
   "Tosafot on Temurah 21a:20:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:59:07.332Z",
+    "generatedAt": "2026-12-02T05:24:54.084Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -242,8 +239,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אי קסבר קדושה ראשונה קדשה לשעתה וקדשה לעתיד לבא בכור נמי נייתי</strong> - פרש\"י בזבחים <span class=\"parenthesized\">(דף קז:)</span> דלמ\"ד קדשה לעתיד לבא מקריבין אע\"פ שאין בית וא\"ת והא בעינן מזבח וליכא וי\"ל דפריך מבכור שנשחט ונזרק דמו קודם שחרב הבית דאין חסר אלא אכילה לפנים מן החומה דומיא דמעשר אי נמי י\"ל דפריך הכי בכור נמי נייתי ויבנה מזבח ואי קסבר לא קדשה לעתיד לבא בכור נמי תיבעי ה\"ג רש\"י וקשה דלמ\"ד לא קדשה לעתיד לבא אין קדושה בירושלים יותר משאר ערים ועוד דאמר פ' בתרא דזבחים <span class=\"parenthesized\">(ג\"ז שם)</span> דלמאן דאמר לא קדשה לעתיד לבא מעשר שני נאכל בכל ערי ישראל ויש לתרץ מיהא קושיא שניה דמיירי הכא במעשר שנזרע קודם שחרב הבית שהיה טעון הבאה בירושלים דבההיא לא אמר דנאכל בכל ערי ישראל:"
   },
   "Tosafot on Temurah 21a:21:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T15:00:17.498Z",
+    "dependsOn": [
+      "Temurah 21a:21",
+      "Tosafot on Temurah 21a:20:1",
+      "Rashi on Temurah 21a:21:1"
+    ],
+    "generatedAt": "2026-12-02T05:26:09.816Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -253,7 +254,7 @@
   },
   "Tosafot on Temurah 21a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:54:18.071Z",
+    "generatedAt": "2026-12-02T05:20:09.003Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

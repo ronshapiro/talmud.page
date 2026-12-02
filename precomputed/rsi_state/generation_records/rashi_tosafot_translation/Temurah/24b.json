@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 24b:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:05:31.225Z",
+    "generatedAt": "2026-12-02T06:24:42.086Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Temurah 24b:1:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:05:51.049Z",
+    "generatedAt": "2026-12-02T06:25:11.601Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +21,7 @@
   },
   "Rashi on Temurah 24b:1:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:06:05.829Z",
+    "generatedAt": "2026-12-02T06:25:28.545Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +31,7 @@
   },
   "Rashi on Temurah 24b:2:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:07:23.894Z",
+    "generatedAt": "2026-12-02T06:26:37.002Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -41,7 +41,7 @@
   },
   "Rashi on Temurah 24b:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:07:41.600Z",
+    "generatedAt": "2026-12-02T06:26:55.569Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -51,7 +51,7 @@
   },
   "Rashi on Temurah 24b:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:08:32.299Z",
+    "generatedAt": "2026-12-02T06:27:43.720Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -61,7 +61,7 @@
   },
   "Rashi on Temurah 24b:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:08:57.172Z",
+    "generatedAt": "2026-12-02T06:28:05.074Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -71,7 +71,7 @@
   },
   "Rashi on Temurah 24b:7:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:09:13.152Z",
+    "generatedAt": "2026-12-02T06:28:19.693Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -81,7 +81,7 @@
   },
   "Rashi on Temurah 24b:8:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:10:09.025Z",
+    "generatedAt": "2026-12-02T06:29:15.437Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -91,7 +91,7 @@
   },
   "Rashi on Temurah 24b:8:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:10:27.921Z",
+    "generatedAt": "2026-12-02T06:29:35.457Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -100,8 +100,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">לבהמה דהקדש</strong> - דאם חטאת היא ונתעברה ורוצה להערים שלא ילך למיתה דולד חטאת למיתה אזיל ישנהו לקדושה אחרת וקמ\"ל דוולדות קדשים בהוייתן הן קדושים ולא במעי אמן וכיון דעדיין לא קדיש בקדושת אמו מצי לארכובי עליה קדושה אחריתי דלכי מתייליד לא הוי ולד חטאת:"
   },
   "Rashi on Temurah 24b:8:3": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T16:10:50.952Z",
+    "dependsOn": [
+      "Rashi on Temurah 24b:8:1",
+      "Rashi on Temurah 24b:8:2"
+    ],
+    "generatedAt": "2026-12-02T06:30:10.744Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -111,7 +114,7 @@
   },
   "Rashi on Temurah 24b:9:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:11:10.204Z",
+    "generatedAt": "2026-12-02T06:30:26.500Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -121,7 +124,7 @@
   },
   "Rashi on Temurah 24b:9:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:11:27.272Z",
+    "generatedAt": "2026-12-02T06:30:41.993Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -130,10 +133,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הך סיפא</strong> - דילדה שני זכרים אתאן לבהמת חולין והוי רישא וסיפא בחולין ומציעתא בהקדש:"
   },
   "Tosafot on Temurah 24b:1:1": {
-    "dependsOn": [
-      "Tosafot on Temurah 24b:1:2"
-    ],
-    "generatedAt": "2026-12-01T16:06:30.221Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T06:25:44.324Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -143,7 +144,7 @@
   },
   "Tosafot on Temurah 24b:1:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:07:06.544Z",
+    "generatedAt": "2026-12-02T06:26:18.875Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -153,7 +154,7 @@
   },
   "Tosafot on Temurah 24b:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:08:08.160Z",
+    "generatedAt": "2026-12-02T06:27:19.648Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -163,7 +164,7 @@
   },
   "Tosafot on Temurah 24b:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:09:50.670Z",
+    "generatedAt": "2026-12-02T06:28:58.612Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

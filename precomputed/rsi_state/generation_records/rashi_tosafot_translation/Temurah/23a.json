@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 23a:11:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:42:59.410Z",
+    "generatedAt": "2026-12-02T06:06:37.281Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Temurah 23a:12:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:43:21.977Z",
+    "generatedAt": "2026-12-02T06:06:58.353Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +21,7 @@
   },
   "Rashi on Temurah 23a:12:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:43:41.870Z",
+    "generatedAt": "2026-12-02T06:07:16.889Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +31,7 @@
   },
   "Rashi on Temurah 23a:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:35:16.281Z",
+    "generatedAt": "2026-12-02T05:59:27.579Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -43,7 +43,7 @@
     "dependsOn": [
       "Temurah 23a:2"
     ],
-    "generatedAt": "2026-12-01T15:36:38.852Z",
+    "generatedAt": "2026-12-02T06:00:44.942Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -53,7 +53,7 @@
   },
   "Rashi on Temurah 23a:2:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:36:57.667Z",
+    "generatedAt": "2026-12-02T06:01:02.411Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -62,8 +62,10 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">דרבי סבר מפריש לאבוד כאבוד דמי</strong> - המפריש תחת קרבן אבוד דינו כאבוד וכי היכי דאם נתכפר בשאינו אבוד מודיתו דמת האבוד הנשאר הכי נמי כי מתכפר באבוד מת שאינו אבוד:"
   },
   "Rashi on Temurah 23a:2:3": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T15:37:24.032Z",
+    "dependsOn": [
+      "Temurah 23a:2"
+    ],
+    "generatedAt": "2026-12-02T06:01:30.360Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -73,7 +75,7 @@
   },
   "Rashi on Temurah 23a:5:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:37:46.671Z",
+    "generatedAt": "2026-12-02T06:01:57.363Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -83,10 +85,9 @@
   },
   "Rashi on Temurah 23a:5:2": {
     "dependsOn": [
-      "Temurah 23a:5",
-      "Rashi on Temurah 23a:5:1"
+      "Temurah 23a:5"
     ],
-    "generatedAt": "2026-12-01T15:38:35.555Z",
+    "generatedAt": "2026-12-02T06:02:41.397Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -99,9 +100,10 @@
       "Temurah 23a:5",
       "Rashi on Temurah 23a:5:1",
       "Rashi on Temurah 23a:5:2",
+      "Temurah 23a:1",
       "Temurah 23a:2"
     ],
-    "generatedAt": "2026-12-01T15:39:42.948Z",
+    "generatedAt": "2026-12-02T06:03:40.570Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -111,7 +113,7 @@
   },
   "Rashi on Temurah 23a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:40:01.610Z",
+    "generatedAt": "2026-12-02T06:03:56.237Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -121,7 +123,7 @@
   },
   "Rashi on Temurah 23a:6:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:40:24.783Z",
+    "generatedAt": "2026-12-02T06:04:22.619Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -131,7 +133,7 @@
   },
   "Rashi on Temurah 23a:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:41:24.184Z",
+    "generatedAt": "2026-12-02T06:05:05.627Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -141,7 +143,7 @@
   },
   "Rashi on Temurah 23a:8:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:42:13.330Z",
+    "generatedAt": "2026-12-02T06:05:54.888Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -151,7 +153,7 @@
   },
   "Rashi on Temurah 23a:8:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:42:26.097Z",
+    "generatedAt": "2026-12-02T06:06:08.441Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -161,7 +163,7 @@
   },
   "Rashi on Temurah 23a:9:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:42:43.425Z",
+    "generatedAt": "2026-12-02T06:06:24.203Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -170,10 +172,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מאי לאו אפילו רבי</strong> - וש\"מ עשו תקנה בקדשים דקתני לא יאכלו חולין עמה כדי שלא תבוא לידי נותר ותיפסל:"
   },
   "Tosafot on Temurah 23a:12:1": {
-    "dependsOn": [
-      "Temurah 23a:12"
-    ],
-    "generatedAt": "2026-12-01T15:45:10.655Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T06:08:01.192Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -186,7 +186,7 @@
       "Temurah 23a:1",
       "Rashi on Temurah 23a:1:1"
     ],
-    "generatedAt": "2026-12-01T15:36:10.578Z",
+    "generatedAt": "2026-12-02T06:00:20.400Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -196,7 +196,7 @@
   },
   "Tosafot on Temurah 23a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T15:40:52.892Z",
+    "generatedAt": "2026-12-02T06:04:44.357Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -208,7 +208,7 @@
     "dependsOn": [
       "Rashi on Temurah 23a:7:1"
     ],
-    "generatedAt": "2026-12-01T15:41:58.204Z",
+    "generatedAt": "2026-12-02T06:05:37.552Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
