@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 19a:10:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:20:53.610Z",
+    "generatedAt": "2026-12-02T04:47:44.105Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Temurah 19a:11:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:21:10.574Z",
+    "generatedAt": "2026-12-02T04:48:00.081Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,11 +21,9 @@
   },
   "Rashi on Temurah 19a:1:1": {
     "dependsOn": [
-      "Temurah 19a:1",
-      "Temurah 18b:14",
-      "Rashi on Temurah 18b:15:1"
+      "Temurah 19a:1"
     ],
-    "generatedAt": "2026-12-01T14:12:26.800Z",
+    "generatedAt": "2026-12-02T04:39:42.954Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -38,7 +36,7 @@
       "Rashi on Temurah 19a:1:1",
       "Temurah 19a:1"
     ],
-    "generatedAt": "2026-12-01T14:13:15.267Z",
+    "generatedAt": "2026-12-02T04:40:16.007Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -48,12 +46,11 @@
   },
   "Rashi on Temurah 19a:1:3": {
     "dependsOn": [
-      "Temurah 19a:1",
       "Rashi on Temurah 19a:1:1",
       "Rashi on Temurah 19a:1:2",
-      "Rashi on Temurah 19a:1:4"
+      "Temurah 19a:1"
     ],
-    "generatedAt": "2026-12-01T14:13:49.225Z",
+    "generatedAt": "2026-12-02T04:40:47.914Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -65,7 +62,7 @@
     "dependsOn": [
       "Temurah 19a:1"
     ],
-    "generatedAt": "2026-12-01T14:14:19.268Z",
+    "generatedAt": "2026-12-02T04:41:15.719Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -75,7 +72,7 @@
   },
   "Rashi on Temurah 19a:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:14:50.195Z",
+    "generatedAt": "2026-12-02T04:41:39.395Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -85,7 +82,7 @@
   },
   "Rashi on Temurah 19a:3:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:15:03.357Z",
+    "generatedAt": "2026-12-02T04:41:53.329Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -95,7 +92,7 @@
   },
   "Rashi on Temurah 19a:3:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:15:17.615Z",
+    "generatedAt": "2026-12-02T04:42:08.479Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -105,7 +102,7 @@
   },
   "Rashi on Temurah 19a:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:15:41.067Z",
+    "generatedAt": "2026-12-02T04:42:31.893Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -115,7 +112,7 @@
   },
   "Rashi on Temurah 19a:5:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:16:44.831Z",
+    "generatedAt": "2026-12-02T04:43:45.141Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -125,7 +122,7 @@
   },
   "Rashi on Temurah 19a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T14:19:34.626Z",
+    "generatedAt": "2026-12-02T04:46:39.486Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -135,9 +132,12 @@
   },
   "Tosafot on Temurah 19a:4:1": {
     "dependsOn": [
-      "Temurah 19a:4"
+      "Temurah 19a:4",
+      "Temurah 19a:3",
+      "Rashi on Temurah 18b:20:1",
+      "Tosafot on Temurah 18b:20:1"
     ],
-    "generatedAt": "2026-12-01T14:16:21.986Z",
+    "generatedAt": "2026-12-02T04:43:24.661Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -149,12 +149,15 @@
     "dependsOn": [
       "Rashi on Temurah 19a:5:1",
       "Rashi on Temurah 19a:4:1",
-      "Tosafot on Temurah 19a:4:1",
-      "Temurah 19a:5",
-      "Rashi on Temurah 18b:20:1",
-      "Tosafot on Temurah 18b:20:1"
+      "Rashi on Temurah 19a:3:1",
+      "Rashi on Temurah 19a:3:2",
+      "Rashi on Temurah 19a:3:3",
+      "Rashi on Temurah 19a:1:1",
+      "Rashi on Temurah 19a:1:2",
+      "Rashi on Temurah 19a:1:3",
+      "Rashi on Temurah 19a:1:4"
     ],
-    "generatedAt": "2026-12-01T14:17:53.280Z",
+    "generatedAt": "2026-12-02T04:44:41.481Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -163,11 +166,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אי הכי ניפלוג נמי ברישא</strong> - פרש\"י <span class=\"parenthesized\">(לשון ראשון)</span> ילדה לפני הפסח נימא רבי אליעזר הוא עצמו יקרב פסח דהא איכא שם פסח על אמו אלא שאינה יכולה ליקרב והכא אין יכולין להעמיד לשון ראשון דרש\"י דלעיל דשם עולת העוף על אמו דהא הכא אין פסח בא נקבה דאין פסח בעופות אבל לשון שני ניחא שהרי תחילת הקדש לשם פסח הופרש והוה ליה לומר דהולד יקריב לשם פסח וא\"ת לישני ליה דבעינן שם פסח על אמו בשום מקום ולא אשכחן ליה הכא דאין שם פסח על נקבה ליקרב היא עצמה ומשום הכי אין הולד קרב הוא עצמו לשם פסח מכאן אומר הרמ\"ר דלעולם לא אמר דמהני שם עולת העוף על אמו להכשיר הוולד עצמו וכל היכא דאשכחנא להאי לישנא נפרשהו בע\"ה וברישא פירש יפה:"
   },
   "Tosafot on Temurah 19a:5:2": {
-    "dependsOn": [
-      "Rashi on Temurah 19a:5:1",
-      "Temurah 19a:5"
-    ],
-    "generatedAt": "2026-12-01T14:18:58.110Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T04:46:02.500Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -176,11 +176,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אי הכי</strong> - ואם תאמר מאי אי הכי איכא הכא דהכי נמי מצי לפרוכי ממתני' בהדיא מ\"ש במפריש נקבה לעולה וילדה אמר רבי אליעזר דבנה עצמו קרב עולה והכא גבי פסח אמר ירעה ויש לומר דה\"פ אי אמרת בשלמא בלאו האי שינויא דרבא לא מצי למיפרך ממתניתין דשאני התם דאם הולד קרב עולה אין שם עולה נעקר מן האם דלעולם אדם יכול להקריב עולה בכל יום אבל הכא דאם הולד עצמו קרב פסח נמצא שם פסח נעקר מן האם ממנה ומדמיה שהרי אין בידו להקריב רק פסח אחד לפיכך אין להקריב הולד בפסח לעקור ממה שהופרשה אבל לרבא פריך שפיר מאחר דאית ליה דמשום דמותר פסח קרב שלמים חשיב ליה כאילו הוי שם שלמים על אמו ה\"נ הוה ליה למימר מהאי טעם קודם פסח נמי שיהא הולד עצמו קרב פסח ולא כפרש\"י שפירש ניפלוג נמי ברישא ונימא הולד עצמו יקרב שלמים קודם פסח דקודם פסח נמי אם שחט פסח לשם שלמים כשר דפסח בשאר ימות השנה <span class=\"parenthesized\">(קרבה שלמים)</span> שלא בארבעה עשר בניסן קרב שלמים הילכך שם שלמים על אמו:"
   },
   "Tosafot on Temurah 19a:6:1": {
-    "dependsOn": [
-      "Temurah 19a:6",
-      "Rashi on Temurah 19a:6:1"
-    ],
-    "generatedAt": "2026-12-01T14:20:34.358Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T04:47:26.249Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

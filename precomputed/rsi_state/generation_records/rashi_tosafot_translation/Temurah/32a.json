@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 32a:11:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:43:41.894Z",
+    "generatedAt": "2026-12-02T09:08:39.693Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Temurah 32a:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:35:17.821Z",
+    "generatedAt": "2026-12-02T08:59:55.941Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +21,7 @@
   },
   "Rashi on Temurah 32a:1:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:35:31.224Z",
+    "generatedAt": "2026-12-02T09:00:08.684Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +31,7 @@
   },
   "Rashi on Temurah 32a:1:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:35:56.167Z",
+    "generatedAt": "2026-12-02T09:00:36.232Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -40,10 +40,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הקדש עילוי</strong> - כגון אם אמר על עולה הרי זו לבדק הבית מעלין אותה בדמים לפי מה שיש לו כח בה ונותן לגזבר דתנן בערכין בפ' המקדיש <span class=\"parenthesized\">(ערכין דף כח:)</span> מחרים אדם את קדשיו אם נדר נותן דמיהם ואם נדבה נותן את טובתם כלומר אם בהמה זו היתה נדר כגון דאמר הרי עלי עולה והפריש זו לנדרו כיון דאם מתה או נגנבה חייב באחריותה נמצא שכולה שלו ונותן כל דמיה לחרם הכהן והוא הדין נמי לבדק הבית אם התפיס קדשי מזבח לבדק הבית ואם נדבה דאם מתה אינו חייב באחריותה נמצא שאין לו חלק בה אלא טובת הנאה דרשאי ליטול דבר מועט מישראל חבירו כדי שיתן עולתו זאת לבן בתו כהן להקריבה כדי שיטול את העור וכפי אותה טובת הנאה יתן לבדק הבית:"
   },
   "Rashi on Temurah 32a:1:4": {
-    "dependsOn": [
-      "Rashi on Temurah 32a:1:3"
-    ],
-    "generatedAt": "2026-12-01T18:36:20.801Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T09:00:55.455Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -53,7 +51,7 @@
   },
   "Rashi on Temurah 32a:1:5": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:36:43.224Z",
+    "generatedAt": "2026-12-02T09:01:21.140Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -63,7 +61,7 @@
   },
   "Rashi on Temurah 32a:1:6": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:36:57.517Z",
+    "generatedAt": "2026-12-02T09:01:35.291Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -73,7 +71,7 @@
   },
   "Rashi on Temurah 32a:2:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:38:33.143Z",
+    "generatedAt": "2026-12-02T09:02:43.730Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -82,8 +80,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">חרמי כהנים</strong> - היינו סתם חרמין. ולהכי נקט לשון חרמי כהנים דזימנין דחרמים לבדק הבית כגון אי פריש ואמר הרי זה חרם לבדק הבית:"
   },
   "Rashi on Temurah 32a:2:2": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T18:38:54.733Z",
+    "dependsOn": [
+      "Rashi on Temurah 32a:2:1",
+      "Tosafot on Temurah 32a:2:1"
+    ],
+    "generatedAt": "2026-12-02T09:03:23.770Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -93,7 +94,7 @@
   },
   "Rashi on Temurah 32a:2:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:39:10.869Z",
+    "generatedAt": "2026-12-02T09:03:41.487Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -103,7 +104,7 @@
   },
   "Rashi on Temurah 32a:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:39:51.024Z",
+    "generatedAt": "2026-12-02T09:04:30.234Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -113,7 +114,7 @@
   },
   "Rashi on Temurah 32a:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:40:29.793Z",
+    "generatedAt": "2026-12-02T09:05:10.811Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -123,7 +124,7 @@
   },
   "Rashi on Temurah 32a:5:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:41:34.248Z",
+    "generatedAt": "2026-12-02T09:06:19.883Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -133,7 +134,7 @@
   },
   "Rashi on Temurah 32a:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:41:49.724Z",
+    "generatedAt": "2026-12-02T09:06:34.351Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -143,7 +144,7 @@
   },
   "Rashi on Temurah 32a:6:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:42:09.369Z",
+    "generatedAt": "2026-12-02T09:06:55.234Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -153,7 +154,7 @@
   },
   "Rashi on Temurah 32a:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:42:25.430Z",
+    "generatedAt": "2026-12-02T09:07:08.310Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -163,7 +164,7 @@
   },
   "Rashi on Temurah 32a:7:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:42:40.873Z",
+    "generatedAt": "2026-12-02T09:07:25.592Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -173,7 +174,7 @@
   },
   "Rashi on Temurah 32a:8:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:42:56.039Z",
+    "generatedAt": "2026-12-02T09:07:43.545Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -185,7 +186,7 @@
     "dependsOn": [
       "Temurah 32a:9"
     ],
-    "generatedAt": "2026-12-01T18:43:23.930Z",
+    "generatedAt": "2026-12-02T09:08:13.405Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -195,7 +196,7 @@
   },
   "Tosafot on Temurah 32a:12:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:44:42.615Z",
+    "generatedAt": "2026-12-02T09:09:41.498Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -205,7 +206,7 @@
   },
   "Tosafot on Temurah 32a:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:38:13.223Z",
+    "generatedAt": "2026-12-02T09:02:24.120Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -215,7 +216,7 @@
   },
   "Tosafot on Temurah 32a:2:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:39:38.892Z",
+    "generatedAt": "2026-12-02T09:04:13.651Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -225,7 +226,7 @@
   },
   "Tosafot on Temurah 32a:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:40:11.036Z",
+    "generatedAt": "2026-12-02T09:04:51.365Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -237,7 +238,7 @@
     "dependsOn": [
       "Rashi on Temurah 32a:4:1"
     ],
-    "generatedAt": "2026-12-01T18:41:17.740Z",
+    "generatedAt": "2026-12-02T09:06:04.399Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

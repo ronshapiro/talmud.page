@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 32b:11:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:50:04.728Z",
+    "generatedAt": "2026-12-02T09:16:28.962Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Temurah 32b:13:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:51:31.224Z",
+    "generatedAt": "2026-12-02T09:18:04.462Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +21,7 @@
   },
   "Rashi on Temurah 32b:13:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:51:58.166Z",
+    "generatedAt": "2026-12-02T09:18:31.236Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +31,7 @@
   },
   "Rashi on Temurah 32b:14:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:52:39.195Z",
+    "generatedAt": "2026-12-02T09:19:14.194Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -41,7 +41,7 @@
   },
   "Rashi on Temurah 32b:15:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:52:54.819Z",
+    "generatedAt": "2026-12-02T09:19:31.853Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -51,7 +51,7 @@
   },
   "Rashi on Temurah 32b:15:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:53:07.798Z",
+    "generatedAt": "2026-12-02T09:19:50.293Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -61,7 +61,7 @@
   },
   "Rashi on Temurah 32b:15:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:53:24.602Z",
+    "generatedAt": "2026-12-02T09:20:07.311Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -71,7 +71,7 @@
   },
   "Rashi on Temurah 32b:16:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:54:00.910Z",
+    "generatedAt": "2026-12-02T09:20:51.550Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -81,7 +81,7 @@
   },
   "Rashi on Temurah 32b:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:45:01.978Z",
+    "generatedAt": "2026-12-02T09:10:03.062Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -93,7 +93,7 @@
     "dependsOn": [
       "Temurah 32b:2"
     ],
-    "generatedAt": "2026-12-01T18:45:30.992Z",
+    "generatedAt": "2026-12-02T09:10:43.928Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -104,9 +104,9 @@
   "Rashi on Temurah 32b:5:1": {
     "dependsOn": [
       "Temurah 32b:5",
-      "Temurah 32b:3"
+      "Temurah 32b:4"
     ],
-    "generatedAt": "2026-12-01T18:47:10.374Z",
+    "generatedAt": "2026-12-02T09:12:26.805Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -117,9 +117,11 @@
   "Rashi on Temurah 32b:5:2": {
     "dependsOn": [
       "Temurah 32b:5",
-      "Rashi on Temurah 32b:5:1"
+      "Temurah 32b:1",
+      "Temurah 32b:2",
+      "Temurah 32b:3"
     ],
-    "generatedAt": "2026-12-01T18:47:50.052Z",
+    "generatedAt": "2026-12-02T09:13:35.983Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -129,7 +131,7 @@
   },
   "Rashi on Temurah 32b:9:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:49:05.766Z",
+    "generatedAt": "2026-12-02T09:15:20.658Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -139,7 +141,7 @@
   },
   "Rashi on Temurah 32b:9:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:49:26.136Z",
+    "generatedAt": "2026-12-02T09:15:45.331Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -151,7 +153,7 @@
     "dependsOn": [
       "Temurah 32b:11"
     ],
-    "generatedAt": "2026-12-01T18:50:28.176Z",
+    "generatedAt": "2026-12-02T09:16:54.911Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -161,9 +163,10 @@
   },
   "Tosafot on Temurah 32b:12:1": {
     "dependsOn": [
-      "Temurah 32b:12"
+      "Temurah 32b:12",
+      "Temurah 32b:10"
     ],
-    "generatedAt": "2026-12-01T18:51:12.297Z",
+    "generatedAt": "2026-12-02T09:17:46.028Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -173,7 +176,7 @@
   },
   "Tosafot on Temurah 32b:13:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:52:18.362Z",
+    "generatedAt": "2026-12-02T09:18:51.010Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -183,7 +186,7 @@
   },
   "Tosafot on Temurah 32b:15:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:53:44.856Z",
+    "generatedAt": "2026-12-02T09:20:35.482Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -195,7 +198,7 @@
     "dependsOn": [
       "Temurah 32b:3"
     ],
-    "generatedAt": "2026-12-01T18:46:19.730Z",
+    "generatedAt": "2026-12-02T09:11:33.820Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -205,7 +208,7 @@
   },
   "Tosafot on Temurah 32b:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:48:11.055Z",
+    "generatedAt": "2026-12-02T09:13:59.344Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -214,8 +217,14 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">גופא [המקדיש עולה לב\"ה] אין בה אלא עיכוב גזברין</strong> - כלומר שומת הגזברין שיעכבו אותה מלשוחטה עד שישומו אותה ולא יוכלו לעכב לשחוט עד שיפד' דהקדש עילוי אינו אלא חוב מגזירת הכתוב:"
   },
   "Tosafot on Temurah 32b:7:2": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T18:48:48.176Z",
+    "dependsOn": [
+      "Temurah 32b:7",
+      "Temurah 32b:8",
+      "Zevachim 103a:9",
+      "Rashi on Zevachim 103a:9:1",
+      "Rashi on Zevachim 103a:9:2"
+    ],
+    "generatedAt": "2026-12-02T09:15:04.701Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -225,7 +234,7 @@
   },
   "Tosafot on Temurah 32b:9:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T18:49:47.485Z",
+    "generatedAt": "2026-12-02T09:16:09.758Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

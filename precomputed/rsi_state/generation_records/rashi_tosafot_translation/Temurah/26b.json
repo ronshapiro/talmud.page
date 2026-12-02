@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 26b:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:45:44.462Z",
+    "generatedAt": "2026-12-02T07:04:49.798Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Temurah 26b:2:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:52:30.446Z",
+    "generatedAt": "2026-12-02T07:11:11.460Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +21,7 @@
   },
   "Rashi on Temurah 26b:2:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:52:51.281Z",
+    "generatedAt": "2026-12-02T07:11:30.043Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +31,7 @@
   },
   "Rashi on Temurah 26b:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:53:12.689Z",
+    "generatedAt": "2026-12-02T07:11:54.926Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -43,7 +43,7 @@
     "dependsOn": [
       "Temurah 26b:4"
     ],
-    "generatedAt": "2026-12-01T16:54:35.012Z",
+    "generatedAt": "2026-12-02T07:13:50.485Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -53,7 +53,7 @@
   },
   "Rashi on Temurah 26b:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:54:48.804Z",
+    "generatedAt": "2026-12-02T07:14:07.124Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -63,7 +63,7 @@
   },
   "Rashi on Temurah 26b:6:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:55:04.473Z",
+    "generatedAt": "2026-12-02T07:14:23.765Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -73,7 +73,7 @@
   },
   "Rashi on Temurah 26b:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:55:20.596Z",
+    "generatedAt": "2026-12-02T07:14:43.468Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -83,7 +83,7 @@
   },
   "Rashi on Temurah 26b:8:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:55:37.868Z",
+    "generatedAt": "2026-12-02T07:14:58.560Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -93,7 +93,7 @@
   },
   "Rashi on Temurah 26b:8:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:55:54.240Z",
+    "generatedAt": "2026-12-02T07:15:14.103Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -103,7 +103,7 @@
   },
   "Rashi on Temurah 26b:8:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T16:56:11.794Z",
+    "generatedAt": "2026-12-02T07:15:35.642Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -115,7 +115,7 @@
     "dependsOn": [
       "Temurah 26b:9"
     ],
-    "generatedAt": "2026-12-01T16:56:45.164Z",
+    "generatedAt": "2026-12-02T07:16:08.970Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -126,7 +126,7 @@
   "Tosafot on Temurah 26b:1:1": {
     "dependsOn": [],
     "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-01T16:52:15.859Z",
+    "generatedAt": "2026-12-02T07:10:54.997Z",
     "model": "gemini-4-hydrogen-medium",
     "needsHumanAttention": true,
     "promptVersion": "v3",
@@ -137,10 +137,9 @@
   },
   "Tosafot on Temurah 26b:3:1": {
     "dependsOn": [
-      "Temurah 26b:3",
-      "Rashi on Temurah 26b:3:1"
+      "Temurah 26b:3"
     ],
-    "generatedAt": "2026-12-01T16:54:06.104Z",
+    "generatedAt": "2026-12-02T07:13:19.073Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

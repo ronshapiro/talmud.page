@@ -1,7 +1,7 @@
 {
   "Rashi on Temurah 27b:10:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:09:55.740Z",
+    "generatedAt": "2026-12-02T07:28:12.280Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Temurah 27b:10:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:10:12.061Z",
+    "generatedAt": "2026-12-02T07:28:29.806Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +21,7 @@
   },
   "Rashi on Temurah 27b:12:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:11:12.909Z",
+    "generatedAt": "2026-12-02T07:29:27.490Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +31,7 @@
   },
   "Rashi on Temurah 27b:14:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:11:27.054Z",
+    "generatedAt": "2026-12-02T07:29:39.591Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -41,7 +41,7 @@
   },
   "Rashi on Temurah 27b:15:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:11:43.626Z",
+    "generatedAt": "2026-12-02T07:29:53.380Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -51,7 +51,7 @@
   },
   "Rashi on Temurah 27b:16:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:12:06.596Z",
+    "generatedAt": "2026-12-02T07:30:15.316Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -61,7 +61,7 @@
   },
   "Rashi on Temurah 27b:17:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:12:44.952Z",
+    "generatedAt": "2026-12-02T07:30:58.511Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -71,7 +71,7 @@
   },
   "Rashi on Temurah 27b:17:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:12:58.166Z",
+    "generatedAt": "2026-12-02T07:31:12.440Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -83,7 +83,7 @@
     "dependsOn": [
       "Temurah 27b:18"
     ],
-    "generatedAt": "2026-12-01T17:13:25.982Z",
+    "generatedAt": "2026-12-02T07:31:43.373Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -93,7 +93,7 @@
   },
   "Rashi on Temurah 27b:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:05:17.169Z",
+    "generatedAt": "2026-12-02T07:23:58.762Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -103,7 +103,7 @@
   },
   "Rashi on Temurah 27b:1:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:05:42.153Z",
+    "generatedAt": "2026-12-02T07:24:21.508Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -112,8 +112,10 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אונאה אין להן ביטול מקח יש להן</strong> - שאם נתאנה יותר משתות חוזר. לרבי יונה קשיא דר' יוחנן אדר' יוחנן:"
   },
   "Rashi on Temurah 27b:2:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T17:06:02.143Z",
+    "dependsOn": [
+      "Temurah 27b:2"
+    ],
+    "generatedAt": "2026-12-02T07:24:45.511Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -123,7 +125,7 @@
   },
   "Rashi on Temurah 27b:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:06:19.718Z",
+    "generatedAt": "2026-12-02T07:25:05.253Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -133,7 +135,7 @@
   },
   "Rashi on Temurah 27b:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:06:38.326Z",
+    "generatedAt": "2026-12-02T07:25:20.111Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -143,7 +145,7 @@
   },
   "Rashi on Temurah 27b:5:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:06:58.234Z",
+    "generatedAt": "2026-12-02T07:25:40.675Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -155,7 +157,7 @@
     "dependsOn": [
       "Temurah 27b:7"
     ],
-    "generatedAt": "2026-12-01T17:07:38.669Z",
+    "generatedAt": "2026-12-02T07:26:14.209Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -167,7 +169,7 @@
     "dependsOn": [
       "Temurah 27b:8"
     ],
-    "generatedAt": "2026-12-01T17:09:35.832Z",
+    "generatedAt": "2026-12-02T07:27:55.397Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -177,7 +179,7 @@
   },
   "Tosafot on Temurah 27b:10:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:10:54.881Z",
+    "generatedAt": "2026-12-02T07:29:11.281Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -187,7 +189,7 @@
   },
   "Tosafot on Temurah 27b:16:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-01T17:12:28.771Z",
+    "generatedAt": "2026-12-02T07:30:41.743Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -196,8 +198,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">דלא כרבי מאיר</strong> - פירוש דקתני תחת חטאת תחת עולה לא אמר כלום וכיון דאמר רבי מאיר אין אדם מוציא דבריו לבטלה הכי נמי הכא דעתיה אחטאת שיש לו בבית או אעולה שיש לו בבית הוציא דבריו ועוד יש מפרשים דקאי אהא דקתני אם אמר על בהמה טמאה ועל בעלת מום הרי אלו עולה לא אמר כלום והיינו דלא כרבי מאיר דכיון דאין אדם מוציא דבריו לבטלה דעתיה לומר הרי לעולה וגמר ואמר לשם דמים:"
   },
   "Tosafot on Temurah 27b:7:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-01T17:08:57.933Z",
+    "dependsOn": [
+      "Rashi on Temurah 27b:7:1",
+      "Temurah 27b:7"
+    ],
+    "generatedAt": "2026-12-02T07:27:15.244Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
