@@ -1,4 +1,87 @@
 {
+  "Rashi on Keritot 19b:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:48:52.592Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי תחטא ולא ידע ואשם</strong> - גבי אשם תלוי כתיב:"
+  },
+  "Rashi on Keritot 19b:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:49:08.559Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מאי הוי עלה</strong> - דספק אכל ספק לא אכל אליבא דר\"ש:"
+  },
+  "Rashi on Keritot 19b:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:49:24.744Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חטא ואינו יודע במאי חטא</strong> - כגון חלב ונותר לפניו ולא ידע איזו מהן אכל או ספק חטא או ספק לא חטא כגון שומן וחלב לפניו:"
+  },
+  "Rashi on Keritot 19b:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:49:44.432Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תינוקות היינו מתעסק</strong> - שנתכוון למול את זה ומל את זה ושוגג כגון שהיה מתכוין לזה עצמו אבל סבור שנולד בשבת:"
+  },
+  "Rashi on Keritot 19b:16:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:49:57.434Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בדבר דלאו מצוה</strong> - כגון נתכוין לתאנה זו ולקט את זו:"
+  },
+  "Rashi on Keritot 19b:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:50:12.731Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מקלקל בחבורה חייב</strong> - דהכי אמרינן בבבא קמא בפרק המניח את הכד <span class=\"parenthesized\">(דף לד:)</span> כל המקלקלין פטורין חוץ מחובל ומבעיר:"
+  },
+  "Rashi on Keritot 19b:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:50:27.783Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל בחד מינא אפילו רבי יהושע מחייב</strong> - ואת אמרת מתעסק בשבת פטור דמשמע בסתם ואפילו בחד מינא:"
+  },
+  "Rashi on Keritot 19b:19:2": {
+    "dependsOn": [
+      "Keritot 19b:19",
+      "Rashi on Keritot 19b:19:1"
+    ],
+    "generatedAt": "2026-12-02T12:51:23.217Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:19:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אפילו ר' יהושע מחייב</strong> - דלאו מתעסק הוא שהרי ללקיטת תאנים נתכוין וליקט תאנים אף על גב דאביי ורבא לא פטרי במתעסק אלא במתכוין להיתר כגון לחתוך את התלוש אבל שמואל אפי' במתעסק באיסור פטר מדנקט הש\"ס למילתיה מלאכת מחשבת אסרה תורה משמע שיתכוין בו:"
+  },
   "Rashi on Keritot 19b:1:1": {
     "costUsd": 0.052743,
     "dependsOn": [],
@@ -20,6 +103,16 @@
       "Rashi on Keritot 19b:1:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">מתעסק בעריות</strong> - כגון נתכוון לבוא על אשתו נדה וסבור טהורה היא אחותו ואשתו לפניו ונשמטה אשתו ולא ידע ובאה אחותו במקומה ולא דמי לשוגג דשוגג כגון שנתכוון לזו עצמה וסבור שהיא אשתו:"
+  },
+  "Rashi on Keritot 19b:20:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:52:17.291Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:20:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ותא בתראי</strong> - תריץ כוותי דמתעסק פטור והכא לאו מתעסק הוא דאותה שנתכוין אותה ליקט ומאי טעמא פטר רבי יהושע כגון שאבד מלקט מלבו מחשבה ראשונה של לקיטה אבדה מלבו ושכחה כגון שנתכוין ללקוט ענבים ושכח וכסבור תאנים בעינא והלכה ידו על הענבים וליקטן בלא מתכוון הרי נעשית בקשתו שלענבים היה צריך [אבל לא נעשית מחשבתו] שבשעת לקיטה חשב על התאנים ועכשיו נמצא שלא נעשית מחשבתו ואנן תרוייהו בעינן בקשתו ומחשבתו:"
   },
   "Rashi on Keritot 19b:2:1": {
     "costUsd": 0.029801475,
@@ -66,6 +159,81 @@
       "Rashi on Keritot 19b:3:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">להגביה</strong> - פטור לדברי הכל דהאי מתעסק הוי דלא נתכוון לשום חתיכה:"
+  },
+  "Rashi on Keritot 19b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:47:23.251Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דקדקתם אחרי</strong> - כלומר נצחתוני וקפחתוני:"
+  },
+  "Rashi on Keritot 19b:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:47:41.770Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הגביה</strong> - חפץ בין השמשות שבין שבת ליום הכיפורים כדי להוציאו דאהגבהה חייב מיד שיש הגבהה שהיא הוצאה כגון שהיא סמוך לרשות הרבים והוא עומד ברשות הרבים מהו היכי מצית למימר התם מקצתה היום ומקצתה למחר:"
+  },
+  "Rashi on Keritot 19b:6:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:47:56.622Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דקדקתם אחרי</strong> - וחשבתם לנצחני ולא הועלתם כלום דאיכא למימר נמי מקצת הגבהה היום ומקצת הגבהה למחר:"
+  },
+  "Rashi on Keritot 19b:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:48:14.737Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולר' יוסי</strong> - נהי נמי דמקצתה היום ומקצתה למחר <span class=\"parenthesized\">(הוא)</span> גמר מלאכה הוא אמאי קאמר לדברי הכל פטור והא שמעינן ליה לרבי אליעזר דמחייב:"
+  },
+  "Rashi on Keritot 19b:9:1": {
+    "dependsOn": [
+      "Keritot 19b:9"
+    ],
+    "generatedAt": "2026-12-02T12:48:39.830Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Keritot 19b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ושנים על האריג</strong> - כל השיעור הוא זה. ובתחלה היינו טעמא דבעי שלשה משום דסתרי דשנים אינן מתקיימין אבל הכא איכא למימר חציו היום וחציו למחר:"
+  },
+  "Tosafot on Keritot 19b:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-02T12:51:48.222Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Keritot 19b:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל בחד מינא אפילו רבי יהושע מחייב</strong> - לכך פריך לשמואל ולא פריך לאביי ורבא דלעיל משום דלשמואל איירי בהכי במתכוין לאיסור ומיפטר מטעם מלאכת מחשבת אבל לאביי ורבא לא פריך משום דאינהו לא מיירו בהכי אלא מיירו שנתכוון להיתר דפטור מטעם בה פרט למתעסק דהכי סוגיא דלעיל:"
+  },
+  "Tosafot on Keritot 19b:20:1": {
+    "dependsOn": [
+      "Keritot 19b:19",
+      "Tosafot on Keritot 19b:19:1"
+    ],
+    "generatedAt": "2026-12-02T12:53:01.397Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Keritot 19b:20:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא במאי עסקינן שאבד מלקט מלבו כגון שנתכוון כו'</strong> - ובהא פליגי ר' אליעזר ורבי יהושע כדמפרש הש\"ס וניחא עתה דלא פריך הא בחד מינא חייב דדכוותיה בחד מינא קמיירי כגון שנתכוון ללקט תאנים הללו ושכח וכסבור תאנים אחרים בעינא שהם מצד אחר והלכה ידו על התאנים הראשונים ומשום הכי חייב כיון דמעיקרא לתאנים הללו נתכוון דהא דפטור מטעם מלאכת מחשבת בנתכוון לחתוך מחובר זה וחתך מחובר אחר מיירי שלא אבד מלקט מלבו שלא נתכוון מעולם [אלא] לאותו מחובר הראשון:"
   },
   "Tosafot on Keritot 19b:4:1": {
     "costUsd": 0.087532425,
