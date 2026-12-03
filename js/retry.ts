@@ -3,19 +3,26 @@ import {promiseParts} from "./promises";
 import {BinaryFunction} from "./types";
 
 class RetryState {
+  initialDelay: number
   delay: number
   id: string
   promise: Promise<any>
   proceed: (_t: any) => void
+  fail: (_error: any) => void
 
   constructor(delay = 200) {
+    this.initialDelay = delay;
     this.delay = delay;
     this.id = uuid();
-    [this.promise, this.proceed] = promiseParts<any>();
+    [this.promise, this.proceed, this.fail] = promiseParts<any>();
   }
 
   increment() {
     this.delay *= 1.5;
+  }
+
+  reset() {
+    this.delay = this.initialDelay;
   }
 }
 
@@ -27,6 +34,7 @@ interface RetryingMethodOptions {
   retryingCall: (..._params: any[]) => PromiseLike<any>;
   then?: (_successValue?: any) => void;
   createError?: (..._params: any[]) => string | undefined;
+  shouldRetry?: (..._params: any[]) => boolean;
 }
 
 interface ErrorsDelegate {
@@ -38,13 +46,15 @@ interface GeneratedRetryingMethodSignature {
   (..._params: any[]): Promise<any>;
 }
 
-type SetTimeout = BinaryFunction<() => void, number, void>;
+type SetTimeout = BinaryFunction<() => void, number, any>;
 
 export class RetryMethodFactory {
   errorsDelegate: ErrorsDelegate;
   onErrorStateChange: () => void;
   errorLogger: AnyFunction;
   setTimeout: SetTimeout;
+  private activeRetryActions: Set<() => void> = new Set();
+  private onlineEventListener?: () => void;
 
   constructor(
     errorsDelegate: ErrorsDelegate,
@@ -55,14 +65,37 @@ export class RetryMethodFactory {
     this.onErrorStateChange = onErrorStateChange;
     this.errorLogger = errorLogger;
     this.setTimeout = (callback: () => void, delay: number) => setTimeoutDelegate(callback, delay);
+
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      this.onlineEventListener = () => {
+        this.retryAllActiveImmediately();
+      };
+      window.addEventListener("online", this.onlineEventListener);
+    }
+  }
+
+  retryAllActiveImmediately(): void {
+    const actionsToExecute = Array.from(this.activeRetryActions);
+    this.activeRetryActions.clear();
+    for (const retryAction of actionsToExecute) {
+      retryAction();
+    }
+  }
+
+  destroy(): void {
+    if (this.onlineEventListener && typeof window !== "undefined" && typeof window.removeEventListener === "function") {
+      window.removeEventListener("online", this.onlineEventListener);
+      this.onlineEventListener = undefined;
+    }
+    this.activeRetryActions.clear();
   }
 
   /**
    * Returns a function that will call `options.retryingCall` repeatedly until it succeeds,
    * implementing a backoff policy upon failed calls.
    *
-   * The returned `Promise` _never_ fails; it will succeed once the `options.retryingCall`
-   * eventually has a successful promise.
+   * Unless `options.shouldRetry` returns `false` for a failure, the returned `Promise` _never_
+   * fails; it will succeed once `options.retryingCall` eventually has a successful promise.
    *
    * If a function is provided as `options.then`, the returned `Promise` will have it chained. Note
    * that this is not identical to chaining `then()` calls on the returned promise in `retryingCall`
@@ -98,6 +131,12 @@ export class RetryMethodFactory {
           (errorResponse: any) => {
             this.errorLogger(errorResponse);
             this.errorLogger(options);
+            if (options.shouldRetry && !options.shouldRetry(...args, errorResponse)) {
+              this.errorsDelegate.remove(retryState.id);
+              this.onErrorStateChange();
+              retryState.fail(errorResponse);
+              return;
+            }
             if (options.createError) {
               const userVisibleMessage = options.createError(...args, errorResponse);
               if (userVisibleMessage) {
@@ -105,10 +144,32 @@ export class RetryMethodFactory {
                 this.onErrorStateChange();
               }
             }
-            this.setTimeout(() => {
+            let isRetryScheduled = true;
+            let scheduledTimer: any;
+            const executeImmediateRetry = () => {
+              if (!isRetryScheduled) {
+                return;
+              }
+              isRetryScheduled = false;
+              if (scheduledTimer !== undefined) {
+                clearTimeout(scheduledTimer);
+              }
+              this.activeRetryActions.delete(executeImmediateRetry);
+              retryState.reset();
+              doCall(...args, retryState);
+            };
+
+            scheduledTimer = this.setTimeout(() => {
+              if (!isRetryScheduled) {
+                return;
+              }
+              isRetryScheduled = false;
+              this.activeRetryActions.delete(executeImmediateRetry);
               retryState.increment();
               doCall(...args, retryState);
             }, retryState.delay);
+
+            this.activeRetryActions.add(executeImmediateRetry);
           });
       return retryState.promise;
     };
