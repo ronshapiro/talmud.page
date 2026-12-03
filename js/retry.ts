@@ -3,19 +3,26 @@ import {promiseParts} from "./promises";
 import {BinaryFunction} from "./types";
 
 class RetryState {
+  initialDelay: number
   delay: number
   id: string
   promise: Promise<any>
   proceed: (_t: any) => void
+  fail: (_error: any) => void
 
   constructor(delay = 200) {
+    this.initialDelay = delay;
     this.delay = delay;
     this.id = uuid();
-    [this.promise, this.proceed] = promiseParts<any>();
+    [this.promise, this.proceed, this.fail] = promiseParts<any>();
   }
 
   increment() {
     this.delay *= 1.5;
+  }
+
+  reset() {
+    this.delay = this.initialDelay;
   }
 }
 
@@ -27,6 +34,7 @@ interface RetryingMethodOptions {
   retryingCall: (..._params: any[]) => PromiseLike<any>;
   then?: (_successValue?: any) => void;
   createError?: (..._params: any[]) => string | undefined;
+  shouldRetry?: (..._params: any[]) => boolean;
 }
 
 interface ErrorsDelegate {
@@ -86,8 +94,8 @@ export class RetryMethodFactory {
    * Returns a function that will call `options.retryingCall` repeatedly until it succeeds,
    * implementing a backoff policy upon failed calls.
    *
-   * The returned `Promise` _never_ fails; it will succeed once the `options.retryingCall`
-   * eventually has a successful promise.
+   * Unless `options.shouldRetry` returns `false` for a failure, the returned `Promise` _never_
+   * fails; it will succeed once `options.retryingCall` eventually has a successful promise.
    *
    * If a function is provided as `options.then`, the returned `Promise` will have it chained. Note
    * that this is not identical to chaining `then()` calls on the returned promise in `retryingCall`
@@ -123,6 +131,12 @@ export class RetryMethodFactory {
           (errorResponse: any) => {
             this.errorLogger(errorResponse);
             this.errorLogger(options);
+            if (options.shouldRetry && !options.shouldRetry(...args, errorResponse)) {
+              this.errorsDelegate.remove(retryState.id);
+              this.onErrorStateChange();
+              retryState.fail(errorResponse);
+              return;
+            }
             if (options.createError) {
               const userVisibleMessage = options.createError(...args, errorResponse);
               if (userVisibleMessage) {
@@ -141,7 +155,7 @@ export class RetryMethodFactory {
                 clearTimeout(scheduledTimer);
               }
               this.activeRetryActions.delete(executeImmediateRetry);
-              retryState.increment();
+              retryState.reset();
               doCall(...args, retryState);
             };
 

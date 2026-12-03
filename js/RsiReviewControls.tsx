@@ -3,171 +3,20 @@ import {ApiComment} from "../apiTypes";
 import {flatten} from "../sefariaTextType";
 import {useHtmlRef} from "./hooks";
 import Modal from "./Modal";
-import {extractErrorMessage, postWithRetry} from "./post";
 import {
-  initializeOfflineRsiRetries,
-  markDecisionInFlight,
-  removePendingOfflineRsiDecision,
-  savePendingOfflineRsiDecision,
-  unmarkDecisionInFlight,
+  AUTO_DISMISS_DELAY_MILLISECONDS,
+  resetOfflineRsiRetriesForTesting,
+  submitRsiDecision,
 } from "./offlineRsiEdits";
 import {getRsiReviewKey} from "./rsiReviewKey";
-import {
-  isSiteLanguageHebrew,
-  rsiReviewerIdentityPreference,
-  rsiReviewPrNumberPreference,
-} from "./settings";
-import {Button, snackbars, Snackbar} from "./snackbar";
+import {rsiReviewerIdentityPreference} from "./settings";
 
 const {useState} = React;
 
-export const AUTO_DISMISS_DELAY_MILLISECONDS = 10000;
-
-let autoDismissTimeout: ReturnType<typeof setTimeout> | undefined;
-let activeSnackbarToken = 0;
-
-function clearAutoDismissTimerAndIncrement(): number {
-  if (autoDismissTimeout !== undefined) {
-    clearTimeout(autoDismissTimeout);
-    autoDismissTimeout = undefined;
-  }
-  activeSnackbarToken += 1;
-  return activeSnackbarToken;
-}
-
-export function resetSnackbarDismissTimerForTesting(): void {
-  clearAutoDismissTimerAndIncrement();
-}
-
-export function showSnackbarWithAutoDismiss(
-  snackbar: Snackbar,
-  updateAction: (dismissButton: Button) => void,
-): void {
-  const expectedToken = clearAutoDismissTimerAndIncrement();
-
-  const dismissButton: Button = {
-    text: isSiteLanguageHebrew() ? "סגור" : "Dismiss",
-    onClick: () => {
-      if (activeSnackbarToken === expectedToken) {
-        clearAutoDismissTimerAndIncrement();
-      }
-      snackbar.hide();
-    },
-  };
-
-  updateAction(dismissButton);
-
-  autoDismissTimeout = setTimeout(() => {
-    if (activeSnackbarToken === expectedToken) {
-      clearAutoDismissTimerAndIncrement();
-      snackbar.hide();
-    }
-  }, AUTO_DISMISS_DELAY_MILLISECONDS);
-}
-
-interface DecisionResponse {
-  url?: string;
-  prNumber?: number;
-}
-
-type Decision = "approve" | "reject";
-
-async function postDecision(
-  page: string,
-  ref: string,
-  decision: Decision,
-  extra: {
-    hebrew?: string;
-    english?: string;
-    fallbackHebrew?: string;
-    fallbackEnglish?: string;
-    reason?: string;
-  },
-  reviewerIdentity: string,
-): Promise<void> {
-  const label = decision === "approve" ? "Approved" : "Rejected";
-  const knownPrNumberString = rsiReviewPrNumberPreference.get();
-  const knownPrNumber = knownPrNumberString ? Number(knownPrNumberString) : undefined;
-
-  let isDismissed = false;
-  const expectedToken = clearAutoDismissTimerAndIncrement();
-
-  const dismissButton: Button = {
-    text: isSiteLanguageHebrew() ? "סגור" : "Dismiss",
-    onClick: () => {
-      isDismissed = true;
-      if (activeSnackbarToken === expectedToken) {
-        clearAutoDismissTimerAndIncrement();
-      }
-      snackbars.reportedIssueSent.hide();
-    },
-  };
-
-  initializeOfflineRsiRetries();
-
-  const initialMessage = navigator.onLine === false
-    ? `Submitting ${decision} for ${ref}… (saved offline, will retry when back online)`
-    : `Submitting ${decision} for ${ref}…`;
-  snackbars.reportedIssueSent.show(initialMessage, [dismissButton]);
-
-  const pendingDecision = savePendingOfflineRsiDecision({
-    page,
-    ref,
-    decision,
-    reviewerIdentity,
-    key: getRsiReviewKey(),
-    knownPrNumber,
-    ...extra,
-  });
-  markDecisionInFlight(pendingDecision.id);
-
-  try {
-    const response = await postWithRetry("/api/rsi-review-decision", {
-      page, ref, decision, key: getRsiReviewKey(), knownPrNumber, reviewerIdentity, ...extra,
-    }, {
-      onError: (errorText) => {
-        if (isDismissed || activeSnackbarToken !== expectedToken) {
-          return;
-        }
-        const messageWithPreviousError = errorText
-          ? `${initialMessage}<br>${errorText}`
-          : initialMessage;
-        snackbars.reportedIssueSent.update(messageWithPreviousError, [dismissButton]);
-      },
-    }) as DecisionResponse;
-
-    removePendingOfflineRsiDecision(pendingDecision.id);
-    unmarkDecisionInFlight(pendingDecision.id);
-
-    if (isDismissed || activeSnackbarToken !== expectedToken) {
-      return;
-    }
-
-    if (response?.prNumber !== undefined) {
-      rsiReviewPrNumberPreference.set(String(response.prNumber));
-    }
-    const link = response?.url ? ` — <a href="${response.url}" target="_blank">view PR</a>` : "";
-    showSnackbarWithAutoDismiss(snackbars.reportedIssueSent, dismissButtonForSuccess => {
-      snackbars.reportedIssueSent.update(`${label} ${ref}${link}`, [dismissButtonForSuccess]);
-    });
-  } catch (error) {
-    unmarkDecisionInFlight(pendingDecision.id);
-    const errorObject = error as Record<string, any>;
-    if (errorObject?.status === 400 || errorObject?.status === 403) {
-      removePendingOfflineRsiDecision(pendingDecision.id);
-    }
-    console.error(error);
-    if (!isDismissed && activeSnackbarToken === expectedToken) {
-      const errorText = extractErrorMessage(error);
-      const messageWithPreviousError = errorText
-        ? `${initialMessage}<br>${errorText}`
-        : initialMessage;
-      showSnackbarWithAutoDismiss(snackbars.reportedIssueSent, dismissButtonForFailure => {
-        snackbars.reportedIssueSent.update(messageWithPreviousError, [dismissButtonForFailure]);
-      });
-    }
-  }
-}
+export {
+  AUTO_DISMISS_DELAY_MILLISECONDS,
+  resetOfflineRsiRetriesForTesting as resetSnackbarDismissTimerForTesting,
+};
 
 type ModalState =
   | {kind: "identity"; onIdentity: (identity: string) => void}
@@ -227,12 +76,16 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
             className="rsi-review-button rsi-review-submit-edit"
             onClick={() => withIdentity(identity => {
               setEditing(false);
-              postDecision(page, comment.ref, "approve", {
+              submitRsiDecision({
+                page,
+                ref: comment.ref,
+                decision: "approve",
+                reviewerIdentity: identity,
                 hebrew,
                 english,
                 fallbackHebrew: unhighlightedHebrew,
                 fallbackEnglish: unhighlightedEnglish,
-              }, identity);
+              });
             })}>
             Submit edit
           </button>
@@ -253,10 +106,14 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
         type="button"
         className="rsi-review-button rsi-review-approve"
         onClick={() => withIdentity(
-          identity => postDecision(page, comment.ref, "approve", {
+          identity => submitRsiDecision({
+            page,
+            ref: comment.ref,
+            decision: "approve",
+            reviewerIdentity: identity,
             fallbackHebrew: unhighlightedHebrew,
             fallbackEnglish: unhighlightedEnglish,
-          }, identity))}>
+          }))}>
         Approve
       </button>
       <button
@@ -314,7 +171,13 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
             const reason = reasonRef.current?.value.trim() || undefined;
             const {identity} = modal;
             setModal(null);
-            postDecision(page, comment.ref, "reject", {reason}, identity);
+            submitRsiDecision({
+              page,
+              ref: comment.ref,
+              decision: "reject",
+              reviewerIdentity: identity,
+              reason,
+            });
           }} />
       )}
     </div>

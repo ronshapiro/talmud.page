@@ -1,5 +1,5 @@
 import {v4 as uuid} from "uuid";
-import {postWithRetry} from "./post";
+import {extractErrorMessage, postWithRetry} from "./post";
 import {getRsiReviewKey} from "./rsiReviewKey";
 import {
   isSiteLanguageHebrew,
@@ -7,40 +7,71 @@ import {
 } from "./settings";
 import {Button, snackbars} from "./snackbar";
 
-export interface PendingOfflineRsiDecision {
-  id: string;
+export type RsiDecision = "approve" | "reject";
+
+export interface RsiDecisionInput {
   page: string;
   ref: string;
-  decision: "approve" | "reject";
+  decision: RsiDecision;
   reviewerIdentity: string;
-  key?: string;
-  knownPrNumber?: number;
   hebrew?: string;
   english?: string;
   fallbackHebrew?: string;
   fallbackEnglish?: string;
   reason?: string;
-  timestamp: number;
 }
 
+export interface PendingOfflineRsiDecision extends RsiDecisionInput {
+  id: string;
+}
+
+interface DecisionResponse {
+  url?: string;
+  prNumber?: number;
+}
+
+export const AUTO_DISMISS_DELAY_MILLISECONDS = 10000;
 export const OFFLINE_RSI_DECISIONS_STORAGE_KEY = "pendingOfflineRsiReviewDecisions";
 
-const inFlightDecisionIdentifiers = new Set<string>();
+let autoDismissTimeout: ReturnType<typeof setTimeout> | undefined;
+let activeSnackbarToken = 0;
 
-export function markDecisionInFlight(decisionIdentifier: string): void {
-  inFlightDecisionIdentifiers.add(decisionIdentifier);
+function clearAutoDismissTimerAndIncrement(): number {
+  if (autoDismissTimeout !== undefined) {
+    clearTimeout(autoDismissTimeout);
+    autoDismissTimeout = undefined;
+  }
+  activeSnackbarToken += 1;
+  return activeSnackbarToken;
 }
 
-export function unmarkDecisionInFlight(decisionIdentifier: string): void {
-  inFlightDecisionIdentifiers.delete(decisionIdentifier);
+function dismissButtonText(): string {
+  return isSiteLanguageHebrew() ? "סגור" : "Dismiss";
 }
 
-export function isDecisionInFlight(decisionIdentifier: string): boolean {
-  return inFlightDecisionIdentifiers.has(decisionIdentifier);
-}
+function showSnackbarWithAutoDismiss(
+  updateAction: (dismissButton: Button) => void,
+): void {
+  const expectedToken = clearAutoDismissTimerAndIncrement();
 
-export function clearInFlightDecisionsForTesting(): void {
-  inFlightDecisionIdentifiers.clear();
+  const dismissButton: Button = {
+    text: dismissButtonText(),
+    onClick: () => {
+      if (activeSnackbarToken === expectedToken) {
+        clearAutoDismissTimerAndIncrement();
+      }
+      snackbars.reportedIssueSent.hide();
+    },
+  };
+
+  updateAction(dismissButton);
+
+  autoDismissTimeout = setTimeout(() => {
+    if (activeSnackbarToken === expectedToken) {
+      clearAutoDismissTimerAndIncrement();
+      snackbars.reportedIssueSent.hide();
+    }
+  }, AUTO_DISMISS_DELAY_MILLISECONDS);
 }
 
 export function getPendingOfflineRsiDecisions(): PendingOfflineRsiDecision[] {
@@ -57,145 +88,245 @@ export function getPendingOfflineRsiDecisions(): PendingOfflineRsiDecision[] {
   }
 }
 
-export function savePendingOfflineRsiDecision(
-  decisionData: Omit<PendingOfflineRsiDecision, "id" | "timestamp"> &
-    Partial<Pick<PendingOfflineRsiDecision, "id" | "timestamp">>,
-): PendingOfflineRsiDecision {
-  const pendingDecisions = getPendingOfflineRsiDecisions();
-  const completeDecision: PendingOfflineRsiDecision = {
-    ...decisionData,
-    id: decisionData.id || uuid(),
-    timestamp: decisionData.timestamp || Date.now(),
-  };
-  pendingDecisions.push(completeDecision);
+function writePendingOfflineRsiDecisions(decisions: PendingOfflineRsiDecision[]): void {
   try {
-    localStorage.setItem(OFFLINE_RSI_DECISIONS_STORAGE_KEY, JSON.stringify(pendingDecisions));
-  } catch (error) {
-    console.error("Failed to save pending offline RSI decision to localStorage:", error);
-  }
-  return completeDecision;
-}
-
-export function removePendingOfflineRsiDecision(decisionIdentifier: string): void {
-  const pendingDecisions = getPendingOfflineRsiDecisions();
-  const remainingDecisions = pendingDecisions.filter(
-    (pendingDecision) => pendingDecision.id !== decisionIdentifier,
-  );
-  try {
-    if (remainingDecisions.length > 0) {
-      localStorage.setItem(OFFLINE_RSI_DECISIONS_STORAGE_KEY, JSON.stringify(remainingDecisions));
+    if (decisions.length > 0) {
+      localStorage.setItem(OFFLINE_RSI_DECISIONS_STORAGE_KEY, JSON.stringify(decisions));
     } else {
       localStorage.removeItem(OFFLINE_RSI_DECISIONS_STORAGE_KEY);
     }
   } catch (error) {
-    console.error("Failed to remove pending offline RSI decision from localStorage:", error);
+    console.error("Failed to persist pending offline RSI decisions to localStorage:", error);
   }
 }
 
-export function clearPendingOfflineRsiDecisionsForTesting(): void {
-  localStorage.removeItem(OFFLINE_RSI_DECISIONS_STORAGE_KEY);
+function enqueueDecision(decisionData: RsiDecisionInput): PendingOfflineRsiDecision {
+  const pendingDecisions = getPendingOfflineRsiDecisions();
+  const completeDecision: PendingOfflineRsiDecision = {
+    ...decisionData,
+    id: uuid(),
+  };
+  pendingDecisions.push(completeDecision);
+  writePendingOfflineRsiDecisions(pendingDecisions);
+  return completeDecision;
 }
 
-let isCurrentlyFlushingQueue = false;
+function dequeueDecision(decisionIdentifier: string): void {
+  const remainingDecisions = getPendingOfflineRsiDecisions().filter(
+    (pendingDecision) => pendingDecision.id !== decisionIdentifier,
+  );
+  writePendingOfflineRsiDecisions(remainingDecisions);
+}
+
+function isNonRetryableRsiError(error: unknown): boolean {
+  const status = (error as Record<string, unknown> | undefined)?.status;
+  return status === 400 || status === 403;
+}
+
+function isOffline(): boolean {
+  return navigator.onLine === false;
+}
+
+let isFlushingQueue = false;
+let flushGeneration = 0;
+
+async function sendSingleDecision(
+  pendingDecision: PendingOfflineRsiDecision,
+  reviewKey: string,
+  currentGeneration: number,
+): Promise<boolean> {
+  const {id, ...decisionFields} = pendingDecision;
+  const {decision, ref} = decisionFields;
+  const label = decision === "approve" ? "Approved" : "Rejected";
+  const knownPrNumberString = rsiReviewPrNumberPreference.get();
+  const knownPrNumber = knownPrNumberString ? Number(knownPrNumberString) : undefined;
+
+  let isDismissed = false;
+  const expectedToken = clearAutoDismissTimerAndIncrement();
+  const dismissButton: Button = {
+    text: dismissButtonText(),
+    onClick: () => {
+      isDismissed = true;
+      if (activeSnackbarToken === expectedToken) {
+        clearAutoDismissTimerAndIncrement();
+      }
+      snackbars.reportedIssueSent.hide();
+    },
+  };
+
+  const initialMessage = `Submitting ${decision} for ${ref}…`;
+  snackbars.reportedIssueSent.show(initialMessage, [dismissButton]);
+
+  try {
+    const response = await postWithRetry("/api/rsi-review-decision", {
+      ...decisionFields,
+      key: reviewKey,
+      knownPrNumber,
+    }, {
+      onError: (errorText) => {
+        if (isDismissed || activeSnackbarToken !== expectedToken) {
+          return;
+        }
+        const messageWithPreviousError = errorText
+          ? `${initialMessage}<br>${errorText}`
+          : initialMessage;
+        snackbars.reportedIssueSent.update(messageWithPreviousError, [dismissButton]);
+      },
+      shouldRetry: (errorResponse) => !isNonRetryableRsiError(errorResponse),
+    }) as DecisionResponse;
+
+    if (currentGeneration !== flushGeneration) {
+      return false;
+    }
+
+    dequeueDecision(id);
+
+    if (response?.prNumber !== undefined) {
+      rsiReviewPrNumberPreference.set(String(response.prNumber));
+    }
+
+    if (!isDismissed && activeSnackbarToken === expectedToken) {
+      const link = response?.url
+        ? ` — <a href="${response.url}" target="_blank">view PR</a>`
+        : "";
+      showSnackbarWithAutoDismiss(dismissButtonForSuccess => {
+        snackbars.reportedIssueSent.update(
+          `${label} ${ref}${link}`,
+          [dismissButtonForSuccess],
+        );
+      });
+    }
+    return true;
+  } catch (error) {
+    if (currentGeneration !== flushGeneration) {
+      return false;
+    }
+
+    console.error(error);
+    const nonRetryable = isNonRetryableRsiError(error);
+    if (nonRetryable) {
+      dequeueDecision(id);
+    }
+
+    if (!isDismissed && activeSnackbarToken === expectedToken) {
+      const errorText = extractErrorMessage(error);
+      const messageWithPreviousError = errorText
+        ? `${initialMessage}<br>${errorText}`
+        : initialMessage;
+      showSnackbarWithAutoDismiss(dismissButtonForFailure => {
+        snackbars.reportedIssueSent.update(
+          messageWithPreviousError,
+          [dismissButtonForFailure],
+        );
+      });
+    }
+
+    return nonRetryable;
+  }
+}
 
 export async function flushPendingOfflineRsiDecisions(): Promise<void> {
-  if (isCurrentlyFlushingQueue) {
+  if (isFlushingQueue || isOffline()) {
     return;
   }
-  const pendingDecisions = getPendingOfflineRsiDecisions();
-  if (pendingDecisions.length === 0) {
+  if (getPendingOfflineRsiDecisions().length === 0) {
     return;
   }
 
-  isCurrentlyFlushingQueue = true;
+  const currentGeneration = flushGeneration;
+  isFlushingQueue = true;
+
   try {
-    for (const pendingDecision of pendingDecisions) {
-      if (isDecisionInFlight(pendingDecision.id)) {
-        continue;
+    while (currentGeneration === flushGeneration) {
+      if (isOffline()) {
+        break;
       }
 
-      markDecisionInFlight(pendingDecision.id);
+      const pendingDecisions = getPendingOfflineRsiDecisions();
+      if (pendingDecisions.length === 0) {
+        break;
+      }
 
-      const latestKnownPrNumberString = rsiReviewPrNumberPreference.get();
-      const knownPrNumber = latestKnownPrNumberString
-        ? Number(latestKnownPrNumberString)
-        : pendingDecision.knownPrNumber;
-      const reviewKey = pendingDecision.key || getRsiReviewKey();
-
+      const reviewKey = getRsiReviewKey();
       if (!reviewKey) {
-        console.warn("Skipping offline RSI decision retry due to missing review key:", pendingDecision);
-        unmarkDecisionInFlight(pendingDecision.id);
-        continue;
+        console.warn("Skipping offline RSI decision retry due to missing review key");
+        break;
       }
 
-      try {
-        // Sequentially flush queued decisions so knownPrNumber chains into subsequent requests
-        // eslint-disable-next-line no-await-in-loop
-        const response = await postWithRetry("/api/rsi-review-decision", {
-          page: pendingDecision.page,
-          ref: pendingDecision.ref,
-          decision: pendingDecision.decision,
-          key: reviewKey,
-          knownPrNumber,
-          reviewerIdentity: pendingDecision.reviewerIdentity,
-          hebrew: pendingDecision.hebrew,
-          english: pendingDecision.english,
-          fallbackHebrew: pendingDecision.fallbackHebrew,
-          fallbackEnglish: pendingDecision.fallbackEnglish,
-          reason: pendingDecision.reason,
-        });
-
-        removePendingOfflineRsiDecision(pendingDecision.id);
-        unmarkDecisionInFlight(pendingDecision.id);
-
-        if (response?.prNumber !== undefined) {
-          rsiReviewPrNumberPreference.set(String(response.prNumber));
-        }
-
-        const decisionLabel = pendingDecision.decision === "approve" ? "Approved" : "Rejected";
-        const pullRequestLink = response?.url
-          ? ` — <a href="${response.url}" target="_blank">view PR</a>`
-          : "";
-        const dismissButton: Button = {
-          text: isSiteLanguageHebrew() ? "סגור" : "Dismiss",
-          onClick: () => {
-            snackbars.reportedIssueSent.hide();
-          },
-        };
-        snackbars.reportedIssueSent.show(
-          `${decisionLabel} ${pendingDecision.ref}${pullRequestLink}`,
-          [dismissButton],
-        );
-      } catch (error: any) {
-        unmarkDecisionInFlight(pendingDecision.id);
-        console.error("Failed to retry offline RSI review decision:", error);
-        if (error?.status === 400 || error?.status === 403) {
-          removePendingOfflineRsiDecision(pendingDecision.id);
-        }
+      // Sequentially flush queued decisions so knownPrNumber chains into subsequent requests
+      // eslint-disable-next-line no-await-in-loop
+      const shouldContinue = await sendSingleDecision(
+        pendingDecisions[0],
+        reviewKey,
+        currentGeneration,
+      );
+      if (!shouldContinue) {
         break;
       }
     }
   } finally {
-    isCurrentlyFlushingQueue = false;
+    if (currentGeneration === flushGeneration) {
+      isFlushingQueue = false;
+    }
   }
 }
 
-let hasRegisteredOnlineListener = false;
+let onlineEventListener: (() => void) | undefined;
 
 export function initializeOfflineRsiRetries(): void {
-  if (typeof window === "undefined" || hasRegisteredOnlineListener) {
+  if (typeof window === "undefined" || onlineEventListener) {
     return;
   }
-  hasRegisteredOnlineListener = true;
-  window.addEventListener("online", () => {
+  onlineEventListener = () => {
     flushPendingOfflineRsiDecisions();
-  });
-  if (navigator.onLine !== false) {
+  };
+  window.addEventListener("online", onlineEventListener);
+  if (!isOffline()) {
     flushPendingOfflineRsiDecisions();
   }
+}
+
+export function submitRsiDecision(decisionData: RsiDecisionInput): Promise<void> {
+  initializeOfflineRsiRetries();
+  enqueueDecision(decisionData);
+
+  if (isOffline()) {
+    showSnackbarWithAutoDismiss(dismissButton => {
+      snackbars.reportedIssueSent.show(
+        `Saved ${decisionData.decision} for ${decisionData.ref} offline — will submit when back online`,
+        [dismissButton],
+      );
+    });
+    return Promise.resolve();
+  }
+
+  if (isFlushingQueue) {
+    const expectedToken = clearAutoDismissTimerAndIncrement();
+    const dismissButton: Button = {
+      text: dismissButtonText(),
+      onClick: () => {
+        if (activeSnackbarToken === expectedToken) {
+          clearAutoDismissTimerAndIncrement();
+        }
+        snackbars.reportedIssueSent.hide();
+      },
+    };
+    snackbars.reportedIssueSent.show(
+      `Queued ${decisionData.decision} for ${decisionData.ref}…`,
+      [dismissButton],
+    );
+    return Promise.resolve();
+  }
+
+  return flushPendingOfflineRsiDecisions();
 }
 
 export function resetOfflineRsiRetriesForTesting(): void {
-  hasRegisteredOnlineListener = false;
-  clearInFlightDecisionsForTesting();
+  if (onlineEventListener && typeof window !== "undefined") {
+    window.removeEventListener("online", onlineEventListener);
+    onlineEventListener = undefined;
+  }
+  flushGeneration += 1;
+  isFlushingQueue = false;
+  clearAutoDismissTimerAndIncrement();
 }

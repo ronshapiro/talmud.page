@@ -491,10 +491,9 @@ describe("RsiReviewControls", () => {
     });
 
     describe("offline behavior", () => {
-      test("indicates saved offline in snackbar when navigator is offline and persists to queue", async () => {
+      test("indicates saved offline in snackbar when navigator is offline and defers request", async () => {
         const onLineSpy = jest.spyOn(navigator, "onLine", "get").mockReturnValue(false);
         const showSpy = jest.spyOn(snackbars.reportedIssueSent, "show");
-        (postWithRetry as jest.Mock).mockReturnValue(new Promise(() => {}));
 
         const root = mount(<RsiReviewControls comment={
           comment({pendingReview: "Zevachim 2a", ref: "Zevachim 2a:1"})
@@ -502,8 +501,9 @@ describe("RsiReviewControls", () => {
 
         await flushAsync(() => click(query(root, "button")));
 
+        expect(postWithRetry).not.toHaveBeenCalled();
         expect(showSpy).toHaveBeenCalledWith(
-          "Submitting approve for Zevachim 2a:1… (saved offline, will retry when back online)",
+          "Saved approve for Zevachim 2a:1 offline — will submit when back online",
           expect.anything(),
         );
 
