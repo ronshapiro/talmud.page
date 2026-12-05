@@ -1,4 +1,140 @@
 {
+  "Rashi on Beitzah 15b:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:16:02.597Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שהיה יושב ודורש</strong> - ביום טוב:"
+  },
+  "Rashi on Beitzah 15b:10:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:16:16.023Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יצתה כת ראשונה</strong> - לסעוד סעודת יום טוב והניחוהו דורש:"
+  },
+  "Rashi on Beitzah 15b:10:3": {
+    "dependsOn": [
+      "Maharshal: Chokhmat Shlomo on Beitzah 15b:1"
+    ],
+    "generatedAt": "2026-12-05T17:16:49.241Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:10:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בעלי פטסין</strong> - חביות גדולות הכינו להם באנומלין ומסך משתאות לפיכך מהרו לצאת כלומר בעלי נפש הן ואינן יגיעין לשמוע תורה:"
+  },
+  "Rashi on Beitzah 15b:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:17:01.580Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הללו בעלי מארה</strong> - שהיה בית המדרש מתרוקן מאד וגנאי הדבר וקשה בעיניו:"
+  },
+  "Rashi on Beitzah 15b:11:2": {
+    "dependsOn": [
+      "Rashi on Beitzah 15b:11:1",
+      "Maharshal: Chokhmat Shlomo on Beitzah 15b:2",
+      "Beitzah 15b:11"
+    ],
+    "generatedAt": "2026-12-05T17:17:32.755Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:11:2"
+    ],
+    "sourceText": "עד מתי הם יושבים ל\"ג:"
+  },
+  "Rashi on Beitzah 15b:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:17:48.677Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">התחילו פניהם משתנין</strong> - כסבורין שכועס על כת ששית מפני שאחרו לצאת וכ\"ש עלינו:"
+  },
+  "Rashi on Beitzah 15b:12:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:18:02.131Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חיי שעה</strong> - סעודה:"
+  },
+  "Rashi on Beitzah 15b:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:18:19.096Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אכלו משמנים</strong> - מקרא הוא בספר עזרא עד כי חדות ה' היא מעוזכם:"
+  },
+  "Rashi on Beitzah 15b:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:19:07.430Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שלא היה לו להניח</strong> - כגון שאבדה לו אבדה מערב יו\"ט ומחזר כל היום אחריה:"
+  },
+  "Rashi on Beitzah 15b:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:19:23.837Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חדות ה'</strong> - שמחה שאתם עושים בשביל הקב\"ה הרי היא מעוזכם היא תעזור אתכם לשלם הקפותיכם ומלוותיכם שתלוו בשבילה:"
+  },
+  "Rashi on Beitzah 15b:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:20:01.224Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שיתקיימו לו נכסיו</strong> - שלא יהא אדם חומסן וגוזל שדות ממנו:"
+  },
+  "Rashi on Beitzah 15b:19:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:20:21.949Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:19:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יטע בהן אדר</strong> - אילן חשוב הוא יש לו שם למרחוק ואומרים פלוני יש לו אדר בשדהו ומתוך כך היא נקראת על שמו ואם הולך למדינת הים ובא אחר והחזיק בה יש לו עדים הרבה שהיתה שלו ואילו מכרה היה הקול יוצא להיות נקראת על שמו של שני:"
+  },
+  "Rashi on Beitzah 15b:19:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:20:37.166Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:19:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שנאמר אדיר במרום</strong> - כלומר שאדר לשון קיום וחוזק ולכך נקרא אדר:"
+  },
   "Rashi on Beitzah 15b:1:1": {
     "costUsd": 0.0627326,
     "dependsOn": [],
@@ -21,6 +157,36 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">עושה תבשיל</strong> - לשם ערוב:"
   },
+  "Rashi on Beitzah 15b:20:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:20:50.623Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:20:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כשמיה</strong> - כשמו שמפרשין בני אדם את שמו:"
+  },
+  "Rashi on Beitzah 15b:20:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:21:09.980Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:20:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נחמסת</strong> - חמסן יהיב דמי אלא שלוקח בכח ויש קול לדבר והיום או מחר מזמינו לבית דין:"
+  },
+  "Rashi on Beitzah 15b:20:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:21:35.234Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:20:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ופירותיה משתמרין</strong> - לא ידענא מאי היא י\"מ שנוטעין אותו על הגבולים ויש לו ענפים הרבה והוא לשדה לגדר ולי נראה שהוא מין עשב חשוב וזרעו מתערב עם הפירות ובשדה לבן קאמר ומשתמרת התבואה מן הכנימה והתולעים שריח אותו זרע מבריחן והורגן כדאמר בחומטין שמשמר התבואה במסכת שבת <span class=\"parenthesized\">(דף לא.)</span>:"
+  },
   "Rashi on Beitzah 15b:2:1": {
     "costUsd": 0.0570526,
     "dependsOn": [],
@@ -31,5 +197,219 @@
       "Rashi on Beitzah 15b:2:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">וביצה שעליו</strong> - שהיו טחין ביצה על הדג כשצולין אותו:"
+  },
+  "Rashi on Beitzah 15b:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:10:34.126Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אכלו או שאבד</strong> - קודם שבשל כל צרכי שבת:"
+  },
+  "Rashi on Beitzah 15b:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:10:55.555Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">סומך עליו</strong> - לבשל בשבילו:"
+  },
+  "Rashi on Beitzah 15b:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:11:14.980Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מנא הני מילי</strong> - לאו דוקא מקראי יליף דערובי תבשילין דרבנן והכי קא מבעיא ליה אהיכא אסמכוה רבנן:"
+  },
+  "Rashi on Beitzah 15b:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:11:30.383Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">זכור</strong> - אין זכירה אלא בדבר המשתכח:"
+  },
+  "Rashi on Beitzah 15b:4:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:11:50.338Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">זכרהו מאחר שבא להשכיחו</strong> - כשבא יו\"ט בערב שבת קרוב שבת להשתכח מחמת יו\"ט שמרבה בסעודת היום ואינו מניח לשבת כדי כבודו והזהירך הכתוב לזכרו וכשמערב ערובי תבשילין נמצא שזוכרו שהרי אינו עושה אלא מחמת שבת:"
+  },
+  "Rashi on Beitzah 15b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:12:13.134Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מ\"ט</strong> - למה תקנו ערוב קרא ודאי לאו בערוב משתעי ולאו ערוב משתמע מניה ואסמכתא בעלמא הוא וכי אתא קרא לקדוש היום אתא כדתניא בפסחים <span class=\"parenthesized\">(דף קו.)</span> זכרהו על היין ערוב מדרבנן ומה ראו לתקן:"
+  },
+  "Rashi on Beitzah 15b:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:12:31.494Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר רבא כדי שיברור כו'</strong> - מתוך שמערב זוכר את השבת ואינו מכלה את הכל ליו\"ט ובורר מנה לזה ומנה לזה:"
+  },
+  "Rashi on Beitzah 15b:6:1": {
+    "dependsOn": [
+      "Translation on Rashi on Beitzah 15b:6:1"
+    ],
+    "generatedAt": "2026-12-05T17:12:52.569Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">רב אשי אמר</strong> - לא לכבוד שבת תקנוהו אלא לכבוד יום טוב:"
+  },
+  "Rashi on Beitzah 15b:6:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:13:08.899Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כדי שיאמרו אין אופין מיום טוב לשבת</strong> - אלא א\"כ התחיל מבעוד יום דאינו אלא כגומר והולך אבל אתחולי לא:"
+  },
+  "Rashi on Beitzah 15b:6:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:13:28.261Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:6:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ק\"ו דמיום טוב לחול</strong> - לגמרי לא:"
+  },
+  "Rashi on Beitzah 15b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:13:45.987Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בשלמא לרב אשי</strong> - דאמר לכבוד ו\"ט תקנוהו כדי שיאמרו אסור להתחיל בשולי שבת ביו\"ט היינו דמערב יו\"ט הוצרך לעשותו:"
+  },
+  "Rashi on Beitzah 15b:7:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:14:00.656Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא לרבא</strong> - דאמר כדי שיברור:"
+  },
+  "Rashi on Beitzah 15b:7:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:14:18.684Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:7:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אפי' ביו\"ט</strong> - יעשהו לפני סעודת יו\"ט יש כאן זכירת שבת לברור מנותיו:"
+  },
+  "Rashi on Beitzah 15b:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:14:33.569Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שמא יפשע</strong> - ישכח ולא יערב משום דטריד:"
+  },
+  "Rashi on Beitzah 15b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:14:51.949Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ותנא מייתי לה מהכא</strong> - כן דרך שיטת התלמוד כשמתחילין האמוראין להוציא טעם מן המקרא ויש תנא של ברייתא למד אותו ממקום אחר נקט הכי כלומר האמוראין למדוהו מכאן והתנא למד מכאן:"
+  },
+  "Rashi on Beitzah 15b:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:15:07.304Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">את אשר תאפו אפו</strong> - הוה ליה למכתב היום אפו ובשלו אלא רמז הוא שיש לך יום ששי שאין אופין לצורך מחר:"
+  },
+  "Rashi on Beitzah 15b:9:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:15:22.827Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:9:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא על האפוי</strong> - בחמישי בשבת:"
+  },
+  "Rashi on Beitzah 15b:9:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:15:35.983Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:9:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אופין</strong> - פת:"
+  },
+  "Rashi on Beitzah 15b:9:5": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:15:49.645Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 15b:9:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מבשלין</strong> - תבשיל:"
+  },
+  "Tosafot on Beitzah 15b:15:1": {
+    "dependsOn": [
+      "Beitzah 15b:15"
+    ],
+    "generatedAt": "2026-12-05T17:18:51.779Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Beitzah 15b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או אוכל ושותה או יושב ושונה</strong> - ואע\"ג דלעיל קאמר לתלמידיו אכלו משמנים ושתו ממתקים משום דסיים הדרשה הוא דהא בשאר ימים נמי היו אוכלים אחר הדרשה ומ\"מ אמר להו אכלו משמנים ושתו ממתקים משום שמחת יום טוב:"
+  },
+  "Tosafot on Beitzah 15b:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-05T17:19:43.963Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Beitzah 15b:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לוו עלי ואני פורע</strong> - והא דאמר <span class=\"parenthesized\">(פסחים דף ק.)</span> עשה שבתך חול ואל תצטרך לבריות ה\"מ כשאין. לו [א] לפרוע:"
   }
 }
