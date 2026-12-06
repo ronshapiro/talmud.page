@@ -65,6 +65,98 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אמר רב יוסף</strong> - הא דרבי יוסי ברבי יהודה כשחבירו מסייעו מחזיק בו שלא יפול:"
   },
+  "Rashi on Zevachim 19b:14:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:48:41.864Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מאי בינייהו</strong> - במאי פליגי:"
+  },
+  "Rashi on Zevachim 19b:14:2": {
+    "dependsOn": [
+      "Zevachim 19b:14"
+    ],
+    "generatedAt": "2026-12-06T07:49:04.157Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:14:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עמידה מן הצד</strong> - כגון זו שאינו בלא סיוע לרבנן לא הויא עמידה ואנן עמידה בעינן כדמפרש לקמן:"
+  },
+  "Rashi on Zevachim 19b:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:49:43.062Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר קרא לשרת</strong> - או בגשתם אל המזבח לשרת איתקש קידוש לשירות:"
+  },
+  "Rashi on Zevachim 19b:16:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:50:10.807Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אינו צריך לקדש בלילה</strong> - אם לא יצא ולא הסיח דעתו:"
+  },
+  "Rashi on Zevachim 19b:16:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:50:28.298Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:16:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">צריך לקדש ביום</strong> - כדמסיים מילתיה שהלינה פוסלת בקידוש ועמוד השחר הוא העושה לינה לקמן בפרק המזבח מקדש <span class=\"parenthesized\">(זבחים דף פז.)</span>:"
+  },
+  "Rashi on Zevachim 19b:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:50:43.405Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מתחילת עבודה</strong> - כשהתחיל לעבוד עבודות הללו ולא הסיח שוב דעתו [עד עשרה ימים ובלבד שיהא עומד ועובד]:"
+  },
+  "Rashi on Zevachim 19b:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:50:58.382Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דפסק ליה מן העבודה</strong> - אלא שלא הסיח דעתו דלא תני בה היה עומד ומקריב כי הכא:"
+  },
+  "Rashi on Zevachim 19b:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:51:14.079Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דכתיב בגשתם</strong> - וגישה דשחרית גישה אחריתי היא שהרי יש כאן מערכה חדשה:"
+  },
+  "Rashi on Zevachim 19b:19:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:51:28.540Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:19:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דכתיב בבואם</strong> - והרי לא יצא:"
+  },
   "Rashi on Zevachim 19b:1:1": {
     "costUsd": 0.0547006,
     "dependsOn": [],
@@ -75,6 +167,58 @@
       "Rashi on Zevachim 19b:1:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ששם מניח תפילין</strong> - הלכך ליכא חציצה ותנא דאיצטריך לאשמועינן אם הניחן אין חוצצות משום ייתור בגדים הוא דאיצטריך לאשמועינן דלאו בגד הוא:"
+  },
+  "Rashi on Zevachim 19b:20:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:51:44.612Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:20:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל גישה וגישה</strong> - ואפי' שתיהן בו ביום:"
+  },
+  "Rashi on Zevachim 19b:22:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:51:56.617Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:22:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אביאה ריקנית</strong> - נכנס שלא לעבוד:"
+  },
+  "Rashi on Zevachim 19b:22:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:52:08.847Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:22:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דרב אחא בר יעקב</strong> - בסדר יומא:"
+  },
+  "Rashi on Zevachim 19b:22:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:52:27.319Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:22:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכל מודים</strong> - ר\"מ ורבנן דפליגי בקידוש שלפני כל טבילה של טבילות [כ\"ג רבנן אמרי] קידש ידיו ורגליו ופשט רבי מאיר אומר פשט קידש ידיו ורגליו מודים הם בקידוש של אחר טבילה שלובש הבגדים שהוא מחליף ואחר כך מקדש ואינו מקדש כשהוא ערום דכתיב בגשתם ירחצו מי שאינו מחוסר אחר קידוש אלא גישה:"
+  },
+  "Rashi on Zevachim 19b:23:1": {
+    "dependsOn": [
+      "Zevachim 19b:23"
+    ],
+    "generatedAt": "2026-12-06T07:53:00.533Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 19b:23:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">להקטיר אשה</strong> - דכתיב גבי קידוש למה לי פשיטא דבעיא קידוש דהא גישת מזבח היא:"
   },
   "Rashi on Zevachim 19b:2:1": {
     "costUsd": 0.058756600000000006,
@@ -207,6 +351,46 @@
       "Rashi on Zevachim 19b:8:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">בזרעו</strong> - בכהנים הדיוטים דהיינו קידוש שבשעת כניסה שנוהג בכל הכהנים מעכבא באהרן ביום הכפורים דהא חוקה כתיב:"
+  },
+  "Tosafot on Zevachim 19b:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:48:31.667Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Zevachim 19b:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וחבירו מסייעו</strong> - במסכת תמיד <span class=\"parenthesized\">(דף כח. פרק א מ\"ד)</span> משמע דאותו [שהיה הולך לתרומת הדשן] היה מהלך יחידי וההיא פליגא או היה שם דבר שהיה מסייעו:"
+  },
+  "Tosafot on Zevachim 19b:14:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:49:28.029Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Zevachim 19b:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עמידה מן הצד איכא בינייהו</strong> - לרבנן לא שמיה עמידה מן הצד ונראה כשקורין בתורה שלא לסמוך משום דאמר <span class=\"parenthesized\">(רבי)</span> במגילה פרק הקורא את המגילה עומד <span class=\"parenthesized\">(דף כא.)</span> דבתורה בעי עמידה ובירושלמי נמי אמרינן דאסור לסמוך משום דכשם שניתנה באימה כך נוהגין אותה באימה:"
+  },
+  "Tosafot on Zevachim 19b:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:49:56.978Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Zevachim 19b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וליתב מיתיב וליקדש</strong> - לאו ישיבה ממש קאמר דאין ישיבה בעזרה אלא סמיכה:"
+  },
+  "Tosafot on Zevachim 19b:22:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T07:52:42.297Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Zevachim 19b:22:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא האי בגשתם מיבעי ליה לכדרב אחא בר יעקב</strong> - אף על גב דביומא משמע דרבי נמי אית ליה דרב אחא בר יעקב דקסבר דתרתי שמע מינה:"
   },
   "Tosafot on Zevachim 19b:5:1": {
     "costUsd": 0.1145459,
