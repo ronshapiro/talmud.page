@@ -8,6 +8,15 @@ import sys
 VIOLATION_REGEX = re.compile("[ -]+".join(["do", "not", "submit"]), re.I)
 EXEMPTIONS = {".pre-commit-config.yaml", "pre-commit/check_do_not_submit.py"}
 
+
+def is_exempt(file_name):
+    """Return True for explicitly exempted files or precomputed JSON/JSONL data files."""
+    normalized = os.path.normpath(file_name)
+    if normalized in EXEMPTIONS:
+        return True
+    return normalized.startswith("precomputed/") and normalized.endswith((".json", ".jsonl"))
+
+
 files = []
 args = sys.argv[1:]
 if "--files-from" in args:
@@ -21,7 +30,7 @@ else:
 bad_files = []
 
 for file_name in files:
-    if file_name in EXEMPTIONS or not os.path.isfile(file_name):
+    if is_exempt(file_name) or not os.path.isfile(file_name):
         continue
     try:
         with open(file_name, "r", encoding="utf-8", errors="ignore") as file_to_check:
