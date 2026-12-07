@@ -14,6 +14,7 @@ import {Book, books, internalLinkableRef} from "./books";
 import {ALL_COMMENTARIES, CommentaryType} from "./commentaries";
 import {readUtf8} from "./files";
 import {hadranSegments, isHadran} from "./precomputed/hadran";
+import {chavrutaForAmud, ChavrutaIntro, ChavrutaTractateIntro} from "./precomputed/chavruta";
 import {
   stripHebrewNonletters,
   stripHebrewNonlettersOrVowels,
@@ -131,6 +132,33 @@ function stripRefSegmentNumber(ref: string): string {
   return index === -1 ? ref : ref.substring(0, index);
 }
 
+function fullChapterRefsForMishna(expandedRefs: string[]): {
+  chapterRef: string;
+  expandedChapterRefs: string[];
+} | undefined {
+  if (expandedRefs.length === 0) {
+    return undefined;
+  }
+  const firstChapterRef = stripRefSegmentNumber(expandedRefs[0]);
+  const lastChapterRef = stripRefSegmentNumber(expandedRefs.at(-1)!);
+  const lastChapterCount = segmentCount(lastChapterRef);
+  if (!lastChapterCount) {
+    return undefined;
+  }
+  if (firstChapterRef === lastChapterRef) {
+    const expandedChapterRefs = _.range(1, lastChapterCount + 1).map(
+      segmentIndex => `${firstChapterRef}:${segmentIndex}`);
+    return {chapterRef: firstChapterRef, expandedChapterRefs};
+  }
+  const rangeRef = (
+    `${firstChapterRef}:1-${splitOnBookName(lastChapterRef)[1]}:${lastChapterCount}`);
+  const expandedChapterRefs = expandRef(rangeRef);
+  if (!expandedChapterRefs) {
+    return undefined;
+  }
+  return {chapterRef: rangeRef, expandedChapterRefs};
+}
+
 function stripRefQuotationMarks(ref: string): string {
   const parts = ref.split(" ");
   const lastPart = parts.pop() ?? "";
@@ -195,6 +223,7 @@ export class Comment {
     private talmudPageLink?: string,
     private readonly originalRefsBeforeRewriting?: string[],
     private readonly expandedRefsAfterRewriting?: string[],
+    private readonly expandedContextRef?: string,
   ) {}
 
   static create(
@@ -267,6 +296,7 @@ export class Comment {
       }
     }
 
+    const includeRewritingMetadata = englishName !== "Footnotes";
     return new Comment(
       englishName,
       hebrew,
@@ -275,8 +305,9 @@ export class Comment {
       sourceRef,
       sourceHeRef,
       talmudPageLink,
-      link.originalRefsBeforeRewriting,
-      link.expandedRefsAfterRewriting,
+      includeRewritingMetadata ? link.originalRefsBeforeRewriting : undefined,
+      includeRewritingMetadata ? link.expandedRefsAfterRewriting : undefined,
+      includeRewritingMetadata ? link.expandedContextRef : undefined,
     );
   }
 
@@ -408,6 +439,10 @@ export class Comment {
     if (!this.originalRefsBeforeRewriting) {
       return result;
     }
+    if (this.englishName === "Expanded Context") {
+      result.originalRefsBeforeRewriting = this.originalRefsBeforeRewriting;
+      return result;
+    }
 
     const flatHebrew = toFlatArray(this.hebrew);
     const flatEnglish = toFlatArray(this.english);
@@ -420,9 +455,16 @@ export class Comment {
       }
     }
 
-    const newResult: ApiComment = {...result, he: newHebrew, en: newEnglish};
+    const newResult: ApiComment = {
+      ...result,
+      he: newHebrew,
+      en: newEnglish,
+      ...(this.expandedContextRef
+        ? {expandedRefsAfterRewriting: this.originalRefsBeforeRewriting}
+        : {}),
+    };
     const nestedComment: ApiComment = {
-      ref: this.ref,
+      ref: this.expandedContextRef ?? this.ref,
       he: result.he,
       en: result.en,
       sourceRef: result.sourceRef,
@@ -766,6 +808,7 @@ class LinkGraph {
   graph: Record<string, Set<string>> = {};
   links: Record<string, Record<string, sefaria.TextLink>> = {}
   textResponses: Record<string, sefaria.TextResponse> = {};
+  referencedMishnaRefs = new Set<string>();
   // TODO(typescript): don't cache the result if the link graph is incomlete
   complete = true;
 
@@ -1122,7 +1165,10 @@ export abstract class AbstractApiRequestHandler {
         };
         for (const [key, graph] of Object.entries(linkGraph.graph)) {
           addTextRequestRef(key);
-          graph.forEach(addTextRequestRef);
+          for (const targetRef of graph) {
+            const link = linkGraph.links[key]?.[targetRef];
+            addTextRequestRef(link?.expandedContextRef ?? targetRef);
+          }
         }
 
         return this.fetchData(Array.from(textRequestRefs), ref)
@@ -1342,7 +1388,9 @@ export abstract class AbstractApiRequestHandler {
             && targetRef.includes("Summary of Perek")) {
             sourceRefIndex = link.anchorRefExpanded.length - 1;
           }
-          const sourceRef = link.anchorRefExpanded[sourceRefIndex];
+          const sourceRef = linkGraph.referencedMishnaRefs.has(ref)
+            ? ref
+            : link.anchorRefExpanded[sourceRefIndex];
           if (linkGraph.hasLink(sourceRef, targetRef)
             || (!isRoot && commentaryType.ignoreIfNotTypeLevel)) {
             continue;
@@ -1369,7 +1417,8 @@ export abstract class AbstractApiRequestHandler {
   }
 
   protected maybeRewriteLinkRef(commentaryType: CommentaryType, link: sefaria.TextLink): void {
-    if (books.byCanonicalName[link.collectiveTitle?.en ?? ""]?.isBibleBook()) {
+    const book = books.byCanonicalName[link.collectiveTitle?.en ?? ""];
+    if (book?.isBibleBook()) {
       if (link.ref.includes(":")) {
         const expandedRefs = expandRef(link.ref)!;
         const passage = getTanakhPassage(expandedRefs[0]);
@@ -1382,6 +1431,29 @@ export abstract class AbstractApiRequestHandler {
       } else {
         link.expandedRefsAfterRewriting = (
           _.range(1, segmentCount(link.ref)!).map(x => `${link.ref}:${x}`));
+      }
+    } else if (book?.isMishna()) {
+      if (link.ref.includes(":")) {
+        const expandedRefs = expandRef(link.ref) ?? [];
+        const chapterContext = fullChapterRefsForMishna(expandedRefs);
+        if (chapterContext) {
+          const isAlreadyFullChapter = chapterContext.expandedChapterRefs.every(
+            chapterSegmentRef => expandedRefs.includes(chapterSegmentRef));
+          if (isAlreadyFullChapter) {
+            link.expandedRefsAfterRewriting = expandedRefs;
+          } else {
+            link.originalRefsBeforeRewriting = expandedRefs;
+            link.expandedRefsAfterRewriting = chapterContext.expandedChapterRefs;
+            link.expandedContextRef = chapterContext.chapterRef;
+          }
+        }
+      } else {
+        const chapterSegmentCount = segmentCount(link.ref);
+        if (chapterSegmentCount) {
+          link.expandedRefsAfterRewriting = (
+            _.range(1, chapterSegmentCount + 1).map(
+              segmentIndex => `${link.ref}:${segmentIndex}`));
+        }
       }
     }
     if (this.isMesoratHashasTalmudRef(commentaryType, link)) {
@@ -1716,12 +1788,13 @@ export abstract class AbstractApiRequestHandler {
       }
 
       if (cycleChecker.has(linkRef)) continue;
-      const linkResponse = linkGraph.textResponses[linkRef];
+      const link = linkGraph.links[ref][linkRef];
+      const responseRef = link.expandedContextRef ?? linkRef;
+      const linkResponse = linkGraph.textResponses[responseRef];
       if (!linkResponse || isSefariaError(linkResponse)) continue; // Don't process failed requests
       if (!linkResponse.he && !linkResponse.text) continue;
       if (linkResponse.he.length === 0 && linkResponse.text.length === 0) continue;
 
-      const link = linkGraph.links[ref][linkRef];
       const commentaryType = this.matchingCommentaryType(link)!;
 
       if (this.isCommunityTranslation(link)) {
@@ -1738,7 +1811,11 @@ export abstract class AbstractApiRequestHandler {
 
       const nestedCommentary = commentary.nestedCommentary(linkRef);
 
-      const {comment, footnotes} = FootnotesExtractor.extract(linkResponse);
+      // When text was fetched at the chapter level (expandedContextRef), restore link.ref so the
+      // comment, its footnotes, and its nestedCommentary lookup keep the specific mishna ref
+      // (avoiding collisions when multiple mishnayot from the same chapter appear on one segment).
+      const {comment, footnotes} = FootnotesExtractor.extract(
+        link.expandedContextRef ? {...linkResponse, ref: link.ref} : linkResponse);
       commentary.addComment(Comment.create(link, comment, commentaryType.englishName, this.logger));
       if (commentaryType.englishName === "Verses") {
         const context = llmGeneratedTopicForLink(link)?.surroundingContext;
@@ -1750,6 +1827,8 @@ export abstract class AbstractApiRequestHandler {
             `llm-context: ${ref}`,
             "", ""));
         }
+      } else if (commentaryType.englishName === "Referenced Mishna") {
+        this.addReferencedMishnaExpandedContext(linkRef, nestedCommentary, linkGraph);
       }
 
       for (const footnote of footnotes) {
@@ -1781,6 +1860,45 @@ export abstract class AbstractApiRequestHandler {
         countObject,
         cycleChecker);
       cycleChecker.delete(ref);
+    }
+  }
+
+  private addReferencedMishnaExpandedContext(
+    referencedMishnaRef: string,
+    nestedCommentary: InternalCommentary,
+    linkGraph: LinkGraph,
+  ): void {
+    const mishnaLinksByChapter = new ListMultimap<string, sefaria.TextLink>();
+    for (const nestedLinkRef of linkGraph.graph[referencedMishnaRef] ?? []) {
+      const nestedLink = linkGraph.links[referencedMishnaRef]?.[nestedLinkRef];
+      if (!nestedLink || nestedLink.type !== "mishnah in talmud") continue;
+      if (this.matchingCommentaryType(nestedLink)?.englishName !== "Mishnah") continue;
+      const chapterRef = nestedLink.expandedContextRef ?? nestedLink.ref;
+      mishnaLinksByChapter.put(chapterRef, nestedLink);
+    }
+
+    for (const [chapterRef, mishnaLinks] of mishnaLinksByChapter.asMap().entries()) {
+      const chapterResponse = linkGraph.textResponses[chapterRef];
+      if (!chapterResponse || isSefariaError(chapterResponse)) continue;
+      if (!chapterResponse.he && !chapterResponse.text) continue;
+      if (chapterResponse.he.length === 0 && chapterResponse.text.length === 0) continue;
+
+      const firstLink = mishnaLinks[0];
+      const originalRefs = Array.from(new Set(mishnaLinks.flatMap(
+        mishnaLink => (
+          mishnaLink.originalRefsBeforeRewriting
+          ?? mishnaLink.expandedRefsAfterRewriting
+          ?? [mishnaLink.ref]
+        ))));
+      const syntheticLink: sefaria.TextLink = {
+        ...firstLink,
+        ref: chapterRef,
+        originalRefsBeforeRewriting: originalRefs,
+        expandedRefsAfterRewriting: firstLink.expandedRefsAfterRewriting,
+      };
+      const {comment: chapterComment} = FootnotesExtractor.extract(chapterResponse);
+      nestedCommentary.addComment(
+        Comment.create(syntheticLink, chapterComment, "Expanded Context", this.logger));
     }
   }
 
@@ -1947,7 +2065,8 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
       this.resolveDuplicatedNestedCommentaries(nestedCommentary);
 
       for (const nestedComment of nestedCommentary.comments) {
-        if (nestedComment.englishName === "Versions") continue;
+        if (nestedComment.englishName === "Versions"
+          || nestedComment.englishName === "Expanded Context") continue;
         const topLevelComment = topLevelCommentsByRef[nestedComment.ref];
         if (!topLevelComment) continue;
         const removalStrategy = this.removalStrategy(topLevelComment, nestedComment);
@@ -1996,8 +2115,135 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
         this.logger.error(e);
       }
     }
+    try {
+      this.addChavrutaData(segments);
+    } catch (e) {
+      this.logger.error(e);
+    }
 
     return segments;
+  }
+
+  private addChavrutaFootnotes(
+    commentary: InternalCommentary,
+    parentRef: string,
+    footnotes: Record<string, string>,
+  ) {
+    const orderedFootnoteEntries = Object.entries(footnotes).sort(
+      ([firstKey], [secondKey]) => Number(firstKey) - Number(secondKey),
+    );
+    if (orderedFootnoteEntries.length === 0) {
+      return;
+    }
+    const nestedCommentary = commentary.nestedCommentary(parentRef);
+    for (const [footnoteNumber, footnoteHtml] of orderedFootnoteEntries) {
+      nestedCommentary.addComment(new Comment(
+        "Footnotes",
+        `<sup>${footnoteNumber}</sup> ${footnoteHtml}`,
+        "",
+        `Footnote ${footnoteNumber} on ${parentRef}`,
+        `Footnote ${footnoteNumber}`,
+        `הערה ${footnoteNumber}`,
+      ));
+    }
+  }
+
+  private formatChavrutaIntroTitle(intro: ChavrutaIntro): string {
+    if (intro.title && intro.perek && intro.title === "הקדמה") {
+      return `${intro.title} - ${intro.perek}`;
+    }
+    return intro.title ?? intro.perek ?? "הקדמת חברותא";
+  }
+
+  private addChavrutaTractateIntro(
+    segment: InternalSegment,
+    tractateIntro: ChavrutaTractateIntro,
+  ) {
+    const paragraphs: string[] = [];
+    const footnotes: Record<string, string> = {};
+    if (tractateIntro.subsections) {
+      for (const subsection of tractateIntro.subsections) {
+        if (subsection.title) {
+          paragraphs.push(`<strong class="section-header">${subsection.title}</strong>`);
+        }
+        paragraphs.push(...subsection.paragraphs);
+        Object.assign(footnotes, subsection.footnotes);
+      }
+    } else {
+      paragraphs.push(...(tractateIntro.paragraphs ?? []));
+      Object.assign(footnotes, tractateIntro.footnotes ?? {});
+    }
+    if (paragraphs.length === 0) {
+      return;
+    }
+    const introRef = `Chavruta Intro ${tractateIntro.id}`;
+    segment.commentary.addComment(new Comment(
+      "Chavruta Intro",
+      paragraphs,
+      "",
+      introRef,
+      tractateIntro.title,
+      tractateIntro.title,
+    ));
+    this.addChavrutaFootnotes(segment.commentary, introRef, footnotes);
+  }
+
+  private addChavrutaData(segments: InternalSegment[]) {
+    const chavrutaData = chavrutaForAmud(this.bookName, this.page);
+    if (!chavrutaData) {
+      return;
+    }
+
+    const segmentsByRef = new Map(
+      chavrutaData.amud.segments.map(segmentData => [segmentData.ref, segmentData]),
+    );
+
+    if (this.page === this.book().start && segments.length > 0) {
+      for (const tractateIntro of chavrutaData.tractateIntros) {
+        this.addChavrutaTractateIntro(segments[0], tractateIntro);
+      }
+    }
+
+    for (const segment of segments) {
+      if (segment.hadran) {
+        continue;
+      }
+      const segmentData = segmentsByRef.get(segment.ref);
+      if (!segmentData) {
+        continue;
+      }
+
+      for (const introId of segmentData.introIdsBefore ?? []) {
+        const intro = chavrutaData.introsById[introId];
+        if (!intro || intro.paragraphs.length === 0) {
+          continue;
+        }
+        const introRef = `Chavruta Intro ${intro.id}`;
+        const introTitle = this.formatChavrutaIntroTitle(intro);
+        segment.commentary.addComment(new Comment(
+          "Chavruta Intro",
+          intro.paragraphs,
+          "",
+          introRef,
+          introTitle,
+          introTitle,
+        ));
+        this.addChavrutaFootnotes(segment.commentary, introRef, intro.footnotes);
+      }
+
+      if (segmentData.paragraphs.length > 0) {
+        const chavrutaRef = `Chavruta on ${segment.ref}`;
+        segment.commentary.addComment(new Comment(
+          "Chavruta",
+          segmentData.paragraphs,
+          "",
+          chavrutaRef,
+          chavrutaRef,
+          "חברותא",
+        ));
+        this.addChavrutaFootnotes(segment.commentary, chavrutaRef, segmentData.footnotes);
+      }
+    }
   }
 
   private addSteinsaltzData(steinsaltzResult: any, amud: string, segments: InternalSegment[]) {
@@ -2055,6 +2301,7 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
     const linkGraph = new LinkGraph();
     for (const [sourceRef, targetRef] of Object.entries(
       mishnaReferencesForPage(this.book(), this.page))) {
+      linkGraph.referencedMishnaRefs.add(targetRef);
       linkGraph.addLink(sourceRef, {
         sourceRef: targetRef,
         sourceHeRef: "unused",

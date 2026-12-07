@@ -1,0 +1,312 @@
+{
+  "Rashi on Temurah 16a:10:1": {
+    "costUsd": 0.0614026,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:59:56.273Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ותצנח</strong> - לשון צווחה צועקת:"
+  },
+  "Rashi on Temurah 16a:11:1": {
+    "costUsd": 0.060780600000000004,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:00:00.888Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מנוגב</strong> - חרב ויבש מכל טוב:"
+  },
+  "Rashi on Temurah 16a:11:2": {
+    "costUsd": 0.1262132,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:00:12.725Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:11:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">[אלא תורה בלבד</strong> - שהתורה נקראת מים] ועתניאל לא היה עשיר אלא חכם:"
+  },
+  "Rashi on Temurah 16a:11:3": {
+    "costUsd": 0.08716190000000001,
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-11-28T22:00:40.643Z",
+    "model": "claude-sonnet-5-5",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:11:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">גולות מים</strong> - התורה כלומר אדם שהתורה גלויה לו:"
+  },
+  "Rashi on Temurah 16a:11:4": {
+    "costUsd": 0.0697006,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:00:51.399Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:11:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יבקש ממנו מזונות</strong> - דהאי ודאי לא יצטרך דכתיב בה <span class=\"parenthesized\">(משלי ל״א:י״ד)</span> היתה כאניות סוחר וגו':"
+  },
+  "Rashi on Temurah 16a:12:1": {
+    "costUsd": 0.13033519999999998,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:01:11.529Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בן קנז</strong> - דכתיב לעיל עתניאל בן קנז אחי כלב אלמא כלב בן קנז היה דכתיב בדוכתא אחריתי <span class=\"parenthesized\">(יהושע י״ד:ו׳)</span> כלב בן יפונה הקניזי ולא כתיב בן קנז:"
+  },
+  "Rashi on Temurah 16a:13:1": {
+    "costUsd": 0.1364912,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:01:26.320Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הוליד את עזובה אשה</strong> - מפרש בפ\"ק דסוטה <span class=\"parenthesized\">(דף יב.)</span> שנשא את מרים שהיתה עזובה מחמת חולי וכיון שנשאה לשם שמים מעלה עליו הכתוב כאילו ילדה:"
+  },
+  "Rashi on Temurah 16a:13:2": {
+    "costUsd": 0.06279860000000001,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:01:38.493Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חורגיה דקנז</strong> - ועתניאל אחיו מן האם:"
+  },
+  "Rashi on Temurah 16a:13:3": {
+    "costUsd": 0.1090779,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:01:47.690Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:13:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דיקא נמי</strong> - דכלב לאו בן קנז הוא דכתיב בדוכתא אחריתי כלב בן יפונה הקנזי ולא כתיב בן קנז אלמא גידלו קנז ולא ילדו:"
+  },
+  "Rashi on Temurah 16a:15:1": {
+    "costUsd": 0.1337492,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:02:06.207Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ועשית לי מרעה לבלתי</strong> - כלומר לבלתי ישגבני יצר הרע מלשנות שלא ישגבני יצר הרע לבטל מתלמוד תורה:"
+  },
+  "Rashi on Temurah 16a:15:2": {
+    "costUsd": 0.0674126,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:02:14.680Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עצבי</strong> - משמע לשון עצב והכי אמר לפניו אם אתה עושה לי כך מוטב ואם לאו הריני הולך בנסיסי לשאול הריני מת בעצבוני כדמתרגמינן <span class=\"parenthesized\">(בראשית לד)</span> ויתעצבו ואיתנסיסו:"
+  },
+  "Rashi on Temurah 16a:17:1": {
+    "costUsd": 0.1284612,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:02:41.563Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כיוצא בדבר אתה אומר</strong> - שכל המוסר עצמו לחזר אחר תורה ממלאין לו שאלותיו:"
+  },
+  "Rashi on Temurah 16a:17:2": {
+    "costUsd": 0.1056339,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:02:50.075Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:17:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואיש תככים</strong> - בינוני שיודע שני סדרים או שלשה שמוסמך בינוני:"
+  },
+  "Rashi on Temurah 16a:17:3": {
+    "costUsd": 0.1048499,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:02:57.720Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:17:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מאיר עיני שניהם</strong> - שאף הרב צריך עדיין לימוד ומלמדו הקב\"ה:"
+  },
+  "Rashi on Temurah 16a:17:4": {
+    "costUsd": 0.061880599999999994,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:03:02.369Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:17:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עושה שניהם</strong> - עכשיו הוא מתחיל לעשותם חדשים לזה חכם ולזה טיפש:"
+  },
+  "Rashi on Temurah 16a:19:1": {
+    "costUsd": 0.12364719999999998,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:03:13.002Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כיוצא בדבר כו'</strong> - שהמבקש על מזונותיו ועל צרכיו שנזקקין לו מן השמים למלא שאלותיו:"
+  },
+  "Rashi on Temurah 16a:1:1": {
+    "costUsd": 0.1394072,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:57:52.843Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דופי של סמיכה</strong> - דעד יוסף בן יועזר לא נחלקו בסמיכה ולא בשום דבר שעדיין לא נתמעט הלב. ולהכי נקט סמיכה דהיא היתה מחלוקת ראשונה שנחלקו בו חכמים מעולם ומיוסף בן יועזר ואילך היה בהן דופי של סמיכה שנחלקו בסמיכת שלמים ביום טוב כדאמרי' בחגיגה <span class=\"parenthesized\">(דף טז.)</span> שמאי אומר לסמוך והלל אומר שלא לסמוך:"
+  },
+  "Rashi on Temurah 16a:24:1": {
+    "costUsd": 0.1274932,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:03:27.433Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:24:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">סתום</strong> - שכיפרו בעליה ושעיברה שנתה:"
+  },
+  "Rashi on Temurah 16a:24:2": {
+    "costUsd": 0.0610686,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T22:03:32.517Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:24:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מפורש</strong> - ולד ותמורתו ושמתו בעליה שמפורש לנו דאינן בצבור:"
+  },
+  "Rashi on Temurah 16a:2:1": {
+    "costUsd": 0.1325712,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:58:17.822Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והא יוסף גופיה איפליג</strong> - ביה במסכת חגיגה <span class=\"parenthesized\">(שם)</span>:"
+  },
+  "Rashi on Temurah 16a:2:2": {
+    "costUsd": 0.1920338,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:58:37.940Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דבצר ליבא</strong> - שנתמעט הלב בסוף שנותיו נשתכחו:"
+  },
+  "Rashi on Temurah 16a:4:1": {
+    "costUsd": 0.0752266,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:58:49.750Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נשתכחה בימי אבלו של משה</strong> - אם מתה אם רועה והיא מאותם הלכות. יאפ\"ש יהושע שאלו תחלה ואחריו שמואל ואחריו פנחס ואחריו אלעזר. יאפ\"ש יהושע אלעזר פנחס שמואל. יפל\"ל יהושע פנחס אלעזר שמואל:"
+  },
+  "Rashi on Temurah 16a:6:1": {
+    "costUsd": 0.0645426,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:58:55.361Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ונשתכחו ממנו</strong> - מיהושע בעון שגרם להחליש דעתו של משה שנצטער משה על יהושע בעצמו שהיה גדול כמותו:"
+  },
+  "Rashi on Temurah 16a:6:2": {
+    "costUsd": 0.0635946,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:59:06.527Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">להרגו</strong> - עד שיאמר להם:"
+  },
+  "Rashi on Temurah 16a:8:1": {
+    "costUsd": 0.059884599999999996,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:59:11.396Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קלין וחמורין</strong> - מדרשי ק\"ו:"
+  },
+  "Rashi on Temurah 16a:8:2": {
+    "costUsd": 0.1391272,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:59:29.692Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דקדוקי סופרים</strong> - מפרש בשקלים <span class=\"parenthesized\">(פ\"ה ה\"א)</span> שעשו התורה ספירות ספירות כגון ט\"ו נשים פוטרות צרותיהן י\"ג דברים נאמרו בנבלת עוף טהור חמשה לא יתרומו שצירפו הדברים ומנאום יחד שלא ישתכחו ומאותן דקדוקין שעדיין לא צירפום נשתכחו בימי אבלו של משה:"
+  },
+  "Rashi on Temurah 16a:9:1": {
+    "costUsd": 0.0636866,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:59:41.566Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וילכדה עתניאל</strong> - לקרית ספר ומאי קרית ספר הלכות:"
+  },
+  "Rashi on Temurah 16a:9:2": {
+    "costUsd": 0.1262572,
+    "dependsOn": [],
+    "generatedAt": "2026-11-28T21:59:51.555Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Temurah 16a:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כועס על אשתו</strong> - מתוך יופיה:"
+  }
+}

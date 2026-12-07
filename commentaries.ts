@@ -362,6 +362,17 @@ export const ALL_COMMENTARIES: CommentaryType[] = [
     className: "translation",
   },
   {
+    englishName: "Chavruta Intro",
+    hebrewName: "הקדמת חברותא",
+    className: "chavruta-intro",
+    showTitle: true,
+  },
+  {
+    englishName: "Chavruta",
+    hebrewName: "חברותא",
+    className: "chavruta",
+  },
+  {
     englishName: "Topics",
     hebrewName: "נושאים",
     className: "topics",

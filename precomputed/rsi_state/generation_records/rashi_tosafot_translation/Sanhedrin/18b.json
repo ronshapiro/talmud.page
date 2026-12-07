@@ -335,6 +335,21 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אין מושיבין מלך בסנהדרין</strong> - לקמן מפרש טעמא:"
   },
+  "Rashi on Sanhedrin 18b:8:3": {
+    "dependsOn": [
+      "Sanhedrin 18b:8",
+      "Rashi on Sanhedrin 18b:8:1",
+      "Rashi on Sanhedrin 18b:8:2",
+      "Rashi on Sanhedrin 18b:8:4"
+    ],
+    "generatedAt": "2026-12-03T19:47:03.179Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 18b:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">משום יקרא דכהן גדול</strong> - דידע בסהדותא לבריה:"
+  },
   "Rashi on Sanhedrin 18b:8:4": {
     "dependsOn": [
       "Rashi on Sanhedrin 18b:8:1",
