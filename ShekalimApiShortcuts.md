@@ -10,7 +10,7 @@ This document records the minimal shortcuts taken to unbreak `/api/Shekalim/:pag
    - `getSpanningRef()` flattened each outer element (`innerList.flat()`), collapsing multiple halakhot within a chapter into a single spanning ref on cross-chapter pages (`13a` and `19a`), which misassigned segment refs and dropped/misattached commentaries.
    - `makeSubRef()` unconditionally appended `:1` when a ref lacked `-`, turning single-segment 3-part Yerushalmi refs (e.g. `1:2:5`, `1:4:1`, `8:4:4`) into invalid 4-part refs (`1:2:5:1`, `8:4:4:1`) and dropping all commentary links on those segments.
 
-*(Item 3 was fixed directly rather than shortcut, since the proper fix in `getSpanningRef` and `TalmudApiRequestHandler.makeSubRef` was small and self-contained. Item 1 was initially shortcut with an empty `{}` placeholder, and has since been resolved properly by caching all 42 Shekalim pages and updating `precomputed/sugyot.ts` + `refs.ts` to populate `precomputed/mishna_references/Shekalim.json`, `precomputed/sugyot/Shekalim.json`, `precomputed/sugyot/pointers/Shekalim-pointers.json`, and `precomputed/masechet_prakim/Shekalim.json`.)*
+*(Item 3 was fixed directly rather than shortcut, since the proper fix in `getSpanningRef` and `TalmudApiRequestHandler.makeSubRef` was small and self-contained. Item 1 was initially shortcut with an empty `{}` placeholder, and has since been resolved properly by caching all 42 Shekalim pages, enabling Shekalim in `precomputed/segmentsPerPage.ts` and `__tests__/api_request_handler_base.ts`, and updating `precomputed/sugyot.ts` + `refs.ts` to populate `precomputed/mishna_references/Shekalim.json`, `precomputed/sugyot/Shekalim.json`, `precomputed/sugyot/pointers/Shekalim-pointers.json`, and `precomputed/masechet_prakim/Shekalim.json`.)*
 
 ---
 
@@ -28,10 +28,6 @@ This document records the minimal shortcuts taken to unbreak `/api/Shekalim/:pag
 - **Why**: `api.steinsaltz.dev` uses a different segmentation for Shekalim than Sefaria's Guggenheimer edition; every single one of the 42 pages failed `addSteinsaltzData()` with `Unequal segment length`, wasting a network round-trip, logging errors on every request, and risking misaligned notes if counts ever happened to match.
 - **Proper fix**: Align `Steinsaltz In-Depth` notes to Sefaria's Guggenheimer segments using text matching (similar to how `precomputed/chavruta` aligns Chavruta commentary), or precompute the alignment offline rather than assuming 1-to-1 segment-index parity.
 
-### 3. Unit tests instead of full recorded golden snapshots
-- **Shortcut**: Added fast, in-memory unit tests in `__tests__/shekalim_api.test.ts` covering standard pages, single-segment spanning refs, 3D cross-chapter spanning refs, `22b` + Hadran, William Davidson alternate versions, and Referenced Mishna links, rather than re-enabling the commented-out `Shekalim` entries in `__tests__/api_request_handler_base.ts` and recording full Sefaria golden snapshots under `test_data/api_request_handler/`.
-- **Proper fix**: Uncomment `Shekalim` `2a`, `3a`, `7b` in `__tests__/api_request_handler_base.ts` (and consider adding `3b`, `13a`, `19a`, `22b`), run `__tests__/api_request_handler_runner.ts --title Shekalim` and `__tests__/api_request_handler_tests_generator.ts`, and commit `__tests__/Shekalim.test.ts` plus its recorded `test_data/api_request_handler/` fixtures.
-
 ---
 
 ## Other Non-Blocking Shekalim / Yerushalmi Follow-Ups
@@ -41,4 +37,4 @@ This document records the minimal shortcuts taken to unbreak `/api/Shekalim/:pag
 - **Additional Yerushalmi commentaries**: `Korban HaEdah`, `Penei Moshe`, and `Steinsaltz` already render. Sefaria also links `Sirilio`, `Ohr LaYesharim`, `Sheyarei Korban`, and `Sha'arei Torat Eretz Yisrael` on Shekalim — consider adding them to `commentaries.ts`.
 - **Internal links and Mesorat Hashas for Yerushalmi**: `books.byCanonicalName` indexes Shekalim as `"Shekalim"`, whereas Sefaria links use `"Jerusalem Talmud Shekalim C:H:S"`, so `internalLinkableRef()` and `getSugyaSpanningRef()` do not resolve Yerushalmi cross-references to internal `talmud.page` links or expanded sugyot.
 - **Guggenheimer HTML overlay tags**: Sefaria's Guggenheimer Hebrew text contains empty `<i data-overlay="Vilna Pages" ...></i>` and `<i data-overlay="Venice Columns" ...></i>` tags; consider stripping them or rendering them intentionally in `source_formatting/`.
-- **Other scripts skipping Shekalim**: `dupe_comments.ts` and `precomputed/segmentsPerPage.ts` still explicitly skip `Shekalim`, and `precomputed/chavruta/` has no `Shekalim.json`.
+- **Other scripts skipping Shekalim**: `dupe_comments.ts` still explicitly skips `Shekalim`, and `precomputed/chavruta/` has no `Shekalim.json`.
