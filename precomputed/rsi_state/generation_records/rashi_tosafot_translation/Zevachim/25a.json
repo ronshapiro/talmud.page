@@ -1,7 +1,7 @@
 {
   "Rashi on Zevachim 25a:10:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:08:16.187Z",
+    "generatedAt": "2026-12-06T09:49:56.361Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -11,7 +11,7 @@
   },
   "Rashi on Zevachim 25a:11:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:08:29.540Z",
+    "generatedAt": "2026-12-06T09:50:10.343Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -21,7 +21,7 @@
   },
   "Rashi on Zevachim 25a:11:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:08:40.694Z",
+    "generatedAt": "2026-12-06T09:50:22.382Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -31,7 +31,7 @@
   },
   "Rashi on Zevachim 25a:12:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:08:54.895Z",
+    "generatedAt": "2026-12-06T09:50:35.478Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -41,7 +41,7 @@
   },
   "Rashi on Zevachim 25a:12:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:09:14.934Z",
+    "generatedAt": "2026-12-06T09:50:56.759Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -53,7 +53,7 @@
     "dependsOn": [
       "Zevachim 25a:13"
     ],
-    "generatedAt": "2026-12-08T05:10:33.737Z",
+    "generatedAt": "2026-12-06T09:52:13.371Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -63,7 +63,7 @@
   },
   "Rashi on Zevachim 25a:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:04:16.427Z",
+    "generatedAt": "2026-12-06T09:45:25.848Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -73,7 +73,7 @@
   },
   "Rashi on Zevachim 25a:1:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:04:34.475Z",
+    "generatedAt": "2026-12-06T09:46:08.505Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -83,7 +83,7 @@
   },
   "Rashi on Zevachim 25a:1:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:04:47.417Z",
+    "generatedAt": "2026-12-06T09:46:23.742Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -92,8 +92,10 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">בשמאל אכשורי מכשר</strong> - לקדש דלא עדיף קידוש הקומץ מקבלת הדם דמכשר לה רבי שמעון בשמאל:"
   },
   "Rashi on Zevachim 25a:2:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-08T05:05:05.590Z",
+    "dependsOn": [
+      "Zevachim 25a:2"
+    ],
+    "generatedAt": "2026-12-06T09:46:48.080Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -103,7 +105,7 @@
   },
   "Rashi on Zevachim 25a:2:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:05:27.370Z",
+    "generatedAt": "2026-12-06T09:47:07.340Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -113,7 +115,7 @@
   },
   "Rashi on Zevachim 25a:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:05:48.166Z",
+    "generatedAt": "2026-12-06T09:47:27.742Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -123,7 +125,7 @@
   },
   "Rashi on Zevachim 25a:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:05:59.693Z",
+    "generatedAt": "2026-12-06T09:47:38.732Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -133,9 +135,11 @@
   },
   "Rashi on Zevachim 25a:4:2": {
     "dependsOn": [
-      "Zevachim 25a:4"
+      "Zevachim 25a:4",
+      "Zevachim 25a:2",
+      "Rashi on Zevachim 25a:4:1"
     ],
-    "generatedAt": "2026-12-08T05:06:28.947Z",
+    "generatedAt": "2026-12-06T09:48:12.578Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -145,7 +149,7 @@
   },
   "Rashi on Zevachim 25a:5:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:06:41.780Z",
+    "generatedAt": "2026-12-06T09:48:25.410Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -154,10 +158,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">נשפך על הרצפה</strong> - מצואר בהמה שלא נתקבל בכלי:"
   },
   "Rashi on Zevachim 25a:8:1": {
-    "dependsOn": [
-      "Zevachim 25a:8"
-    ],
-    "generatedAt": "2026-12-08T05:07:05.897Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T09:48:44.255Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -167,7 +169,7 @@
   },
   "Rashi on Zevachim 25a:8:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:07:20.717Z",
+    "generatedAt": "2026-12-06T09:49:01.259Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -177,7 +179,7 @@
   },
   "Rashi on Zevachim 25a:9:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T05:08:05.811Z",
+    "generatedAt": "2026-12-06T09:49:44.821Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -191,7 +193,7 @@
       "Rashi on Zevachim 25a:12:2",
       "Zevachim 25a:12"
     ],
-    "generatedAt": "2026-12-08T05:10:10.944Z",
+    "generatedAt": "2026-12-06T09:51:49.681Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -200,10 +202,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">בשפת מזרק</strong> - [פירש\"י] בחוץ ולא שיפול [לתוכו פי'] בתוך המזרק דאם כן הוה ליה דבר אחר [ואין להקשות] דגבי הזאה דפרה אמרינן גמר להזות מקנח ידיו בגופה של פרה בפרק קמא דמנחות <span class=\"parenthesized\">(דף ז:)</span> אבל הכא לא מקנח ליה לסכין בגופה של פרה לפי שאז היה הסכין מלא נימין ולא היה עוד נאה לשחוט ומיהו בההיא שמעתא גופה גבי פרה אמרינן בשלמא ידו מקנח לה בגופה של פרה אלא אצבעו במאי מקנח אמר אביי בשפת מזרק והשתא ידו נמי ליקנח בשפת מזרק נראה לפי שצריך לשרוף לכוליה דם אבל אצבעו לא אפשר לקנח בגוף הפרה שהיה מזה בהר המשחה אל נכח פני אהל מועד וכי בין כל הזאה והזאה ירד מן ההר לקנח ידיו בגוף הפרה אי נמי <span class=\"rashi-quotation\">כדפי' בקונטרס</span> לקמן בפרק דם חטאת <span class=\"parenthesized\">(זבחים דף צג:)</span> שלא יתלכלך אצבעו בנימין בין ההזאות דהכי נמי חיישינן לנימין בפ' כל כתבי <span class=\"parenthesized\">(שבת דף קטז:)</span> גבי מפשיטין את הפסח עד החזה וכן נראה דשחיטתה והזייתה במקום אחד היו כדאיתא בפרק פרת חטאת <span class=\"parenthesized\">(לקמן זבחים דף קיג.)</span> וכן במסכת מדות <span class=\"parenthesized\">(דף לה.)</span> תנן כל הכתלים שהיו שם גבוהין עשרים אמה חוץ מכותל מזרחי שכהן השורף רואה פתחו של היכל בשעת הזייה: ע\"כ:"
   },
   "Tosafot on Zevachim 25a:8:1": {
-    "dependsOn": [
-      "Zevachim 25a:8"
-    ],
-    "generatedAt": "2026-12-08T05:07:52.551Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T09:49:32.755Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [

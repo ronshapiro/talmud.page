@@ -1,9 +1,7 @@
 {
   "Rashi on Zevachim 20b:10:1": {
-    "dependsOn": [
-      "Zevachim 20b:10"
-    ],
-    "generatedAt": "2026-12-08T03:42:14.855Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T08:13:37.040Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -13,7 +11,7 @@
   },
   "Rashi on Zevachim 20b:10:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:42:34.573Z",
+    "generatedAt": "2026-12-06T08:13:58.758Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -23,7 +21,7 @@
   },
   "Rashi on Zevachim 20b:11:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:42:45.863Z",
+    "generatedAt": "2026-12-06T08:14:12.198Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -33,7 +31,7 @@
   },
   "Rashi on Zevachim 20b:12:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:43:25.401Z",
+    "generatedAt": "2026-12-06T08:14:54.246Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -43,7 +41,7 @@
   },
   "Rashi on Zevachim 20b:12:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:43:36.987Z",
+    "generatedAt": "2026-12-06T08:15:06.412Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -53,7 +51,7 @@
   },
   "Rashi on Zevachim 20b:13:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:43:51.410Z",
+    "generatedAt": "2026-12-06T08:15:21.901Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -63,7 +61,7 @@
   },
   "Rashi on Zevachim 20b:14:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:44:05.983Z",
+    "generatedAt": "2026-12-06T08:15:39.483Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -73,7 +71,7 @@
   },
   "Rashi on Zevachim 20b:14:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:44:19.145Z",
+    "generatedAt": "2026-12-06T08:15:53.809Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -83,7 +81,7 @@
   },
   "Rashi on Zevachim 20b:14:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:44:34.713Z",
+    "generatedAt": "2026-12-06T08:16:11.310Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -93,7 +91,7 @@
   },
   "Rashi on Zevachim 20b:1:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:35:42.950Z",
+    "generatedAt": "2026-12-06T08:07:06.006Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -102,8 +100,10 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">בשלמא לאביי דמוקי לה</strong> - להא דר' יוחנן כרבי ומודה רבי דמקרות הגבר ועד צפרא לא פסלה לינה בקידוש הא מני נמי דקתני דקידוש זה לא יפסל בעמוד השחר אבל קידוש הלילה יפסל רבי היא:"
   },
   "Rashi on Zevachim 20b:2:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-08T03:35:57.414Z",
+    "dependsOn": [
+      "Zevachim 20b:2"
+    ],
+    "generatedAt": "2026-12-06T08:07:30.197Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -113,7 +113,7 @@
   },
   "Rashi on Zevachim 20b:2:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:36:09.984Z",
+    "generatedAt": "2026-12-06T08:07:44.689Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -122,8 +122,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אי רבי הא אמר פסלה לינה</strong> - אף בזה שבקרות הגבר:"
   },
   "Rashi on Zevachim 20b:2:3": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-08T03:36:27.629Z",
+    "dependsOn": [
+      "Rashi on Zevachim 20b:2:1",
+      "Rashi on Zevachim 20b:2:2"
+    ],
+    "generatedAt": "2026-12-06T08:08:10.817Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -133,7 +136,7 @@
   },
   "Rashi on Zevachim 20b:3:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:36:40.490Z",
+    "generatedAt": "2026-12-06T08:08:23.421Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -143,7 +146,7 @@
   },
   "Rashi on Zevachim 20b:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:36:56.364Z",
+    "generatedAt": "2026-12-06T08:08:41.149Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -153,7 +156,7 @@
   },
   "Rashi on Zevachim 20b:4:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:37:09.077Z",
+    "generatedAt": "2026-12-06T08:08:54.334Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -163,7 +166,7 @@
   },
   "Rashi on Zevachim 20b:5:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:38:26.275Z",
+    "generatedAt": "2026-12-06T08:10:07.726Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -173,7 +176,7 @@
   },
   "Rashi on Zevachim 20b:5:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:38:50.560Z",
+    "generatedAt": "2026-12-06T08:10:38.632Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -183,7 +186,7 @@
   },
   "Rashi on Zevachim 20b:6:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:39:01.671Z",
+    "generatedAt": "2026-12-06T08:10:49.983Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -193,7 +196,7 @@
   },
   "Rashi on Zevachim 20b:7:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:39:14.595Z",
+    "generatedAt": "2026-12-06T08:11:02.396Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -203,7 +206,7 @@
   },
   "Rashi on Zevachim 20b:7:2": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:39:36.036Z",
+    "generatedAt": "2026-12-06T08:11:20.034Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -213,7 +216,7 @@
   },
   "Rashi on Zevachim 20b:7:3": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:39:52.549Z",
+    "generatedAt": "2026-12-06T08:11:32.654Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -223,7 +226,7 @@
   },
   "Rashi on Zevachim 20b:7:4": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:40:08.719Z",
+    "generatedAt": "2026-12-06T08:11:46.742Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -233,7 +236,7 @@
   },
   "Rashi on Zevachim 20b:7:5": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:40:23.363Z",
+    "generatedAt": "2026-12-06T08:12:04.611Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -243,7 +246,7 @@
   },
   "Rashi on Zevachim 20b:8:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:41:22.377Z",
+    "generatedAt": "2026-12-06T08:12:50.448Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -252,10 +255,8 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ומשני דילמא קידש בחוץ</strong> - דאיצטריך ליה לתנא למיתני דפסולה:"
   },
   "Rashi on Zevachim 20b:8:2": {
-    "dependsOn": [
-      "Zevachim 20b:8"
-    ],
-    "generatedAt": "2026-12-08T03:41:43.404Z",
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T08:13:06.939Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -265,7 +266,7 @@
   },
   "Rashi on Zevachim 20b:9:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:41:55.887Z",
+    "generatedAt": "2026-12-06T08:13:20.116Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -275,10 +276,9 @@
   },
   "Tosafot on Zevachim 20b:11:1": {
     "dependsOn": [
-      "Zevachim 20b:11",
-      "Zevachim 20b:10"
+      "Zevachim 20b:11"
     ],
-    "generatedAt": "2026-12-08T03:43:14.084Z",
+    "generatedAt": "2026-12-06T08:14:38.887Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -288,7 +288,7 @@
   },
   "Tosafot on Zevachim 20b:4:1": {
     "dependsOn": [],
-    "generatedAt": "2026-12-08T03:38:11.424Z",
+    "generatedAt": "2026-12-06T08:09:50.149Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
@@ -298,10 +298,9 @@
   },
   "Tosafot on Zevachim 20b:7:1": {
     "dependsOn": [
-      "Zevachim 20b:7",
-      "Tosafot on Zevachim 20b:4:1"
+      "Zevachim 20b:7"
     ],
-    "generatedAt": "2026-12-08T03:41:06.857Z",
+    "generatedAt": "2026-12-06T08:12:36.564Z",
     "model": "gemini-4-hydrogen-medium",
     "promptVersion": "v3",
     "sourceRefs": [
