@@ -10,7 +10,7 @@ import {
   Row,
 } from "./apiTypes";
 import {surroundingContext} from "./arrays";
-import {Book, books, internalLinkableRef} from "./books";
+import {Book, books, internalLinkableRef, YerushalmiMasechet} from "./books";
 import {ALL_COMMENTARIES, CommentaryType} from "./commentaries";
 import {readUtf8} from "./files";
 import {hadranSegments, isHadran} from "./precomputed/hadran";
@@ -1945,15 +1945,26 @@ export abstract class AbstractApiRequestHandler {
     return undefined;
   }
 
+  private leafStringArrays(nested: unknown): string[][] {
+    if (!Array.isArray(nested) || nested.length === 0) {
+      return [];
+    }
+    if (typeof nested[0] === "string") {
+      return [nested as string[]];
+    }
+    const result: string[][] = [];
+    for (const child of nested) {
+      result.push(...this.leafStringArrays(child));
+    }
+    return result;
+  }
+
   private getSpanningRef(textResponse: sefaria.TextResponse, i: number): string {
     let count = 0;
     let spanningRefIndex = 0;
-    for (let innerList of textResponse.he as any as string[][]) {
-      // Sometimes the shape of the texts are [N, 1, M]. It's possible that they could be even more
-      // complex, but it's not very clear how to manage that. So for the time being, just flatten
-      // the singleton dimension so that this is effectively of shape [N, M] so that the data is
-      // predictable and maps well to spanningRefs.
-      innerList = innerList.flat();
+    // Sefaria spanning responses can be nested beyond 2D (e.g. [chapter][halakhah][segment] for
+    // cross-chapter Yerushalmi refs), while spanningRefs lists one ref per leaf segment array.
+    for (const innerList of this.leafStringArrays(textResponse.he)) {
       for (let currentCount = 0; currentCount < innerList.length; (currentCount++, count++)) {
         if (count === i) {
           const spanningRef = textResponse.spanningRefs![spanningRefIndex];
@@ -2020,11 +2031,26 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
     return this.page;
   }
 
+  protected makeSubRef(mainRef: string, index: number): string {
+    if (this.book() instanceof YerushalmiMasechet && !mainRef.includes("-")) {
+      const sectionRef = splitOnBookName(mainRef)[1];
+      if (sectionRef.split(":").length === 3) {
+        return mainRef;
+      }
+    }
+    return super.makeSubRef(mainRef, index);
+  }
+
   protected makeTitleHebrew(): string {
     return makeAmudSmall(formatDafInHebrew(this.book().hebrewName, this.page));
   }
 
   protected extraPromises(): Promise<any>[] {
+    // TODO(ShekalimApiShortcuts.md): Skip Steinsaltz In-Depth for Yerushalmi because the
+    // Steinsaltz API segmentation does not match Sefaria's Guggenheimer segmentation for Shekalim.
+    if (this.book() instanceof YerushalmiMasechet) {
+      return [Promise.resolve(IGNORE_STEINSALTZ)];
+    }
     return [
       this.requestMaker.makeSteinsaltzRequest(this.bookName, this.page.slice(0, -1))
         .catch(() => IGNORE_STEINSALTZ),
