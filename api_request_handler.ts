@@ -856,7 +856,8 @@ export class ApiException extends Error {
 }
 
 type Alternate =
-  "" | "Koren Tanakh" | "Vilna Shas" | "Unvocalized" | typeof AI_EDIT_COMMENT_NAME;
+  "" | "Koren Tanakh" | "Vilna Shas" | "William Davidson" | "Unvocalized"
+  | typeof AI_EDIT_COMMENT_NAME;
 const ALTERNATE_DEFAULT: Alternate = "";
 interface AlternateMetadata {
   hebrewName: string;
@@ -875,6 +876,9 @@ const ALTERNATES: Record<Alternate, AlternateMetadata> = {
     hebrewName: 'ש"ס וילנא',
     commonLanguage: "hebrew",
   },
+  "William Davidson": {
+    hebrewName: "קורן - שטיינזלץ",
+  },
   "AI Edit": {
     hebrewName: "AI",
   },
@@ -884,6 +888,12 @@ const ALTERNATES: Record<Alternate, AlternateMetadata> = {
   },
   /* eslint-enable quote-props */
 };
+
+const YERUSHALMI_BOOK_REF_NAMES = new Set(
+  Array.from(books.allBooks)
+    .filter(book => book instanceof YerushalmiMasechet)
+    .map(book => book.bookNameForRef()),
+);
 
 class BulkTextGroup {
   constructor(
@@ -1548,6 +1558,10 @@ export abstract class AbstractApiRequestHandler {
       "Tanakh": ["&ven=Tanakh: The Holy Scriptures, published by JPS", ALTERNATE_DEFAULT],
       "TanakhKoren": ["&ven=The Koren Jerusalem Bible", "Koren Tanakh"],
       "Vilna Shas": ["&vhe=Wikisource Talmud Bavli", "Vilna Shas"],
+      "William Davidson": [
+        "&vhe=William Davidson Edition - Hebrew&ven=William Davidson Edition - English",
+        "William Davidson",
+      ],
       "Unvocalized": ["&vhe=Tanach with Text Only", "Unvocalized"],
       // "Vilna Shas": ["&vhe=William Davidson Edition - Aramaic", "Vilna Shas"],
       "Standard": ["", ALTERNATE_DEFAULT],
@@ -1563,6 +1577,9 @@ export abstract class AbstractApiRequestHandler {
       } else if (book?.isTalmud()) {
         indexed.put("Standard", ref);
         indexed.put("Vilna Shas", ref);
+      } else if (YERUSHALMI_BOOK_REF_NAMES.has(title)) {
+        indexed.put("Standard", ref);
+        indexed.put("William Davidson", ref);
       } else {
         indexed.put("Standard", ref);
       }

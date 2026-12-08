@@ -85,6 +85,10 @@ export abstract class Book {
     return false;
   }
 
+  isYerushalmi(): boolean {
+    return false;
+  }
+
   isBibleBook(): boolean {
     return false;
   }
@@ -269,6 +273,10 @@ export class YerushalmiMasechet extends TalmudMasechet {
 
   bookNameForRef(): string {
     return `Jerusalem Talmud ${this.canonicalName}`;
+  }
+
+  isYerushalmi(): boolean {
+    return true;
   }
 
   rewriteSectionRef(section: string): string {
@@ -1982,18 +1990,23 @@ export function internalLinkableRef(ref: string): QueryResult | undefined {
 export function regenerateWebBooks(): void {
   const data: Record<string, any> = {};
   for (const book of books.allBooks) {
-    data[book.canonicalName] = {
+    const entry: Record<string, any> = {
       hebrewName: book.hebrewName,
       start: book.start,
       end: book.end,
       isMasechet: book.isTalmud(),
     };
+    if (book.isYerushalmi()) {
+      entry.isYerushalmi = true;
+    }
+    data[book.canonicalName] = entry;
   }
 
   const output = `interface Book {
   start: string;
   end: string;
   isMasechet: boolean;
+  isYerushalmi?: boolean;
   hebrewName: string;
 }
 

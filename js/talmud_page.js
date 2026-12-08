@@ -46,9 +46,14 @@ class TalmudRenderer extends Renderer {
     return makeAmudSmall(formatDafInHebrew(hebrewName, section));
   }
 
-  rendererType() { return "Talmud"; }
+  rendererType() {
+    return books[amudMetadata().masechet]?.isYerushalmi ? "Yerushalmi" : "Talmud";
+  }
 
   versions() {
+    if (books[amudMetadata().masechet]?.isYerushalmi) {
+      return [{hebrew: "קורן - שטיינזלץ", english: "William Davidson"}];
+    }
     return [{hebrew: 'ש"ס וילנא', english: "Vilna Shas"}];
   }
 }

@@ -2,6 +2,7 @@ interface Book {
   start: string;
   end: string;
   isMasechet: boolean;
+  isYerushalmi?: boolean;
   hebrewName: string;
 }
 
@@ -1408,6 +1409,7 @@ export const books: Record<string, Book> = {
     "end": "22b",
     "hebrewName": "שקלים",
     "isMasechet": true,
+    "isYerushalmi": true,
     "start": "2a"
   },
   "Shevuot": {

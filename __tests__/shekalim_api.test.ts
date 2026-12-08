@@ -18,6 +18,7 @@ class InMemoryRequestMaker extends RequestMaker {
     private readonly texts: Record<string, sefaria.TextResponse>,
     private readonly links: Record<string, sefaria.TextLink[]>,
     private readonly bulkTexts: Record<string, {he: sefaria.TextType; en: sefaria.TextType}>,
+    private readonly alternateTexts: Record<string, sefaria.TextResponse> = {},
   ) {
     super();
   }
@@ -25,7 +26,13 @@ class InMemoryRequestMaker extends RequestMaker {
   makeRequest<T>(endpoint: string): Promise<T> {
     if (endpoint.startsWith("/texts/")) {
       const ref = endpoint.slice("/texts/".length, endpoint.indexOf("?"));
-      const response = this.texts[ref];
+      const isWilliamDavidson = (
+        endpoint.includes("vhe=William Davidson Edition - Hebrew")
+        && endpoint.includes("ven=William Davidson Edition - English")
+      );
+      const response = isWilliamDavidson
+        ? (this.alternateTexts[ref] ?? this.texts[ref])
+        : this.texts[ref];
       if (!response) {
         return Promise.reject(new Error(`Missing mock text for ${ref}`));
       }
@@ -108,6 +115,14 @@ describe("Shekalim API request handling", () => {
           en: "",
         },
       },
+      {
+        "Jerusalem Talmud Shekalim 1.1.1-5": {
+          ref: "Jerusalem Talmud Shekalim 1:1:1-5",
+          he: ["מתני׳ א", "גמ׳ ב", "גמ׳ ג", "גמ׳ ד", "גמ׳ ה"],
+          text: ["WDE Mishnah 1", "WDE Gemara 2", "WDE 3", "WDE 4", "WDE 5"],
+          isSpanning: false,
+        },
+      },
     );
 
     const handler = new ApiRequestHandler(requestMaker, new NoopLogger());
@@ -123,6 +138,13 @@ describe("Shekalim API request handling", () => {
       "Jerusalem Talmud Shekalim 1:1:5",
     ]);
     expect(response.sections[0].commentary?.["Korban HaEdah"]?.comments).toHaveLength(1);
+    const versionComments = response.sections[0].commentary?.Versions?.comments ?? [];
+    expect(versionComments).toHaveLength(1);
+    expect(versionComments[0].sourceRef).toBe("William Davidson");
+    expect(versionComments[0].sourceHeRef).toBe("קורן - שטיינזלץ");
+    expect(versionComments[0].he).toBe("מתני׳ א");
+    expect(versionComments[0].en).toBe("WDE Mishnah 1");
+    expect(versionComments[0].isUnique).toBeUndefined();
   });
 
   test("preserves single-segment Yerushalmi spanningRefs without appending :1", async () => {

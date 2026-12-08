@@ -173,6 +173,13 @@ function defaultVersion(versionStorageKey: string): Item {
       displayTextHebrew: "מנוקד על ידי ספריא (ברירת מחדל)",
     };
   }
+  if (versionStorageKey === "Yerushalmi") {
+    return {
+      value: "default",
+      displayText: "Guggenheimer — Vocalized (Default)",
+      displayTextHebrew: "גוגנהיימר — מנוקד (ברירת מחדל)",
+    };
+  }
   if (versionStorageKey === "Tanakh") {
     return {
       value: "default",

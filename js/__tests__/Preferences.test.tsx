@@ -254,6 +254,23 @@ describe("version preferences", () => {
 
     expect(localStorage.preferredVersion_Talmud).toBe("Vilna Shas");
   });
+
+  test("Yerushalmi offers Guggenheimer as default and stores William Davidson separately", () => {
+    localStorage.preferencesIndex = "2";
+    const {container} = open({
+      rendererType: "Yerushalmi",
+      versions: () => [{hebrew: "קורן - שטיינזלץ", english: "William Davidson"}],
+    });
+
+    expect(optionLabels(container)).toEqual([
+      "Guggenheimer — Vocalized (Default)",
+      "William Davidson",
+    ]);
+    radios(container).find(x => x.value === "William Davidson")!.click();
+
+    expect(localStorage.preferredVersion_Yerushalmi).toBe("William Davidson");
+    expect(localStorage.preferredVersion_Talmud).toBeUndefined();
+  });
 });
 
 /**
