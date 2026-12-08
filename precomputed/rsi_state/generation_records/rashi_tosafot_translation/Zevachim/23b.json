@@ -221,11 +221,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">העומדים שם</strong> - [לעיל מיניה כתיב] ושרת ככל אחיו הלוים וגו':"
   },
   "Tosafot on Zevachim 23b:10:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-06T09:23:56.055Z",
+    "dependsOn": [
+      "Rashi on Zevachim 23b:10:1",
+      "Zevachim 23b:10"
+    ],
+    "generatedAt": "2026-12-08T04:47:11.064Z",
     "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 23b:10:1"
@@ -254,10 +255,8 @@
   },
   "Tosafot on Zevachim 23b:2:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-06T09:12:49.465Z",
+    "generatedAt": "2026-12-08T04:38:04.260Z",
     "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 23b:2:1"
