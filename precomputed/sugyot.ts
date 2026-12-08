@@ -8,11 +8,15 @@ import {refRange} from "../refs";
 import {sanitizeHtml} from "../source_formatting/html_sanitization_node";
 import {writeJson} from "../util/json_files";
 
-function startsWithHeading(text: string, prefix: string): boolean {
+function startsWithHeading(
+  text: string,
+  prefix: string,
+  suffixes: string[] = ["'", "׳"],
+): boolean {
   const stripped = stripHebrewNonletters(text);
   for (const beginning of ["", "<strong>", "<strong><big>", "<big>", "<big><strong>"]) {
-    for (const chupchik of ["'", "׳"]) {
-      if (stripped.startsWith(`${beginning}${prefix}${chupchik}`)) {
+    for (const suffix of suffixes) {
+      if (stripped.startsWith(`${beginning}${prefix}${suffix}`)) {
         return true;
       }
     }
@@ -21,10 +25,10 @@ function startsWithHeading(text: string, prefix: string): boolean {
 }
 
 function startsWithMatni(text: string): boolean {
-  return startsWithHeading(text, "מתני");
+  return startsWithHeading(text, "מתני") || startsWithHeading(text, "משנה", [":"]);
 }
 function startsWithGemara(text: string): boolean {
-  return startsWithHeading(text, "גמ");
+  return startsWithHeading(text, "גמ") || startsWithHeading(text, "הלכה", [":"]);
 }
 const HEBREW_MISHNA_OR_GEMARA_START = (
   /^(<big><strong>|<strong><big>)(.*)(<\/strong><\/big>|<\/big><\/strong>).*$/);
@@ -39,12 +43,13 @@ function referencesMishna(text: string): boolean {
 
 type StartKind = "mishna" | "gemara" | undefined;
 function startKind(segment: Section): StartKind {
-  if (segment.ref.endsWith(" 2a:1")) return "mishna";
+  if (segment.ref.endsWith(" 2a:1") || segment.ref.endsWith(" 1:1:1")) return "mishna";
   if (segment.ref === "Tamid 25b:1") return "mishna";
   if (typeof segment.he !== "string") return undefined;
 
   if (!segment.startOfSection) return undefined;
   if (startsWithMatni(segment.he)) return "mishna";
+  if (startsWithGemara(segment.he)) return "gemara";
 
   const match = segment.he.match(HEBREW_MISHNA_OR_GEMARA_START);
   if (!match) return undefined;
@@ -69,17 +74,23 @@ function isMissingSteinsaltz(segment: Section) {
   return !("Steinsaltz" in segment.commentary);
 }
 
+const targetBookName = process.argv[2];
+
 for (const book of books.allBooks) {
   if (!book.isTalmud()) continue;
-  if (book.canonicalName === "Shekalim") continue;
+  if (targetBookName && book.canonicalName !== targetBookName) continue;
 
   const sugyaEndpoints: any[] = [];
   const perekEndpoints = [];
   const refPointers: any = {};
   const refPointersToSerialize: any = {};
   const mishnaReferences: Record<string, Record<string, string>> = {};
+  const seenSugyaRefs = new Set<string>();
+  const seenMishnaStateRefs = new Set<string>();
 
   let perekStart: string | undefined;
+  let currentYerushalmiChapter: string | undefined;
+  let previousYerushalmiRef: string | undefined;
   let refsInSugya: string[] = [];
   let lastMishna: string | undefined;
   let lastMishnaEnd: string | undefined;
@@ -118,17 +129,39 @@ for (const book of books.allBooks) {
           "caching process. Try deleting the cached file and rerunning.",
         ].join());
       }
-      const isFirstRefOfMasechet = segment.ref.endsWith(" 2a:1") || segment.ref === "Tamid 25b:1";
+      if (!isHadranEndOfMasechet) {
+        if (seenSugyaRefs.has(segment.ref)) continue;
+        seenSugyaRefs.add(segment.ref);
+      }
+      const isFirstRefOfMasechet = (
+        segment.ref.endsWith(" 2a:1")
+        || segment.ref === "Tamid 25b:1"
+        || segment.ref.endsWith(" 1:1:1")
+      );
       if ((segment.startOfSection && !isFirstRefOfMasechet) || isHadranEndOfMasechet) {
         saveSugya();
         refsInSugya = [];
       }
       if (isHadranEndOfMasechet) {
+        if (book.isYerushalmi() && perekStart && previousYerushalmiRef) {
+          perekEndpoints.push({start: perekStart, end: previousYerushalmiRef});
+        }
         break;
       }
       refsInSugya.push(segment.ref);
 
-      if (perekStart === undefined) {
+      if (book.isYerushalmi()) {
+        const chapterNumber = segment.ref.slice(segment.ref.lastIndexOf(" ") + 1).split(":")[0];
+        if (perekStart === undefined) {
+          perekStart = segment.ref;
+          currentYerushalmiChapter = chapterNumber;
+        } else if (chapterNumber !== currentYerushalmiChapter) {
+          perekEndpoints.push({start: perekStart, end: previousYerushalmiRef!});
+          perekStart = segment.ref;
+          currentYerushalmiChapter = chapterNumber;
+        }
+        previousYerushalmiRef = segment.ref;
+      } else if (perekStart === undefined) {
         perekStart = segment.ref;
       } else if (segment.hadran) {
         perekEndpoints.push({start: perekStart, end: segment.ref});
@@ -136,19 +169,23 @@ for (const book of books.allBooks) {
       }
     }
 
+    const sectionRefsOnPage = new Set(result.sections.map(segment => segment.ref));
     for (const segment of result.sections) {
-      const currentStartKind = startKind(segment);
-      if (currentStartKind === "mishna") {
-        if (lastStartKind === "mishna") {
+      if (!seenMishnaStateRefs.has(segment.ref)) {
+        seenMishnaStateRefs.add(segment.ref);
+        const currentStartKind = startKind(segment);
+        if (currentStartKind === "mishna") {
+          if (lastStartKind === "mishna") {
+            lastMishnaEnd = segment.ref;
+          } else {
+            lastMishna = segment.ref;
+            lastMishnaEnd = undefined;
+          }
+        } else if (!currentStartKind && segment.startOfSection && lastStartKind === "mishna") {
           lastMishnaEnd = segment.ref;
-        } else {
-          lastMishna = segment.ref;
-          lastMishnaEnd = undefined;
         }
-      } else if (!currentStartKind && segment.startOfSection && lastStartKind === "mishna") {
-        lastMishnaEnd = segment.ref;
+        lastStartKind = currentStartKind ?? lastStartKind;
       }
-      lastStartKind = currentStartKind ?? lastStartKind;
 
       if (segment.startOfSection
         && lastStartKind === "gemara"
@@ -164,7 +201,10 @@ for (const book of books.allBooks) {
         }
         // Don't bother adding a reference if we're on the same amud, otherwise we're linking
         // pretty much to ourselves!
-        if (segment.ref.split(":")[0] !== pointer.split(":")[0]) {
+        const isOnDifferentAmud = book.isYerushalmi()
+          ? !sectionRefsOnPage.has(pointer)
+          : segment.ref.split(":")[0] !== pointer.split(":")[0];
+        if (isOnDifferentAmud) {
           if (!mishnaReferences[result.id]) {
             mishnaReferences[result.id] = {};
           }

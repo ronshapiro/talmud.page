@@ -273,6 +273,7 @@ describe("Shekalim API request handling", () => {
       },
       {
         "Korban HaEdah on Jerusalem Talmud Shekalim 8:4:4:1": {he: "פירוש אחרון", en: ""},
+        "Jerusalem Talmud Shekalim 8:4:1": {he: "משנה ח:ד", en: "Mishnah 8:4"},
       },
     );
 
@@ -281,6 +282,8 @@ describe("Shekalim API request handling", () => {
 
     expect(response.sections[0].ref).toBe("Jerusalem Talmud Shekalim 8:4:4");
     expect(response.sections[0].commentary?.["Korban HaEdah"]?.comments).toHaveLength(1);
+    expect(response.sections[0].commentary?.["Referenced Mishna"]?.comments[0].ref)
+      .toBe("Jerusalem Talmud Shekalim 8:4:1");
     expect(response.sections[1].ref).toBe("Hadran 1");
   });
 });

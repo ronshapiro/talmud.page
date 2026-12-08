@@ -55,9 +55,6 @@ export function mishnaReferencePath(book: Book): string {
 
 const MISHNA_REFERENCES_CACHE: Record<string, Record<string, Record<string, string>>> = {};
 
-// TODO(ShekalimApiShortcuts.md): precomputed/mishna_references/Shekalim.json is currently an empty
-// `{}` placeholder so Shekalim API requests do not fail with ENOENT. Replace with real precomputed
-// mishna references once Shekalim is included in cached_outputs and precomputed/sugyot.ts.
 export function mishnaReferencesForPage(book: Book, page: string): Record<string, string> {
   if (book.canonicalName in MISHNA_REFERENCES_CACHE) {
     return MISHNA_REFERENCES_CACHE[book.canonicalName][page] ?? {};
