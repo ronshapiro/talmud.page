@@ -96,6 +96,7 @@ import {sanitizeHtml} from "./source_formatting/html_sanitization_node";
 import {ImageNumberingFormatter} from "./source_formatting/image_numbering";
 import {JastrowReformatter} from "./source_formatting/jastrow";
 import {parseOtzarLaazeiRashi} from "./source_formatting/otzar_laazei_rashi";
+import {DataOverlayRemover} from "./source_formatting/data_overlay_remover";
 import {SectionSymbolRemover} from "./source_formatting/section_symbol";
 import {SefariaLinkSanitizer} from "./source_formatting/sefaria_link_sanitizer";
 import {SefariaTopicCollector} from "./source_formatting/sefaria_topic_collector";
@@ -117,7 +118,8 @@ const markdown = new MarkdownConverter();
 
 const standardHebrewTransformations = sefariaTextTypeTransformation(
   hebrew => (
-    HtmlNormalizer.process(SefariaLinkSanitizer.process(hebrew))
+    HtmlNormalizer.process(
+      DataOverlayRemover.process(SefariaLinkSanitizer.process(hebrew)))
   ));
 
 const standardEnglishTransformations = sefariaTextTypeTransformation(
@@ -856,7 +858,8 @@ export class ApiException extends Error {
 }
 
 type Alternate =
-  "" | "Koren Tanakh" | "Vilna Shas" | "Unvocalized" | typeof AI_EDIT_COMMENT_NAME;
+  "" | "Koren Tanakh" | "Vilna Shas" | "William Davidson" | "Unvocalized"
+  | typeof AI_EDIT_COMMENT_NAME;
 const ALTERNATE_DEFAULT: Alternate = "";
 interface AlternateMetadata {
   hebrewName: string;
@@ -875,6 +878,9 @@ const ALTERNATES: Record<Alternate, AlternateMetadata> = {
     hebrewName: 'ש"ס וילנא',
     commonLanguage: "hebrew",
   },
+  "William Davidson": {
+    hebrewName: "קורן - שטיינזלץ",
+  },
   "AI Edit": {
     hebrewName: "AI",
   },
@@ -884,6 +890,12 @@ const ALTERNATES: Record<Alternate, AlternateMetadata> = {
   },
   /* eslint-enable quote-props */
 };
+
+const YERUSHALMI_BOOK_REF_NAMES = new Set(
+  Array.from(books.allBooks)
+    .filter(book => book.isYerushalmi())
+    .map(book => book.bookNameForRef()),
+);
 
 class BulkTextGroup {
   constructor(
@@ -1548,6 +1560,10 @@ export abstract class AbstractApiRequestHandler {
       "Tanakh": ["&ven=Tanakh: The Holy Scriptures, published by JPS", ALTERNATE_DEFAULT],
       "TanakhKoren": ["&ven=The Koren Jerusalem Bible", "Koren Tanakh"],
       "Vilna Shas": ["&vhe=Wikisource Talmud Bavli", "Vilna Shas"],
+      "William Davidson": [
+        "&vhe=William Davidson Edition - Hebrew&ven=William Davidson Edition - English",
+        "William Davidson",
+      ],
       "Unvocalized": ["&vhe=Tanach with Text Only", "Unvocalized"],
       // "Vilna Shas": ["&vhe=William Davidson Edition - Aramaic", "Vilna Shas"],
       "Standard": ["", ALTERNATE_DEFAULT],
@@ -1563,6 +1579,9 @@ export abstract class AbstractApiRequestHandler {
       } else if (book?.isTalmud()) {
         indexed.put("Standard", ref);
         indexed.put("Vilna Shas", ref);
+      } else if (YERUSHALMI_BOOK_REF_NAMES.has(title)) {
+        indexed.put("Standard", ref);
+        indexed.put("William Davidson", ref);
       } else {
         indexed.put("Standard", ref);
       }
@@ -1945,15 +1964,26 @@ export abstract class AbstractApiRequestHandler {
     return undefined;
   }
 
+  private leafStringArrays(nested: unknown): string[][] {
+    if (!Array.isArray(nested) || nested.length === 0) {
+      return [];
+    }
+    if (typeof nested[0] === "string") {
+      return [nested as string[]];
+    }
+    const result: string[][] = [];
+    for (const child of nested) {
+      result.push(...this.leafStringArrays(child));
+    }
+    return result;
+  }
+
   private getSpanningRef(textResponse: sefaria.TextResponse, i: number): string {
     let count = 0;
     let spanningRefIndex = 0;
-    for (let innerList of textResponse.he as any as string[][]) {
-      // Sometimes the shape of the texts are [N, 1, M]. It's possible that they could be even more
-      // complex, but it's not very clear how to manage that. So for the time being, just flatten
-      // the singleton dimension so that this is effectively of shape [N, M] so that the data is
-      // predictable and maps well to spanningRefs.
-      innerList = innerList.flat();
+    // Sefaria spanning responses can be nested beyond 2D (e.g. [chapter][halakhah][segment] for
+    // cross-chapter Yerushalmi refs), while spanningRefs lists one ref per leaf segment array.
+    for (const innerList of this.leafStringArrays(textResponse.he)) {
       for (let currentCount = 0; currentCount < innerList.length; (currentCount++, count++)) {
         if (count === i) {
           const spanningRef = textResponse.spanningRefs![spanningRefIndex];
@@ -2020,11 +2050,26 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
     return this.page;
   }
 
+  protected makeSubRef(mainRef: string, index: number): string {
+    if (this.book().isYerushalmi() && !mainRef.includes("-")) {
+      const sectionRef = splitOnBookName(mainRef)[1];
+      if (sectionRef.split(":").length === 3) {
+        return mainRef;
+      }
+    }
+    return super.makeSubRef(mainRef, index);
+  }
+
   protected makeTitleHebrew(): string {
     return makeAmudSmall(formatDafInHebrew(this.book().hebrewName, this.page));
   }
 
   protected extraPromises(): Promise<any>[] {
+    // TODO(ShekalimApiShortcuts.md): Skip Steinsaltz In-Depth for Yerushalmi because the
+    // Steinsaltz API segmentation does not match Sefaria's Guggenheimer segmentation for Shekalim.
+    if (this.book().isYerushalmi()) {
+      return [Promise.resolve(IGNORE_STEINSALTZ)];
+    }
     return [
       this.requestMaker.makeSteinsaltzRequest(this.bookName, this.page.slice(0, -1))
         .catch(() => IGNORE_STEINSALTZ),

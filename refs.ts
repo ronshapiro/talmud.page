@@ -3,18 +3,22 @@ export function splitOnBookName(ref: string): [string, string] {
   return [ref.slice(0, lastSpace), ref.slice(lastSpace + 1)];
 }
 
+function splitPrefixAndSegment(location: string): [string, string] {
+  const lastColonIndex = location.lastIndexOf(":");
+  return [location.slice(0, lastColonIndex), location.slice(lastColonIndex + 1)];
+}
+
 function rangeEndpoints(ref: string): [[string, string], [string, string]] {
   if (ref.includes("-")) {
     const [start, end] = ref.split("-");
-    const [startPage, startSegment] = start.split(":");
-    const endParts = end.split(":");
-    if (endParts.length === 1) {
-      return [[startPage, startSegment], [startPage, endParts[0]]];
+    const [startPage, startSegment] = splitPrefixAndSegment(start);
+    if (!end.includes(":")) {
+      return [[startPage, startSegment], [startPage, end]];
     } else {
-      return [[startPage, startSegment], [endParts[0], endParts[1]]];
+      return [[startPage, startSegment], splitPrefixAndSegment(end)];
     }
   }
-  const [page, segment] = ref.split(":");
+  const [page, segment] = splitPrefixAndSegment(ref);
   return [[page, segment], [page, segment]];
 }
 
