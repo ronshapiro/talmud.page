@@ -16,14 +16,7 @@ This document records the minimal shortcuts taken to unbreak `/api/Shekalim/:pag
 
 ## Remaining Shortcuts and How to Fix Them Properly
 
-### 1. Hardcoded `refRewriting` table in `books.ts`
-- **Shortcut**: Copied the 42-entry `alt_structs["Daf Yomi"]` mapping (`2a`–`22b`) from Sefaria's `/api/v2/raw/index/Jerusalem_Talmud_Shekalim` into `books.ts` (with `:` converted to `.`).
-- **Impact**: Works cleanly against Sefaria's current Guggenheimer segmentation, but could drift again if Sefaria ever re-segments `Jerusalem Talmud Shekalim`. Note also that Sefaria's `Daf Yomi` alt-struct overlaps boundary segments across consecutive amudim (for example, `1:1:5` is both the last segment of `2a` and the first segment of `2b`).
-- **Proper fix**:
-  - Add a maintenance script to refresh/verify `YerushalmiMasechet.refRewriting` from Sefaria's `/api/v2/raw/index/Jerusalem_Talmud_Shekalim` (`alt_structs["Daf Yomi"]`), or resolve the `Daf Yomi` alt-struct mapping dynamically/at build time.
-  - Decide whether boundary-segment overlap across adjacent amudim should be preserved (matching Sefaria's Daf Yomi pages) or deduplicated in the UI when viewing multi-page ranges.
-
-### 2. Skipping `Steinsaltz In-Depth` requests for `YerushalmiMasechet`
+### 1. Skipping `Steinsaltz In-Depth` requests for `YerushalmiMasechet`
 - **Shortcut**: `TalmudApiRequestHandler.extraPromises()` returns `[Promise.resolve(IGNORE_STEINSALTZ)]` for `YerushalmiMasechet` instead of querying `api.steinsaltz.dev`. (Sefaria's regular `Steinsaltz` commentary is still fetched via `/api/links/` and attached to every segment.)
 - **Why**: `api.steinsaltz.dev` uses a different segmentation for Shekalim than Sefaria's Guggenheimer edition; every single one of the 42 pages failed `addSteinsaltzData()` with `Unequal segment length`, wasting a network round-trip, logging errors on every request, and risking misaligned notes if counts ever happened to match.
 - **Proper fix**: Align `Steinsaltz In-Depth` notes to Sefaria's Guggenheimer segments using text matching (similar to how `precomputed/chavruta` aligns Chavruta commentary), or precompute the alignment offline rather than assuming 1-to-1 segment-index parity.
@@ -36,5 +29,5 @@ This document records the minimal shortcuts taken to unbreak `/api/Shekalim/:pag
 - **Redundant `/bulktext/` re-fetching of main page segments**: In `AbstractApiRequestHandler.handleRequest()`, `addTextRequestRef` filters out main-page refs via `underlyingRefs.some(underlyingRef => requestRef.startsWith(underlyingRef))`. For Shekalim, `underlyingRefs` uses dotted range notation (`Jerusalem Talmud Shekalim 1.1.1-5`) while link graph keys use colon leaf refs (`Jerusalem Talmud Shekalim 1:1:1`), so the check never matches and the page's own segments are re-fetched via `/bulktext/`. Fixing this will reduce Shekalim API latency and Sefaria load.
 - **Additional Yerushalmi commentaries**: `Korban HaEdah`, `Penei Moshe`, and `Steinsaltz` already render. Sefaria also links `Sirilio`, `Ohr LaYesharim`, `Sheyarei Korban`, and `Sha'arei Torat Eretz Yisrael` on Shekalim — consider adding them to `commentaries.ts`.
 - **Internal links and Mesorat Hashas for Yerushalmi**: `books.byCanonicalName` indexes Shekalim as `"Shekalim"`, whereas Sefaria links use `"Jerusalem Talmud Shekalim C:H:S"`, so `internalLinkableRef()` and `getSugyaSpanningRef()` do not resolve Yerushalmi cross-references to internal `talmud.page` links or expanded sugyot.
-- **Guggenheimer HTML overlay tags**: Sefaria's Guggenheimer Hebrew text contains empty `<i data-overlay="Vilna Pages" ...></i>` and `<i data-overlay="Venice Columns" ...></i>` tags; consider stripping them or rendering them intentionally in `source_formatting/`.
-- **Other scripts skipping Shekalim**: `dupe_comments.ts` still explicitly skips `Shekalim`, and `precomputed/chavruta/` has no `Shekalim.json`.
+- **Chavruta (`precomputed/chavruta/Shekalim.json`)**: `חברותא - שקלים` exists on Torat Emet at `https://www.toratemetfreeware.com/online/f_02341.html` (all 8 prakim, using the same `2a`–`22b` Bavli-print pagination and format as the 37 Bavli tractates). Run the Chavruta alignment script against `f_02341.html` (aligning against `William Davidson Edition - Hebrew` / Guggenheimer segments) to generate `precomputed/chavruta/Shekalim.json`.
+- **Other scripts skipping Shekalim**: `dupe_comments.ts` still explicitly skips `Shekalim`.

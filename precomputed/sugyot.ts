@@ -171,6 +171,10 @@ for (const book of books.allBooks) {
 
     const sectionRefsOnPage = new Set(result.sections.map(segment => segment.ref));
     for (const segment of result.sections) {
+      // In Yerushalmi, boundary segments can appear on two consecutive amudim (e.g. a Mishnah at
+      // the end of 3b and start of 4a). Only advance mishna/gemara state on the first encounter so
+      // a repeated Mishnah is not misread as two consecutive Mishnah segments, while still
+      // evaluating referencesMishna on every amud the segment appears on.
       if (!seenMishnaStateRefs.has(segment.ref)) {
         seenMishnaStateRefs.add(segment.ref);
         const currentStartKind = startKind(segment);

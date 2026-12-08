@@ -1155,10 +1155,6 @@ export const books = new BookIndex([
       "Yerushalmi Shekalim",
     ],
     end: "22b",
-    // TODO(ShekalimApiShortcuts.md): Hardcoded from Sefaria's
-    // `/api/v2/raw/index/Jerusalem_Talmud_Shekalim` `alt_structs["Daf Yomi"]` mapping (42 pages,
-    // 2a-22b) for the current Guggenheimer segmentation. Sync or resolve dynamically from Sefaria
-    // so future re-segmentations do not break Shekalim again.
     refRewriting: {
       "2a": "1.1.1-5",
       "2b": "1.1.5-10",

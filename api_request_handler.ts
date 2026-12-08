@@ -10,7 +10,7 @@ import {
   Row,
 } from "./apiTypes";
 import {surroundingContext} from "./arrays";
-import {Book, books, internalLinkableRef, YerushalmiMasechet} from "./books";
+import {Book, books, internalLinkableRef} from "./books";
 import {ALL_COMMENTARIES, CommentaryType} from "./commentaries";
 import {readUtf8} from "./files";
 import {hadranSegments, isHadran} from "./precomputed/hadran";
@@ -96,6 +96,7 @@ import {sanitizeHtml} from "./source_formatting/html_sanitization_node";
 import {ImageNumberingFormatter} from "./source_formatting/image_numbering";
 import {JastrowReformatter} from "./source_formatting/jastrow";
 import {parseOtzarLaazeiRashi} from "./source_formatting/otzar_laazei_rashi";
+import {DataOverlayRemover} from "./source_formatting/data_overlay_remover";
 import {SectionSymbolRemover} from "./source_formatting/section_symbol";
 import {SefariaLinkSanitizer} from "./source_formatting/sefaria_link_sanitizer";
 import {SefariaTopicCollector} from "./source_formatting/sefaria_topic_collector";
@@ -117,7 +118,8 @@ const markdown = new MarkdownConverter();
 
 const standardHebrewTransformations = sefariaTextTypeTransformation(
   hebrew => (
-    HtmlNormalizer.process(SefariaLinkSanitizer.process(hebrew))
+    HtmlNormalizer.process(
+      DataOverlayRemover.process(SefariaLinkSanitizer.process(hebrew)))
   ));
 
 const standardEnglishTransformations = sefariaTextTypeTransformation(
@@ -891,7 +893,7 @@ const ALTERNATES: Record<Alternate, AlternateMetadata> = {
 
 const YERUSHALMI_BOOK_REF_NAMES = new Set(
   Array.from(books.allBooks)
-    .filter(book => book instanceof YerushalmiMasechet)
+    .filter(book => book.isYerushalmi())
     .map(book => book.bookNameForRef()),
 );
 
@@ -2049,7 +2051,7 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
   }
 
   protected makeSubRef(mainRef: string, index: number): string {
-    if (this.book() instanceof YerushalmiMasechet && !mainRef.includes("-")) {
+    if (this.book().isYerushalmi() && !mainRef.includes("-")) {
       const sectionRef = splitOnBookName(mainRef)[1];
       if (sectionRef.split(":").length === 3) {
         return mainRef;
@@ -2065,7 +2067,7 @@ class TalmudApiRequestHandler extends AbstractApiRequestHandler {
   protected extraPromises(): Promise<any>[] {
     // TODO(ShekalimApiShortcuts.md): Skip Steinsaltz In-Depth for Yerushalmi because the
     // Steinsaltz API segmentation does not match Sefaria's Guggenheimer segmentation for Shekalim.
-    if (this.book() instanceof YerushalmiMasechet) {
+    if (this.book().isYerushalmi()) {
       return [Promise.resolve(IGNORE_STEINSALTZ)];
     }
     return [
