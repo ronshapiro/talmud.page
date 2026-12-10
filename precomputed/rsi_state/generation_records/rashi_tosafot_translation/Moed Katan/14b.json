@@ -98,6 +98,18 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">הא בימי טומאתו נוהג</strong> - צרעתו ברגל:"
   },
+  "Rashi on Moed Katan 14b:19:1": {
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-12-10T12:00:00.215Z",
+    "model": "claude-sonnet-5-5-medium",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 14b:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ניגזור</strong> - שלא יהא מגלח במועד דכיון דגילח צריך להביא קרבן ושמא משהה קרבנותיו עד ליום טוב האחרון ומקריבן ואסור להקריב קרבנות יחיד בי\"ט"
+  },
   "Rashi on Moed Katan 14b:1:1": {
     "costUsd": 0.1003819,
     "dependsOn": [],

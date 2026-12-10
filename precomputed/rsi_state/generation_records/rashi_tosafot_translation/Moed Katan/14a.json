@@ -164,6 +164,18 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">מעיקרא לא</strong> - דאם נולד קודם הרגל אינו מגלח ברגל הואיל והיה יכול לגלח קודם הרגל:"
   },
+  "Rashi on Moed Katan 14a:3:1": {
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-12-10T11:59:35.562Z",
+    "model": "claude-sonnet-5-5-medium",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 14a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכי גרסינן ושאר כל אדם מאי טעמא אסורין כדתנן אנשי משמר כו' ואמר רבה בר בר חנה כו' עד כשהן מנוולים</strong> - ומאן דמתרשל ולא גילח מקמי רגל ומטי זמן עלייהו לגלח ברגל החמירו רבנן הואיל ולא מזרזי נפשייהו לספר מקמי רגל דלא להוי ברגל מנוולין אם היו מגלחין במועד לא היו מגלחים לפני המועד ונכנסין לרגל כשהן מנוולין:"
+  },
   "Rashi on Moed Katan 14a:6:1": {
     "costUsd": 0.1105972,
     "dependsOn": [],
