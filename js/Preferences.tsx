@@ -10,6 +10,7 @@ import {snackbars} from "./snackbar";
 import {useConfiguration} from "./context";
 import {getCustomThemes, deleteCustomTheme, CustomTheme} from "./CustomThemes";
 import {ThemeEditor} from "./ThemeEditor";
+import {CommentaryFilterSettings} from "./CommentaryFilterSettings";
 import {
   darkModePreference,
   debugSelectionPreference,
@@ -200,6 +201,8 @@ function preferenceOptions(
   versions: Version[],
   versionStorageKey: string,
   openThemeEditor: (theme?: CustomTheme) => void,
+  commentariesExpanded: boolean,
+  onToggleCommentariesExpanded: () => void,
 ): React.ReactElement[] {
   const customThemes = getCustomThemes();
   const displayItems: Item[] = [
@@ -394,6 +397,10 @@ function preferenceOptions(
       items={STANDARD_YES_TRUE_NO_FALSE}
       rerender={rerender}
       preference={debugSelectionPreference} />,
+    <CommentaryFilterSettings
+      expanded={commentariesExpanded}
+      onToggleExpanded={onToggleCommentariesExpanded}
+      rerender={rerender} />,
   ];
   if (window.location.host.startsWith("localhost")) {
     allOptions.push(
@@ -451,12 +458,18 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
   };
   const context = useConfiguration();
   const [editingTheme, setEditingTheme] = useState<CustomTheme | undefined | null>(null);
+  const [commentariesExpanded, setCommentariesExpanded] = useState(false);
 
   const options = preferenceOptions(
     combinedRerender,
     context.versions ? context.versions() : [],
     context.rendererType,
-    (theme) => setEditingTheme(theme || undefined));
+    (theme) => setEditingTheme(theme || undefined),
+    commentariesExpanded,
+    () => {
+      setCommentariesExpanded(previous => !previous);
+      rerender();
+    });
 
   useUpdateDisplayTheme();
 
@@ -468,6 +481,7 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
   const resetOtherLanguageIndex = () => (
     isSiteLanguageHebrew() ? englishIndexState : hebrewIndexState)[1](1);
   const setIndex = (newIndex: number) => {
+    setCommentariesExpanded(false);
     resetOtherLanguageIndex();
     setIndexPrivate(newIndex);
     preferencesIndex.set(newIndex % options.length);
@@ -558,7 +572,7 @@ export function LanguageChooser({
     return children;
   }
   // TODO(versions): what about a Shas chooser?
-  const option = preferenceOptions(rerender, [], "", () => {})[0];
+  const option = preferenceOptions(rerender, [], "", () => {}, false, () => {})[0];
   const buttonClasses = (
     "mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--colored");
   return (

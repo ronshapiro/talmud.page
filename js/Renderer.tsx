@@ -242,6 +242,7 @@ export abstract class Renderer {
   buildConfiguration(): Configuration {
     const context: Configuration = {
       rendererType: this.rendererType(),
+      currentBook: (document.getElementById("book-title") as HTMLMetaElement)?.content || undefined,
       versions: () => this.versions(),
       translationOption: this.translationOption,
       commentaryTypes: this.commentaryTypes,

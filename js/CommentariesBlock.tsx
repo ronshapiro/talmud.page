@@ -13,6 +13,7 @@ import {
   showAlternateVersionsPreference,
   showTranslationButtonPreference,
 } from "./settings";
+import {resolveCommentaryTypes, ResolvedCommentaryType} from "./commentaryFilter";
 
 const {
   useEffect,
@@ -202,6 +203,16 @@ export function CommentariesBlock({
   const buttonToFocusAfterEnter = useHtmlRef<HTMLElement>();
   depth = depth ?? 0;
 
+  const resolvedCommentaryTypes = resolveCommentaryTypes(
+    context.commentaryTypes ?? [],
+    context.rendererType,
+    context.currentBook,
+  );
+  const resolvedByEnglishName = new Map<string, ResolvedCommentaryType>();
+  for (const resolved of resolvedCommentaryTypes) {
+    resolvedByEnglishName.set(resolved.commentaryType.englishName, resolved);
+  }
+
   const forEachCommentary = (action: (commentary: Commentary, kind: CommentaryType) => void) => {
     const decoratedAction = (commentary: Commentary, kind: CommentaryType) => {
       const newComments = commentary.comments.filter(x => x.isUnique !== false);
@@ -215,7 +226,8 @@ export function CommentariesBlock({
       });
       return;
     }
-    for (const commentaryKind of context.commentaryTypes) {
+    for (const {commentaryType: commentaryKind, visible} of resolvedCommentaryTypes) {
+      if (!visible) continue;
       const commentary = commentaries[commentaryKind.englishName];
       if (commentary && (
         commentaryKind.englishName !== "Versions"
@@ -292,10 +304,14 @@ export function CommentariesBlock({
 
   const buttonClasses = (
     commentaryKind: CommentaryType, isShowing: boolean, commentary: Commentary): string => {
+    const resolved = !syntheticCommentaryKinds
+      ? resolvedByEnglishName.get(commentaryKind.englishName)
+      : undefined;
     return [
       "commentary_header",
       commentaryKind.className,
       commentaryKind.cssCategory,
+      resolved?.hasCustomColor ? `commentary-color-${resolved.color}` : undefined,
       !isShowing && hasNestedPersonalComments(commentary)
         ? "has-nested-commentaries"
         : undefined,
@@ -418,6 +434,12 @@ export function CommentariesBlock({
       // TODO: this can happen today when switching default versions while a comment of that same
       // version is open. This is probably a safe behavior in general too.
       if (commentaryKind === undefined) continue;
+      if (
+        !syntheticCommentaryKinds
+        && resolvedByEnglishName.get(commentaryKind.englishName)?.visible === false
+      ) {
+        continue;
+      }
       let commentary = commentaries[commentaryKind.englishName];
       if (!commentary) {
         // TODO: investigate a better solution for the overlapping of Translation and Steinsaltz (it
