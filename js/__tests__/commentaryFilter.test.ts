@@ -1,4 +1,4 @@
-import {CommentaryType} from "../../commentaries";
+import {ALL_COMMENTARIES, CommentaryType} from "../../commentaries";
 import {
   applyCommentaryFilterConfig,
   CommentaryFilterConfig,
@@ -7,6 +7,7 @@ import {
   getConfigurableCommentaryTypes,
   getEffectiveCommentaryFilterConfig,
   hasBookCommentaryFilterConfig,
+  isCommentaryAllowedForRenderer,
   loadCommentaryFilterConfig,
   materializeCommentaryFilterConfig,
   resolveCommentaryTypes,
@@ -185,5 +186,41 @@ describe("applyCommentaryFilterConfig and resolveCommentaryTypes", () => {
       ],
       newCommentaryBehavior: "hide",
     });
+  });
+});
+
+describe("renderer allowlist and blocklist", () => {
+  test("includes Yerushalmi-only commentaries for Yerushalmi and excludes them from Talmud", () => {
+    const talmudNames = getConfigurableCommentaryTypes(ALL_COMMENTARIES, false, "Talmud")
+      .map(x => x.englishName);
+    const yerushalmiNames = getConfigurableCommentaryTypes(ALL_COMMENTARIES, false, "Yerushalmi")
+      .map(x => x.englishName);
+    const tanakhNames = getConfigurableCommentaryTypes(ALL_COMMENTARIES, false, "Tanakh")
+      .map(x => x.englishName);
+
+    expect(yerushalmiNames).toContain("Korban HaEdah");
+    expect(yerushalmiNames).toContain("Penei Moshe");
+    expect(yerushalmiNames).not.toContain("Tosafot");
+    expect(yerushalmiNames).not.toContain("Ibn Ezra");
+
+    expect(talmudNames).toContain("Tosafot");
+    expect(talmudNames).not.toContain("Korban HaEdah");
+    expect(talmudNames).not.toContain("Penei Moshe");
+    expect(talmudNames).not.toContain("Ibn Ezra");
+
+    expect(tanakhNames).toContain("Ibn Ezra");
+    expect(tanakhNames).not.toContain("Tosafot");
+    expect(tanakhNames).not.toContain("Korban HaEdah");
+  });
+
+  test("respects blockedRenderers when set on a CommentaryType", () => {
+    const custom: CommentaryType = {
+      englishName: "Custom",
+      hebrewName: "מותאם",
+      className: "custom",
+      blockedRenderers: ["Liturgy"],
+    };
+    expect(isCommentaryAllowedForRenderer(custom, "Talmud")).toBe(true);
+    expect(isCommentaryAllowedForRenderer(custom, "Liturgy")).toBe(false);
   });
 });

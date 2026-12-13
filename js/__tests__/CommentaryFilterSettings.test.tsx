@@ -128,11 +128,13 @@ describe("CommentaryFilterSettings UI", () => {
     ]);
 
     click(query(container, ".commentary-filter-settings button[aria-expanded]"));
+    const listElementBefore = query(container, ".commentary-filter-list");
     const tosafotRow = query(container, '.commentary-filter-row[data-commentary-name="Tosafot"]');
     const checkbox = query(tosafotRow, 'input[type="checkbox"]') as HTMLInputElement;
     const before = rerenders();
     checkbox.click();
 
+    expect(query(container, ".commentary-filter-list")).toBe(listElementBefore);
     expect(rerenders()).toBeGreaterThan(before);
     expect(texts(container, ".show-buttons a.commentary_header")).toEqual(['רש"י', 'מהרש"א']);
   });

@@ -160,13 +160,53 @@ export function getEffectiveCommentaryFilterConfig(
   return {config: loadCommentaryFilterConfig(rendererType), scope: "renderer"};
 }
 
+const KNOWN_RENDERERS = new Set([
+  "Talmud",
+  "Yerushalmi",
+  "Tanakh",
+  "Mishna",
+  "MishnehTorah",
+  "ShulchanArukh",
+  "PenineiHalacha",
+  "Liturgy",
+]);
+
+/**
+ * Returns whether `commentaryType` is applicable to `rendererType` based on its
+ * `allowedRenderers` and `blockedRenderers` tags.
+ */
+export function isCommentaryAllowedForRenderer(
+  commentaryType: CommentaryType,
+  rendererType: string,
+): boolean {
+  if (!KNOWN_RENDERERS.has(rendererType)) {
+    return true;
+  }
+  if (
+    commentaryType.allowedRenderers
+    && !commentaryType.allowedRenderers.includes(rendererType)
+  ) {
+    return false;
+  }
+  if (
+    commentaryType.blockedRenderers
+    && commentaryType.blockedRenderers.includes(rendererType)
+  ) {
+    return false;
+  }
+  return true;
+}
+
 /** Returns commentary types that can be configured by the user (excluding internal ones). */
 export function getConfigurableCommentaryTypes(
   baseTypes: CommentaryType[],
   isHebrew: boolean,
+  rendererType?: string,
 ): CommentaryType[] {
   return baseTypes.filter(
-    type => type.className !== "explanation" && !(isHebrew && type.ignoreInHebrew),
+    type => type.className !== "explanation"
+      && !(isHebrew && type.ignoreInHebrew)
+      && (!rendererType || isCommentaryAllowedForRenderer(type, rendererType)),
   );
 }
 
@@ -230,8 +270,11 @@ export function resolveCommentaryTypes(
   rendererType: string,
   currentBook?: string,
 ): ResolvedCommentaryType[] {
+  const allowedBaseTypes = baseTypes.filter(
+    type => isCommentaryAllowedForRenderer(type, rendererType),
+  );
   const {config} = getEffectiveCommentaryFilterConfig(rendererType, currentBook);
-  return applyCommentaryFilterConfig(baseTypes, config);
+  return applyCommentaryFilterConfig(allowedBaseTypes, config);
 }
 
 /**

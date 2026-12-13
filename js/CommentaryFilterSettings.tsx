@@ -2,6 +2,7 @@ import * as React from "react";
 import {CommentaryType} from "../commentaries";
 import {books} from "./books";
 import {useConfiguration} from "./context";
+import {useIncrementer} from "./hooks";
 import {isSiteLanguageHebrew} from "./settings";
 import {
   applyCommentaryFilterConfig,
@@ -62,12 +63,14 @@ export function CommentaryFilterSettings({
 }: CommentaryFilterSettingsProps): React.ReactElement {
   const context = useConfiguration();
   const isHebrew = isSiteLanguageHebrew();
+  const [, forceLocalRerender] = useIncrementer();
   const rendererType = context.rendererType || "default";
   const {currentBook} = context;
 
   const configurableTypes: CommentaryType[] = getConfigurableCommentaryTypes(
     context.commentaryTypes ?? [],
     isHebrew,
+    rendererType,
   );
 
   const initialEffective = getEffectiveCommentaryFilterConfig(rendererType, currentBook);
@@ -117,24 +120,31 @@ export function CommentaryFilterSettings({
     const base = materializeCommentaryFilterConfig(configurableTypes, savedConfig);
     const updated = updater(base);
     saveCommentaryFilterConfig(updated, rendererType, scopeBook);
+    forceLocalRerender();
     rerender();
   };
 
   const handleScopeChange = (nextScope: CommentaryFilterScope) => {
     if (nextScope === activeScope) return;
-    if (nextScope === "book" && currentBook && !hasBookCommentaryFilterConfig(rendererType, currentBook)) {
+    if (
+      nextScope === "book"
+      && currentBook
+      && !hasBookCommentaryFilterConfig(rendererType, currentBook)
+    ) {
       const rendererConfig = loadCommentaryFilterConfig(rendererType);
       const materialized = materializeCommentaryFilterConfig(configurableTypes, rendererConfig);
       saveCommentaryFilterConfig(materialized, rendererType, currentBook);
       rerender();
     }
     setEditingScope(nextScope);
+    forceLocalRerender();
   };
 
   const handleClearBookOverride = () => {
     if (!currentBook) return;
     deleteCommentaryFilterConfig(rendererType, currentBook);
     setEditingScope("renderer");
+    forceLocalRerender();
     rerender();
   };
 
@@ -200,6 +210,7 @@ export function CommentaryFilterSettings({
     if (activeScope === "book") {
       setEditingScope("renderer");
     }
+    forceLocalRerender();
     rerender();
   };
 
@@ -382,7 +393,14 @@ export function CommentaryFilterSettings({
                     drag_indicator
                   </span>
 
-                  <label className="commentary-filter-label" htmlFor={checkboxId}>
+                  <label
+                    className="commentary-filter-label"
+                    htmlFor={checkboxId}
+                    title={
+                      !isHebrew && commentaryType.hebrewName !== commentaryType.englishName
+                        ? `${displayName} (${commentaryType.hebrewName})`
+                        : displayName
+                    }>
                     <input
                       id={checkboxId}
                       type="checkbox"

@@ -198,6 +198,7 @@ function defaultVersion(versionStorageKey: string): Item {
 
 function preferenceOptions(
   rerender: () => any,
+  pageRerender: () => any,
   versions: Version[],
   versionStorageKey: string,
   openThemeEditor: (theme?: CustomTheme) => void,
@@ -400,7 +401,7 @@ function preferenceOptions(
     <CommentaryFilterSettings
       expanded={commentariesExpanded}
       onToggleExpanded={onToggleCommentariesExpanded}
-      rerender={rerender} />,
+      rerender={pageRerender} />,
   ];
   if (window.location.host.startsWith("localhost")) {
     allOptions.push(
@@ -462,6 +463,7 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
 
   const options = preferenceOptions(
     combinedRerender,
+    originalRerender,
     context.versions ? context.versions() : [],
     context.rendererType,
     (theme) => setEditingTheme(theme || undefined),
@@ -492,17 +494,19 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
     const component = options[index % options.length];
     const goPrevious = () => setIndex(index === 0 ? options.length - 1 : index - 1);
     const goNext = () => setIndex(index + 1);
-    return <div key={key} style={{display: "flex"}}>
+    return <div key={key} style={{display: "flex", maxWidth: "100%"}}>
       <button
         className="mdl-button mdl-js-button mdl-button--icon mdl-button"
+        style={{flexShrink: 0}}
         onClick={isSiteLanguageHebrew() ? goNext : goPrevious}>
         <i className="material-icons">chevron_left</i>
       </button>
-      <div style={{flexGrow: 1, direction}}>
+      <div style={{flexGrow: 1, minWidth: 0, overflow: "hidden", direction}}>
         {component}
       </div>
       <button
         className="mdl-button mdl-js-button mdl-button--icon mdl-button"
+        style={{flexShrink: 0}}
         onClick={isSiteLanguageHebrew() ? goPrevious : goNext}>
         <i className="material-icons">chevron_right</i>
       </button>
@@ -572,7 +576,7 @@ export function LanguageChooser({
     return children;
   }
   // TODO(versions): what about a Shas chooser?
-  const option = preferenceOptions(rerender, [], "", () => {}, false, () => {})[0];
+  const option = preferenceOptions(rerender, rerender, [], "", () => {}, false, () => {})[0];
   const buttonClasses = (
     "mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--colored");
   return (

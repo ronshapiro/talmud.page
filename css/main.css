@@ -1133,6 +1133,12 @@ h2, .title, .titleHebrew {
 }
 
 /* Commentary filter settings inside Preferences */
+.commentary-filter-settings {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
 #preferences-container .commentary-filter-settings button {
     margin: 0;
     padding: 4px 8px;
@@ -1241,14 +1247,16 @@ h2, .title, .titleHebrew {
     display: flex;
     align-items: center;
     gap: 6px;
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-width: 0;
+    overflow: hidden;
     cursor: pointer;
 }
 
 .commentary-filter-name {
     font-size: 14px;
     font-weight: 500;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1257,7 +1265,17 @@ h2, .title, .titleHebrew {
 .commentary-filter-subname {
     font-size: 12px;
     opacity: 0.7;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
+    flex-shrink: 1;
+}
+
+@media only screen and (max-width: 480px) {
+    .commentary-filter-subname {
+        display: none;
+    }
 }
 
 .commentary-filter-colors {
