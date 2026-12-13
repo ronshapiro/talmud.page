@@ -145,7 +145,7 @@ describe("CommentaryFilterSettings UI", () => {
 
     const moveMaharshaUp = query(
       container,
-      '.commentary-filter-row[data-commentary-name="Maharsha"] button[aria-label="Move Maharsha up"]',
+      '.commentary-filter-row[data-commentary-name="Maharsha"] button[aria-label="Move מהרש\\"א up"]',
     );
     click(moveMaharshaUp);
 
@@ -153,6 +153,17 @@ describe("CommentaryFilterSettings UI", () => {
       'רש"י',
       'מהרש"א',
       "תוספות",
+    ]);
+  });
+
+  test("displays Hebrew commentary names even when site language is English", () => {
+    const {container} = openCommentariesSection();
+    click(query(container, ".commentary-filter-settings button[aria-expanded]"));
+
+    expect(texts(container, ".commentary-filter-name")).toEqual([
+      'רש"י',
+      "תוספות",
+      'מהרש"א',
     ]);
   });
 

@@ -1224,8 +1224,13 @@ h2, .title, .titleHebrew {
 }
 
 .commentary-filter-row.is-dragging {
-    opacity: 0.85;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+    transform: translateY(var(--drag-offset-y, 0px)) scale(1.02);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    opacity: 0.96;
+    pointer-events: none;
 }
 
 .commentary-filter-drag-handle {
@@ -1249,7 +1254,6 @@ h2, .title, .titleHebrew {
     gap: 6px;
     flex: 1 1 0;
     min-width: 0;
-    overflow: hidden;
     cursor: pointer;
 }
 
@@ -1257,25 +1261,9 @@ h2, .title, .titleHebrew {
     font-size: 14px;
     font-weight: 500;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.commentary-filter-subname {
-    font-size: 12px;
-    opacity: 0.7;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex-shrink: 1;
-}
-
-@media only screen and (max-width: 480px) {
-    .commentary-filter-subname {
-        display: none;
-    }
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
 }
 
 .commentary-filter-colors {

@@ -110,10 +110,12 @@ export function CommentaryFilterSettings({
 
   const listRef = useRef<HTMLDivElement | null>(null);
   const [draggingEnglishName, setDraggingEnglishName] = useState<string | null>(null);
+  const [dragOffsetY, setDragOffsetY] = useState(0);
   const dragStateRef = useRef<{
     englishName: string;
     pointerId: number;
     startIndex: number;
+    anchorClientY: number;
   } | null>(null);
 
   const updateConfig = (updater: (config: CommentaryFilterConfig) => CommentaryFilterConfig) => {
@@ -223,8 +225,14 @@ export function CommentaryFilterSettings({
     event.stopPropagation();
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
-    dragStateRef.current = {englishName, pointerId: event.pointerId, startIndex: index};
+    dragStateRef.current = {
+      englishName,
+      pointerId: event.pointerId,
+      startIndex: index,
+      anchorClientY: event.clientY,
+    };
     setDraggingEnglishName(englishName);
+    setDragOffsetY(0);
   };
 
   const handleDragPointerMove = (event: React.PointerEvent<HTMLSpanElement>) => {
@@ -235,10 +243,12 @@ export function CommentaryFilterSettings({
     const rows = Array.from(listRef.current.querySelectorAll<HTMLElement>(".commentary-filter-row"));
     if (rows.length === 0) return;
 
+    const listRect = listRef.current.getBoundingClientRect();
+    const {scrollTop} = listRef.current;
     let targetIndex = dragState.startIndex;
     for (let i = 0; i < rows.length; i++) {
-      const rect = rows[i].getBoundingClientRect();
-      const midpoint = rect.top + rect.height / 2;
+      // Use layout offsetTop so the dragged row's own CSS transform doesn't skew midpoints.
+      const midpoint = listRect.top + rows[i].offsetTop - scrollTop + rows[i].offsetHeight / 2;
       if (event.clientY < midpoint) {
         targetIndex = i;
         break;
@@ -247,9 +257,13 @@ export function CommentaryFilterSettings({
     }
 
     if (targetIndex !== dragState.startIndex) {
+      const slotShift = rows[targetIndex].offsetTop - rows[dragState.startIndex].offsetTop;
+      dragState.anchorClientY += slotShift;
       moveItem(dragState.startIndex, targetIndex);
       dragState.startIndex = targetIndex;
     }
+
+    setDragOffsetY(event.clientY - dragState.anchorClientY);
   };
 
   const handleDragPointerEnd = (event: React.PointerEvent<HTMLSpanElement>) => {
@@ -261,6 +275,7 @@ export function CommentaryFilterSettings({
     }
     dragStateRef.current = null;
     setDraggingEnglishName(null);
+    setDragOffsetY(0);
   };
 
   const summaryText = isHebrew
@@ -365,11 +380,12 @@ export function CommentaryFilterSettings({
             {resolvedItems.map((item, index) => {
               const {commentaryType, visible, color} = item;
               const isDragging = draggingEnglishName === commentaryType.englishName;
-              const displayName = isHebrew
-                ? commentaryType.hebrewName
-                : commentaryType.englishName;
+              const displayName = commentaryType.hebrewName;
 
               const checkboxId = `commentary-filter-checkbox-${index}`;
+              const rowStyle = isDragging
+                ? ({"--drag-offset-y": `${dragOffsetY}px`} as React.CSSProperties)
+                : undefined;
 
               return (
                 <div
@@ -378,6 +394,7 @@ export function CommentaryFilterSettings({
                     `commentary-filter-row${!visible ? " is-hidden-commentary" : ""}`
                     + `${isDragging ? " is-dragging" : ""}`
                   }
+                  style={rowStyle}
                   data-commentary-name={commentaryType.englishName}>
                   <span
                     className="commentary-filter-drag-handle material-icons"
@@ -396,11 +413,7 @@ export function CommentaryFilterSettings({
                   <label
                     className="commentary-filter-label"
                     htmlFor={checkboxId}
-                    title={
-                      !isHebrew && commentaryType.hebrewName !== commentaryType.englishName
-                        ? `${displayName} (${commentaryType.hebrewName})`
-                        : displayName
-                    }>
+                    title={displayName}>
                     <input
                       id={checkboxId}
                       type="checkbox"
@@ -412,11 +425,6 @@ export function CommentaryFilterSettings({
                       style={{color: colorCssVariable(color)}}>
                       {displayName}
                     </span>
-                    {!isHebrew && commentaryType.hebrewName !== commentaryType.englishName && (
-                      <span className="commentary-filter-subname">
-                        ({commentaryType.hebrewName})
-                      </span>
-                    )}
                   </label>
 
                   <div
