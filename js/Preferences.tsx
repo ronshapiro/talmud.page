@@ -443,6 +443,10 @@ function preferenceOptions(
     : allOptions;
 }
 
+function wrapIndex(index: number, length: number): number {
+  return ((index % length) + length) % length;
+}
+
 export function Preferences({rerender: originalRerender}: RerenderViewParams): React.ReactElement {
   const [rerenderCounter, rerender] = useIncrementer();
   const combinedRerender = () => {
@@ -461,8 +465,9 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
   useUpdateDisplayTheme();
 
   const preferencesIndex = new LocalStorageInt("preferencesIndex");
-  const englishIndexState = useState(preferencesIndex.get() || 0);
-  const hebrewIndexState = useState(preferencesIndex.get() || 0);
+  const initialIndex = wrapIndex(preferencesIndex.get() || 0, options.length);
+  const englishIndexState = useState(initialIndex);
+  const hebrewIndexState = useState(initialIndex);
   const [currentIndex, setIndexPrivate] = (
     isSiteLanguageHebrew() ? hebrewIndexState : englishIndexState);
   const resetOtherLanguageIndex = () => (
@@ -470,13 +475,13 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
   const setIndex = (newIndex: number) => {
     resetOtherLanguageIndex();
     setIndexPrivate(newIndex);
-    preferencesIndex.set(newIndex % options.length);
+    preferencesIndex.set(wrapIndex(newIndex, options.length));
   };
   const direction = isSiteLanguageHebrew() ? "rtl" : "ltr";
   const axis = isSiteLanguageHebrew() ? "x-reverse" : "x";
   function slideRenderer({index, key}: SlideRendererParams) {
-    const component = options[index % options.length];
-    const goPrevious = () => setIndex(index === 0 ? options.length - 1 : index - 1);
+    const component = options[wrapIndex(index, options.length)];
+    const goPrevious = () => setIndex(index - 1);
     const goNext = () => setIndex(index + 1);
     return <div key={key} style={{display: "flex"}}>
       <button
