@@ -380,6 +380,18 @@ h2, .title, .titleHebrew {
 .commentary_header.mishna-reference {
     color: var(--mesorat-hashas-purple);
 }
+.commentary_header.commentary-color-orange {
+    color: var(--commentary-header-orange);
+}
+.commentary_header.commentary-color-blue {
+    color: var(--commentary-header-blue);
+}
+.commentary_header.commentary-color-purple {
+    color: var(--mesorat-hashas-purple);
+}
+.commentary_header.commentary-color-gray {
+    color: var(--commentary-header-gray);
+}
 .text-loading-spinner {
     display: block;
     margin: auto;
@@ -1100,4 +1112,198 @@ h2, .title, .titleHebrew {
     .double-click-hint-dot {
         opacity: 0.85;
     }
+}
+
+/* Commentary filter settings inside Preferences */
+.commentary-filter-settings {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#preferences-container .commentary-filter-settings button {
+    margin: 0;
+    padding: 4px 8px;
+}
+
+.commentary-filter-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.commentary-filter-summary-text {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.commentary-filter-controls {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.commentary-filter-scope-row,
+.commentary-filter-new-row,
+.commentary-filter-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.commentary-filter-pill-group {
+    display: inline-flex;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#preferences-container .commentary-filter-pill {
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 5px 10px;
+}
+
+#preferences-container .commentary-filter-pill.is-active {
+    background: var(--mdl-major-color);
+    color: white;
+}
+
+.commentary-filter-list {
+    max-height: 45vh;
+    overflow-y: auto;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 6px;
+    padding: 4px 0;
+    position: relative;
+}
+
+.commentary-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+    background: var(--background-color);
+}
+
+.commentary-filter-row:last-child {
+    border-bottom: none;
+}
+
+.commentary-filter-row.is-hidden-commentary .commentary-filter-name {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.commentary-filter-hidden-divider {
+    padding: 6px 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.7;
+    background: rgba(128, 128, 128, 0.08);
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.commentary-filter-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.commentary-filter-name {
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+
+.commentary-filter-colors {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+#preferences-container .commentary-color-swatch {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.commentary-color-swatch.is-selected {
+    box-shadow: 0 0 0 2px var(--background-color), 0 0 0 4px var(--text-color);
+}
+
+.commentary-color-swatch.swatch-orange {
+    background-color: var(--commentary-header-orange);
+}
+
+.commentary-color-swatch.swatch-blue {
+    background-color: var(--commentary-header-blue);
+}
+
+.commentary-color-swatch.swatch-purple {
+    background-color: var(--mesorat-hashas-purple);
+}
+
+.commentary-color-swatch.swatch-gray {
+    background-color: var(--commentary-header-gray);
+}
+
+.commentary-filter-move-buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+#preferences-container .commentary-filter-icon-btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    opacity: 0.75;
+    border-radius: 4px;
+}
+
+#preferences-container .commentary-filter-icon-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+#preferences-container .commentary-filter-text-btn {
+    background: transparent;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 4px;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px 8px;
 }

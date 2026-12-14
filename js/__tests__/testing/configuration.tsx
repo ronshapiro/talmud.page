@@ -33,6 +33,7 @@ export function testConfiguration(
   const commentaryTypes = overrides.commentaryTypes ?? getCommentaryTypes("talmud");
   const configuration: TestConfiguration = {
     rendererType: "Talmud",
+    currentBook: (document.getElementById("book-title") as HTMLMetaElement)?.content || undefined,
     versions: () => [],
     // Matches Renderer's construction: hebrew language mode overrides the stored option.
     translationOption: () => {
