@@ -79,6 +79,72 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אי בסתם</strong> - מצית מוקמת לה אליבא דר\"ע דאמר אדם הנשבע לא אוכל סתם דעתו לאסור עצמו בכל שהוא:"
   },
+  "Rashi on Shevuot 21b:14:1": {
+    "costUsd": 0.028524,
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T12:37:45.138Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 21b:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והרי נמלה</strong> - וכן כל בריה קטנה דלדברי הכל חייב מלקות דתנן במס' מכות <span class=\"parenthesized\">(דף יג.)</span> אמר ר\"ש אי אתם מודים באוכל נמלה כל שהוא שהוא חייב אמרו לו מפני שהיא כברייתה:"
+  },
+  "Rashi on Shevuot 21b:15:1": {
+    "costUsd": 0.021921000000000003,
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T12:37:53.563Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 21b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והרי הקדש</strong> - שהוא מתחייב מעילה בשוה פרוטה ואפי' בפחות מכזית:"
+  },
+  "Rashi on Shevuot 21b:15:2": {
+    "costUsd": 0.0172695,
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T12:38:00.257Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 21b:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומשני הא בעינן שוה פרוטה</strong> - שזה שיעורו:"
+  },
+  "Rashi on Shevuot 21b:16:1": {
+    "costUsd": 0.023001,
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T12:38:09.880Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 21b:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והרי מפרש</strong> - שבועה שלא אוכל כל שהוא ואכל כל שהוא חייב:"
+  },
+  "Rashi on Shevuot 21b:16:2": {
+    "costUsd": 0.024807,
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T12:38:20.949Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 21b:16:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מפרש נמי כבריה דמי</strong> - מפרש דשבועה כבריה בשאר איסורין דמי בריה טעמא מאי משום דחשיבא מפרש נמי איהו אחשבה דאסריה עליה:"
+  },
+  "Rashi on Shevuot 21b:17:1": {
+    "costUsd": 0.025362000000000003,
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T12:38:31.403Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 21b:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והרי עפר</strong> - האומר שבועה שלא אוכל עפר דקס\"ד דכיון דלאו בר אכילה לא שייך ביה שיעור אכילה וחייב בכל שהוא:"
+  },
   "Rashi on Shevuot 21b:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-03T19:49:15.684Z",
@@ -258,6 +324,19 @@
       "Rashi on Shevuot 21b:9:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אודו לי מיהת כו'</strong> - דהכי הדר להו שזה מדבר ומביא קרבן וכיון דקרבן על חילוף דיבורו חייב שאף זה החליף דיבורו שהנשבע דעתו על כל שהוא והרי סתם שלו כמפרש:"
+  },
+  "Tosafot on Shevuot 21b:13:1": {
+    "costUsd": 0.059186925,
+    "dependsOn": [
+      "Shevuot 21b:13"
+    ],
+    "generatedAt": "2026-12-14T12:37:33.544Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Shevuot 21b:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי ס\"ד כרבי שמעון סבירא ליה למה לי צירוף</strong> - תימה דלמא שאני הכא דגלי קרא כדדרשינן באלו עוברין <span class=\"parenthesized\">(פסחים דף מג: ושם)</span> ובפ' ג' מינים <span class=\"parenthesized\">(נזיר לה:)</span> ממשרת וכל משרת וי\"ל דאי סבירא ליה כר\"ש הוה מוקי ליה לקרא למילתא אחריתי:"
   },
   "Tosafot on Shevuot 21b:4:1": {
     "dependsOn": [],
