@@ -201,6 +201,18 @@ export const ALL_COMMENTARIES: CommentaryType[] = [
     allowedRenderers: ["Mishna", "Talmud", "MishnehTorah"],
   },
   {
+    englishName: "Kehati",
+    hebrewName: "קהתי",
+    className: "kehati",
+    allowedRenderers: ["Mishna", "Talmud"],
+  },
+  {
+    englishName: "Mishnat Eretz Yisrael",
+    hebrewName: "משנת ארץ ישראל",
+    className: "mishnat-eretz-yisrael",
+    allowedRenderers: ["Mishna", "Talmud"],
+  },
+  {
     englishName: "Shulchan Arukh",
     englishNamePattern: /^Shulchan Arukh, /,
     hebrewName: "שולחן ערוך",
