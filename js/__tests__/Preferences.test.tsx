@@ -213,6 +213,38 @@ describe("navigating between sections", () => {
 
     expect(container.textContent).toContain("Layout");
   });
+
+  test("the backward chevron from the first section wraps to the last section", () => {
+    const {container} = open({versions: () => []});
+    expect(container.textContent).toContain("Display Language");
+
+    click(queryAll(container, "#preferences-container .material-icons")
+      .find(x => x.textContent === "chevron_left")!.parentElement!);
+
+    expect(container.textContent).toContain("Disable next/previous page precaching");
+    expect(Number(localStorage.preferencesIndex)).toBeGreaterThanOrEqual(0);
+
+    click(queryAll(container, "#preferences-container .material-icons")
+      .find(x => x.textContent === "chevron_left")!.parentElement!);
+
+    expect(container.textContent).toContain("Disable client-side API caching");
+    expect(Number(localStorage.preferencesIndex)).toBeGreaterThanOrEqual(0);
+  });
+
+  test("a negative stored section index wraps to a valid section", () => {
+    localStorage.preferencesIndex = "-1";
+    const {container} = open({versions: () => []});
+
+    expect(container.textContent).toContain("Disable next/previous page precaching");
+    expect(radios(container).length).toBeGreaterThan(0);
+  });
+
+  test("an out-of-range stored section index wraps to a valid section", () => {
+    localStorage.preferencesIndex = "100";
+    const {container} = open({versions: () => []});
+
+    expect(radios(container).length).toBeGreaterThan(0);
+  });
 });
 
 describe("version preferences", () => {
