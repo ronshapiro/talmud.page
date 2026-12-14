@@ -1,0 +1,239 @@
+{
+  "Rashi on Menachot 12a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:11:37.874Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אפילו ר\"ע</strong> - דאמר בפ\"ק דמעילה <span class=\"parenthesized\">(דף ז.)</span> זריקה מועלת ליוצא חוץ לקלעים למיהוי כדבר שיש לו היתר לכהנים ולמיפק מידי אשם מעילות <span class=\"parenthesized\">(ר\"ע אומר אין מועלין בו)</span> דזריקתו הוציאתו מידי מעילה אע\"פ שאינה מתרת באכילה אעפ\"כ מועלת לו להוציאו מידי מעילה:"
+  },
+  "Rashi on Menachot 12a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:12:41.543Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מחמת דבר אחר</strong> - אויר ירושלים פוסלו שיצא מן הקלעים:"
+  },
+  "Rashi on Menachot 12a:11:2": {
+    "dependsOn": [
+      "Menachot 12a:11"
+    ],
+    "generatedAt": "2026-12-13T11:13:12.103Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:11:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא מהניא ליה הקטרה</strong> - ולא נפקא ממעילה: ר\"א ס\"ל דפסול יוצא חמור מחסרון:"
+  },
+  "Rashi on Menachot 12a:13:1": {
+    "dependsOn": [
+      "Menachot 12a:13"
+    ],
+    "generatedAt": "2026-12-13T11:13:30.965Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מנא אמינא לה</strong> - דמהניא להו הקטרה לפיגול וליציאת מעילה:"
+  },
+  "Rashi on Menachot 12a:13:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:13:47.513Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ותני רבי חייא</strong> - למתני' ולא תני או כזית לא בקומץ ולא בשירים לא בפגול ולא בפסול:"
+  },
+  "Rashi on Menachot 12a:14:1": {
+    "dependsOn": [
+      "Menachot 12a:14"
+    ],
+    "generatedAt": "2026-12-13T11:15:00.252Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מ\"ט לא תני או כזית</strong> - משירים למחר:"
+  },
+  "Rashi on Menachot 12a:14:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:15:24.409Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:14:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לאו</strong> - משום דמאן דקתני או כזית משמע ליה דכי הדר תני הנותן בכלי והמוליך והמקטיר לאכול דבר כו' או להקטיר קומצה או כזית מקומצה למחר:"
+  },
+  "Rashi on Menachot 12a:14:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:15:58.815Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:14:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כגון שחסרו שירים</strong> - ועמדו על כזית ואמר הריני נותן בכלי ומוליך ומקטיר ע\"מ לאכול כזית של שירים למחר ואע\"ג דמחשבת קמיצה ליכא למימר שכבר חסרו דא\"כ ה\"ל מנחה שחסרה קודם קמיצה ופסולה ותו לא מקבעה בפיגול אפילו הכי מחשבת מתן כלי והילוך והקטרה הואיל ואפילו חסרו מותר להקטיר הקומץ מוקי לה בשכבר חסרו לאחר קמיצה אפילו הכי הן פיגול והאי דלא תני ליה רבי חייא לאו [משום] דלא סבירא ליה [הכי] דלא פליג עליה דרבי דסתמא דמתניתין רבי היא אלא משום דלא מצי לאוקומי לכולה מתניתין בכה\"ג דבמתן כלי ובהילוך ובהקטרה לא מתני ליה או כזית דכיון דמחשבת ג' עבודות הללו מוקמינן בשכבר חסרו השירים ועמדו על כזית הילכך לא מצי למיתניי' או כזית מקומצו למחר דומיא דשירים דאם חיסר קומץ בשעת מחשבה כבר פסולה ולא מיפגל מנחה בההיא מחשבה הילכך כיון דלא מיתני ליה או כזית מקומצה לא תנא כזית בשירים ורישא כי חשיב בקמיצה דמיתני ליה או כזית אף בקומץ דההיא ודאי בשלא חסרה עדיין מתוקמא אפ\"ה כיון דסיפא לא מיתני ליה אקומץ לא תני ליה ברישא אפילו אשירים:"
+  },
+  "Rashi on Menachot 12a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:06:34.979Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">פיגול וחייבים עליו כרת</strong> - האוכל משירי מנחה דכתיב בחוץ לזמנו <span class=\"parenthesized\">(ויקרא ז׳:י״ח)</span> עונה תשא וכתיב בנותר ואוכליו עונו ישא <span class=\"parenthesized\">(שם יט)</span> מה להלן כתיב ונכרתה אף כאן האוכלו בכרת והך ג\"ש בפ\"ק דכריתות <span class=\"parenthesized\">(דף ה.)</span>:"
+  },
+  "Rashi on Menachot 12a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:07:30.090Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כל הקומץ או נותן</strong> - קומץ או מוליך או מקטיר ע״מ לאכול דבר שדרכו לאכול כגון שיריים או להקטיר דבר שדרכו להקטיר כגון קומץ חוץ לזמנו כו' אבל אם חישב להקטיר שירים למחר או לאכול קומץ למחר כשר דבטלה דעתו אצל כל אדם בד' עבודות הללו מפגלין במנחה דגמרינן מזבחים בהקישא כדאמר בריש פירקין <span class=\"parenthesized\">(מנחות דף ב:)</span> דאיתקש מנחה לחטאת ומה היא היקישא גמרי' מחשבה דפוסלת במנחה ומינה מה זבח נפגל בד' עבודות שחיטה וקבלה הולכה וזריקה כדאמרינן בת״כ אף מנחה בד' עבודות קמיצה כנגד שחיטה קבלה כנגד מתן כלי והולכה כנגד הולכה והקטרה כנגד זריקה:"
+  },
+  "Rashi on Menachot 12a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:08:08.927Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ובלבד שיהא קרב המתיר כמצותו</strong> - כאילו היה כשר שלא יהא שום פסול אלא הפיגול אבל אם יש שם פסול אחר תו לא פגיל ואין בו כרת כדאמר בפ\"ב <span class=\"parenthesized\">(לקמן מנחות טז:)</span> ירצה כתיב בפיגול וכתיב בכשר ירצה כהרצאת כשר כך הרצאת פיגול שלא יהא בו שום פסול אחר:"
+  },
+  "Rashi on Menachot 12a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:08:20.518Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בשתיקה</strong> - שלא חישב:"
+  },
+  "Rashi on Menachot 12a:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:08:33.405Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או שקומץ ונתן בכלי והוליך והקטיר</strong> - כל אלה חוץ לזמנו זהו שקרב המתיר כמצותו דלא היה בו שום פסול אחר:"
+  },
+  "Rashi on Menachot 12a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:08:52.312Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או שקמץ ונתן בכלי והוליך והקטיר כל אלה חוץ למקומו</strong> - כלומר או קתני אם עשה אחת מאלה על מנת לאכול שיריים חוץ למקומו וכל הג' חוץ לזמנו לא קרב הקומץ כמצותו:"
+  },
+  "Rashi on Menachot 12a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:09:08.683Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מנחת חוטא וקנאות</strong> - יש בהן עוד פסול אחר המוציאן מידי פיגול כגון שלא לשמן דאמרינן בריש פירקין <span class=\"parenthesized\">(מנחות דף ב.)</span> דפסולה אם קומצו שלא לשמן לא קרב המתיר כמצותו ואין בשירים כרת:"
+  },
+  "Rashi on Menachot 12a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:09:35.749Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כזית בחוץ וכזית למחר</strong> - חישב באחת העבודות ב' מחשבות חוץ לזמנו וחוץ למקומו ועד השתא איירי בשתי עבודות שחישב באחת חוץ לזמנו ובאחת חוץ למקומו והשתא מיירי שחישב בשתיהן בעבודה אחת ולרבי יהודה הוא דאיצטריך דלא תימא שחישב שתיהן בשתי עבודות הוא דפליג ר' יהודה דבתר קמייתא אזלינן אבל <span class=\"parenthesized\">(בההיא)</span> [בחדא] עבודה מודה קמ\"ל והכי מפרש בזבחים בפ' שני <span class=\"parenthesized\">(דף ל.)</span>:"
+  },
+  "Rashi on Menachot 12a:6:2": {
+    "dependsOn": [
+      "Rashi on Menachot 12a:6:1"
+    ],
+    "generatedAt": "2026-12-13T11:10:09.543Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כזית למחר כזית בחוץ</strong> - אע\"פ שחישב תחילה חוץ לזמנו הוציאתו שניה מידי כרת רבי יהודה פליג את\"ק בין בעבודה אחת בין בשתי עבודות:"
+  },
+  "Rashi on Menachot 12a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:10:44.980Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מהו דתהני להו הקטרה למיקבעינהו בפיגול</strong> - כגון אם הקטיר הקומץ ע\"מ לאכול הני שירים חוץ לזמנו מקבעי בפיגול בהך הקטרה כבהקטרה מעליא הואיל וברשות מקטיר או דלמא כיון דאין שיריים נאכלים ה\"ל כמחשב לאכול למחר דבר שאין דרכו לאכול כדאמר לקמן <span class=\"parenthesized\">(מנחות דף יז.)</span> דלא מהניא מחשבתו:"
+  },
+  "Rashi on Menachot 12a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:11:15.385Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 12a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי נמי לאפוקינהו ממעילה</strong> - אם הקטירו כדרכו בשתיקה מי אמרינן כיון דניתן רשות להקטירו הויא הקטרה מעליא ומפקא לשירים מידי מעילה כהקטרה מעליית' דאמר במס' מעילה בפ' חטאת העוף <span class=\"parenthesized\">(מעילה דף ט.)</span> המנחות מועלין בהן משהוקדשו קרב הקומץ חייבין עליהן משום פיגול נותר וטמא ואין מעילה בשיריים כו' דה\"ל שעת היתר לכהנים וכל שיש לו שעת היתר לכהנים אין בו מעילה בפ\"ק דמעילה או דלמא כיון דסוף סוף אין שיריים נאכלין הוו להו דבר שאין לו היתר לכהנים ולא נפקי ממעילה:"
+  },
+  "Tosafot on Menachot 12a:10:1": {
+    "dependsOn": [
+      "Menachot 12a:10"
+    ],
+    "generatedAt": "2026-12-13T11:12:28.537Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 12a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ה\"מ יוצא דאיתיה בעיניה כו'</strong> - הוה מצי למימר ה\"מ יוצא מקצתו אבל יוצא כולו לא כדאמרינן בפ\"ק דמעילה <span class=\"parenthesized\">(דף ו:)</span> והכא כיצא כולו דמי כיון דאסורין באכילה ומיהו פלוגתא היא התם וא\"ת למ\"ד יצא כולו לא הא דתניא פרק כל שעה <span class=\"parenthesized\">(פסחים לד:)</span> נטמא בשר או נפסל או שיצא חוץ לקלעי' ר\"א אומר יזרוק פי' דיש דם אע\"פ שאין בשר ר' יהושע אומר לא יזרוק פי' דאם אין בשר אין דם ומודה ר' יהושע דאם זרק הורצה על כרחך ביצא כולו דאי נשתייר כזית זורק לכתחילה ומדקאמר אם זרק הורצה ש\"מ דזריקה מועלת ליצא כולו ושמא דרבי יהושע עדיפא מדר\"ע א\"נ לענין הרצאה שאני לרבי יהושע בין לכתחילה בין לדיעבד אפי' ביצא כולו כדאמר בפ' כיצד צולין <span class=\"parenthesized\">(פסחים עז:)</span> אבל לעולם לא מיקבע בפיגול ולא נפיק מידי מעילה היכא דיצא כולו מידי דהוה אחסרון לרב הונא:"
+  },
+  "Tosafot on Menachot 12a:13:1": {
+    "dependsOn": [
+      "Rashi on Menachot 12a:13:1",
+      "Rashi on Menachot 12a:13:2",
+      "Menachot 12a:13",
+      "Rashi on Menachot 12a:14:1",
+      "Rashi on Menachot 12a:14:2",
+      "Rashi on Menachot 12a:14:3"
+    ],
+    "generatedAt": "2026-12-13T11:14:41.769Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 12a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ותני רבי חייא כו'</strong> - ולא תני או כזית רבי חייא תני בברייתא דידיה בשיטת משנתינו אלא דלא תני או כזית והכי תני הקומץ את המנחה לאכול שיריה כו' זה הכלל כל הקומץ ונותן בכלי והמוליך והמקטיר כו' ועל כרחין הא דמשמע ליה לרבי חייא או כזית מיירי בשחסרו שיריים ועמדו על כך לאו היינו או כזית משירים דרישא <span class=\"rashi-quotation\">כדפי' בקונטרס</span> דא\"כ הוה ליה מנחה שחסרה קודם קמיצה ופסולה בקומץ ותו לא מיקבע בפיגול אלא משום דזה הכלל דסיפא קאי אכל מה דתנא ברישא וברישא תנא או כזית א\"כ נותן בכלי ומוליך ומקטיר עליה נמי קאי ובכזית משירים מיתוקם שפיר בשחסרו שיריים דהא מקטיר קומץ עליהן אבל כזית מקטיר קומצה לא מיתוקם כשחסר קומץ ועמד על כזית דאי חסר קומץ בשעת מחשבה כבר נפסלה המנחה ותו לא מיפגלא ומשמע ליה לרבי חייא דמאי דמיתוקם כזית משיריה מיירי בחסר ועמד על כזית מש\"ה לא תני רבי חייא או כזית ברישא משום דבסיפא במתן כלי והילוך והקטרה לא מיתני ליה או כזית בקומצה או כזית בשיריה פירוש אפי' בשירים לא מיתני ליה או כזית משום דלא מיתני אקומץ לא תני ליה כזית ברישא ומה שכתוב בספרים בשירים נמי לא גרס נמי אבל תנא דמתני' לא חייש ותני ליה ברישא אע\"ג דבסיפא לא הוי בשיריה:"
+  },
+  "Tosafot on Menachot 12a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:10:27.370Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 12a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וחכ\"א אחד זה ואחד זה פסול ואין בו כרת</strong> - וא\"ת היינו ת\"ק וי\"ל דאתא למסתם כוותיה דכי האי גוונא משני בפ' המפלת <span class=\"parenthesized\">(נדה ל:)</span>:"
+  }
+}

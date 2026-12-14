@@ -1,4 +1,74 @@
 {
+  "Rashi on Menachot 88a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:01:57.472Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומאן דאמר ממטה למעלה קסבר שלא יחסר אבל יותיר</strong> - שיעשה הגדול שיעור שני קטנים דבשני חצאין יש בו יותר כל שהוא מבשלם כדאמרי' <span class=\"parenthesized\">(שקלים דף ב.)</span> לענין שנים ששוקלין שקל שלם ביניהן שחייבין בקלבון משום הכרע דשני חצאי שקל:"
+  },
+  "Rashi on Menachot 88a:14:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:02:11.949Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ז' מדידות</strong> - אבל אפשר לעשות כולם בכלי אחד:"
+  },
+  "Rashi on Menachot 88a:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:02:49.912Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">רביעית מה היתה משמשת</strong> - השתא קחשיב ממטה למעלה <span class=\"parenthesized\">(דכתיב בה מים חיים)</span>:"
+  },
+  "Rashi on Menachot 88a:15:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:03:05.806Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">רביעית מים למצורע</strong> - דכתיב <span class=\"parenthesized\">(ויקרא י״ד:ה׳)</span> על מים חיים במים שיהא דם צפור ניכר בהן שיערו חכמים רביעית:"
+  },
+  "Rashi on Menachot 88a:15:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:03:43.216Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:15:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שמן לנזיר</strong> - משום דנזיר היתה באה ב' ידות כמצה שבתודה חלות ורקיקין ולא הוה צריך אלא רביעית לוג:"
+  },
+  "Rashi on Menachot 88a:16:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:04:53.733Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חצי לוג</strong> - דהיינו ב' רביעיות:"
+  },
+  "Rashi on Menachot 88a:16:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:05:06.204Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:16:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חצי לוג לסוטה</strong> - הלכתא גמירי לה:"
+  },
   "Rashi on Menachot 88a:1:1": {
     "costUsd": 0.1451234,
     "dependsOn": [
@@ -12,6 +82,28 @@
       "Rashi on Menachot 88a:1:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">את מי אביא תחתיו</strong> - להשלים שבעה מדות:"
+  },
+  "Rashi on Menachot 88a:21:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:05:19.448Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:21:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">רביעית למה נמשחה</strong> - שכל כלי המקדש נמשחו בשמן המשחה:"
+  },
+  "Rashi on Menachot 88a:21:2": {
+    "dependsOn": [
+      "Rashi on Menachot 88a:21:1"
+    ],
+    "generatedAt": "2026-12-14T09:05:41.428Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 88a:21:2"
+    ],
+    "sourceText": "אם בשביל רביעית מים למצורע:"
   },
   "Rashi on Menachot 88a:2:1": {
     "costUsd": 0.0985574,
@@ -116,6 +208,28 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">במלאים קמיפלגי</strong> - דכתיב <span class=\"parenthesized\">(במדבר ז׳:י״ג)</span> שניהם מלאים סלת וה\"ה בשאר כלי [לח] מאן דאמר ממעלה למטה קסבר מלאים דווקא דהאי קרא במזרק שהוא כלי לח שלא יחסר ולא יותיר אלא ההין מחלק בתוך שני חצאי ההין מצומצמים וכן כולם:"
   },
+  "Tosafot on Menachot 88a:14:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:02:34.657Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 88a:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שבע מדידות</strong> - פירוש לתוך כלי אחד דשנתות היו בהין וכן פי' במתניתין דלא היתה שם אלא הין וקשיא דבתוספ' <span class=\"parenthesized\">(פ\"י)</span> תניא אמר ר\"א [ב\"ר צדוק] ד' מדות של לח היו במקדש ובמתניתין נמי לא קתני שנתות אלא לפר ואיל וכבש:"
+  },
+  "Tosafot on Menachot 88a:15:1": {
+    "dependsOn": [
+      "Menachot 88a:15"
+    ],
+    "generatedAt": "2026-12-14T09:04:41.027Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 88a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">רביעית מים למצורע</strong> - תימה דבפ' בתרא דנגעים תנן כיצד מטהרין את המצורע היה מביא פיילי של חרס חדשה ונותן לתוכה חצי לוג מים והגיה הרב רבינו יהודה בן הרב רבינו יום טוב רביעית מים כדתנן הכא ורב רבינו יום טוב בר יצחק מפרש דתנאי היא כדאשכחן גבי סוטה בפ' היה מביא <span class=\"parenthesized\">(סוטה דף טז: ושם)</span> שלשה צריכין שיראו עפר סוטה ואפר פרה ורוק יבמה משום ר' ישמעאל אמרו אף דם צפור ומפרש טעמא דר' ישמעאל משום דכתי' וטבל אותם בדם הצפור השחוטה ובמים הבא מים שדם הצפור ניכר בהן וכמה הן רביעית ומסתברא דרבנן דלא חיישי בעו חצי לוג כדתנן התם גבי סוטה ונותן לתוכו חצי לוג מים מן הכיור רבי יהודה אומר רביעית ואשכחן התם לעיל בגמ' דילפי' סוטה כלי כלי ממצורע משמע שיש להשוותם וקשה לפירוש זה לחשוב גבי דתנן הכא במתני' רביעית מים למצורע וחצי לוג לסוטה ועוד בנזיר בפ' שלשה מינין <span class=\"parenthesized\">(נזיר דף לח.)</span> קא חשיב גבי עשר רביעית [רביעית] מים למצורע ופריך דלא חשיב רביעית מים לסוטה ומשני דבפלוגתא לא קמיירי אלמא דמצורע לאו פלוגתא היא ושמא אף דפלוגתא היא לא חשיב לה לפלוגתא ודווקא בסוטה פליגי כדקאמר במתני' דר' יהודה כשם שממעט בכתב כך ממעט במים דלא היה ניכר בחצי לוג אבל במצורע אע\"ג דלכולי עלמא הוי ברביעית פליגי הכי דמר בעי אדמומית דם גמור ומר לא חייש אלא אפי' נתבטל במים וליכא אלא חזותא בעלמא שיש בו קצת אדמומית:"
+  },
   "Tosafot on Menachot 88a:3:1": {
     "costUsd": 0.16623160000000003,
     "dependsOn": [],
@@ -137,5 +251,15 @@
       "Tosafot on Menachot 88a:6:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">בירוצי מדות נתקדשו</strong> - למאן דאמר לא נתקדשו ניחא הא דאמר לקמן <span class=\"parenthesized\">(מנחות דף צ.)</span> מותר נסכים לקיץ מזבח ומפרש רבינו חיים בר ר' יוסי בירוצי מדות דיש להן פדיון ולוקחין ממותר נסכים כבשים לעולה ומקיצין אותו אבל למאן דאמר נתקדשו קשיא הא אין להם פדיון ויש לומר דמיירי בנסכי צבור ולב בית דין מתנה עליהן כדמפ' בירושלמי דשקלים ומיהו אם לנו מיפסלי בלינה כדאמרינן לקמן דלענין הכי לא מתנו ומדמיפסלי בלינה נמי יש לדקדק דקסבר בירוצי מדות נתקדשו ואם תאמר ונגזור שמא יאמרו מוציאין מכלי שרת לחול כדגזרינן התם לר' יוסי בלח בדנעקר ולעיל בפ' התודה <span class=\"parenthesized\">(מנחות דף עט:)</span> ויש לומר דהכא לא גזרינן דאמרינן לנפשייהו בירוצין לא נתקדשו:"
+  },
+  "Tosafot on Menachot 88a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:01:39.247Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 88a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומאן דאמר מלמעלה למטה קסבר מלאים שלא יחסר ולא יותיר</strong> - הלכך יעשה הין מצומצם וממנו יכוין שאר המדות ומאן דאמר רביעית ברישא ומרביעית יעשה שאר המדות עד הין ואי אפשר לעולם שלא יהו שתי מדות קטנות כשמדדו לתוך אחת גדולה שלא יהו יתירות עליה מפני האופיא הגדולה כשמערין שני כלים בתוך כלי אחד אבל כשמודד בהין את חצי ההין שופך מן ההין לחצי ההין בנחת אין כאן אופיא כך מוגה בפירושי רש\"י ועוד יש לפרש דהיינו טעמא דמאן דאמר מלמעלה למטה הוי סימן דכמו שהולך ומחסר ואינו הולך ומוסיף כך לא יותיר דאפי' נתקדשו בירוצין היינו דיעבד אבל לכתחילה לא יותיר ומאן דאמר מלמטה למעלה הוי סימן דכמו שהולך ומוסיף כך יכול להותיר הבירוצין:"
   }
 }

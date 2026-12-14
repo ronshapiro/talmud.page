@@ -27,6 +27,76 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אין מפגלין בחצי מתיר</strong> - שאם חישב לעבוד למחר עבודת חצי מתיר הוא דפליג ר' יוסי:"
   },
+  "Rashi on Menachot 13a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:26:13.415Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 13a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הא מרישא שמעת מינה</strong> - דלא מצטרפין דקתני רישא דבר שדרכו לאכול אין שאין דרכו לאכול לא:"
+  },
+  "Rashi on Menachot 13a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:26:26.660Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 13a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי לאכול ולהקטיר</strong> - כלומר דהיא גופיה אתא לאשמועינן דאין אכילה והקטרה מצטרפין:"
+  },
+  "Rashi on Menachot 13a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:26:46.766Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 13a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הא מדוקיא דרישא שמעת מינה</strong> - מדדייקינן מרישא דבר שאין דרכו לאכול אם חישב לאכול חצי זית שירים וחצי זית קומץ למחר לא הויא מחשבה כל שכן דלאכול חצי זית שירים ולהקטיר חצי זית קומץ דאין מצטרפין:"
+  },
+  "Rashi on Menachot 13a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:27:04.036Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 13a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דהשתא ומה אכילות לא מצטרפות</strong> - הואיל וחדא חצי אכילה הויא בקומץ אכילה והקטרה מיבעיא דאין מצטרפין:"
+  },
+  "Rashi on Menachot 13a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:27:16.177Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 13a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איצטריך</strong> - לאשמועינן דאין אכילה והקטרה מצטרפין:"
+  },
+  "Rashi on Menachot 13a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:27:35.196Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 13a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דסד\"א התם</strong> - היכא דחישב לאכול חצי זית שירים וחצי זית קומץ לא מצטרפין משום דלאו בכי אורחיה חישב בקומץ אבל לאכול ולהקטיר דבשיריים כי אורחיה חישב אימא לצטרף קא משמע לן:"
+  },
+  "Rashi on Menachot 13a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:27:48.767Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 13a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הקומץ רבי יוסי אומר כו'</strong> - טעמא מפרש בגמ':"
+  },
   "Rashi on Menachot 13a:8:1": {
     "dependsOn": [
       "Menachot 13a:8",
@@ -80,5 +150,15 @@
       "Rashi on Menachot 13a:8:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אינה מן</strong> - המנחה. מפרש בגמ':"
+  },
+  "Tosafot on Menachot 13a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:28:09.775Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 13a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הקומץ את המנחה</strong> - לעיל בסוף פרק קמא <span class=\"parenthesized\">(מנחות דף יב.)</span> דייק מדרבי חייא דלא תני או כזית דלא מצי למידק מהכא דהכא לא איצטריך למיתני או כזית כיון דתנא בפ' קמא:"
   }
 }

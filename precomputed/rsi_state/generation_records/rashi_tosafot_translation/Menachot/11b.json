@@ -1,4 +1,78 @@
 {
+  "Rashi on Menachot 11b:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:03:53.382Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">היינו הך</strong> - דהא פשיטא לן דסילוק בזיכין כקומץ דמנחה:"
+  },
+  "Rashi on Menachot 11b:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:04:06.397Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שהגיע זמנה</strong> - דקרבן מוספין:"
+  },
+  "Rashi on Menachot 11b:12:2": {
+    "dependsOn": [
+      "Menachot 11b:12",
+      "Rashi on Menachot 11b:12:1",
+      "Menachot 11b:11"
+    ],
+    "generatedAt": "2026-12-13T11:04:46.863Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כמאן דפריקה דמיא</strong> - ואם אבד לאחר המוספין אימא הוקבעו כבר ופסלה קמ\"ל כ\"ש. ל\"א ולא שמעתי כגון שהפריש לה שני קמצין כשרה דאמרינן זיל לגביה דהאי חזי ליה זיל לגביה דהאי חזי ליה לא הוקבעו וכשרה דלא קרינא ביה פרט לשחסרה אפי' לר\"מ דפסיל בחיסור לבונה הוקבעו והוי חיסור לבונתה בשעת הקטרה ופסול לר' מאיר:"
+  },
+  "Rashi on Menachot 11b:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:04:59.052Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לאכול שיריה בחוץ</strong> - חוץ לעזרה:"
+  },
+  "Rashi on Menachot 11b:13:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:05:23.745Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או להקטיר קומצה בחוץ</strong> - דמחשבה פוסלת בין שחישב לאכילת אדם בין שחישב על אכילת מזבח כגון הקטרה דכתיב ביה גבי מחשבה <span class=\"parenthesized\">(ויקרא ז׳:י״ח)</span> ואם האכל יאכל מבשר זבח שלמיו ביום השלישי כו' ואמר בתורת כהנים יכול כמשמעו שאם אכל ממנו ביום שלישי יהא נפגל ת\"ל המקריב אותו בשעת הקרבה נפגל ואינו נפגל בשלישי אלמא במחשבה מיירי שחישב לאכול ממנו בשלישי וכתיב אם האכל יאכל בשתי אכילות הכתוב מדבר באכילת אדם ואכילת מזבח:"
+  },
+  "Rashi on Menachot 11b:13:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:05:54.549Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:13:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">פסול</strong> - דמחשבת חוץ למקומו פוסלת דאמר בת\"כ יכול לא תפסל מחשבת חוץ למקומו כשהוא אומר בפרשת קדושים תהיו אם האכל יאכל ביום השלישי אם אינו ענין לחוץ לזמנו דהא כתביה בצו את אהרן האוכלת ממנו עונה תשא תנהו ענין לחוץ למקומו חוץ לזמנו בהכרת ואין חוץ למקומו כרת ואי קשיא הא כתב גבי חוץ למקומו בקדושים תהיו ואוכליו עונו ישא ונכרתה וגו' ההוא מוקמינן לה בכריתות בפ\"ק <span class=\"parenthesized\">(דף ה.)</span> לכרת דנותר בגזירה שוה דקודש קודש ואי קשיא אמאי לא תנא נמי כזית מלבונתה תריץ הך סתמא כרבנן דאמרי לעיל דלבונה כשרה בקורט אחד הלכך לא תנא כזית:"
+  },
+  "Rashi on Menachot 11b:13:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:06:14.623Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:13:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">למחר</strong> - דהיינו חוץ לזמנו דמנחה אינה נאכלת אלא ליום ולילה ואיתקש לחטאת ואשם ובחטאת ואשם אמר בת\"כ גבי תודה מנין לרבות חטאת ואשם דיאכל ביום קרבנו תלמוד לומר זבח ובשר זבח תודת שלמיו וגו' <span class=\"parenthesized\">(ויקרא ו)</span>:"
+  },
   "Rashi on Menachot 11b:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-11-18T17:01:51.583Z",
@@ -119,6 +193,36 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">שהפריש לה שני קמצים</strong> - פסולה דיותר מדאי ריבה:"
   },
+  "Rashi on Menachot 11b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:03:24.396Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קודם קמיצה</strong> - נאבד לא הוקבעו עם המנחה וכשרה:"
+  },
+  "Rashi on Menachot 11b:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:03:40.305Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 11b:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הוקבעו</strong> - והוי כיתר ופסולה:"
+  },
+  "Tosafot on Menachot 11b:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:02:33.862Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 11b:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קומץ ולבונה שחסר כו'</strong> - בכל דוכתי משמע דשיעור לבונה כקומץ ולקמן בפרק בתרא <span class=\"parenthesized\">(מנחות דף קו:)</span> גמר דלבונה לא יפחות מן הקומץ דכתיב והרים ממנו בקומצו מסלת המנחה ומשמנה ואת כל הלבונה מקיש לבונה להרמה דמנחה מה הרמה דמנחה קומץ אף לבונה קומץ ולבונה באה בבזיכין שני קמצים יליף לה בת\"כ בג\"ש דנאמר כאן אזכרתה וגבי קומץ אזכרתה מה להלן מלא הקומץ אף כאן מלא הקומץ והיינו שני קמצים מלח הקומץ לסדר זה ומלא הקומץ לסדר זה:"
+  },
   "Tosafot on Menachot 11b:3:1": {
     "dependsOn": [],
     "generatedAt": "2026-11-18T17:07:06.119Z",
@@ -128,6 +232,16 @@
       "Tosafot on Menachot 11b:3:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ר' יהודה סבר כל ואפי' חד קורט</strong> - משמע הכא דרבי יהודה סבר דהלבונה כולה לבונה משמע וה\"נ אית ליה בפ\"ק דבכורות <span class=\"parenthesized\">(דף ג.)</span> בכור כוליה בכור משמע כתב רחמנא כל דאפי' כל שהוא ותימה דבפרק כסוי הדם <span class=\"parenthesized\">(חולין פח.)</span> שמעינן ליה לר' יהודה דמו מקצת דמו משמע ושמא משום דכתיב דמו בוי\"ו דריש דדם כל דם משמע כתב רחמנא דמו דאפי' מקצת דמו ולפי סברא זו לא יתכן מה שפוסק ר\"ת כרבי יהודה דאמר אם יש שם דם שלא הוא פטור מלכסות דהא אמר בבכורות <span class=\"parenthesized\">(דף ג:)</span> לית דחש לה להא דר' יהודה דאמר שותפות עובד כוכבים חייבת בבכורה ושמא יש לחלק בין דם לבכור וכמו כן צריך לחלק דלא תקשי ההיא דבכורות אהא דאמר פרק אלמנה ניזונית <span class=\"parenthesized\">(כתובות צז:)</span> לית דחש לה להא דר\"ש דאמר מקצת כסף ככל כסף ובשמעתין משמע דאית ליה לר\"ש הלבונה כולה לבונה והא דדריש רבי יהודה הכא כולה לבונה וכן לקמן בפ' כל המנחות באות מצה <span class=\"parenthesized\">(מנחות דף נו:)</span> דריש כל מום ובריש אלו עוברין <span class=\"parenthesized\">(פסחים מג.)</span> לא דריש כל לקמן אפרש בפרק כל המנחות באות מצה <span class=\"parenthesized\">(מנחות דף נו:)</span> בע\"ה:"
+  },
+  "Tosafot on Menachot 11b:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-13T11:03:10.526Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 11b:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ורבי שמעון את לא דריש</strong> - פי' לא דריש להא דרשא אבל דלא דריש כלל לא קאמר דשמעינן דדריש את בפ\"ק דבכורות <span class=\"parenthesized\">(דף ו:)</span> גבי את הגמל דדריש ליה לאסור את חלבו ולקמן בפרק כל המנחות באות מצה <span class=\"parenthesized\">(מנחות דף ס:)</span> דדריש ר\"ש את המנחה לרבות שאר מנחות להגשה ומש\"ה לא מייתי הכא ההיא דשמעון העמסוני כדמייתי לה התם בבכורות על רבנן וכן יש לתרץ מרבי יהודה דדריש הכא את ובפ\"ב דסוטה <span class=\"parenthesized\">(דף יז.)</span> דריש רבי יהודה צוואות וקבלות מהאלות כר\"מ ואליבא דר\"מ מסיק התם דאת לא דריש וע\"כ כמו כן יאמר לרבי יהודה אלא ודאי לא דריש לההיא דרשא קאמר ומיהו י\"ל דר' יהודה את לא דריש ואת דריש והכא כתב ואת כל הלבונה ועוד קשה דר' יוסי הגלילי דריש בפרק שור שנגח ד' וה' <span class=\"parenthesized\">(ב\"ק מב.)</span> נקי מדמי ולדות אלמא דריש הנאת עורו מאת בשרו כדמשמע התם ובפרק בהמה המקשה <span class=\"parenthesized\">(חולין דף ע:)</span> משמע דלא דריש את בגמרא בהמה שמת עוברה כו' דקאמר על מילתיה דר\"י הגלילי קלוט במעי קלוטה ליטמא משמע דסבר כרבנן דר\"ש דשרו פרק קמא דבכורות <span class=\"parenthesized\">(דף ו:)</span> קלוט <span class=\"parenthesized\">(במעי קלוטה)</span> ולא דריש אתין ומיהו יש לפרש דפריך בחולין <span class=\"parenthesized\">(שם)</span> מקלוט במעי קלוטה שראשו ורובו דומה לאמו דשרי לכ\"ע:"
   },
   "Tosafot on Menachot 11b:8:1": {
     "dependsOn": [],
