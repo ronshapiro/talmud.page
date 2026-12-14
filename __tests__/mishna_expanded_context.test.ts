@@ -403,3 +403,135 @@ describe("Referenced Mishna (משנה המלאה) nested links and Expanded Cont
     expect(directExpanded[0].expandedRefsAfterRewriting).toHaveLength(6);
   });
 });
+
+describe("Kehati and Mishnat Eretz Yisrael commentaries", () => {
+  test("attaches Kehati and Mishnat Eretz Yisrael on Mishna pages", async () => {
+    const requestMaker = new InMemoryRequestMaker(
+      {
+        "Mishnah Berakhot 1": {
+          ref: "Mishnah Berakhot 1",
+          he: ["מאימתי קורין את שמע בערבין"],
+          text: ["From what time may one recite the Shema in the evening?"],
+        },
+      },
+      {
+        "Mishnah Berakhot 1": [
+          {
+            ref: "Kehati on Mishnah Berakhot 1:1:1",
+            sourceRef: "Kehati on Mishnah Berakhot 1:1:1",
+            sourceHeRef: "קהתי על משנה ברכות א׳:א׳:א׳",
+            anchorRef: "Mishnah Berakhot 1:1",
+            anchorRefExpanded: ["Mishnah Berakhot 1:1"],
+            category: "Commentary",
+            collectiveTitle: {en: "Kehati", he: "קהתי"},
+            type: "commentary",
+            versionTitle: "",
+          },
+          {
+            ref: "Mishnat Eretz Yisrael on Mishnah Berakhot 1:1:1",
+            sourceRef: "Mishnat Eretz Yisrael on Mishnah Berakhot 1:1:1",
+            sourceHeRef: "משנת ארץ ישראל על משנה ברכות א׳:א׳:א׳",
+            anchorRef: "Mishnah Berakhot 1:1",
+            anchorRefExpanded: ["Mishnah Berakhot 1:1"],
+            category: "Commentary",
+            collectiveTitle: {en: "Mishnat Eretz Yisrael", he: "משנת ארץ ישראל"},
+            type: "commentary",
+            versionTitle: "",
+          },
+        ],
+      },
+      {
+        "Kehati on Mishnah Berakhot 1:1:1": {
+          he: "פירוש קהתי",
+          en: "Kehati commentary",
+        },
+        "Mishnat Eretz Yisrael on Mishnah Berakhot 1:1:1": {
+          he: "פירוש משנת ארץ ישראל",
+          en: "Mishnat Eretz Yisrael commentary",
+        },
+      },
+    );
+
+    const handler = new ApiRequestHandler(requestMaker, new NoopLogger());
+    const response = await handler.handleRequest("Mishnah Berakhot", "1");
+
+    const segment = response.sections[0];
+    expect(segment.ref).toBe("Mishnah Berakhot 1:1");
+    expect(segment.commentary?.Kehati?.comments[0].he).toBe("פירוש קהתי");
+    expect(segment.commentary?.Kehati?.comments[0].en).toBe("Kehati commentary");
+    expect(segment.commentary?.["Mishnat Eretz Yisrael"]?.comments[0].he)
+      .toBe("פירוש משנת ארץ ישראל");
+    expect(segment.commentary?.["Mishnat Eretz Yisrael"]?.comments[0].en)
+      .toBe("Mishnat Eretz Yisrael commentary");
+  });
+
+  test("attaches Kehati and Mishnat Eretz Yisrael recursively on Mishnah links in Talmud pages", async () => {
+    const requestMaker = new InMemoryRequestMaker(
+      {
+        "Berakhot 2a": {
+          ref: "Berakhot 2a",
+          he: ["מאימתי קורין את שמע בערבין"],
+          text: ["From what time may one recite the Shema in the evening?"],
+        },
+      },
+      {
+        "Berakhot 2a": [
+          makeMishnaLink(
+            "Mishnah Berakhot",
+            "Mishnah Berakhot 1:1",
+            "Berakhot 2a:1",
+            "mishnah in talmud",
+          ),
+        ],
+        "Mishnah Berakhot 1:1": [
+          {
+            ref: "Kehati on Mishnah Berakhot 1:1:1",
+            sourceRef: "Kehati on Mishnah Berakhot 1:1:1",
+            sourceHeRef: "קהתי על משנה ברכות א׳:א׳:א׳",
+            anchorRef: "Mishnah Berakhot 1:1",
+            anchorRefExpanded: ["Mishnah Berakhot 1:1"],
+            category: "Commentary",
+            collectiveTitle: {en: "Kehati", he: "קהתי"},
+            type: "commentary",
+            versionTitle: "",
+          },
+          {
+            ref: "Mishnat Eretz Yisrael on Mishnah Berakhot 1:1:1",
+            sourceRef: "Mishnat Eretz Yisrael on Mishnah Berakhot 1:1:1",
+            sourceHeRef: "משנת ארץ ישראל על משנה ברכות א׳:א׳:א׳",
+            anchorRef: "Mishnah Berakhot 1:1",
+            anchorRefExpanded: ["Mishnah Berakhot 1:1"],
+            category: "Commentary",
+            collectiveTitle: {en: "Mishnat Eretz Yisrael", he: "משנת ארץ ישראל"},
+            type: "commentary",
+            versionTitle: "",
+          },
+        ],
+      },
+      {
+        "Mishnah Berakhot 1": makeChapterText("משנה ברכות א", 5),
+        "Kehati on Mishnah Berakhot 1:1:1": {
+          he: "פירוש קהתי",
+          en: "Kehati commentary",
+        },
+        "Mishnat Eretz Yisrael on Mishnah Berakhot 1:1:1": {
+          he: "פירוש משנת ארץ ישראל",
+          en: "Mishnat Eretz Yisrael commentary",
+        },
+      },
+    );
+
+    const handler = new ApiRequestHandler(requestMaker, new NoopLogger());
+    const response = await handler.handleRequest("Berakhot", "2a");
+
+    const segment = response.sections[0];
+    const mishnaComment = segment.commentary?.Mishnah?.comments[0];
+    expect(mishnaComment?.ref).toBe("Mishnah Berakhot 1:1");
+    expect(mishnaComment?.commentary?.Kehati?.comments[0].he).toBe("פירוש קהתי");
+    expect(mishnaComment?.commentary?.Kehati?.comments[0].en).toBe("Kehati commentary");
+    expect(mishnaComment?.commentary?.["Mishnat Eretz Yisrael"]?.comments[0].he)
+      .toBe("פירוש משנת ארץ ישראל");
+    expect(mishnaComment?.commentary?.["Mishnat Eretz Yisrael"]?.comments[0].en)
+      .toBe("Mishnat Eretz Yisrael commentary");
+  });
+});

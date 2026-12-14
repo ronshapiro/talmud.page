@@ -67,6 +67,7 @@ export const ALL_COMMENTARIES: CommentaryType[] = [
     className: "mishna",
     showTitle: true,
     shouldHaveIndexedBook: true,
+    allowNestedTraversals: true,
   },
   {
     englishName: "Tosefta",
@@ -199,6 +200,18 @@ export const ALL_COMMENTARIES: CommentaryType[] = [
     hebrewName: 'רמב"ם',
     className: "rambam",
     allowedRenderers: ["Mishna", "Talmud", "MishnehTorah"],
+  },
+  {
+    englishName: "Kehati",
+    hebrewName: "קהתי",
+    className: "kehati",
+    allowedRenderers: ["Mishna", "Talmud"],
+  },
+  {
+    englishName: "Mishnat Eretz Yisrael",
+    hebrewName: "משנת ארץ ישראל",
+    className: "mishnat-eretz-yisrael",
+    allowedRenderers: ["Mishna", "Talmud"],
   },
   {
     englishName: "Shulchan Arukh",

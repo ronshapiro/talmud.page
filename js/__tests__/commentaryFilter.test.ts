@@ -230,6 +230,27 @@ describe("renderer allowlist and blocklist", () => {
     expect(tanakhNames).not.toContain("Korban HaEdah");
   });
 
+  test("includes Kehati and Mishnat Eretz Yisrael for Mishna and Talmud renderers", () => {
+    const mishnaNames = getConfigurableCommentaryTypes(ALL_COMMENTARIES, false, "Mishna")
+      .map(x => x.englishName);
+    const talmudNames = getConfigurableCommentaryTypes(ALL_COMMENTARIES, false, "Talmud")
+      .map(x => x.englishName);
+    const yerushalmiNames = getConfigurableCommentaryTypes(ALL_COMMENTARIES, false, "Yerushalmi")
+      .map(x => x.englishName);
+    const tanakhNames = getConfigurableCommentaryTypes(ALL_COMMENTARIES, false, "Tanakh")
+      .map(x => x.englishName);
+
+    expect(mishnaNames).toContain("Kehati");
+    expect(mishnaNames).toContain("Mishnat Eretz Yisrael");
+    expect(talmudNames).toContain("Kehati");
+    expect(talmudNames).toContain("Mishnat Eretz Yisrael");
+
+    expect(yerushalmiNames).not.toContain("Kehati");
+    expect(yerushalmiNames).not.toContain("Mishnat Eretz Yisrael");
+    expect(tanakhNames).not.toContain("Kehati");
+    expect(tanakhNames).not.toContain("Mishnat Eretz Yisrael");
+  });
+
   test("respects blockedRenderers when set on a CommentaryType", () => {
     const custom: CommentaryType = {
       englishName: "Custom",
