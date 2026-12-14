@@ -1,4 +1,64 @@
 {
+  "Rashi on Menachot 77a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:03:42.193Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קרא אשכח ודרש</strong> - דגזירת הכתוב היא:"
+  },
+  "Rashi on Menachot 77a:10:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:04:00.043Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עשרים שקלים חמשה ועשרים שקלים עשרה וחמשה שקל</strong> - הרי ששים שקלים אותן ששים שקלים יהיה לכם המנה וסלע ארבעה זוזים הרי ר\"מ זוזי דינרים הוו בהאי מנה וקי\"ל דמנה דאורייתא אינה אלא כ\"ה סלעים שהן ק' זוזים:"
+  },
+  "Rashi on Menachot 77a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:04:55.915Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מנה של קדש כפול היה</strong> - דהיינו ר' דינרין:"
+  },
+  "Rashi on Menachot 77a:11:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:05:11.730Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:11:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ושמע מינה מוסיפין על המדות</strong> - דהיינו מ' לר' של קדש דכוותיה לק' של חול כ':"
+  },
+  "Rashi on Menachot 77a:11:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:05:24.562Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:11:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ושמע מינה שתות מלבר</strong> - שלחמש מוסיפין הששי דאי הוי שתות מלגיו לא היה צריך להוסיף ארבעים על מאתים:"
+  },
+  "Rashi on Menachot 77a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:05:46.101Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נמי דיקא</strong> - דשתותא מלבר דקתני חמש סאין ירושלמיות שהן ו' מדבריות שמע מינה דאותו [חלק] ו' הוסיפו על הה' עשו ה' ירושלמיות שהן ו' מדבריות נמצאת צריך להוסיף עליהן הששית והיינו שתותא מלבר: שקל האמור בתורה הוא סלע:"
+  },
   "Rashi on Menachot 77a:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-08-10T13:07:25.524Z",
@@ -58,5 +118,147 @@
       "Rashi on Menachot 77a:4:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">לשאת <span class=\"parenthesized\">(את)</span> מעשר החומר הבת</strong> - והבת היא הוא נטילת מעשר על החומר דחומר הוא ל' סאין ואמר קרא דאיפה ובת תוכן אחד הוא:"
+  },
+  "Rashi on Menachot 77a:4:2": {
+    "dependsOn": [
+      "Rashi on Menachot 77a:4:1"
+    ],
+    "generatedAt": "2026-12-14T06:00:34.243Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומאי טעמא ילפת מבת לילף מאיפה גופה והכתיב האיפה עשירית החומר</strong> - שהוא שלשים סאין <span class=\"parenthesized\">(איפה)</span>:"
+  },
+  "Rashi on Menachot 77a:4:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:00:47.886Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא</strong> - משום הכי לא יליף מיניה דלא ידענא כמה הוא חומר:"
+  },
+  "Rashi on Menachot 77a:4:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:01:00.515Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:4:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא נמי</strong> - מעשר החומר הבת דבעי למילף מינה לא ידענא כמה הוא חומר:"
+  },
+  "Rashi on Menachot 77a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:01:24.336Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא מהכא מעשר הבת מן הכור</strong> - וכור ידעינן ודאי שהוא שלשים סאין לפי שהוא לשון <span class=\"parenthesized\">(חומר)</span> נמצא שהבת שהוא מעשר הוא שלש סאין וכתיב האיפה והבת תוכן אחד שמע מינה דאיפה שלשת סאין והכי מתפרש קרא מעשר הבת מן הכור שמעשר של כור הוא בת עשרת הבתים חומר דבחומר איכא שלשים סאין שהן י' בתים נמצא דחומר נמי הוי שלשים סאין כמו כור כי עשרת הבתים חומר דסיפיה דקרא לא לחושבנא אתי אלא שכפל הדיבור כמנהג הנביאים:"
+  },
+  "Rashi on Menachot 77a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:01:35.926Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והמשתכר</strong> - באוכל נפש:"
+  },
+  "Rashi on Menachot 77a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:01:47.011Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מאי טעמא</strong> - אין מוסיפין על המדות יותר משתות:"
+  },
+  "Rashi on Menachot 77a:7:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:02:00.676Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אילימא משום אפקועי תרעא</strong> - דכיון שמגדלין מוסיפין הדמים וחיישינן דלמא אתי לאוסופי הדמים יותר מדאי:"
+  },
+  "Rashi on Menachot 77a:7:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:02:12.606Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:7:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי הכי</strong> - כי לא מוסיפין אלא שתות איכא נמי למיחש להכי:"
+  },
+  "Rashi on Menachot 77a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:02:25.950Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא משום הכי</strong> - אין מוסיפין יותר משתות:"
+  },
+  "Rashi on Menachot 77a:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:02:44.868Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי היכי דלא ליהוי בטול מקח</strong> - דקי\"ל <span class=\"parenthesized\">(ב\"מ דף מט:)</span> אונאה שתות קנה ומחזיר אונאה יתר משתות בטל מקח הכא נמי התגר שמכר את התבואה אם לא ידע דהוסיפו על המדות ומכר לו כדי המדה הראשונה וזה קיבל במדה גדולה הרי נתאנה שתות ואף על פי כן קנה הלוקח ונותן לו דמי אונאה ואין המוכר יכול לחזור בו כדי שיהא לו ללוקח מה לאכול:"
+  },
+  "Rashi on Menachot 77a:8:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:02:57.769Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כל דבר שבמדה אפי' כו'</strong> - משום דקפיד עליה והרי נתאנה במדה:"
+  },
+  "Rashi on Menachot 77a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:03:15.953Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא משום תגרא</strong> - החמר שלוקח התבואה מבעל הבית ומוליכה בשווקים שרוצה להשתכר בה השתות ואילו היה מודד במדה שנתוספו ביותר הוי הפסד מטי דיאנא למוכר שהיה מפסיד אותו יותר משתות <span class=\"parenthesized\">(אבל)</span> ומשום דלא לימטייה דיאנא תקנו שלא יוסיפו יותר משתות:"
+  },
+  "Rashi on Menachot 77a:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:03:30.495Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 77a:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומהדר בתמיה דיאנא הוא דלא לימטייה רווחא לא בעי זבן וזבין תגרא איקרי</strong> - אם כן שאין התגר מרויח כלום מה תקנה עשו לו:"
+  },
+  "Tosafot on Menachot 77a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T06:04:42.780Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 77a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והשקל עשרים גרה</strong> - תימה דעשרים וארבעה הוו דגרה היינו מעה כדכתיב <span class=\"parenthesized\">(ויקרא כ״ז:כ״ה)</span> עשרים גרה ומתרגמינן עשרין מעין וקיימא לן סלע ד' דינרין ושש מעה כסף דינר הרי כ\"ד ותירץ ר\"ת דפעמים הוסיפו אחד בימי יחזקאל שהוסיפו על מנה של קודש לבדו שהיה של נ' סלעים ועשאוהו של ששים ושוב בימי חכמים הוסיפו על הסלע שהיה של עשרים גרה ועשאוהו של כ\"ד וממילא נתוסף המנה בין של חול בין של קודש ועוד יש לומר שלא היה אלא תוספת אחד שהוסיפו בימי יחזקאל ולעולם מנה של חול של כ\"ה סלעים ושל קודש של נ' סלעים אלא שהוסיפו על הסלע שתות ועשאוהו של כ\"ד מעות ונתוסף בבת אחת מנה של קודש ושל חול וששים שקלים דקא חשיב קרא במנה של קודש בשקלים הראשונים איירי ואתא קרא למימר שהוסיפו על המנה שנכנסו בו מאותן שקלים הראשונים כו' וה\"פ דקרא והשקל שהיה מתחילה עשרים גרה מאותן שקלים כ' וכ\"ה וט\"ו המנה של קודש יהיה לכם ומה שחלקם הכתוב עשרים שקלים חמשה ועשרים שקלים עשרה וחמשה שקל ולא כתב ששים שקלים המנה יהיה לכם אומר רבינו תם לפי שהיו להם שלשה משקלות אחת של שליש מנה של קודש אחר שנתוסף ואחת של מנה של חול ואחת של רביע מנה של קודש ושלשתן מחזיקות מנה של קודש וכן מוכיח התרגום דמתרגמינן סילעא עשרין מעין תלתות מנייא עשרין סלעין מני כספא עשרין וחמש סלעין רבעות מנייא חמש עשרה סילעין כולהון שיתין מנייא דהכא יהי לכון ולפי' בתרא אין מתיישב כל כך דתלתות מנייא ורבעות מנייא מיירי במנה של קודש אחר שניתוסף ואילו מנה כספא עשרין וחמש סלעים דאיירי במנה של חול לאו בשל חול אחר שניתוסף קאמר אלא במנה הראשון של חול ומיהו <span class=\"rashi-quotation\">בקונטרס</span> פירש כן בפירוש יחזקאל:"
   }
 }
