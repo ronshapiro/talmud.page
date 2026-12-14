@@ -670,63 +670,11 @@ if (fs.existsSync("mailjet_api_key")) {
   });
 }
 
-// Files a GitHub issue from OverflowMenu.tsx, labeled "rsi-suggestion", read periodically by
-// a scheduled triage run (see RecursiveSelfImprovingAgentPlan.md). Requires
-// CREATE_ISSUE_ACCESS_TOKEN to be set in the deployment environment (a GitHub token with `repo`
-// scope).
-app.post("/api/suggest-rsi-task", async (req, res) => {
-  const suggestion = (req.body?.suggestion as string | undefined)?.trim();
-  if (!suggestion) {
-    res.sendStatus(400);
-    return;
-  }
-
-  const token = process.env.CREATE_ISSUE_ACCESS_TOKEN;
-  if (!token) {
-    console.error("CREATE_ISSUE_ACCESS_TOKEN is not configured; dropping RSI suggestion", suggestion);
-    res.sendStatus(503);
-    return;
-  }
-
-  if (debug) {
-    // eslint-disable-next-line no-console
-    console.log("Not filing a GitHub issue in debug mode", suggestion);
-    res.status(200).send({});
-    return;
-  }
-
-  const title = suggestion.length > 80 ? `${suggestion.slice(0, 77)}...` : suggestion;
-  try {
-    const response = await fetch("https://api.github.com/repos/ronshapiro/talmud.page/issues", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title: `RSI task suggestion: ${title}`,
-        body: suggestion,
-        labels: ["rsi-suggestion"],
-      }),
-    });
-    if (!response.ok) {
-      console.error("Failed to file GitHub issue", response.status, await response.text());
-      res.sendStatus(502);
-      return;
-    }
-    res.status(200).send({});
-  } catch (e) {
-    console.error(e);
-    res.sendStatus(500);
-  }
-});
-
 // Approve (optionally with edited text), or reject, a single precomputed/ai_additions/ entry
 // with status: "pending" (see RsiReviewControls.tsx). Pending content is visible to every reader
 // already — this endpoint is the only thing gated by RSI_REVIEW_KEY, since only the mutating
-// action needs a reviewer. Requires CREATE_ISSUE_ACCESS_TOKEN (same token/scope as
-// /api/suggest-rsi-task above) and RSI_REVIEW_KEY to be set in the deployment environment.
+// action needs a reviewer. Requires CREATE_ISSUE_ACCESS_TOKEN (a GitHub token with `repo` scope)
+// and RSI_REVIEW_KEY to be set in the deployment environment.
 app.post("/api/rsi-review-decision", async (req, res) => {
   const {
     page, ref, decision, hebrew, english, fallbackHebrew, fallbackEnglish,
