@@ -67,6 +67,7 @@ export const ALL_COMMENTARIES: CommentaryType[] = [
     className: "mishna",
     showTitle: true,
     shouldHaveIndexedBook: true,
+    allowNestedTraversals: true,
   },
   {
     englishName: "Tosefta",
