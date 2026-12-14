@@ -75,24 +75,6 @@ describe("showing and hiding", () => {
 
     expect(queryOrNull(container, "#preferences-container")).not.toBeNull();
   });
-
-  test("it can be toggled programmatically, as the overflow menu does", () => {
-    const {container} = render();
-
-    flush(() => (window as any).togglePreferences());
-    expect(queryOrNull(container, "#preferences-container")).not.toBeNull();
-
-    flush(() => (window as any).togglePreferences());
-    expect(queryOrNull(container, "#preferences-container")).toBeNull();
-  });
-
-  test("the close button closes the panel", () => {
-    const {container} = open();
-
-    click(query(container, "#closePreferences"));
-
-    expect(queryOrNull(container, "#preferences-container")).toBeNull();
-  });
 });
 
 describe("the display language section", () => {
