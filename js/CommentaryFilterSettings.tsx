@@ -21,7 +21,7 @@ import {
   saveCommentaryFilterConfig,
 } from "./commentaryFilter";
 
-const {useEffect, useRef, useState} = React;
+const {useEffect, useState} = React;
 
 const RENDERER_LABELS: Record<string, {english: string; hebrew: string}> = {
   Talmud: {english: "Talmud", hebrew: "תלמוד בבלי"},
@@ -108,15 +108,8 @@ export function CommentaryFilterSettings({
     !!currentBook && hasBookCommentaryFilterConfig(rendererType, currentBook)
   );
 
-  const listRef = useRef<HTMLDivElement | null>(null);
-  const [draggingEnglishName, setDraggingEnglishName] = useState<string | null>(null);
-  const [dragOffsetY, setDragOffsetY] = useState(0);
-  const dragStateRef = useRef<{
-    englishName: string;
-    pointerId: number;
-    startIndex: number;
-    anchorClientY: number;
-  } | null>(null);
+  const visibleItems = resolvedItems.filter(item => item.visible);
+  const hiddenItems = resolvedItems.filter(item => !item.visible);
 
   const updateConfig = (updater: (config: CommentaryFilterConfig) => CommentaryFilterConfig) => {
     const base = materializeCommentaryFilterConfig(configurableTypes, savedConfig);
@@ -151,14 +144,22 @@ export function CommentaryFilterSettings({
   };
 
   const handleToggleVisible = (englishName: string) => {
-    updateConfig(config => ({
-      ...config,
-      entries: config.entries.map(entry => (
+    updateConfig(config => {
+      const toggled = config.entries.map(entry => (
         entry.englishName === englishName
           ? {...entry, visible: !entry.visible}
           : entry
-      )),
-    }));
+      ));
+      const target = toggled.find(entry => entry.englishName === englishName);
+      if (!target) return {...config, entries: toggled};
+
+      const others = toggled.filter(entry => entry.englishName !== englishName);
+      const visibleOthers = others.filter(entry => entry.visible);
+      const hiddenOthers = others.filter(entry => !entry.visible);
+
+      // Keep checked items grouped at the top and unchecked items shifted below (like Keep).
+      return {...config, entries: [...visibleOthers, target, ...hiddenOthers]};
+    });
   };
 
   const handleSetColor = (englishName: string, color: CommentaryHeaderColor, className: string) => {
@@ -175,10 +176,10 @@ export function CommentaryFilterSettings({
     }));
   };
 
-  const moveItem = (fromIndex: number, toIndex: number) => {
-    if (fromIndex === toIndex || toIndex < 0 || toIndex >= resolvedItems.length) return;
-    const targetEnglishName = resolvedItems[fromIndex].commentaryType.englishName;
-    const destinationEnglishName = resolvedItems[toIndex].commentaryType.englishName;
+  const moveVisibleItem = (fromIndex: number, toIndex: number) => {
+    if (fromIndex === toIndex || toIndex < 0 || toIndex >= visibleItems.length) return;
+    const targetEnglishName = visibleItems[fromIndex].commentaryType.englishName;
+    const destinationEnglishName = visibleItems[toIndex].commentaryType.englishName;
 
     updateConfig(config => {
       const entries = [...config.entries];
@@ -216,71 +217,91 @@ export function CommentaryFilterSettings({
     rerender();
   };
 
-  const handleDragPointerDown = (
-    event: React.PointerEvent<HTMLSpanElement>,
-    englishName: string,
-    index: number,
-  ) => {
-    if (event.button !== 0) return;
-    event.stopPropagation();
-    event.preventDefault();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    dragStateRef.current = {
-      englishName,
-      pointerId: event.pointerId,
-      startIndex: index,
-      anchorClientY: event.clientY,
-    };
-    setDraggingEnglishName(englishName);
-    setDragOffsetY(0);
-  };
-
-  const handleDragPointerMove = (event: React.PointerEvent<HTMLSpanElement>) => {
-    const dragState = dragStateRef.current;
-    if (!dragState || dragState.pointerId !== event.pointerId || !listRef.current) return;
-    event.stopPropagation();
-
-    const rows = Array.from(listRef.current.querySelectorAll<HTMLElement>(".commentary-filter-row"));
-    if (rows.length === 0) return;
-
-    const listRect = listRef.current.getBoundingClientRect();
-    const {scrollTop} = listRef.current;
-    let targetIndex = dragState.startIndex;
-    for (let i = 0; i < rows.length; i++) {
-      // Use layout offsetTop so the dragged row's own CSS transform doesn't skew midpoints.
-      const midpoint = listRect.top + rows[i].offsetTop - scrollTop + rows[i].offsetHeight / 2;
-      if (event.clientY < midpoint) {
-        targetIndex = i;
-        break;
-      }
-      targetIndex = i;
-    }
-
-    if (targetIndex !== dragState.startIndex) {
-      const slotShift = rows[targetIndex].offsetTop - rows[dragState.startIndex].offsetTop;
-      dragState.anchorClientY += slotShift;
-      moveItem(dragState.startIndex, targetIndex);
-      dragState.startIndex = targetIndex;
-    }
-
-    setDragOffsetY(event.clientY - dragState.anchorClientY);
-  };
-
-  const handleDragPointerEnd = (event: React.PointerEvent<HTMLSpanElement>) => {
-    const dragState = dragStateRef.current;
-    if (!dragState || dragState.pointerId !== event.pointerId) return;
-    event.stopPropagation();
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    dragStateRef.current = null;
-    setDraggingEnglishName(null);
-    setDragOffsetY(0);
-  };
-
   const summaryText = isHebrew
     ? `מציג ${visibleCount} מתוך ${totalCount} מפרשים${bookOverrideExists ? ` • ${bookLabel}` : ""}`
     : `Showing ${visibleCount} of ${totalCount} commentaries${bookOverrideExists ? ` • ${bookLabel}` : ""}`;
+
+  const renderCommentaryRow = (
+    item: (typeof resolvedItems)[number],
+    index: number,
+    allowReorder: boolean,
+  ) => {
+    const {commentaryType, visible, color} = item;
+    const displayName = commentaryType.hebrewName;
+    const checkboxId = `commentary-filter-checkbox-${commentaryType.englishName}`;
+
+    return (
+      <div
+        key={commentaryType.englishName}
+        className={`commentary-filter-row${!visible ? " is-hidden-commentary" : ""}`}
+        data-commentary-name={commentaryType.englishName}>
+        <label
+          className="commentary-filter-label"
+          htmlFor={checkboxId}
+          title={displayName}>
+          <input
+            id={checkboxId}
+            type="checkbox"
+            checked={visible}
+            onChange={() => handleToggleVisible(commentaryType.englishName)}
+          />
+          <span
+            className="commentary-filter-name"
+            style={{color: colorCssVariable(color)}}>
+            {displayName}
+          </span>
+        </label>
+
+        <div
+          className="commentary-filter-colors"
+          role="group"
+          aria-label={isHebrew ? `צבע עבור ${displayName}` : `Color for ${displayName}`}>
+          {COMMENTARY_HEADER_COLORS.map(swatchColor => {
+            const isSelected = color === swatchColor;
+            const swatchLabel = isHebrew
+              ? COLOR_LABELS[swatchColor].hebrew
+              : COLOR_LABELS[swatchColor].english;
+            return (
+              <button
+                key={swatchColor}
+                type="button"
+                className={`commentary-color-swatch swatch-${swatchColor}${isSelected ? " is-selected" : ""}`}
+                aria-label={swatchLabel}
+                aria-pressed={isSelected}
+                title={swatchLabel}
+                onClick={() => handleSetColor(
+                  commentaryType.englishName,
+                  swatchColor,
+                  commentaryType.className,
+                )}
+              />
+            );
+          })}
+        </div>
+
+        {allowReorder && (
+          <div className="commentary-filter-move-buttons">
+            <button
+              type="button"
+              className="commentary-filter-icon-btn"
+              disabled={index === 0}
+              aria-label={isHebrew ? `הזז ${displayName} למעלה` : `Move ${displayName} up`}
+              onClick={() => moveVisibleItem(index, index - 1)}>
+              <i className="material-icons" style={{fontSize: "18px"}}>arrow_upward</i>
+            </button>
+            <button
+              type="button"
+              className="commentary-filter-icon-btn"
+              disabled={index === visibleItems.length - 1}
+              aria-label={isHebrew ? `הזז ${displayName} למטה` : `Move ${displayName} down`}
+              onClick={() => moveVisibleItem(index, index + 1)}>
+              <i className="material-icons" style={{fontSize: "18px"}}>arrow_downward</i>
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="commentary-filter-settings" style={{padding: "10px"}}>
@@ -376,105 +397,16 @@ export function CommentaryFilterSettings({
             </button>
           </div>
 
-          <div className="commentary-filter-list" ref={listRef}>
-            {resolvedItems.map((item, index) => {
-              const {commentaryType, visible, color} = item;
-              const isDragging = draggingEnglishName === commentaryType.englishName;
-              const displayName = commentaryType.hebrewName;
-
-              const checkboxId = `commentary-filter-checkbox-${index}`;
-              const rowStyle = isDragging
-                ? ({"--drag-offset-y": `${dragOffsetY}px`} as React.CSSProperties)
-                : undefined;
-
-              return (
-                <div
-                  key={commentaryType.englishName}
-                  className={
-                    `commentary-filter-row${!visible ? " is-hidden-commentary" : ""}`
-                    + `${isDragging ? " is-dragging" : ""}`
-                  }
-                  style={rowStyle}
-                  data-commentary-name={commentaryType.englishName}>
-                  <span
-                    className="commentary-filter-drag-handle material-icons"
-                    role="presentation"
-                    title={isHebrew ? "גרור לשינוי סדר" : "Drag to reorder"}
-                    onPointerDown={event => (
-                      handleDragPointerDown(event, commentaryType.englishName, index)
-                    )}
-                    onPointerMove={handleDragPointerMove}
-                    onPointerUp={handleDragPointerEnd}
-                    onPointerCancel={handleDragPointerEnd}
-                    onTouchStart={event => event.stopPropagation()}>
-                    drag_indicator
-                  </span>
-
-                  <label
-                    className="commentary-filter-label"
-                    htmlFor={checkboxId}
-                    title={displayName}>
-                    <input
-                      id={checkboxId}
-                      type="checkbox"
-                      checked={visible}
-                      onChange={() => handleToggleVisible(commentaryType.englishName)}
-                    />
-                    <span
-                      className="commentary-filter-name"
-                      style={{color: colorCssVariable(color)}}>
-                      {displayName}
-                    </span>
-                  </label>
-
-                  <div
-                    className="commentary-filter-colors"
-                    role="group"
-                    aria-label={isHebrew ? `צבע עבור ${displayName}` : `Color for ${displayName}`}>
-                    {COMMENTARY_HEADER_COLORS.map(swatchColor => {
-                      const isSelected = color === swatchColor;
-                      const swatchLabel = isHebrew
-                        ? COLOR_LABELS[swatchColor].hebrew
-                        : COLOR_LABELS[swatchColor].english;
-                      return (
-                        <button
-                          key={swatchColor}
-                          type="button"
-                          className={`commentary-color-swatch swatch-${swatchColor}${isSelected ? " is-selected" : ""}`}
-                          aria-label={swatchLabel}
-                          aria-pressed={isSelected}
-                          title={swatchLabel}
-                          onClick={() => handleSetColor(
-                            commentaryType.englishName,
-                            swatchColor,
-                            commentaryType.className,
-                          )}
-                        />
-                      );
-                    })}
-                  </div>
-
-                  <div className="commentary-filter-move-buttons">
-                    <button
-                      type="button"
-                      className="commentary-filter-icon-btn"
-                      disabled={index === 0}
-                      aria-label={isHebrew ? `הזז ${displayName} למעלה` : `Move ${displayName} up`}
-                      onClick={() => moveItem(index, index - 1)}>
-                      <i className="material-icons" style={{fontSize: "18px"}}>arrow_upward</i>
-                    </button>
-                    <button
-                      type="button"
-                      className="commentary-filter-icon-btn"
-                      disabled={index === resolvedItems.length - 1}
-                      aria-label={isHebrew ? `הזז ${displayName} למטה` : `Move ${displayName} down`}
-                      onClick={() => moveItem(index, index + 1)}>
-                      <i className="material-icons" style={{fontSize: "18px"}}>arrow_downward</i>
-                    </button>
-                  </div>
+          <div className="commentary-filter-list">
+            {visibleItems.map((item, index) => renderCommentaryRow(item, index, true))}
+            {hiddenItems.length > 0 && (
+              <>
+                <div className="commentary-filter-hidden-divider">
+                  {isHebrew ? `מוסתרים (${hiddenItems.length})` : `Hidden (${hiddenItems.length})`}
                 </div>
-              );
-            })}
+                {hiddenItems.map((item, index) => renderCommentaryRow(item, index, false))}
+              </>
+            )}
           </div>
         </div>
       )}

@@ -173,6 +173,23 @@ describe("applyCommentaryFilterConfig and resolveCommentaryTypes", () => {
     ]);
   });
 
+  test("getConfigurableCommentaryTypes omits translation items unless showTranslationButton is yes", () => {
+    const types: CommentaryType[] = [
+      RASHI,
+      {englishName: "Translation", hebrewName: "Translation", className: "translation"},
+      {englishName: "Steinsaltz", hebrewName: "שטיינזלץ", className: "translation"},
+    ];
+
+    expect(getConfigurableCommentaryTypes(types, false).map(x => x.englishName)).toEqual(["Rashi"]);
+
+    localStorage.showTranslationButton = "yes";
+    expect(getConfigurableCommentaryTypes(types, false).map(x => x.englishName)).toEqual([
+      "Rashi",
+      "Translation",
+      "Steinsaltz",
+    ]);
+  });
+
   test("materializeCommentaryFilterConfig appends newly discovered types", () => {
     const existing: CommentaryFilterConfig = {
       entries: [{englishName: "Tosafot", visible: true, color: "blue"}],

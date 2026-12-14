@@ -1,4 +1,5 @@
 import {CommentaryType} from "../commentaries";
+import {showTranslationButtonPreference} from "./settings";
 
 export const COMMENTARY_HEADER_COLORS = ["orange", "blue", "purple", "gray"] as const;
 export type CommentaryHeaderColor = (typeof COMMENTARY_HEADER_COLORS)[number];
@@ -203,8 +204,10 @@ export function getConfigurableCommentaryTypes(
   isHebrew: boolean,
   rendererType?: string,
 ): CommentaryType[] {
+  const showTranslation = showTranslationButtonPreference.get() === "yes";
   return baseTypes.filter(
     type => type.className !== "explanation"
+      && (showTranslation || type.className !== "translation")
       && !(isHebrew && type.ignoreInHebrew)
       && (!rendererType || isCommentaryAllowedForRenderer(type, rendererType)),
   );

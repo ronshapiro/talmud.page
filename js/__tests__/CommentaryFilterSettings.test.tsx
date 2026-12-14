@@ -167,6 +167,31 @@ describe("CommentaryFilterSettings UI", () => {
     ]);
   });
 
+  test("shifts unchecked commentaries below checked ones like Google Keep", () => {
+    const {container} = openCommentariesSection();
+    click(query(container, ".commentary-filter-settings button[aria-expanded]"));
+
+    const rashiRow = query(container, '.commentary-filter-row[data-commentary-name="Rashi"]');
+    (query(rashiRow, 'input[type="checkbox"]') as HTMLInputElement).click();
+
+    expect(texts(container, ".commentary-filter-name")).toEqual([
+      "תוספות",
+      'מהרש"א',
+      'רש"י',
+    ]);
+    expect(query(container, ".commentary-filter-hidden-divider").textContent).toBe("Hidden (1)");
+
+    const movedRashiRow = query(container, '.commentary-filter-row[data-commentary-name="Rashi"]');
+    (query(movedRashiRow, 'input[type="checkbox"]') as HTMLInputElement).click();
+
+    expect(texts(container, ".commentary-filter-name")).toEqual([
+      "תוספות",
+      'מהרש"א',
+      'רש"י',
+    ]);
+    expect(queryOrNull(container, ".commentary-filter-hidden-divider")).toBeNull();
+  });
+
   test("changing color label applies commentary-color class to commentary header", () => {
     const {container} = openCommentariesSection();
     click(query(container, ".commentary-filter-settings button[aria-expanded]"));
