@@ -34,7 +34,12 @@ function setHighlights(obj: Section | ApiComment, driveClient: DriveClient) {
   }
   delete obj.highlightColors;
 
-  const unhighlighted = {he: obj.he, en: obj.en};
+  const hasRows = "rows" in obj && obj.rows;
+  const unhighlighted: Section["unhighlighted"] = {
+    he: obj.he,
+    en: obj.en,
+    ...(hasRows ? {rows: obj.rows!.map(row => ({...row}))} : {}),
+  };
 
   if ("expandedRefsAfterRewriting" in obj) {
     const highlightColors = new Set<HighlightColor>();
@@ -58,19 +63,46 @@ function setHighlights(obj: Section | ApiComment, driveClient: DriveClient) {
       obj.unhighlighted = unhighlighted;
       obj.highlightColors = highlightColors;
     }
+  } else if (hasRows) {
+    const highlightColors = new Set<HighlightColor>();
+    for (const row of obj.rows!) {
+      if (!row.hebrew && !row.english) {
+        continue;
+      }
+      const rowRef = row.ref ?? obj.ref;
+      for (const highlight of driveClient.highlightsForRef(rowRef)) {
+        const prop = highlight.commentSourceMetadata.isEnglish ? "english" : "hebrew";
+        const text = row[prop];
+        if (!text) {
+          continue;
+        }
+        const highlighted = applyHighlight(highlight, text);
+        if (highlighted) {
+          row[prop] = highlighted;
+          highlightColors.add(highlight.highlight);
+        }
+      }
+    }
+    if (highlightColors.size > 0) {
+      obj.unhighlighted = unhighlighted;
+      obj.highlightColors = highlightColors;
+    }
   } else {
     const highlights = driveClient.highlightsForRef(obj.ref);
     if (highlights.length > 0) {
-      obj.unhighlighted = unhighlighted;
-      obj.highlightColors = new Set();
+      const highlightColors = new Set<HighlightColor>();
       for (const highlight of highlights) {
         const prop = highlight.commentSourceMetadata.isEnglish ? "en" : "he";
         const highlighted = applyHighlight(highlight, obj[prop]);
         if (highlighted) {
           obj[prop] = highlighted;
-          obj.highlightColors.add(highlight.highlight);
+          highlightColors.add(highlight.highlight);
         }
         // TODO: if the highlight doesn't apply, display an error or add a synthetic comment
+      }
+      if (highlightColors.size > 0) {
+        obj.unhighlighted = unhighlighted;
+        obj.highlightColors = highlightColors;
       }
     }
   }

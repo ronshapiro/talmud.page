@@ -177,4 +177,14 @@ for (const [subName, createMatcher] of TEST_TYPES) {
         " ccc",
       ].join(""));
   });
+
+  test(`array input [${subName}]`, () => {
+    const highlight = applyHighlight(
+      basicComment("second paragraph"),
+      ["first paragraph", "second paragraph"],
+      undefined,
+      createMatcher,
+    );
+    expect(highlight).toEqual(`first paragraph<br>${matchedSection("second paragraph")}`);
+  });
 }
