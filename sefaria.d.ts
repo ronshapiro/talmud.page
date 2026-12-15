@@ -18,6 +18,7 @@ declare namespace sefaria {
     versionTitle: string;
     originalRefsBeforeRewriting?: string[];
     expandedRefsAfterRewriting?: string[];
+    expandedContextRef?: string;
   }
 
   export interface TextLinkWithText extends TextLink {

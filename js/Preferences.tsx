@@ -10,6 +10,7 @@ import {snackbars} from "./snackbar";
 import {useConfiguration} from "./context";
 import {getCustomThemes, deleteCustomTheme, CustomTheme} from "./CustomThemes";
 import {ThemeEditor} from "./ThemeEditor";
+import {CommentaryFilterSettings} from "./CommentaryFilterSettings";
 import {
   darkModePreference,
   debugSelectionPreference,
@@ -173,6 +174,13 @@ function defaultVersion(versionStorageKey: string): Item {
       displayTextHebrew: "מנוקד על ידי ספריא (ברירת מחדל)",
     };
   }
+  if (versionStorageKey === "Yerushalmi") {
+    return {
+      value: "default",
+      displayText: "Guggenheimer — Vocalized (Default)",
+      displayTextHebrew: "גוגנהיימר — מנוקד (ברירת מחדל)",
+    };
+  }
   if (versionStorageKey === "Tanakh") {
     return {
       value: "default",
@@ -190,9 +198,12 @@ function defaultVersion(versionStorageKey: string): Item {
 
 function preferenceOptions(
   rerender: () => any,
+  pageRerender: () => any,
   versions: Version[],
   versionStorageKey: string,
   openThemeEditor: (theme?: CustomTheme) => void,
+  commentariesExpanded: boolean,
+  onToggleCommentariesExpanded: () => void,
 ): React.ReactElement[] {
   const customThemes = getCustomThemes();
   const displayItems: Item[] = [
@@ -387,6 +398,10 @@ function preferenceOptions(
       items={STANDARD_YES_TRUE_NO_FALSE}
       rerender={rerender}
       preference={debugSelectionPreference} />,
+    <CommentaryFilterSettings
+      expanded={commentariesExpanded}
+      onToggleExpanded={onToggleCommentariesExpanded}
+      rerender={pageRerender} />,
   ];
   if (window.location.host.startsWith("localhost")) {
     allOptions.push(
@@ -436,6 +451,10 @@ function preferenceOptions(
     : allOptions;
 }
 
+function wrapIndex(index: number, length: number): number {
+  return ((index % length) + length) % length;
+}
+
 export function Preferences({rerender: originalRerender}: RerenderViewParams): React.ReactElement {
   const [rerenderCounter, rerender] = useIncrementer();
   const combinedRerender = () => {
@@ -444,44 +463,55 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
   };
   const context = useConfiguration();
   const [editingTheme, setEditingTheme] = useState<CustomTheme | undefined | null>(null);
+  const [commentariesExpanded, setCommentariesExpanded] = useState(false);
 
   const options = preferenceOptions(
     combinedRerender,
+    originalRerender,
     context.versions ? context.versions() : [],
     context.rendererType,
-    (theme) => setEditingTheme(theme || undefined));
+    (theme) => setEditingTheme(theme || undefined),
+    commentariesExpanded,
+    () => {
+      setCommentariesExpanded(previous => !previous);
+      rerender();
+    });
 
   useUpdateDisplayTheme();
 
   const preferencesIndex = new LocalStorageInt("preferencesIndex");
-  const englishIndexState = useState(preferencesIndex.get() || 0);
-  const hebrewIndexState = useState(preferencesIndex.get() || 0);
+  const initialIndex = wrapIndex(preferencesIndex.get() || 0, options.length);
+  const englishIndexState = useState(initialIndex);
+  const hebrewIndexState = useState(initialIndex);
   const [currentIndex, setIndexPrivate] = (
     isSiteLanguageHebrew() ? hebrewIndexState : englishIndexState);
   const resetOtherLanguageIndex = () => (
     isSiteLanguageHebrew() ? englishIndexState : hebrewIndexState)[1](1);
   const setIndex = (newIndex: number) => {
+    setCommentariesExpanded(false);
     resetOtherLanguageIndex();
     setIndexPrivate(newIndex);
-    preferencesIndex.set(newIndex % options.length);
+    preferencesIndex.set(wrapIndex(newIndex, options.length));
   };
   const direction = isSiteLanguageHebrew() ? "rtl" : "ltr";
   const axis = isSiteLanguageHebrew() ? "x-reverse" : "x";
   function slideRenderer({index, key}: SlideRendererParams) {
-    const component = options[index % options.length];
-    const goPrevious = () => setIndex(index === 0 ? options.length - 1 : index - 1);
+    const component = options[wrapIndex(index, options.length)];
+    const goPrevious = () => setIndex(index - 1);
     const goNext = () => setIndex(index + 1);
-    return <div key={key} style={{display: "flex"}}>
+    return <div key={key} style={{display: "flex", maxWidth: "100%"}}>
       <button
         className="mdl-button mdl-js-button mdl-button--icon mdl-button"
+        style={{flexShrink: 0}}
         onClick={isSiteLanguageHebrew() ? goNext : goPrevious}>
         <i className="material-icons">chevron_left</i>
       </button>
-      <div style={{flexGrow: 1, direction}}>
+      <div style={{flexGrow: 1, minWidth: 0, overflow: "hidden", direction}}>
         {component}
       </div>
       <button
         className="mdl-button mdl-js-button mdl-button--icon mdl-button"
+        style={{flexShrink: 0}}
         onClick={isSiteLanguageHebrew() ? goPrevious : goNext}>
         <i className="material-icons">chevron_right</i>
       </button>
@@ -490,7 +520,6 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
 
   const [show, setShowing] = useState(false);
   (window as any).showPreferences = () => setShowing(true);
-  (window as any).togglePreferences = () => setShowing(x => !x);
   const elements = [
     <button
       id="showSettings"
@@ -504,13 +533,6 @@ export function Preferences({rerender: originalRerender}: RerenderViewParams): R
     snackbars.preferencesNudge.dismissButtonImpl();
     elements.push(
       <div id="preferences-container" key="preferences-container" dir={direction}>
-        <button
-          id="closePreferences"
-          className="mdl-button mdl-js-button mdl-button--icon"
-          aria-label="Close settings"
-          onClick={() => setShowing(false)}>
-          <i className="material-icons">close</i>
-        </button>
         {editingTheme !== null && (
           <ThemeEditor
             initialTheme={editingTheme}
@@ -551,7 +573,7 @@ export function LanguageChooser({
     return children;
   }
   // TODO(versions): what about a Shas chooser?
-  const option = preferenceOptions(rerender, [], "", () => {})[0];
+  const option = preferenceOptions(rerender, rerender, [], "", () => {}, false, () => {})[0];
   const buttonClasses = (
     "mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--colored");
   return (

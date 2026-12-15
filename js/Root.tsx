@@ -1,7 +1,6 @@
 import * as React from "react";
 import * as PropTypes from 'prop-types';
 import {FeedbackView} from "./Feedback";
-import {OverflowMenu} from "./OverflowMenu";
 import {
   NextButton,
   PreviousButton,
@@ -85,7 +84,6 @@ export function Root({
         {amudim}
         <NextButton navigationExtension={navigationExtension} />
         <Preferences rerender={rerender} />
-        {!isFake && <OverflowMenu />}
       </div>
       {!isFake && (
         <>

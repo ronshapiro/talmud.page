@@ -1,4 +1,24 @@
 {
+  "Rashi on Menachot 99a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:41:54.888Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ויקם משה את המשכן וגו'</strong> - מדרישיה וסיפיה דקרא בלשון הקמה דאפי' בצחות הלשון לא הורד שמע מיניה אין מורידין ואי נמי דלא סייעוהו אחיו הכהנים בהקמת העמודים והאדנים ש\"מ אין מורידין לפיכך לא נתעסקו בו אחרים ל\"א מעיקרא ויקם משה את המשכן <span class=\"parenthesized\">(שמות מ׳:י״ח)</span> דהיינו יריעות שבתחילה פורס היריעות ולא הורידן בהקמת העמודים והאדנים אלא אחז היריעות בידו עד שהקים כולן:"
+  },
+  "Rashi on Menachot 99a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:42:06.717Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אשר שברת ושמתם בארון</strong> - שישים השברים בארון:"
+  },
   "Rashi on Menachot 99a:1:1": {
     "dependsOn": [
       "Menachot 99a:1",
@@ -49,6 +69,108 @@
       "Rashi on Menachot 99a:4:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">דמשה בהדייהו הוה יתיב</strong> - באמצע ממש דליבעי שתי <span class=\"parenthesized\">(אמות)</span> הפרשות של שתי אמות ומחצה:"
+  },
+  "Rashi on Menachot 99a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:39:03.977Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא דמידלו ליה ומנח ליה כו'</strong> - שלא יהא מונח ביניהם ממש אלא משוך לצד מערב וראשו מכוון כנגד אויר שבין שתי השורות דהשתא ליכא אלא חדא הפרשה: <span class=\"image-ref-container\"><span class=\"image-ref-text\">(*):</span><span class=\"image-ref\"><img src=\"data:image/png;base64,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\"></span></span><span class=\"image-pointer\">(*)</span>"
+  },
+  "Rashi on Menachot 99a:4:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:39:18.128Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כתלמיד היושב לפני רבו</strong> - נמוך הימנו כך אותם של שלמה נמוכין משל משה דבית המקדש היה משופע ולצד מערב מגביה יותר:"
+  },
+  "Rashi on Menachot 99a:4:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:39:37.913Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:4:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומיתתי ליה פורתא</strong> - מושיבם לצד מזרח במקום נמוך:"
+  },
+  "Rashi on Menachot 99a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:39:49.435Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">את השלחן</strong> - לשון יחיד:"
+  },
+  "Rashi on Menachot 99a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:40:02.477Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">על כולן היו מסדרין</strong> - פעמים בזה פעמים בזה:"
+  },
+  "Rashi on Menachot 99a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:40:18.839Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שנים שהיו באולם מבפנים</strong> - אצל פתח ההיכל אחד של כסף ואחד של זהב והאי דקרי הכא כסף ובמתניתין שייש משום דשייש לבן ככסף:"
+  },
+  "Rashi on Menachot 99a:9:1": {
+    "dependsOn": [
+      "Menachot 99a:9"
+    ],
+    "generatedAt": "2026-12-14T09:40:58.373Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בכניסתו</strong> - כשמגיעין לפתח מניחין אותו עליו ועומדין לפוש:"
+  },
+  "Rashi on Menachot 99a:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:41:14.252Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ועל של זהב ביציאתו</strong> - ושם היה מונח עד שיוקטרו הבזיכין כדקתני מתני':"
+  },
+  "Rashi on Menachot 99a:9:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:41:29.481Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 99a:9:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שמעלין בקודש</strong> - כגון בכניסתו מניחו על של כסף וכשמגיע להיכל מסדר על של משה שמצופה זהב הרי עלייה ולא מורידין לכך ביציאתו מניחו על של זהב:"
+  },
+  "Tosafot on Menachot 99a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:42:41.156Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 99a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מלמד שהלוחות ושברי לוחות מונחין בארון</strong> - בפרק קמא דבבא בתרא <span class=\"parenthesized\">(דף יד.)</span> אמרינן והלוחות ארכן ששה ורחבן ששה ועוביין ג' ואם כל אחת בפני עצמה היתה ששה על ששה אי אפשר ליישבן בארון זו אצל זו כ\"ד טפחים לארבעתן וארכו של ארון לר\"מ חמש עשרה טפחים באמה בת ששה ולר' יהודה י\"ב טפחים ומחצה דאמרינן באמה בת חמשה דאמתים וחצי ארכו וצ\"ל שהיו שברי לוחות תחת השלימות ובירושלמי דשקלים בפ' י\"ג שופרות <span class=\"parenthesized\">(ה\"א)</span> משמע דאורכן ששה ורוחבן שלשה ומונחות אורכן לארכו של ארון ויכול ליישב ארבעתן זו אצל זו ברחבן והכי נמי איתא בפרק בתרא דתענית ירושלמי והש\"ס שלנו נמי דקאמר בב\"ב <span class=\"parenthesized\">(דף יד.)</span> ארכן ששה ורחבן ששה מצית למימר דמיירי בין שתיהן כשהיו זו אצל זו לרחבן והא דקאמר כמה לוחות אוכלות בארון י\"ב טפחים היינו בין לוחות ושברי לוחות כשהיו מונחות זו אצל זו ארכן לארכו של ארון:"
   },
   "Tosafot on Menachot 99a:2:1": {
     "dependsOn": [],

@@ -1,0 +1,104 @@
+{
+  "Rashi on Horayot 14a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:55:08.616Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר ליה האויב תמו חרבות לנצח</strong> - דמשמע אע\"פ שכבר מתו חרבות לנצח ואין יפה להזכירם:"
+  },
+  "Rashi on Horayot 14a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:55:30.705Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אפי' רבי</strong> - דעניו הוה הכא לא נהוג ענותנותא יתירא דאמר משום רבי מאיר ולא רצה לומר בהדיא אמר ר\"מ:"
+  },
+  "Rashi on Horayot 14a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:55:44.483Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">סיני עדיף</strong> - מי ששנה משנה וברייתא סדורין לו כנתינתן מהר סיני:"
+  },
+  "Rashi on Horayot 14a:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:55:59.535Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וחד אמר עוקר הרים</strong> - דחריף ומפולפל בתורה אע\"פ שאין משנה וברייתא סדורין לו כל כך:"
+  },
+  "Rashi on Horayot 14a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:56:16.240Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:4:1"
+    ],
+    "sourceText": "רב יוסף קרו ליה סיני לפי שהיו משניות וברייתות סדורות לו כנתינתן מהר סיני אבל לא היה מפולפל כרבה:"
+  },
+  "Rashi on Horayot 14a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:56:35.743Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכל צריכין למרי חטיא</strong> - כלומר רב יוסף הוא מרי חטיא שמשנה וברייתא סדורין לו מפי השמועה כנתינתן מהר סיני דמשנה וברייתא אבוהון דהלכתא:"
+  },
+  "Rashi on Horayot 14a:4:3": {
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-12-03T13:57:52.631Z",
+    "model": "gemini-4-hydrogen-medium",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אומנא לביתיה לא קרא</strong> - שלא רצה לנהוג שררה בעצמו כל אותן השנים שמלך רבה אפילו בהאי שררותא שלא רצה להביא שום אומן בתוך ביתו אלא כשהוא רוצה להקיז דם היה האומן על לביתיה דרבה ושם היה מקיז ואית דגרסי שלא רצה לנהוג שררות בעצמו כל אותן שנים שמלך רבה כלומר שלא היה לו פנאי להקיז עצמו אלא היה עוסק כל שעה בתורה לפני רבה:"
+  },
+  "Rashi on Horayot 14a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:58:06.094Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חזייה לאביי דגבה רישיה</strong> - כלומר ראה לו הרמת ראש:"
+  },
+  "Rashi on Horayot 14a:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:58:31.308Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נחמני פתח</strong> - ואמור דרשא דמשמיא פסקו ליה רבותא אביי קרו ליה נחמני <span class=\"parenthesized\">(ואיכא דאמרי דבלשון גנאי קרי ליה נחמני כלומר עדיין אתה תלמידו של רב נחמן)</span>:"
+  },
+  "Rashi on Horayot 14a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-03T13:58:50.078Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Horayot 14a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חריף ומקשה</strong> - מתוך פלפול יתירא דהוה ליה הוה מקשה ומתרץ אבל רבה בר מתנה לא הוה חריף כל כך אלא מתוך שהוא שוהה ומעיין יפה יפה מסיק אליבא דהלכתא:"
+  }
+}

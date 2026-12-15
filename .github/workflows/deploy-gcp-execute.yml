@@ -1,0 +1,191 @@
+name: Deploy to GCP (Execute)
+
+on:
+  workflow_call:
+    inputs:
+      is_base:
+        type: boolean
+        required: true
+      version:
+        type: string
+        required: false
+        default: ''
+      promote:
+        type: boolean
+        required: true
+      pull_request_number:
+        type: string
+        required: false
+        default: ''
+      head_repository:
+        type: string
+        required: true
+      head_commit:
+        type: string
+        required: true
+
+jobs:
+  check_superseded:
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: 'read'
+      contents: 'read'
+      pull-requests: 'read'
+
+    outputs:
+      superseded: ${{ steps.check.outputs.superseded }}
+
+    steps:
+    - id: check
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        IS_BASE: ${{ inputs.is_base }}
+        PULL_REQUEST_NUMBER: ${{ inputs.pull_request_number }}
+        WORKFLOW_RUN_HEAD_COMMIT: ${{ inputs.head_commit }}
+      run: |
+        if [ "$IS_BASE" = "true" ]; then
+          BASE_HEAD_COMMIT=$(gh api "repos/${{ github.repository }}/git/ref/heads/base" --jq '.object.sha')
+          if [ "$WORKFLOW_RUN_HEAD_COMMIT" = "$BASE_HEAD_COMMIT" ]; then
+            echo "Commit ${WORKFLOW_RUN_HEAD_COMMIT} is the latest commit on base."
+            echo "superseded=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          COMPARISON_LINES=$(gh api "repos/${{ github.repository }}/compare/${WORKFLOW_RUN_HEAD_COMMIT}...base" \
+            --jq '.status, .commits[].sha')
+          COMPARISON_STATUS=$(echo "$COMPARISON_LINES" | head -n 1)
+          NEWER_COMMITS=$(echo "$COMPARISON_LINES" | tail -n +2)
+
+          if [ "$COMPARISON_STATUS" = "identical" ]; then
+            echo "Commit ${WORKFLOW_RUN_HEAD_COMMIT} is the latest commit on base."
+            echo "superseded=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$COMPARISON_STATUS" != "ahead" ]; then
+            echo "Commit ${WORKFLOW_RUN_HEAD_COMMIT} is no longer an ancestor of base (status=${COMPARISON_STATUS}). Skipping deployment."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          PASSING_TEST_COMMITS=$(gh api "repos/${{ github.repository }}/actions/workflows/tests.yml/runs?branch=base&event=push&status=success&per_page=100" \
+            --jq '.workflow_runs[] | select(.conclusion == "success") | .head_sha')
+
+          SUPERSEDING_COMMIT=""
+          if echo "$PASSING_TEST_COMMITS" | grep -Fxq "$BASE_HEAD_COMMIT"; then
+            SUPERSEDING_COMMIT="$BASE_HEAD_COMMIT"
+          else
+            while IFS= read -r candidate_commit; do
+              if [ -n "$candidate_commit" ] && echo "$PASSING_TEST_COMMITS" | grep -Fxq "$candidate_commit"; then
+                SUPERSEDING_COMMIT="$candidate_commit"
+              fi
+            done <<< "$NEWER_COMMITS"
+          fi
+
+          if [ -n "$SUPERSEDING_COMMIT" ]; then
+            echo "Commit ${WORKFLOW_RUN_HEAD_COMMIT} is superseded by newer passing base commit ${SUPERSEDING_COMMIT}. Skipping deployment."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Newer commits exist on base, but none have passed Tests yet. Proceeding with deployment of ${WORKFLOW_RUN_HEAD_COMMIT}."
+            echo "superseded=false" >> "$GITHUB_OUTPUT"
+          fi
+        else
+          PULL_REQUEST_LINES=$(gh pr view "$PULL_REQUEST_NUMBER" --json state,headRefOid --jq '.state, .headRefOid' -R "${{ github.repository }}")
+          PULL_REQUEST_STATE=$(echo "$PULL_REQUEST_LINES" | head -n 1)
+          PULL_REQUEST_HEAD_COMMIT=$(echo "$PULL_REQUEST_LINES" | tail -n +2)
+
+          if [ "$PULL_REQUEST_STATE" != "OPEN" ]; then
+            echo "PR #${PULL_REQUEST_NUMBER} is ${PULL_REQUEST_STATE}. Skipping preview deployment."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          elif [ "$PULL_REQUEST_HEAD_COMMIT" != "$WORKFLOW_RUN_HEAD_COMMIT" ]; then
+            echo "PR #${PULL_REQUEST_NUMBER} commit ${WORKFLOW_RUN_HEAD_COMMIT} is superseded by ${PULL_REQUEST_HEAD_COMMIT}. Skipping preview deployment."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "PR #${PULL_REQUEST_NUMBER} commit ${WORKFLOW_RUN_HEAD_COMMIT} is still the latest open PR head. Proceeding with preview deployment."
+            echo "superseded=false" >> "$GITHUB_OUTPUT"
+          fi
+        fi
+
+  gcp_deploy:
+    needs: check_superseded
+    if: needs.check_superseded.outputs.superseded != 'true'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+      issues: 'write'
+      pull-requests: 'write'
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: ${{ inputs.head_repository }}
+        ref: ${{ inputs.head_commit }}
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: 'npm'
+        cache-dependency-path: package-lock.json
+
+    - run: 'npm install --no-audit'
+
+    - id: configure-secrets
+      env:
+        MAILJET_API_KEY: ${{ secrets.MAILJET_API_KEY }}
+        MAILJET_API_SECRET: ${{ secrets.MAILJET_API_SECRET }}
+        IGNORE_EMAIL_ADDRESSES: ${{ secrets.IGNORE_EMAIL_ADDRESSES }}
+        RSI_REVIEW_KEY: ${{ secrets.RSI_REVIEW_KEY }}
+        CREATE_ISSUE_ACCESS_TOKEN: ${{ secrets.CREATE_ISSUE_ACCESS_TOKEN }}
+      run: |
+        echo -n "${MAILJET_API_KEY}" > mailjet_api_key
+        echo -n "${MAILJET_API_SECRET}" > mailjet_api_secret
+        echo -n "${IGNORE_EMAIL_ADDRESSES}" > ignore_email_addresses
+        echo "" >> app.yaml
+        echo "env_variables:" >> app.yaml
+        echo "  RSI_REVIEW_KEY: '${RSI_REVIEW_KEY}'" >> app.yaml
+        echo "  CREATE_ISSUE_ACCESS_TOKEN: '${CREATE_ISSUE_ACCESS_TOKEN}'" >> app.yaml
+
+    - id: 'build'
+      run: 'npm run parcel-prod'
+
+    - id: 'auth'
+      # Note: make sure that the roles are configured in the IAM tab and not under the
+      # Service Accounts > Permissions page. This is confusing!
+      uses: 'google-github-actions/auth@v2'
+      env:
+        GCP_DEPLOY_SERVICE_ACCOUNT: ${{ secrets.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      with:
+        project_id: 'talmud'
+        credentials_json: '${{ secrets.GCP_DEPLOY_SERVICE_ACCOUNT }}'
+
+    - id: 'verify-gcloud'
+      run: 'gcloud --version'
+
+    - id: 'verify-auth'
+      run: 'gcloud auth list'
+
+    - id: 'deploy'
+      uses: 'google-github-actions/deploy-appengine@v2'
+      with:
+        version: ${{ inputs.version }}
+        promote: ${{ inputs.promote }}
+
+    - name: Comment Preview URL on PR
+      if: inputs.is_base == false
+      continue-on-error: true
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        PULL_REQUEST_NUMBER: ${{ inputs.pull_request_number }}
+        PREVIEW_URL: ${{ steps.deploy.outputs.version_url || format('https://{0}-dot-talmud.appspot.com', inputs.version) }}
+      run: |
+        COMMENT_IDENTIFIER=$(gh api "repos/${{ github.repository }}/issues/${PULL_REQUEST_NUMBER}/comments" \
+          --jq '.[] | select(.body | contains("<!-- pr-preview-deployment -->")) | .id' | head -n 1)
+
+        if [ -n "$COMMENT_IDENTIFIER" ]; then
+          REDEPLOYMENT_COMMENT_BODY=$(printf '🚀 New deployment has completed:\n%s\n' "$PREVIEW_URL")
+          gh pr comment "$PULL_REQUEST_NUMBER" --body "$REDEPLOYMENT_COMMENT_BODY"
+        else
+          INITIAL_COMMENT_BODY=$(printf '<!-- pr-preview-deployment -->\n🚀 Deployed preview to App Engine:\n%s\n' "$PREVIEW_URL")
+          gh pr comment "$PULL_REQUEST_NUMBER" --body "$INITIAL_COMMENT_BODY"
+        fi

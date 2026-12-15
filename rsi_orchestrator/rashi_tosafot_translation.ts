@@ -23,7 +23,8 @@ import {stripHebrewNonletters} from "../hebrew";
 import {stripAbbreviationMarkup, stripExplanations} from "../js/rashi_tosafot_formatting";
 import {extractRequestedRefs, findBaseSegment, getCommentRefs} from "./context_fetch";
 import {renderPrompt} from "./prompt_template";
-import {AgentError, AgentBackend, getAgentRunner} from "./agent_runner";
+import {AgentError, AgentBackend, getAgentRunner, stopAllActiveAgents} from "./agent_runner";
+import {RsiSignalHandler, setupRsiSignalHandler} from "./signal_handler";
 import {
   extractBase64Images,
   extractBase64ImagesForCritique,
@@ -58,6 +59,9 @@ const PROMPT_VERSION = "v3";
 // The only tool this task type's headless calls may use — see the module doc above. Scoped to
 // this exact command so it can't fall back to arbitrary Bash use.
 const CONTEXT_FETCH_ALLOWED_TOOLS = [
+  "Bash(npm run get-*)",
+  "Bash(npm run search *)",
+  "Bash(npm run wikipedia *)",
   "Bash(npx ts-node rsi_orchestrator/context_fetch_cli.ts *)",
   "Bash(curl *wikipedia.org*)",
 ];
@@ -102,10 +106,18 @@ export interface GeneratedEdit {
   durationSeconds?: number;
 }
 
+export interface ExhaustedAttemptsInfo {
+  reason: string;
+  attempts: number;
+  costUsd: number | undefined;
+  model: string | undefined;
+}
+
 export interface GenerationDeps {
   generate: (candidate: TranslationCandidate, priorFeedback?: string) => Promise<GeneratedEdit>;
   critique: (candidate: TranslationCandidate, edit: Edit) => Promise<CritiqueOutcome>;
   shouldStop?: () => boolean;
+  onExhaustedAttempts?: (failure: ExhaustedAttemptsInfo) => void;
 }
 
 function sumCost(...costs: (number | undefined)[]): number | undefined {
@@ -225,6 +237,7 @@ export async function generateWithSelfCritique(
 ): Promise<GeneratedEdit | undefined> {
   let feedback: string | undefined;
   let totalCost: number | undefined;
+  let lastModel: string | undefined;
   let lastReason = "unknown error";
   const {images: candidateImages} = extractBase64Images(
     candidate.hebrewSource,
@@ -240,6 +253,7 @@ export async function generateWithSelfCritique(
     try {
       // eslint-disable-next-line no-await-in-loop
       generated = await deps.generate(candidate, feedback);
+      lastModel = generated.model ?? lastModel;
       if (candidateImages.length > 0) {
         generated = {
           ...generated,
@@ -282,14 +296,25 @@ export async function generateWithSelfCritique(
     lastReason = outcome.verdict.reason ?? "Critique rejected the edit";
     feedback = lastReason;
   }
+  if (deps.shouldStop?.()) {
+    return undefined;
+  }
   console.error(
-    `Giving up on ${candidate.ref} after ${MAX_GENERATION_ATTEMPTS} attempts: ${lastReason}`);
+    `Giving up on ${candidate.ref} after ${MAX_GENERATION_ATTEMPTS} attempts `
+    + `(marking for human attention): ${lastReason}`);
+  deps.onExhaustedAttempts?.({
+    reason: lastReason,
+    attempts: MAX_GENERATION_ATTEMPTS,
+    costUsd: totalCost,
+    model: lastModel,
+  });
   return undefined;
 }
 
 export interface TranslationRunResult {
   rateLimited: boolean;
   rateLimitError?: AgentError;
+  rateLimitedRef?: string;
   candidatesProcessed: number;
   stoppedDueToDeadline?: boolean;
   stoppedDueToSignal?: boolean;
@@ -337,7 +362,12 @@ export async function translateRashiTosafotComments(
         // burn through it logging the identical failure. Subscription usage limits are the
         // expected budget signal under self-hosted billing; see RecursiveSelfImprovingAgentPlan.md.
         console.error(`Stopping: hit the usage limit (${e.message})`);
-        return {rateLimited: true, rateLimitError: e, candidatesProcessed};
+        return {
+          rateLimited: true,
+          rateLimitError: e,
+          rateLimitedRef: candidate.ref,
+          candidatesProcessed,
+        };
       }
       console.error(`Skipping ${candidate.ref}: ${e}`);
       continue;
@@ -423,6 +453,7 @@ export async function runContinuousTranslation(
   const deadline = startTime + deps.durationMs;
   let totalProcessed = 0;
   let totalPauses = 0;
+  let resumeFromRef: string | undefined;
 
   logger.log(
     `Starting continuous translation mode for ${deps.durationMs / 3600000} hours `
@@ -445,9 +476,20 @@ export async function runContinuousTranslation(
       return {totalProcessed, totalPauses, stoppedReason: "all_completed"};
     }
 
+    let candidatesForPass = unFreshCandidates;
+    let startedFromOrigin = true;
+    const targetResumeRef = resumeFromRef;
+    if (targetResumeRef) {
+      const resumeIndex = unFreshCandidates.findIndex(c => c.ref === targetResumeRef);
+      if (resumeIndex > 0) {
+        candidatesForPass = unFreshCandidates.slice(resumeIndex);
+        startedFromOrigin = false;
+      }
+    }
+
     // eslint-disable-next-line no-await-in-loop
     const result = await translateRashiTosafotComments({
-      listCandidates: () => unFreshCandidates,
+      listCandidates: () => candidatesForPass,
       isFresh: deps.isFresh,
       generate: deps.generate,
       writeEdit: deps.writeEdit,
@@ -473,7 +515,8 @@ export async function runContinuousTranslation(
     }
 
     if (result.rateLimited) {
-      if (deps.onProgress) {
+      resumeFromRef = result.rateLimitedRef ?? resumeFromRef;
+      if (deps.onProgress && result.candidatesProcessed === 0) {
         // eslint-disable-next-line no-await-in-loop
         await deps.onProgress();
       }
@@ -499,10 +542,13 @@ export async function runContinuousTranslation(
         logger.log("Duration limit reached while paused. Stopping.");
         return {totalProcessed, totalPauses, stoppedReason: "duration_elapsed"};
       }
-      logger.log(`Resuming at ${new Date(now()).toISOString()} and checking quota availability...`);
+      logger.log(
+        `Resuming at ${new Date(now()).toISOString()}`
+        + `${resumeFromRef ? ` from ${resumeFromRef}` : ""} and checking quota availability...`);
     } else {
+      resumeFromRef = undefined;
       const remaining = deps.listCandidates().filter(c => !deps.isFresh(c));
-      if (remaining.length === 0) {
+      if (remaining.length === 0 || (startedFromOrigin && result.candidatesProcessed === 0)) {
         logger.log("All candidates have been translated and recorded. Exiting.");
         if (deps.onProgress) {
           // eslint-disable-next-line no-await-in-loop
@@ -664,6 +710,7 @@ function findWorkedExamples(commentator: Commentator, excludeRef: string): Worke
     if (!edits) continue;
     const records = readGenerationRecordsForPage(TASK_TYPE, page);
     for (const [ref, record] of Object.entries(records)) {
+      if (record.needsHumanAttention) continue;
       if (ref === excludeRef || !ref.startsWith(`${commentator} on `)) continue;
       const edit = edits[ref];
       if (!edit) continue;
@@ -784,6 +831,7 @@ export interface TaskExecutionOptions {
   sessionManager?: LongThreadSessionManager;
   signal?: AbortSignal;
   shouldStop?: () => boolean;
+  onExhaustedAttempts?: (failure: ExhaustedAttemptsInfo) => void;
 }
 
 export async function generateViaAgent(
@@ -958,6 +1006,26 @@ export async function critiqueViaAgent(
   return outcome;
 }
 
+/**
+ * Records a comment that failed all automated retry attempts so subsequent passes and runs skip
+ * it instead of cycling on it, while flagging it for human attention along with the failure reason.
+ */
+export function recordNeedsHumanForCandidate(
+  candidate: TranslationCandidate, failure: ExhaustedAttemptsInfo,
+): void {
+  upsertGenerationRecord(TASK_TYPE, candidate.page, candidate.ref, {
+    sourceRefs: [candidate.ref],
+    sourceText: candidate.hebrewSource,
+    model: failure.model ?? "unknown",
+    promptVersion: PROMPT_VERSION,
+    generatedAt: new Date().toISOString(),
+    dependsOn: [],
+    costUsd: failure.costUsd,
+    needsHumanAttention: true,
+    failureReason: failure.reason,
+  });
+}
+
 export async function generateAndRecord(
   candidate: TranslationCandidate,
   options?: TaskExecutionOptions,
@@ -973,6 +1041,13 @@ export async function generateAndRecord(
   try {
     return await generateWithSelfCritique(candidate, {
       shouldStop: options?.shouldStop,
+      onExhaustedAttempts: (failure) => {
+        if (options?.onExhaustedAttempts) {
+          options.onExhaustedAttempts(failure);
+        } else {
+          recordNeedsHumanForCandidate(candidate, failure);
+        }
+      },
       generate: (currentCandidate, priorFeedback) => {
         if (effectiveOptions.debug && priorFeedback) {
           console.log(`  [retry] feedback from previous attempt: ${priorFeedback}`);
@@ -1014,4 +1089,192 @@ export function recordGenerationForCandidate(
     dependsOn: generated.contextRefsUsed,
     costUsd: generated.costUsd,
   });
+}
+
+export interface ManagedTranslationSignalOptions {
+  signals?: NodeJS.Signals[];
+  gracefulSignals?: NodeJS.Signals[];
+  stopAgents?: (signal?: NodeJS.Signals) => number;
+  logger?: {
+    log: (message: string) => void;
+    error: (message: string) => void;
+  };
+  exit?: (code: number) => void;
+  now?: () => number;
+  duplicateNpmSigintWindowMilliseconds?: number;
+}
+
+export interface ManagedTranslationOptions {
+  isContinuous: boolean;
+  listCandidates: () => TranslationCandidate[];
+  isFresh: (candidate: TranslationCandidate) => boolean;
+  generate: (
+    candidate: TranslationCandidate,
+    executionControl: {
+      signal: AbortSignal;
+      shouldStop: () => boolean;
+    },
+  ) => Promise<GeneratedEdit | undefined>;
+  writeEdit: (candidate: TranslationCandidate, edit: Edit) => void;
+  recordGeneration: (candidate: TranslationCandidate, generated: GeneratedEdit) => void;
+  commitAndPush?: () => Promise<void>;
+  continuous?: {
+    durationMilliseconds: number;
+    checkIntervalMilliseconds?: number;
+    now?: () => number;
+    sleep?: (milliseconds: number) => Promise<void>;
+  };
+  signalOptions?: ManagedTranslationSignalOptions;
+  onSignalHandlerReady?: (signalHandler: RsiSignalHandler) => void;
+}
+
+/**
+ * Coordinates batch or continuous Rashi/Tosafot translation with two-phase SIGINT handling:
+ * a first SIGINT finishes translating the current comment before committing/opening the PR and
+ * exiting, whereas a second SIGINT (or SIGTERM/SIGUSR1/SIGUSR2) immediately cancels active work.
+ */
+export async function runTranslationWithSignalHandling(
+  options: ManagedTranslationOptions,
+): Promise<void> {
+  let stopRequested = false;
+  let cancelRequested = false;
+  const stopAbortController = new AbortController();
+  const cancelAbortController = new AbortController();
+  let activeRunPromise: Promise<unknown> | undefined;
+  let commitLock: Promise<void> = Promise.resolve();
+  let finalCommitPromise: Promise<void> | undefined;
+
+  const logger = options.signalOptions?.logger ?? console;
+  const stopAgents = options.signalOptions?.stopAgents ?? stopAllActiveAgents;
+
+  const serializeCommitAndPush = async (): Promise<void> => {
+    if (!options.commitAndPush) {
+      return;
+    }
+    const commitAction = options.commitAndPush;
+    const nextCommit = commitLock.then(commitAction, commitAction);
+    commitLock = nextCommit.catch(() => {});
+    await nextCommit;
+  };
+
+  const commitFinalPendingWork = (): Promise<void> => {
+    if (!finalCommitPromise) {
+      finalCommitPromise = serializeCommitAndPush();
+    }
+    return finalCommitPromise;
+  };
+
+  const cancelActiveWork = (logPrefix: "Stopped" | "Cancelled") => {
+    stopRequested = true;
+    cancelRequested = true;
+    stopAbortController.abort();
+    cancelAbortController.abort();
+    const stoppedCount = stopAgents();
+    if (logPrefix === "Stopped" || stoppedCount > 0) {
+      logger.log(`[Signal] ${logPrefix} ${stoppedCount} active agent process(es).`);
+    }
+  };
+
+  const signalHandler = setupRsiSignalHandler({
+    signals: options.signalOptions?.signals,
+    gracefulSignals: options.signalOptions?.gracefulSignals,
+    logger,
+    exit: options.signalOptions?.exit,
+    now: options.signalOptions?.now,
+    duplicateNpmSigintWindowMilliseconds:
+      options.signalOptions?.duplicateNpmSigintWindowMilliseconds,
+    onGracefulStop: async () => {
+      stopRequested = true;
+      stopAbortController.abort();
+      if (activeRunPromise) {
+        try {
+          await activeRunPromise;
+        } catch {
+          // Ignore errors during graceful shutdown; completed work will still be committed
+        }
+      }
+    },
+    onStopAgents: async () => {
+      cancelActiveWork("Stopped");
+      if (activeRunPromise) {
+        let fallbackTimer: ReturnType<typeof global.setTimeout> | undefined;
+        try {
+          await Promise.race([
+            activeRunPromise,
+            new Promise<void>(resolve => {
+              fallbackTimer = global.setTimeout(resolve, 5000);
+            }),
+          ]);
+        } catch {
+          // Ignore cancellation errors from stopped agents
+        } finally {
+          if (fallbackTimer !== undefined) {
+            global.clearTimeout(fallbackTimer);
+          }
+        }
+      }
+    },
+    onForceCancel: () => {
+      cancelActiveWork("Cancelled");
+    },
+    onCreatePr: async () => {
+      await commitFinalPendingWork();
+    },
+  });
+
+  options.onSignalHandlerReady?.(signalHandler);
+
+  const sharedDeps = {
+    isFresh: options.isFresh,
+    generate: (candidate: TranslationCandidate) => options.generate(candidate, {
+      signal: cancelAbortController.signal,
+      shouldStop: () => cancelRequested,
+    }),
+    writeEdit: options.writeEdit,
+    recordGeneration: options.recordGeneration,
+    shouldStop: () => stopRequested,
+  };
+
+  function runTranslation(): Promise<unknown> {
+    if (options.isContinuous) {
+      if (!options.continuous) {
+        throw new Error("Continuous translation options are required in continuous mode");
+      }
+      return runContinuousTranslation({
+        ...sharedDeps,
+        listCandidates: options.listCandidates,
+        onProgress: options.commitAndPush ? serializeCommitAndPush : undefined,
+        durationMs: options.continuous.durationMilliseconds,
+        checkIntervalMs: options.continuous.checkIntervalMilliseconds,
+        now: options.continuous.now,
+        sleep: options.continuous.sleep,
+        logger,
+        signal: stopAbortController.signal,
+      });
+    }
+    return translateRashiTosafotComments({
+      ...sharedDeps,
+      listCandidates: options.listCandidates,
+    });
+  }
+
+  try {
+    activeRunPromise = runTranslation();
+    try {
+      await activeRunPromise;
+    } catch (error) {
+      if (!signalHandler.isShuttingDown()) {
+        throw error;
+      }
+    }
+
+    if (!signalHandler.isShuttingDown() && options.commitAndPush) {
+      await commitFinalPendingWork();
+    }
+  } finally {
+    if (signalHandler.isShuttingDown()) {
+      await signalHandler.waitForShutdown();
+    }
+    signalHandler.uninstall();
+  }
 }

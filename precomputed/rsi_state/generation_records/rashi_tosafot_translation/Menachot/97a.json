@@ -137,6 +137,46 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">באמות אמה אמה וטופח</strong> - באמות בינוניות יהא אמה אמה וטפח דאמותיו והן בשל חמש דהויא לה של ששה אמה וטפח באלו:"
   },
+  "Rashi on Menachot 97a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:35:50.314Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 97a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לבזבזין</strong> - שפה סביב לשולחן והיא מסגרת:"
+  },
+  "Rashi on Menachot 97a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:36:08.398Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 97a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וכי תימא</strong> - עצי שיטין דשולחן חשיבי ולא בטלי ולא מקבלי טומאה אגב ציפוי אי לאו דמגביהין אותן:"
+  },
+  "Rashi on Menachot 97a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:36:26.846Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 97a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא שנו</strong> - דגבי חיפן בשייש דאזלינן בתר ציפוי אלא בכלי עץ אכסלגוס דלא חשיב כמסמס:"
+  },
+  "Rashi on Menachot 97a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:36:54.476Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 97a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מקצעותיו לו</strong> - שהיה מרובע:"
+  },
   "Rashi on Menachot 97a:4:1": {
     "dependsOn": [],
     "generatedAt": "2026-09-11T07:58:05.099Z",
@@ -311,6 +351,38 @@
       "Tosafot on Menachot 97a:13:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">באמות אמה אמה וטופח</strong> - פירוש מדת המזבח יהיה באותן אמות שאמה בינונית תחזיק מהן אמה וטפח:"
+  },
+  "Tosafot on Menachot 97a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:36:40.012Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 97a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כלי אכסלגוס</strong> - שם מקום דבפרק דם חטאת <span class=\"parenthesized\">(זבחים דף צד.)</span> מייתי לה גבי עורות:"
+  },
+  "Tosafot on Menachot 97a:3:1": {
+    "dependsOn": [
+      "Menachot 97a:3"
+    ],
+    "generatedAt": "2026-12-14T09:37:36.373Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 97a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שאני שולחן דרחמנא קרייה עץ</strong> - תימה דבסוף חומר בקודש <span class=\"parenthesized\">(חגיגה דף כו:)</span> תנן כל הכלים שהיו במקדש טעונין טבילה חוץ ממזבח הזהב והמזבח הנחושת מפני שהן כקרקע דברי רבי אליעזר וחכמים אומרים מפני שהן מצופין ומפרש בגמרא וחכמים מטמאין מפני שהן מצופין והשתא מה בכך הא רחמנא קרייה נמי למזבח עץ דכתיב והמזבח עץ שלש אמות ועוד קשה דהכא משמע דציפוי לא בטל גבי שולחן ודולבקי היכא דלא שייר כלום ולאידך לישנא קאמר התם דחכמים לדברי רבי אליעזר קאמרי ליה מאי דעתיך דמטהרת להו מטעם קרקע ולא מטעם עץ משום דמצופין מבטל בטיל ציפויין גבייהו ויש לך לטהר מטעם עץ וי\"ל דהא דכתיב המזבח עץ לאו אמזבח קאי אלא כדמתרגם יונתן פתורא דלקבל מדבחא ואידך לישנא סבר דאפילו לא קאי אשולחן מ\"מ מדאפקיה לשולחן בלשון מזבח שמע מינה דמזבח נמי בטל ציפויו כציפוי השולחן אי נמי היינו טעמא דבטל ציפוי גבייהו כדמפרש התם טעמא דמתניתין דלא בעי טבילה מזבח הנחשת דכתיב מזבח אדמה מזבח הזהב דכתיב המנורה והמזבחות מדאיתקיש מזבחות זו לזו:"
+  },
+  "Tosafot on Menachot 97a:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:37:51.064Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 97a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">המזבח עץ שלש אמות</strong> - אין שיעור זה לא למזבח ולא לשולחן ושמא זה היה גובהן של סניפין:"
   },
   "Tosafot on Menachot 97a:4:1": {
     "dependsOn": [],

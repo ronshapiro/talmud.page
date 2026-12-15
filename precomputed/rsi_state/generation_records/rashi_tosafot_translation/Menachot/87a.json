@@ -109,6 +109,20 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">הוו אמרי כי בחר ה' בציון</strong> - אף לעתיד לבא עתידים המלאכים להיות שומרים ולומר כי בחר ה' בציון:"
   },
+  "Rashi on Menachot 87a:1:1": {
+    "dependsOn": [
+      "Steinsaltz on Menachot 87a:1",
+      "Steinsaltz comment #1 on Menachot 87a:1",
+      "Steinsaltz comment #2 on Menachot 87a:1"
+    ],
+    "generatedAt": "2026-12-14T08:59:58.006Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 87a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קמחים</strong> - שקויינ\"ש:"
+  },
   "Rashi on Menachot 87a:21:1": {
     "costUsd": 0.12285759999999998,
     "dependsOn": [
@@ -178,6 +192,16 @@
       "Rashi on Menachot 87a:2:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">גזבר יושב וקנה בידו</strong> - ורואה כשזה מוציא היין מן נקב החבית:"
+  },
+  "Rashi on Menachot 87a:2:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-14T09:00:33.351Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Menachot 87a:2:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">זרק הגיר</strong> - שהתחיל לצאת אותו לבן שתחת היין שצף על השמרים:"
   },
   "Rashi on Menachot 87a:2:4": {
     "costUsd": 0.11890819999999999,
@@ -340,5 +364,17 @@
       "Tosafot on Menachot 87a:25:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">גדוש שבו היה מודד לכל המנחות</strong> - איפכא לא רצו לעשות למדוד בגדוש לחביתי כ\"ג שלא ישפוך הסלת לארץ כשחוצהו:"
+  },
+  "Tosafot on Menachot 87a:5:1": {
+    "dependsOn": [
+      "Menachot 87a:5"
+    ],
+    "generatedAt": "2026-12-14T09:01:01.572Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Menachot 87a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כרוך ותני</strong> - להכשיר קאמר כדמוכח סוגיא דהמוכר פירות <span class=\"parenthesized\">(ג\"ז שם.)</span> דהליסטיון כשר ואע\"ג דאיצטריך ליה לתנא למיתני הליסטיון ומתוק לא משמע ליה לרבינא לחלק בין זה לזה:"
   }
 }

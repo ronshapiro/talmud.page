@@ -1,61 +1,40 @@
 /* eslint-disable no-console */
 import * as fs from "fs";
-import {books} from "../books";
+import {Amud} from "../apiTypes";
+import {Book, books} from "../books";
 import {cachedOutputFilePath} from "../cached_outputs";
-import {aiEditsForPage} from "./ai_edits";
+import {toFlatArray} from "../sefariaTextType";
+import {aiEditsForPage, Edit} from "./ai_edits";
+import {listNeedsHumanRecords} from "./rsi_state/generation_record";
+import {splitOnBookName} from "../refs";
 import {writeJson} from "../util/json_files";
 import {readUtf8} from "../files";
+import {
+  computeProgressSummary,
+  MasechetProgress,
+  NeedsHumanComment,
+  PageCommentaryIndex,
+  PageProgress,
+  PageProgressStatus,
+  roundPercentage,
+  TranslationProgressData,
+  TranslationTimelinePoint,
+} from "./translation_progress_summary";
 
-export type PageProgressStatus = "complete" | "partial" | "not_started" | "no_comments";
-
-export interface PageProgress {
-  section: string;
-  status: PageProgressStatus;
-  totalComments: number;
-  translatedComments: number;
-}
-
-export interface MasechetProgress {
-  canonicalName: string;
-  hebrewName: string;
-  seder: string;
-  sederHebrew: string;
-  totalPages: number;
-  completePages: number;
-  partialPages: number;
-  notStartedPages: number;
-  noCommentsPages: number;
-  totalComments: number;
-  translatedComments: number;
-  percentCompletePages: number;
-  percentTranslatedComments: number;
-  pages: PageProgress[];
-}
-
-export interface TranslationProgressSummary {
-  totalPages: number;
-  completePages: number;
-  partialPages: number;
-  notStartedPages: number;
-  noCommentsPages: number;
-  totalComments: number;
-  translatedComments: number;
-  percentCompletePages: number;
-  percentTranslatedComments: number;
-  updatedAt: string;
-}
-
-export interface TranslationTimelinePoint {
-  date: string;
-  dailyCount: number;
-  cumulativeCount: number;
-}
-
-export interface TranslationProgressData {
-  summary: TranslationProgressSummary;
-  masechtot: MasechetProgress[];
-  timeline: TranslationTimelinePoint[];
-}
+export {
+  computeProgressSummary,
+  computeSevenDayRollingPace,
+  hasTranslatableComments,
+  MasechetProgress,
+  NeedsHumanComment,
+  PageCommentaryIndex,
+  PageProgress,
+  PageProgressStatus,
+  roundPercentage,
+  TranslationProgressData,
+  TranslationProgressSummary,
+  TranslationTimelinePoint,
+} from "./translation_progress_summary";
 
 export const SEDER_ORDER: Record<string, {seder: string; sederHebrew: string}> = {
   Berakhot: {seder: "Zeraim", sederHebrew: "זרעים"},
@@ -107,11 +86,6 @@ export const TALMUD_TRACTATE_NAMES: string[] = Object.keys(SEDER_ORDER);
 
 export const TRANSLATION_PROGRESS_PATH = "precomputed/translation_progress.json";
 
-function roundPercentage(numerator: number, denominator: number): number {
-  if (denominator === 0) return 0;
-  return Math.round((numerator / denominator) * 1000) / 10;
-}
-
 export function computeTranslationTimeline(): TranslationTimelinePoint[] {
   const recordsDirectory = (
     "precomputed/rsi_state/generation_records/rashi_tosafot_translation"
@@ -129,7 +103,7 @@ export function computeTranslationTimeline(): TranslationTimelinePoint[] {
           const fileContent = JSON.parse(readUtf8(`${tractateDirectory}/${fileName}`));
           for (const commentRef of Object.keys(fileContent)) {
             const record = fileContent[commentRef];
-            if (record && record.generatedAt) {
+            if (record && record.generatedAt && !record.needsHumanAttention) {
               const dateString = record.generatedAt.slice(0, 10);
               const currentCount = dailyCountsMap.get(dateString) ?? 0;
               dailyCountsMap.set(dateString, currentCount + 1);
@@ -163,27 +137,113 @@ export function computeTranslationTimeline(): TranslationTimelinePoint[] {
   return timeline;
 }
 
+export function computeNeedsHumanComments(
+  taskType = "rashi_tosafot_translation",
+): NeedsHumanComment[] {
+  return listNeedsHumanRecords(taskType).map(({page, ref, record}) => {
+    const [book, section] = page.includes(" ") ? splitOnBookName(page) : [page, ""];
+    return {
+      book,
+      section,
+      ref,
+      ...(record.failureReason ? {failureReason: record.failureReason} : {}),
+      model: record.model,
+      generatedAt: record.generatedAt,
+    };
+  });
+}
+
 export const RASHI_TOSAFOT_COMMENTS_PER_PAGE_PATH = (
   "precomputed/rashiTosafotCommentsPerPage.json"
 );
 
+/**
+ * Extracts Rashi and Tosafot comment refs from a cached amud, skipping empty-Hebrew stub
+ * comments (e.g. Sefaria placeholders where Community Translation was split across multiple
+ * sub-refs while all Hebrew text lives in the first comment) so counts match the translator.
+ */
+export function extractPageCommentaryIndex(amudData: Amud): PageCommentaryIndex {
+  const refs: string[] = [];
+  const sefariaTranslatedRefs: string[] = [];
+
+  for (const segment of amudData.sections) {
+    for (const commentator of ["Rashi", "Tosafot"]) {
+      const comments = segment.commentary?.[commentator]?.comments ?? [];
+      for (const comment of comments) {
+        if (!toFlatArray(comment.he).join(" ").trim()) {
+          continue;
+        }
+        refs.push(comment.ref);
+        if (toFlatArray(comment.en).join(" ").trim()) {
+          sefariaTranslatedRefs.push(comment.ref);
+        }
+      }
+    }
+  }
+
+  const pageIndex: PageCommentaryIndex = {refs};
+  if (sefariaTranslatedRefs.length > 0) {
+    pageIndex.sefariaTranslatedRefs = sefariaTranslatedRefs;
+  }
+  return pageIndex;
+}
+
+function resolvePageCommentaryIndex(
+  book: Book,
+  section: string,
+  pageRef: string,
+  commentaryIndex: Record<string, PageCommentaryIndex> | undefined,
+): PageCommentaryIndex | undefined {
+  if (commentaryIndex) {
+    return commentaryIndex[pageRef];
+  }
+  const outputFilePath = cachedOutputFilePath(book, section);
+  if (!fs.existsSync(outputFilePath)) {
+    return undefined;
+  }
+  try {
+    const amudData = JSON.parse(readUtf8(outputFilePath)) as Amud;
+    return extractPageCommentaryIndex(amudData);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Counts total and translated Rashi/Tosafot comments for a single page index entry. */
+export function countPageTranslations(
+  pageEntry: PageCommentaryIndex | undefined,
+  aiAdditions: Record<string, Edit> | undefined,
+): {totalComments: number; translatedComments: number} {
+  const pageRefs = pageEntry?.refs ?? [];
+  const sefariaTranslatedSet = new Set(pageEntry?.sefariaTranslatedRefs ?? []);
+  const edits = aiAdditions ?? {};
+  let translatedComments = 0;
+
+  for (const ref of pageRefs) {
+    if (sefariaTranslatedSet.has(ref)) {
+      translatedComments++;
+    } else {
+      const aiAddition = edits[ref];
+      if (aiAddition && aiAddition.english && aiAddition.english.length > 0) {
+        translatedComments++;
+      }
+    }
+  }
+
+  return {
+    totalComments: pageRefs.length,
+    translatedComments,
+  };
+}
+
 export function computeTranslationProgress(): TranslationProgressData {
   const masechtotProgress: MasechetProgress[] = [];
 
-  const commentaryIndex: Record<
-    string,
-    {refs: string[]; sefariaTranslatedRefs?: string[]}
-  > | undefined = fs.existsSync(RASHI_TOSAFOT_COMMENTS_PER_PAGE_PATH)
-    ? JSON.parse(readUtf8(RASHI_TOSAFOT_COMMENTS_PER_PAGE_PATH))
-    : undefined;
-
-  let overallTotalPages = 0;
-  let overallCompletePages = 0;
-  let overallPartialPages = 0;
-  let overallNotStartedPages = 0;
-  let overallNoCommentsPages = 0;
-  let overallTotalComments = 0;
-  let overallTranslatedComments = 0;
+  const commentaryIndex: Record<string, PageCommentaryIndex> | undefined = (
+    fs.existsSync(RASHI_TOSAFOT_COMMENTS_PER_PAGE_PATH)
+      ? JSON.parse(readUtf8(RASHI_TOSAFOT_COMMENTS_PER_PAGE_PATH))
+      : undefined
+  );
 
   for (const tractateName of TALMUD_TRACTATE_NAMES) {
     const book = books.byCanonicalName[tractateName];
@@ -208,82 +268,30 @@ export function computeTranslationProgress(): TranslationProgressData {
 
     for (const section of book.sections) {
       masechetTotalPages++;
-      overallTotalPages++;
 
       const pageRef = `${book.canonicalName} ${section}`;
-      let pageCommentCount = 0;
-      let pageTranslatedCount = 0;
-
-      if (commentaryIndex) {
-        const pageEntry = commentaryIndex[pageRef];
-        const pageRefs = pageEntry?.refs ?? [];
-        pageCommentCount = pageRefs.length;
-
-        const sefariaTranslatedSet = new Set(pageEntry?.sefariaTranslatedRefs ?? []);
-        pageTranslatedCount += sefariaTranslatedSet.size;
-
-        const aiAdditions = aiEditsForPage(pageRef) ?? {};
-        for (const ref of pageRefs) {
-          if (!sefariaTranslatedSet.has(ref)) {
-            const aiAddition = aiAdditions[ref];
-            if (aiAddition && aiAddition.english && aiAddition.english.length > 0) {
-              pageTranslatedCount++;
-            }
-          }
-        }
-      } else {
-        const outputFilePath = cachedOutputFilePath(book, section);
-        if (fs.existsSync(outputFilePath)) {
-          try {
-            const amudData = JSON.parse(readUtf8(outputFilePath));
-            const aiAdditions = aiEditsForPage(pageRef) ?? {};
-
-            for (const segment of amudData.sections) {
-              for (const commentator of ["Rashi", "Tosafot"]) {
-                const commentaryComments = segment.commentary?.[commentator]?.comments ?? [];
-                for (const comment of commentaryComments) {
-                  pageCommentCount++;
-                  const hasCachedTranslation = comment.en && comment.en.length > 0;
-                  const aiAddition = aiAdditions[comment.ref];
-                  const hasAiTranslation = (
-                    aiAddition
-                    && aiAddition.english
-                    && aiAddition.english.length > 0
-                  );
-                  if (hasCachedTranslation || hasAiTranslation) {
-                    pageTranslatedCount++;
-                  }
-                }
-              }
-            }
-          } catch {
-            // Keep count as 0 if file reading or parsing fails
-          }
-        }
-      }
+      const pageEntry = resolvePageCommentaryIndex(book, section, pageRef, commentaryIndex);
+      const {
+        totalComments: pageCommentCount,
+        translatedComments: pageTranslatedCount,
+      } = countPageTranslations(pageEntry, aiEditsForPage(pageRef));
 
       masechetTotalComments += pageCommentCount;
       masechetTranslatedComments += pageTranslatedCount;
-      overallTotalComments += pageCommentCount;
-      overallTranslatedComments += pageTranslatedCount;
 
       let pageStatus: PageProgressStatus;
       if (pageCommentCount === 0) {
         pageStatus = "no_comments";
         masechetNoCommentsPages++;
-        overallNoCommentsPages++;
       } else if (pageTranslatedCount === pageCommentCount) {
         pageStatus = "complete";
         masechetCompletePages++;
-        overallCompletePages++;
       } else if (pageTranslatedCount > 0) {
         pageStatus = "partial";
         masechetPartialPages++;
-        overallPartialPages++;
       } else {
         pageStatus = "not_started";
         masechetNotStartedPages++;
-        overallNotStartedPages++;
       }
 
       pageProgressList.push({
@@ -312,25 +320,13 @@ export function computeTranslationProgress(): TranslationProgressData {
     });
   }
 
-  const summary: TranslationProgressSummary = {
-    totalPages: overallTotalPages,
-    completePages: overallCompletePages,
-    partialPages: overallPartialPages,
-    notStartedPages: overallNotStartedPages,
-    noCommentsPages: overallNoCommentsPages,
-    totalComments: overallTotalComments,
-    translatedComments: overallTranslatedComments,
-    percentCompletePages: roundPercentage(overallCompletePages, overallTotalPages),
-    percentTranslatedComments: roundPercentage(overallTranslatedComments, overallTotalComments),
-    updatedAt: new Date().toISOString(),
-  };
-
-  const timeline = computeTranslationTimeline();
+  const summary = computeProgressSummary(masechtotProgress, new Date().toISOString());
 
   return {
     summary,
     masechtot: masechtotProgress,
-    timeline,
+    timeline: computeTranslationTimeline(),
+    needsHumanAttention: computeNeedsHumanComments(),
   };
 }
 
@@ -343,9 +339,14 @@ export function getTranslationProgress(): TranslationProgressData {
 
   if (fs.existsSync(TRANSLATION_PROGRESS_PATH)) {
     try {
-      cachedProgressData = (
+      const loadedData = (
         JSON.parse(readUtf8(TRANSLATION_PROGRESS_PATH)) as TranslationProgressData
       );
+      cachedProgressData = {
+        ...loadedData,
+        summary: computeProgressSummary(loadedData.masechtot, loadedData.summary.updatedAt),
+        needsHumanAttention: loadedData.needsHumanAttention ?? computeNeedsHumanComments(),
+      };
       return cachedProgressData;
     } catch {
       // Fall through to compute

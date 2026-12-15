@@ -8,7 +8,6 @@ const segmentsPerPage: Record<string, number> = {};
 
 for (const book of books.allBooks) {
   if (!book.isBibleBook() && !book.isTalmud() && !book.isMishna()) continue;
-  if (book.canonicalName === "Shekalim") continue;
 
   for (const section of Array.from(book.sections)) {
     const result = JSON.parse(

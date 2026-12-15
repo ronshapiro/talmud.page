@@ -1,0 +1,318 @@
+{
+  "Rashi on Yoma 32a:1:1": {
+    "costUsd": 0.2067584,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:22:05.454Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עשרה קידושין</strong> - לחמש טבילות:"
+  },
+  "Rashi on Yoma 32a:1:2": {
+    "costUsd": 0.1085632,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:22:18.815Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תשעה הוו</strong> - דחסרא ליה טבילה ראשונה חד קידוש:"
+  },
+  "Rashi on Yoma 32a:1:3": {
+    "costUsd": 0.16132580000000002,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:22:35.959Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:1:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמרי לך רבנן</strong> - קידוש עשירי החסר כאן:"
+  },
+  "Rashi on Yoma 32a:1:4": {
+    "costUsd": 0.0519486,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:22:40.867Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:1:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קידושא בתרא</strong> - כשגמר עבודת כל היום ופושט בגדי קודש ולובש בגדי חול:"
+  },
+  "Rashi on Yoma 32a:1:5": {
+    "costUsd": 0.054304599999999995,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:22:51.237Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:1:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עביד ליה התם</strong> - כשבא לפשוט בגדי קודש דלדידן סבירא לן קידוש חד אפשיטה וחד אלבישה ולר' מאיר לא מקדש מידי שהרי אינו בא ללבוש בגדי קודש:"
+  },
+  "Rashi on Yoma 32a:2:1": {
+    "costUsd": 0.0529486,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:22:56.317Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ובא אהרן אל אהל מועד</strong> - נאמר אחר שגמר הקטרה ומתן דמים פר ושעיר:"
+  },
+  "Rashi on Yoma 32a:2:2": {
+    "costUsd": 0.0567506,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:23:04.267Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">למה הוא בא</strong> - אל ההיכל הרי גמר עבודותיו אף במקרא זה לא פירש מה יעשה לשם:"
+  },
+  "Rashi on Yoma 32a:2:3": {
+    "costUsd": 0.0534386,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:23:13.912Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:2:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אינו בא אלא להוציא כף ומחתה</strong> - שהניח בין הבדים כדכתיב ונתן את הקטרת על האש וגו':"
+  },
+  "Rashi on Yoma 32a:2:4": {
+    "costUsd": 0.2225517,
+    "dependsOn": [],
+    "failureReason": "The English leaves out the word \"המחלפות\" and renders the garbled clause 'כסידרן בפרשה כך סדר עבודתם' awkwardly, so it doesn't match the Hebrew. The added span \"את\" also makes the Hebrew read oddly.",
+    "generatedAt": "2026-11-29T08:23:51.856Z",
+    "model": "claude-sonnet-5-5",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:2:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שכל הפרשה</strong> - נאמרו המקראות על סדר העבודות המחלפות כסידרן בפרשה כך סדר עבודתם חוץ ממקרא זה שכתב הוצאת כף ומחתה עם עבודות הפנימיות ולא הפסיק עבודת אילו ואיל העם בנתיים והיה לו לכתוב בתחילה ויצא ועשה את עולתו וגו' ואח\"כ ובא אהרן להוציא כף ומחתה ואח\"כ ופשט את בגדי הבד והניחם שם ורחץ את בשרו במים ולבש את בגדיו שמונה של כל השנה ועשה המוספין ותמיד של בין הערבים:"
+  },
+  "Rashi on Yoma 32a:2:5": {
+    "costUsd": 0.0527106,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:23:57.019Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:2:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מאי טעמא</strong> - צריך להפסיק באילו ואיל עם בין עבודת היום להוצאת כף ומחתה:"
+  },
+  "Rashi on Yoma 32a:3:1": {
+    "costUsd": 0.1062092,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:24:07.060Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר רב חסדא גמירי</strong> - הלכה למשה מסיני:"
+  },
+  "Rashi on Yoma 32a:3:2": {
+    "costUsd": 0.051758599999999995,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:24:11.672Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חמש טבילות</strong> - בו ביום:"
+  },
+  "Rashi on Yoma 32a:3:3": {
+    "costUsd": 0.0575806,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:24:20.570Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:3:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי כסידרן</strong> - של עבודות כתיב מקרא זה:"
+  },
+  "Rashi on Yoma 32a:3:4": {
+    "costUsd": 0.11225410000000001,
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-11-29T08:24:46.655Z",
+    "model": "claude-sonnet-5-5",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:3:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא משכחת בהן אלא שלש טבילות</strong> - אחת לתמיד של שחר ואחת בינו ובין עבודת היום כולה עם הוצאת כף ומחתה ואחת בין הוצאת כף ומחתה לאילו ואיל העם ועמהם המוספין ותמיד של בין הערבים לפיכך צריך להפסיק אילו ואיל העם בין עבודת היום להוצאת כף ומחתה והוצאתן תפסיק בין אילו ואיל העם לתמיד של בין הערבים הרי חמש תמיד של שחר בבגדי זהב עבודת היום בבגדי לבן אילו ואיל העם בבגדי זהב על המזבח החיצון הוצאת כף ומחתה בבגדי לבן ומוספין ותמיד של בין הערבים בבגדי זהב:"
+  },
+  "Rashi on Yoma 32a:4:1": {
+    "costUsd": 0.053630599999999994,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:25:20.068Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולבש את בגדיו</strong> - שמונה בגדים המיוחדים לו כל ימות השנה:"
+  },
+  "Rashi on Yoma 32a:4:2": {
+    "costUsd": 0.08990030000000002,
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-11-29T08:25:35.238Z",
+    "model": "claude-sonnet-5-5",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מעבודה לעבודה</strong> - מעבודת פנים לעבודת חוץ וה\"ה מחוץ לפנים ולקמן מסיים מילתיה וקתני חמש עבודות הוו הרי חמש טבילות:"
+  },
+  "Rashi on Yoma 32a:5:1": {
+    "costUsd": 0.1775878,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:26:04.323Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כתונת בד קודש ילבש ורחץ במים וגו'</strong> - הרי כשהוא משנה מעבודת התמיד להתחיל בעבודת היום שהיא פנימית כדכתיב בתריה ולקח את שני השעירים וגו' וכוליה עניינא:"
+  },
+  "Rashi on Yoma 32a:5:2": {
+    "costUsd": 0.0553106,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:26:09.711Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואומר בגדי קדש הם</strong> - בתוך מקרא זה עצמו לדרוש יש לך שלש תיבות הללו שהן יתירות כולן ולקמיה מפרש מאי דרשה:"
+  },
+  "Rashi on Yoma 32a:6:1": {
+    "costUsd": 0.0957256,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:26:32.996Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וחמש עבודות הן</strong> - אתיא בין לרבי בין לר\"י:"
+  },
+  "Rashi on Yoma 32a:7:1": {
+    "costUsd": 0.2330162,
+    "dependsOn": [],
+    "failureReason": "The proposed Hebrew has a bogus `<span class=\"explanation\">מ</span>` before `ממורחץ`, which adds a stray letter and doesn't make the original `מורחץ` into `ממורחץ`. It also leaves the original word intact only if the span is removed.",
+    "generatedAt": "2026-11-29T08:27:13.188Z",
+    "model": "claude-sonnet-5-5",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ל ופשט ורחץ וגו'</strong> - הך מילתא רבי קאמר לה דגמר טבילות מורחץ במים דכתיב בבגדי לבן ואייתר ליה האי קרא דר\"י ודריש לה לקידושין ופשט ורחץ ורחץ ולבש הטיל הכתוב ורחץ בין ופשט ולבש ליתן רחיצה לפשיטה ורחיצה ללבישה:"
+  },
+  "Rashi on Yoma 32a:8:1": {
+    "costUsd": 0.0528466,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:27:18.162Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מה מקום שאין טעון טבילה</strong> - כל ימות השנה הבא לעבוד אין טעון טבילה מן התורה אלא מדברי סופרים לזכור טומאה ישנה:"
+  },
+  "Rashi on Yoma 32a:8:2": {
+    "costUsd": 0.0528386,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:27:23.151Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">טעון קידוש</strong> - דכתיב <span class=\"parenthesized\">(שמות מ׳:ל״ב)</span> בבואם אל אהל מועד ובקרבתם אל המזבח ירחצו:"
+  },
+  "Rashi on Yoma 32a:8:3": {
+    "costUsd": 0.0873739,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:27:30.435Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מקום שטעון טבילה</strong> - ביוה\"כ לכל חליפות בגדים:"
+  },
+  "Rashi on Yoma 32a:9:1": {
+    "costUsd": 0.0562266,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:27:48.788Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yoma 32a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מה לבישה טעון קידוש</strong> - דנפקא לן מק\"ו מטבילה כדאמרן ומופשט ורחץ לא דריש ר\"א בר\"ש שטעון קידושין דמיבעי ליה לטבילה להחליף בבגדי זהב כר' יהודה:"
+  },
+  "Tosafot on Yoma 32a:3:1": {
+    "costUsd": 0.12832590000000002,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:24:59.393Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yoma 32a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">גמירי חמש טבילות וכו'</strong> - תימה לי אי הלכתא קרא למה לי לקמן וי\"ל אי לאו קרא הוה אמינא חמש טבילות יטבול אפילו בזה אחר זה כולם ביחד להכי אצטריך קרא דכשהוא משנה מעבודה לעבודה עביד להו ואי לאו הלכתא הוה אמינא אינו משנה מעבודה לעבודה אלא ג' פעמים דהוו להו ג' טבילות ותו לא:"
+  },
+  "Tosafot on Yoma 32a:3:2": {
+    "costUsd": 0.0973886,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:25:15.176Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yoma 32a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי כסדרן לא משכחת להו ה' טבילות</strong> - וא\"ת ומנלן דהאי קרא שלא על הסדר נאמר טפי משאר קראי דילמא קטורת דיום הכפורים שלא על הסדר נאמר ומשכחת לה ה' עבודות תמיד של שחר בבגדי זהב קטורת דיוה\"כ בבגדי לבן אילו ואיל העם בבגדי זהב עבודת היום בבגדי לבן מוספין ותמיד של בין הערבים בבגדי זהב וי\"ל אם איתא דלא הוה הפסק בין הוצאת כף ומחתה לעבודת היום שלפניה למה נאמר בה ובא אהרן והא התם קאי אלא ש\"מ משום דאפסקה בעבודה חיצונה להכי כתב ובא וא\"ת א\"כ לימא משום דכתיב ובא אהרן ש\"מ שלא על הסדר נאמר ומאי איצטריך רב חסדא למימר טעמא משום דגמירי ה' טבילות וי\"ל דה\"א גזירת הכתוב הוא שיוציא כף ומחתה לאחר גמר עבודת פנים ושוב חוזר לפנים ופושט את בגדי הבד והניחם שם ושוב יוצא ועושה אילו ואיל העם ומוספין ותמיד של בין הערבים וא\"ת ואימא דהאי ובא אהרן לאו להוציא כף ומחתה אלא להפסיק בעבודת פנים ונימא ובא אהרן להקטיר קטורת או להזאת פר ושעיר ואי משום ה' טבילות נימא דמפסיק באילו ואיל העם בין קטורת להזאות אבל הוצאת כף ומחתה מנלן דעבודה היא להצריך לה טבילה בפני עצמה י\"ל משום דכבר כתב בכולהו עבודות היום ובא והביא אבל הוצאת כף ומחתה לא כתיב להכי איכא למימר דבהוצאת כף ומחתה איירי:"
+  },
+  "Tosafot on Yoma 32a:8:1": {
+    "costUsd": 0.0697486,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:27:36.450Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yoma 32a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומה במקום שאין טעון טבילה טעון קידוש וכו'</strong> - ליכא למימר טמא ליכנס לעזרה יוכיח שטעון טבילה ואין טעון קידוש די\"ל מה להתם שאינו עובד תאמר ביוה\"כ שהוא רוצה לעבוד:"
+  },
+  "Tosafot on Yoma 32a:9:1": {
+    "costUsd": 0.0726866,
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T08:27:55.716Z",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yoma 32a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מה לבישה טעון קידוש אף פשיטה</strong> - ואם תאמר והא לבישה גופה בק\"ו אתיא ובעיא היא בפרק איזהו מקומן <span class=\"parenthesized\">(זבחים דף נ:)</span> למ\"ד בתר מלמד אזלינן אי דבר הבא בק\"ו חוזר ולמד בהיקש בקדשים וי\"ל דהני מילי בקדשים כגון קרבנות גופייהו:"
+  }
+}

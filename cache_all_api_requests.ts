@@ -53,7 +53,6 @@ for (let i = 0; i < 100; i++) {
 
 let i = 0;
 for (const book of books.allBooks) {
-  if (book.canonicalName === "Shekalim") continue;
   for (const section of book.sections) {
     const filePath = cachedOutputFilePath(book, section);
     if (fs.existsSync(filePath)) continue;

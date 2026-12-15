@@ -74,87 +74,34 @@ jobs:
           echo "should_deploy=false" >> "$GITHUB_OUTPUT"
         fi
 
-  gcp_deploy:
+  deploy:
     needs: check_deployment
     if: needs.check_deployment.outputs.should_deploy == 'true'
-    runs-on: ubuntu-latest
+
+    # App Engine deployments run asynchronously on GCP once submitted by gcloud,
+    # so cancelling an active job mid-deploy cannot safely abort the server-side
+    # rollout. Hold the deploy-gcp concurrency lock across the reusable workflow
+    # (check_superseded -> gcp_deploy) with queue: max so the active deploy
+    # finishes first without later triggers evicting queued base or PR deploys,
+    # and skip superseded commits once a run acquires the lock.
+    concurrency:
+      group: ${{ needs.check_deployment.outputs.should_deploy == 'true' && 'deploy-gcp' || format('deploy-gcp-skip-{0}', github.run_id) }}
+      cancel-in-progress: false
+      queue: max
 
     permissions:
+      actions: 'read'
       contents: 'read'
       id-token: 'write'
       issues: 'write'
       pull-requests: 'write'
 
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        repository: ${{ github.event.workflow_run.head_repository.full_name }}
-        ref: ${{ github.event.workflow_run.head_sha }}
-
-    - uses: actions/setup-node@v4
-      with:
-        node-version: 24
-        cache: 'npm'
-        cache-dependency-path: package-lock.json
-
-    - run: 'npm install --no-audit'
-
-    - id: configure-secrets
-      env:
-        MAILJET_API_KEY: ${{ secrets.MAILJET_API_KEY }}
-        MAILJET_API_SECRET: ${{ secrets.MAILJET_API_SECRET }}
-        IGNORE_EMAIL_ADDRESSES: ${{ secrets.IGNORE_EMAIL_ADDRESSES }}
-        RSI_REVIEW_KEY: ${{ secrets.RSI_REVIEW_KEY }}
-        CREATE_ISSUE_ACCESS_TOKEN: ${{ secrets.CREATE_ISSUE_ACCESS_TOKEN }}
-      run: |
-        echo -n "${MAILJET_API_KEY}" > mailjet_api_key
-        echo -n "${MAILJET_API_SECRET}" > mailjet_api_secret
-        echo -n "${IGNORE_EMAIL_ADDRESSES}" > ignore_email_addresses
-        echo "" >> app.yaml
-        echo "env_variables:" >> app.yaml
-        echo "  RSI_REVIEW_KEY: '${RSI_REVIEW_KEY}'" >> app.yaml
-        echo "  CREATE_ISSUE_ACCESS_TOKEN: '${CREATE_ISSUE_ACCESS_TOKEN}'" >> app.yaml
-
-    - id: 'build'
-      run: 'npm run parcel-prod'
-
-    - id: 'auth'
-      # Note: make sure that the roles are configured in the IAM tab and not under the
-      # Service Accounts > Permissions page. This is confusing!
-      uses: 'google-github-actions/auth@v2'
-      env:
-        GCP_DEPLOY_SERVICE_ACCOUNT: ${{ secrets.GCP_DEPLOY_SERVICE_ACCOUNT }}
-      with:
-        project_id: 'talmud'
-        credentials_json: '${{ secrets.GCP_DEPLOY_SERVICE_ACCOUNT }}'
-
-    - id: 'verify-gcloud'
-      run: 'gcloud --version'
-
-    - id: 'verify-auth'
-      run: 'gcloud auth list'
-
-    - id: 'deploy'
-      uses: 'google-github-actions/deploy-appengine@v2'
-      with:
-        version: ${{ needs.check_deployment.outputs.version }}
-        promote: ${{ needs.check_deployment.outputs.promote == 'true' }}
-
-    - name: Comment Preview URL on PR
-      if: needs.check_deployment.outputs.is_base == 'false'
-      continue-on-error: true
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        PULL_REQUEST_NUMBER: ${{ needs.check_deployment.outputs.pull_request_number }}
-        PREVIEW_URL: ${{ steps.deploy.outputs.version_url || format('https://{0}-dot-talmud.appspot.com', needs.check_deployment.outputs.version) }}
-      run: |
-        COMMENT_IDENTIFIER=$(gh api "repos/${{ github.repository }}/issues/${PULL_REQUEST_NUMBER}/comments" \
-          --jq '.[] | select(.body | contains("<!-- pr-preview-deployment -->")) | .id' | head -n 1)
-
-        if [ -n "$COMMENT_IDENTIFIER" ]; then
-          REDEPLOYMENT_COMMENT_BODY=$(printf '🚀 New deployment has completed:\n%s\n' "$PREVIEW_URL")
-          gh pr comment "$PULL_REQUEST_NUMBER" --body "$REDEPLOYMENT_COMMENT_BODY"
-        else
-          INITIAL_COMMENT_BODY=$(printf '<!-- pr-preview-deployment -->\n🚀 Deployed preview to App Engine:\n%s\n' "$PREVIEW_URL")
-          gh pr comment "$PULL_REQUEST_NUMBER" --body "$INITIAL_COMMENT_BODY"
-        fi
+    uses: ./.github/workflows/deploy-gcp-execute.yml
+    with:
+      is_base: ${{ needs.check_deployment.outputs.is_base == 'true' }}
+      version: ${{ needs.check_deployment.outputs.version }}
+      promote: ${{ needs.check_deployment.outputs.promote == 'true' }}
+      pull_request_number: ${{ needs.check_deployment.outputs.pull_request_number }}
+      head_repository: ${{ github.event.workflow_run.head_repository.full_name }}
+      head_commit: ${{ github.event.workflow_run.head_sha }}
+    secrets: inherit

@@ -39,6 +39,7 @@ export function extractErrorMessage(errorResponse: unknown): string | undefined 
 
 export interface PostWithRetryOptions {
   onError?: (errorMessage: string | undefined, errorResponse: unknown) => void;
+  shouldRetry?: (errorResponse: unknown) => boolean;
 }
 
 const retry = new RetryMethodFactory({
@@ -59,6 +60,11 @@ export const postWithRetry: (
       dataType: "json",
       contentType: "application/json",
     });
+  },
+  shouldRetry: (...params: any[]) => {
+    const errorResponse = params.at(-1);
+    const maybeOptions = params.length > 3 ? (params[2] as PostWithRetryOptions) : undefined;
+    return maybeOptions?.shouldRetry ? maybeOptions.shouldRetry(errorResponse) : true;
   },
   createError: (...params: any[]) => {
     const errorResponse = params.at(-1);

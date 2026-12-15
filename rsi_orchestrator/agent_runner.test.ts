@@ -184,6 +184,11 @@ describe("AgentError", () => {
 
     const quotaErr = new AgentError("Individual quota reached. Please upgrade your subscription.");
     expect(quotaErr.isRateLimited).toBe(true);
+
+    expect(new AgentError("You've hit your limit · resets 5pm (Asia/Jerusalem)").isRateLimited).toBe(true);
+    expect(new AgentError("Claude AI usage limit reached").isRateLimited).toBe(true);
+    expect(new AgentError("5-hour limit reached").isRateLimited).toBe(true);
+    expect(new AgentError("You are out of extra usage").isRateLimited).toBe(true);
   });
 
   test("sets isCancelled when passed", () => {
@@ -235,6 +240,20 @@ describe("active agent process registry and cancellation", () => {
     expect(child1.kill).toHaveBeenCalledWith("SIGTERM");
     expect(child2.kill).toHaveBeenCalledWith("SIGTERM");
     expect(getActiveAgentCount()).toBe(0);
+  });
+
+  test("stopAllActiveAgents signals the process group when child was registered detached", () => {
+    const processKillSpy = jest.spyOn(process, "kill").mockImplementation(() => true);
+    const detachedChild: any = {pid: 987654, kill: jest.fn(), once: jest.fn()};
+
+    registerActiveChildProcess(detachedChild, {detached: true});
+    const stoppedCount = stopAllActiveAgents("SIGTERM");
+
+    expect(stoppedCount).toBe(1);
+    expect(processKillSpy).toHaveBeenCalledWith(-987654, "SIGTERM");
+    expect(detachedChild.kill).not.toHaveBeenCalled();
+
+    processKillSpy.mockRestore();
   });
 
   test("isCancelledError correctly detects signal and killed errors", () => {
@@ -365,6 +384,24 @@ describe("asClaudeCliError", () => {
     ].join("\n");
     expect(asClaudeCliError({stdout})!.isRateLimited).toBe(true);
   });
+
+  test("recognizes Claude hit-your-limit stdout response even without api_error_status 429", () => {
+    const stdout = resultLine({
+      is_error: true,
+      result: "You've hit your limit · resets 5pm (Asia/Jerusalem)",
+    });
+    const recovered = asClaudeCliError({stdout});
+    expect(recovered).toBeInstanceOf(AgentError);
+    expect(recovered!.isRateLimited).toBe(true);
+    expect(recovered!.backend).toBe("claude");
+  });
+
+  test("identifies rate limit from stderr when stdout has no result line", () => {
+    const recovered = asClaudeCliError({stderr: "You've hit your limit · resets 5pm"});
+    expect(recovered).toBeInstanceOf(AgentError);
+    expect(recovered!.isRateLimited).toBe(true);
+    expect(recovered!.backend).toBe("claude");
+  });
 });
 
 describe("getSubcommandFromToolUse", () => {
@@ -417,12 +454,52 @@ describe("execFileWithStreaming", () => {
     expect(stdout).toContain("first\nSTOP");
     expect(lines).toContain("STOP");
   });
+
+  if (process.platform !== "win32") {
+    test("spawns child in its own detached process group so terminal SIGINT does not kill it", async () => {
+      let childProcessId: number | undefined;
+      const {stdout} = await execFileWithStreaming(
+        "node",
+        ["-e", "const {execFileSync} = require('child_process'); console.log(execFileSync('ps', ['-o', 'pgid=', '-p', String(process.pid)], {encoding: 'utf8'}).trim());"],
+        {
+          onChild: child => {
+            childProcessId = child.pid;
+          },
+        },
+      );
+      expect(childProcessId).toBeDefined();
+      expect(stdout.trim()).toBe(String(childProcessId));
+      expect(childProcessId).not.toBe(process.pid);
+    });
+  }
+
+  test("rejects with ETIMEDOUT when command exceeds timeout", async () => {
+    let caughtError: unknown;
+    try {
+      await execFileWithStreaming(
+        "node",
+        ["-e", "setTimeout(() => {}, 5000);"],
+        {timeout: 50},
+      );
+    } catch (error) {
+      caughtError = error;
+    }
+    expect(caughtError).toBeDefined();
+    expect((caughtError as {code?: string}).code).toBe("ETIMEDOUT");
+    expect(isCancelledError(caughtError)).toBe(false);
+  });
 });
 
 describe("isCommandAllowed", () => {
-  const allowed = ["Bash(npx ts-node rsi_orchestrator/context_fetch_cli.ts *)"];
+  const allowed = [
+    "Bash(npm run get-*)",
+    "Bash(npm run search *)",
+    "Bash(npm run wikipedia *)",
+    "Bash(npx ts-node rsi_orchestrator/context_fetch_cli.ts *)",
+    "Bash(curl *wikipedia.org*)",
+  ];
 
-  test("allows context_fetch_cli commands", () => {
+  test("allows context_fetch_cli and npm run commands", () => {
     expect(isCommandAllowed(
       'npx ts-node rsi_orchestrator/context_fetch_cli.ts get-neighbors "Menachot 108a:1" --before 2',
       allowed,
@@ -432,6 +509,33 @@ describe("isCommandAllowed", () => {
       'npx ts-node rsi_orchestrator/context_fetch_cli.ts get-refs \'["Menachot 107b:23"]\'',
       allowed,
     )).toBe(true);
+
+    expect(isCommandAllowed(
+      'npm run get-refs \'["Menachot 107b:23"]\'',
+      allowed,
+    )).toBe(true);
+
+    expect(isCommandAllowed(
+      'npm run get-context get-refs \'["Menachot 107b:23"]\'',
+      allowed,
+    )).toBe(true);
+
+    expect(isCommandAllowed(
+      'npm run search "Menachot 107b" "שתי הלחם"',
+      allowed,
+    )).toBe(true);
+
+    expect(isCommandAllowed(
+      'npm run wikipedia "Menachot"',
+      allowed,
+    )).toBe(true);
+  });
+
+  test("blocks unauthorized npm commands", () => {
+    expect(isCommandAllowed("npm run deploy", allowed)).toBe(false);
+    expect(isCommandAllowed("npm run dev", allowed)).toBe(false);
+    expect(isCommandAllowed("npm test", allowed)).toBe(false);
+    expect(isCommandAllowed("npm install", allowed)).toBe(false);
   });
 
   test("blocks python commands", () => {
@@ -510,6 +614,14 @@ describe("createToolFilterShims", () => {
         {env, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"]},
       );
       expect(out).toContain("context_fetch_cli.ts");
+
+      // Node executing npm run get-refs is allowed through
+      const npmOutput = execFileSync(
+        "npm",
+        ["run", "get-refs", "[]"],
+        {env, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"]},
+      );
+      expect(npmOutput).toContain("entries");
     } finally {
       cleanup();
     }

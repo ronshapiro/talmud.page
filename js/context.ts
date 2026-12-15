@@ -13,6 +13,7 @@ const {createContext, useContext} = React;
  */
 export interface Configuration {
   rendererType: string;
+  currentBook?: string;
   versions: () => Version[];
   translationOption: () => string;
   commentaryTypes: CommentaryType[];

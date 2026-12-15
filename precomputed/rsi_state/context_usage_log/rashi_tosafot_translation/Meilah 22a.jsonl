@@ -1,0 +1,16 @@
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:1:1","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:09:53.327Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:1:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:09:59.239Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:1:2","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:10:07.416Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:1:2","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:10:13.007Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Meilah 22a:1:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Meilah 22a:1\" --after 2","command":"npm run get-neighbors \"Meilah 22a:1\" --after 2"}},{"name":"run_command","input":{"CommandLine":"npm run get-neighbors -- \"Meilah 22a:1\" --after 2","command":"npm run get-neighbors -- \"Meilah 22a:1\" --after 2"}}],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:10:38.382Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Meilah 22a:1:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:10:46.736Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Meilah 22a:1:2","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:11:04.955Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Meilah 22a:1:2","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:11:13.499Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:2:1","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:11:26.369Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:2:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:11:33.386Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:2:2","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:11:46.389Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:2:2","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:11:53.417Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:3:1","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:12:10.370Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:3:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:12:17.818Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:3:2","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:12:29.239Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Meilah 22a:3:2","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-03T00:12:35.162Z"}

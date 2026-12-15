@@ -6,6 +6,7 @@ import {Edit} from "../precomputed/ai_edits";
 import * as agentRunner from "./agent_runner";
 import * as contextFetch from "./context_fetch";
 import {AgentError} from "./agent_runner";
+import {RsiSignalHandler} from "./signal_handler";
 import {
   CritiqueOutcome,
   CritiqueVerdict,
@@ -20,11 +21,13 @@ import {
   isFreshTranslation,
   TASK_TYPE,
   recordGenerationForCandidate,
+  recordNeedsHumanForCandidate,
   compareAmudim,
   filterSectionsFromStartPage,
   MAX_GENERATION_ATTEMPTS,
   parseJsonResponse,
   runContinuousTranslation,
+  runTranslationWithSignalHandling,
   TranslationCandidate,
   TranslationDeps,
   translateRashiTosafotComments,
@@ -122,15 +125,54 @@ describe("generateWithSelfCritique", () => {
     expect(result!.contextRefsUsed).toEqual(["Zevachim 2a:1"]);
   });
 
-  test(`retries up to ${MAX_GENERATION_ATTEMPTS} times, then gives up`, async () => {
+  test(`retries up to ${MAX_GENERATION_ATTEMPTS} times, then gives up and invokes onExhaustedAttempts`, async () => {
     const generate = jest.fn(async () => generated({edit: {hebrew: "מקור.", english: "wrong"}}));
     const critique = jest.fn(async () => invalidOutcome);
+    const onExhaustedAttempts = jest.fn();
 
-    const result = await generateWithSelfCritique(candidate(), {generate, critique});
+    const result = await generateWithSelfCritique(
+      candidate(), {generate, critique, onExhaustedAttempts},
+    );
 
     expect(result).toBeUndefined();
     expect(generate).toHaveBeenCalledTimes(MAX_GENERATION_ATTEMPTS);
     expect(critique).toHaveBeenCalledTimes(MAX_GENERATION_ATTEMPTS);
+    expect(onExhaustedAttempts).toHaveBeenCalledTimes(1);
+    const [failure] = onExhaustedAttempts.mock.calls[0];
+    expect(failure.reason).toBe("changed a word");
+    expect(failure.attempts).toBe(MAX_GENERATION_ATTEMPTS);
+    expect(failure.costUsd).toBeCloseTo(MAX_GENERATION_ATTEMPTS * 0.012);
+    expect(failure.model).toBe("claude-sonnet-5");
+  });
+
+  test("does not invoke onExhaustedAttempts when stopped early by shouldStop", async () => {
+    const generate = jest.fn(async () => generated());
+    const critique = jest.fn(async () => validOutcome);
+    const onExhaustedAttempts = jest.fn();
+
+    const result = await generateWithSelfCritique(candidate(), {
+      generate,
+      critique,
+      shouldStop: () => true,
+      onExhaustedAttempts,
+    });
+
+    expect(result).toBeUndefined();
+    expect(onExhaustedAttempts).not.toHaveBeenCalled();
+  });
+
+  test("does not invoke onExhaustedAttempts when rate-limited", async () => {
+    const rateLimitError = new AgentError("You've hit your limit", 429, "claude");
+    const generate = jest.fn(async () => { throw rateLimitError; });
+    const critique = jest.fn(async () => validOutcome);
+    const onExhaustedAttempts = jest.fn();
+
+    await expect(generateWithSelfCritique(candidate(), {
+      generate,
+      critique,
+      onExhaustedAttempts,
+    })).rejects.toBe(rateLimitError);
+    expect(onExhaustedAttempts).not.toHaveBeenCalled();
   });
 
   test("succeeds on the final allowed attempt rather than giving up early", async () => {
@@ -274,6 +316,14 @@ describe("verifyProposedHebrewWording", () => {
     const proposedHebrew = '<strong class="dibur-hamatchil">מתני\'</strong> - '
       + 'כ"א תקיעות, <span class="explanation">הגמרא</span> מפרש להו בפ\' החליל:';
     const verification = verifyProposedHebrewWording(sourceHebrew, proposedHebrew);
+    expect(verification.valid).toBe(true);
+  });
+
+  test("accepts preserving square brackets that appear in the source Hebrew text", () => {
+    const sourceWithBrackets = 'כסותו - ר"ח גריס כסתו כדתנן במסכת [כלים] (פכ"ח מ"ה)';
+    const proposedWithBrackets = '<strong class="dibur-hamatchil">כסותו</strong> - '
+      + '<abbr title="רבינו חננאל">ר"ח</abbr> גריס כסתו, כדתנן במסכת [כלים] (פכ"ח מ"ה):';
+    const verification = verifyProposedHebrewWording(sourceWithBrackets, proposedWithBrackets);
     expect(verification.valid).toBe(true);
   });
 
@@ -558,7 +608,7 @@ describe("translateRashiTosafotComments", () => {
     expect(result).toEqual({rateLimited: false, candidatesProcessed: 2});
   });
 
-  test("returns rateLimited: true and the error when rate limit is encountered", async () => {
+  test("returns rateLimited: true, rateLimitedRef, and the error when rate limit is encountered", async () => {
     const rateLimitErr = new AgentError("Resource exhausted", 429, "claude");
     const result = await translateRashiTosafotComments(fakeGenerationDeps({
       listCandidates: () => [candidate({ref: "a"})],
@@ -567,6 +617,7 @@ describe("translateRashiTosafotComments", () => {
     expect(result).toEqual({
       rateLimited: true,
       rateLimitError: rateLimitErr,
+      rateLimitedRef: "a",
       candidatesProcessed: 0,
     });
   });
@@ -898,6 +949,152 @@ describe("runContinuousTranslation", () => {
     expect(elapsed).toBeLessThan(2000); // Definitely didn't wait 1 hour!
     expect(summary.stoppedReason).toBe("stopped_by_signal");
   });
+
+  test("waits in-process on quota exhaustion and resumes from the rate-limited ref instead of restarting from the origin", async () => {
+    const freshSet = new Set<string>();
+    const candidates = [
+      candidate({ref: "a"}),
+      candidate({ref: "b"}),
+      candidate({ref: "c"}),
+      candidate({ref: "d"}),
+    ];
+    let currentTime = 0;
+    const checkIntervalMs = 60 * 60 * 1000;
+    const sleepCalls: number[] = [];
+    const attemptedOrder: string[] = [];
+    let quotaRestored = false;
+
+    const summary = await runContinuousTranslation({
+      listCandidates: () => candidates,
+      isFresh: current => freshSet.has(current.ref),
+      generate: async (current) => {
+        attemptedOrder.push(current.ref);
+        if (current.ref === "a") {
+          // Simulate a skipped candidate that fails 5 rounds and is marked skipped
+          freshSet.add("a");
+          return undefined;
+        }
+        if (current.ref === "c" && !quotaRestored) {
+          throw new AgentError("You've hit your limit · resets 5pm", undefined, "claude");
+        }
+        return generated();
+      },
+      writeEdit: current => freshSet.add(current.ref),
+      recordGeneration: () => {},
+      durationMs: 24 * 60 * 60 * 1000,
+      checkIntervalMs,
+      now: () => currentTime,
+      sleep: async (milliseconds) => {
+        sleepCalls.push(milliseconds);
+        currentTime += milliseconds;
+        quotaRestored = true;
+      },
+      logger: {log: () => {}, error: () => {}},
+    });
+
+    expect(summary).toEqual({
+      totalProcessed: 3,
+      totalPauses: 1,
+      stoppedReason: "all_completed",
+    });
+    expect(sleepCalls).toEqual([checkIntervalMs]);
+    // Resumed directly at "c" after quota reset, never cycling back to "a"
+    expect(attemptedOrder).toEqual(["a", "b", "c", "c", "d"]);
+  });
+
+  test("does not restart from an earlier skipped candidate while waiting for quota reset", async () => {
+    const freshSet = new Set<string>();
+    const candidates = [
+      candidate({ref: "a"}),
+      candidate({ref: "b"}),
+      candidate({ref: "c"}),
+    ];
+    let currentTime = 0;
+    const checkIntervalMs = 60 * 60 * 1000;
+    const attemptedOrder: string[] = [];
+    let quotaRestored = false;
+
+    const summary = await runContinuousTranslation({
+      listCandidates: () => candidates,
+      isFresh: current => freshSet.has(current.ref),
+      generate: async (current) => {
+        attemptedOrder.push(current.ref);
+        if (current.ref === "a") {
+          // Even if an earlier candidate remained non-fresh (e.g. transient error),
+          // waking from quota sleep should resume at "b" instead of restarting at "a".
+          return undefined;
+        }
+        if (current.ref === "b" && !quotaRestored) {
+          throw new AgentError("You've hit your limit · resets 5pm", undefined, "claude");
+        }
+        return generated();
+      },
+      writeEdit: current => freshSet.add(current.ref),
+      recordGeneration: () => {},
+      durationMs: 24 * 60 * 60 * 1000,
+      checkIntervalMs,
+      now: () => currentTime,
+      sleep: async (milliseconds) => {
+        currentTime += milliseconds;
+        quotaRestored = true;
+      },
+      logger: {log: () => {}, error: () => {}},
+    });
+
+    expect(summary.totalPauses).toBe(1);
+    expect(summary.totalProcessed).toBe(2);
+    expect(summary.stoppedReason).toBe("all_completed");
+    // Immediately after quota pause, resumed at "b" -> "c" (not "a")
+    expect(attemptedOrder.slice(0, 4)).toEqual(["a", "b", "b", "c"]);
+  });
+});
+
+describe("recordNeedsHumanForCandidate", () => {
+  test("marks a failed candidate with needsHumanAttention so isFreshTranslation skips it until source changes", () => {
+    const failedCandidate = candidate({
+      page: "__Test_Needs_Human__ 2a",
+      ref: "Rashi on __Test_Needs_Human__ 2a:1:1",
+      hebrewSource: "מקור בעייתי",
+    });
+    const storedRecords = new Map<string, generationRecordModule.GenerationRecord>();
+    const upsertSpy = jest.spyOn(generationRecordModule, "upsertGenerationRecord")
+      .mockImplementation((_taskType, _page, ref, record) => {
+        storedRecords.set(ref, record);
+      });
+    const readSpy = jest.spyOn(generationRecordModule, "readGenerationRecord")
+      .mockImplementation((_taskType, _page, ref) => storedRecords.get(ref));
+
+    try {
+      expect(isFreshTranslation(failedCandidate)).toBe(false);
+
+      recordNeedsHumanForCandidate(failedCandidate, {
+        reason: "Critique rejected all attempts",
+        attempts: MAX_GENERATION_ATTEMPTS,
+        costUsd: 0.25,
+        model: "claude-sonnet-5-5",
+      });
+
+      const saved = storedRecords.get(failedCandidate.ref);
+      expect(saved).toMatchObject({
+        sourceRefs: [failedCandidate.ref],
+        sourceText: "מקור בעייתי",
+        model: "claude-sonnet-5-5",
+        needsHumanAttention: true,
+        failureReason: "Critique rejected all attempts",
+        costUsd: 0.25,
+      });
+      // Treated as fresh so automated runs skip it instead of cycling on it
+      expect(isFreshTranslation(failedCandidate)).toBe(true);
+      // If Sefaria updates the underlying Hebrew source significantly, it becomes stale again
+      expect(isFreshTranslation({
+        ...failedCandidate,
+        hebrewSource: "טקסט מקור אחר לגמרי לאחר תיקון בספריא",
+      })).toBe(false);
+    } finally {
+      upsertSpy.mockRestore();
+      readSpy.mockRestore();
+    }
+  });
 });
 
 describe("filterSectionsFromStartPage", () => {
@@ -966,6 +1163,13 @@ describe("critiquePrompt", () => {
     expect(prompt).toContain('{"valid": false, "reason": "<brief one-sentence reason>"}');
     expect(prompt).toContain("Keep any rejection reason to a single brief sentence.");
     expect(prompt).toContain('פ"ק for פרק קמא (not actually a chapter name)');
+    expect(prompt).toContain(
+      'In the proposed Hebrew, are any newly added explanatory words enclosed in `<span class="explanation">...</span>`',
+    );
+    expect(prompt).toContain(
+      "while any square brackets `[...]` that already appeared in the original Hebrew source text (textual emendations) are allowed and preserved as-is",
+    );
+    expect(prompt).toContain("using square brackets `[...]` — not `<span class=\"explanation\">`");
   });
 
   test("places static rules and format requirements before dynamic candidate content for prefix caching", () => {
@@ -1036,6 +1240,7 @@ describe("generationPrompt", () => {
       expect(targetIndex).toBeGreaterThan(skeletonIndex);
       expect(feedbackIndex).toBeGreaterThan(targetIndex);
       expect(prompt).toContain("not actually a chapter name");
+      expect(prompt).toContain("`<span class=\"explanation\">` is for Hebrew only");
     } finally {
       buildPageSkeletonSpy.mockRestore();
     }
@@ -1269,5 +1474,302 @@ describe("base64 image decoding, placeholders, and restoration", () => {
         upsertSpy.mockRestore();
       }
     });
+  });
+});
+
+describe("runTranslationWithSignalHandling", () => {
+  test("first SIGINT finishes the active comment (including critique retry) before committing and exiting 0", async () => {
+    const writtenRefs: string[] = [];
+    const recordedRefs: string[] = [];
+    const startedRefs: string[] = [];
+    const exitCalls: number[] = [];
+    const stopAgents = jest.fn(() => 0);
+    const commitAndPush = jest.fn(async () => {});
+
+    let signalHandler!: RsiSignalHandler;
+    let firstAttemptResolve!: () => void;
+    const firstAttemptGate = new Promise<void>(resolve => {
+      firstAttemptResolve = resolve;
+    });
+    let generationAttemptCount = 0;
+
+    const runPromise = runTranslationWithSignalHandling({
+      isContinuous: false,
+      listCandidates: () => [candidate({ref: "comment-1"}), candidate({ref: "comment-2"})],
+      isFresh: () => false,
+      generate: (currentCandidate, executionControl) => {
+        startedRefs.push(currentCandidate.ref);
+        return generateWithSelfCritique(currentCandidate, {
+          shouldStop: executionControl.shouldStop,
+          generate: async () => {
+            generationAttemptCount++;
+            if (generationAttemptCount === 1) {
+              await firstAttemptGate;
+            }
+            expect(executionControl.signal.aborted).toBe(false);
+            expect(executionControl.shouldStop()).toBe(false);
+            return generated();
+          },
+          critique: async () => (
+            generationAttemptCount === 1 ? invalidOutcome : validOutcome
+          ),
+        });
+      },
+      writeEdit: currentCandidate => {
+        writtenRefs.push(currentCandidate.ref);
+      },
+      recordGeneration: currentCandidate => {
+        recordedRefs.push(currentCandidate.ref);
+      },
+      commitAndPush,
+      signalOptions: {
+        signals: [],
+        stopAgents,
+        logger: {log: () => {}, error: () => {}},
+        exit: code => {
+          exitCalls.push(code);
+        },
+      },
+      onSignalHandlerReady: handler => {
+        signalHandler = handler;
+      },
+    });
+
+    // Wait for first generate attempt to enter firstAttemptGate
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(startedRefs).toEqual(["comment-1"]);
+
+    // Send first SIGINT while comment-1 is mid-translation
+    const sigintPromise = signalHandler.handleSignal("SIGINT");
+    expect(stopAgents).not.toHaveBeenCalled();
+    expect(commitAndPush).not.toHaveBeenCalled();
+
+    // Release first attempt; critique rejects once, then retry succeeds to finish comment-1
+    firstAttemptResolve();
+    await Promise.all([runPromise, sigintPromise]);
+
+    expect(generationAttemptCount).toBe(2);
+    expect(startedRefs).toEqual(["comment-1"]);
+    expect(writtenRefs).toEqual(["comment-1"]);
+    expect(recordedRefs).toEqual(["comment-1"]);
+    expect(stopAgents).not.toHaveBeenCalled();
+    expect(commitAndPush).toHaveBeenCalledTimes(1);
+    expect(exitCalls).toEqual([0]);
+  });
+
+  test("second SIGINT cancels the active comment immediately and exits 130 without committing", async () => {
+    const writtenRefs: string[] = [];
+    const exitCalls: number[] = [];
+    const stopAgents = jest.fn(() => 1);
+    const commitAndPush = jest.fn(async () => {});
+
+    let signalHandler!: RsiSignalHandler;
+    let capturedAbortSignal!: AbortSignal;
+    let capturedShouldStop!: () => boolean;
+
+    const runPromise = runTranslationWithSignalHandling({
+      isContinuous: false,
+      listCandidates: () => [candidate({ref: "comment-1"}), candidate({ref: "comment-2"})],
+      isFresh: () => false,
+      generate: (_currentCandidate, executionControl) => {
+        capturedAbortSignal = executionControl.signal;
+        capturedShouldStop = executionControl.shouldStop;
+        return new Promise((_resolve, reject) => {
+          executionControl.signal.addEventListener("abort", () => {
+            reject(new AgentError("Agent execution was cancelled", undefined, "claude", true));
+          }, {once: true});
+        });
+      },
+      writeEdit: currentCandidate => {
+        writtenRefs.push(currentCandidate.ref);
+      },
+      recordGeneration: () => {},
+      commitAndPush,
+      signalOptions: {
+        signals: [],
+        stopAgents,
+        logger: {log: () => {}, error: () => {}},
+        exit: code => {
+          exitCalls.push(code);
+        },
+      },
+      onSignalHandlerReady: handler => {
+        signalHandler = handler;
+      },
+    });
+
+    await Promise.resolve();
+    await Promise.resolve();
+
+    // First SIGINT starts graceful drain without aborting active comment
+    const firstSigint = signalHandler.handleSignal("SIGINT");
+    expect(capturedAbortSignal.aborted).toBe(false);
+    expect(capturedShouldStop()).toBe(false);
+    expect(stopAgents).not.toHaveBeenCalled();
+
+    // Second SIGINT immediately cancels active comment and forces exit 130
+    await signalHandler.handleSignal("SIGINT");
+    expect(capturedAbortSignal.aborted).toBe(true);
+    expect(capturedShouldStop()).toBe(true);
+    expect(stopAgents).toHaveBeenCalledTimes(1);
+    expect(exitCalls).toEqual([130]);
+
+    await Promise.all([runPromise, firstSigint]);
+
+    expect(writtenRefs).toEqual([]);
+    expect(commitAndPush).not.toHaveBeenCalled();
+    expect(exitCalls).toEqual([130]);
+  });
+
+  test("first SIGINT wakes continuous translation from rate-limit sleep immediately and exits 0", async () => {
+    const exitCalls: number[] = [];
+    const stopAgents = jest.fn(() => 0);
+    const commitAndPush = jest.fn(async () => {});
+    let signalHandler!: RsiSignalHandler;
+    let enteredSleepResolve!: () => void;
+    const enteredSleep = new Promise<void>(resolve => {
+      enteredSleepResolve = resolve;
+    });
+
+    const startTimestamp = Date.now();
+    const runPromise = runTranslationWithSignalHandling({
+      isContinuous: true,
+      listCandidates: () => [candidate({ref: "comment-1"})],
+      isFresh: () => false,
+      generate: async () => {
+        enteredSleepResolve();
+        throw new AgentError("quota exceeded", 429, "claude");
+      },
+      writeEdit: () => {},
+      recordGeneration: () => {},
+      commitAndPush,
+      continuous: {
+        durationMilliseconds: 24 * 60 * 60 * 1000,
+        checkIntervalMilliseconds: 60 * 60 * 1000,
+      },
+      signalOptions: {
+        signals: [],
+        stopAgents,
+        logger: {log: () => {}, error: () => {}},
+        exit: code => {
+          exitCalls.push(code);
+        },
+      },
+      onSignalHandlerReady: handler => {
+        signalHandler = handler;
+      },
+    });
+
+    await enteredSleep;
+    // Let runContinuousTranslation enter its rate-limit sleep
+    await new Promise(resolve => setTimeout(resolve, 10));
+
+    await signalHandler.handleSignal("SIGINT");
+    await runPromise;
+
+    expect(Date.now() - startTimestamp).toBeLessThan(2000);
+    expect(stopAgents).not.toHaveBeenCalled();
+    expect(exitCalls).toEqual([0]);
+  });
+
+  test("SIGTERM immediately cancels active comment, commits earlier completed work, and exits 0", async () => {
+    const writtenRefs: string[] = [];
+    const exitCalls: number[] = [];
+    const stopAgents = jest.fn(() => 1);
+    const commitAndPush = jest.fn(async () => {});
+    let signalHandler!: RsiSignalHandler;
+    let secondStartedResolve!: () => void;
+    const secondStarted = new Promise<void>(resolve => {
+      secondStartedResolve = resolve;
+    });
+
+    const runPromise = runTranslationWithSignalHandling({
+      isContinuous: false,
+      listCandidates: () => [candidate({ref: "comment-1"}), candidate({ref: "comment-2"})],
+      isFresh: () => false,
+      generate: async (currentCandidate, executionControl) => {
+        if (currentCandidate.ref === "comment-1") {
+          return generated();
+        }
+        secondStartedResolve();
+        return new Promise((_resolve, reject) => {
+          executionControl.signal.addEventListener("abort", () => {
+            reject(new AgentError("Agent execution was cancelled", undefined, "claude", true));
+          }, {once: true});
+        });
+      },
+      writeEdit: currentCandidate => {
+        writtenRefs.push(currentCandidate.ref);
+      },
+      recordGeneration: () => {},
+      commitAndPush,
+      signalOptions: {
+        signals: [],
+        stopAgents,
+        logger: {log: () => {}, error: () => {}},
+        exit: code => {
+          exitCalls.push(code);
+        },
+      },
+      onSignalHandlerReady: handler => {
+        signalHandler = handler;
+      },
+    });
+
+    await secondStarted;
+    await signalHandler.handleSignal("SIGTERM");
+    await runPromise;
+
+    expect(writtenRefs).toEqual(["comment-1"]);
+    expect(stopAgents).toHaveBeenCalledTimes(1);
+    expect(commitAndPush).toHaveBeenCalledTimes(1);
+    expect(exitCalls).toEqual([0]);
+  });
+
+  test("serializes commitAndPush if SIGINT arrives while final commit is already in progress", async () => {
+    const exitCalls: number[] = [];
+    let signalHandler!: RsiSignalHandler;
+    let commitStartedResolve!: () => void;
+    const commitStarted = new Promise<void>(resolve => {
+      commitStartedResolve = resolve;
+    });
+    let commitFinishResolve!: () => void;
+    const commitFinish = new Promise<void>(resolve => {
+      commitFinishResolve = resolve;
+    });
+    const commitAndPush = jest.fn(async () => {
+      commitStartedResolve();
+      await commitFinish;
+    });
+
+    const runPromise = runTranslationWithSignalHandling({
+      isContinuous: false,
+      listCandidates: () => [candidate({ref: "comment-1"})],
+      isFresh: () => false,
+      generate: async () => generated(),
+      writeEdit: () => {},
+      recordGeneration: () => {},
+      commitAndPush,
+      signalOptions: {
+        signals: [],
+        logger: {log: () => {}, error: () => {}},
+        exit: code => {
+          exitCalls.push(code);
+        },
+      },
+      onSignalHandlerReady: handler => {
+        signalHandler = handler;
+      },
+    });
+
+    await commitStarted;
+    const sigintPromise = signalHandler.handleSignal("SIGINT");
+    commitFinishResolve();
+
+    await Promise.all([runPromise, sigintPromise]);
+
+    expect(commitAndPush).toHaveBeenCalledTimes(1);
+    expect(exitCalls).toEqual([0]);
   });
 });

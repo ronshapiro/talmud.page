@@ -131,3 +131,66 @@ test("error message ids and creation", () => {
     expect(errors[2].id).not.toBe(errors[5].id);
   });
 });
+
+test("retries immediately and resets backoff delay when window fires online event", async () => {
+  const scheduledDelays: number[] = [];
+  const callbacks: (() => void)[] = [];
+  const testFactory = new RetryMethodFactory(
+    noOpErrorsDelegate,
+    () => {},
+    () => {},
+    (callback: () => void, ms: number) => {
+      scheduledDelays.push(ms);
+      callbacks.push(callback);
+      return undefined;
+    },
+  );
+
+  let attemptCount = 0;
+  const retryingFunction = testFactory.retryingMethod({
+    retryingCall: () => {
+      attemptCount++;
+      return retryUnless(attemptCount === 4);
+    },
+  });
+
+  const promise = retryingFunction();
+
+  await Promise.resolve();
+  expect(attemptCount).toBe(1);
+  expect(scheduledDelays).toEqual([200]);
+
+  // First timer fires -> backoff increases to 300ms
+  callbacks.shift()!();
+  await Promise.resolve();
+  expect(attemptCount).toBe(2);
+  expect(scheduledDelays).toEqual([200, 300]);
+
+  // Online event triggers immediate retry and resets delay back to 200ms
+  window.dispatchEvent(new Event("online"));
+  await Promise.resolve();
+  expect(attemptCount).toBe(3);
+  expect(scheduledDelays).toEqual([200, 300, 200]);
+
+  // Next retry succeeds
+  callbacks.pop()!();
+  await promise;
+  expect(attemptCount).toBe(4);
+  testFactory.destroy();
+});
+
+test("rejects without retrying when shouldRetry returns false", async () => {
+  let attemptCount = 0;
+  const forbiddenError = {status: 403};
+
+  const retryingFunction = factory.retryingMethod({
+    retryingCall: () => {
+      attemptCount++;
+      return Promise.reject(forbiddenError);
+    },
+    shouldRetry: (errorResponse: any) => errorResponse?.status !== 403,
+  });
+
+  await expect(retryingFunction()).rejects.toBe(forbiddenError);
+  expect(attemptCount).toBe(1);
+});

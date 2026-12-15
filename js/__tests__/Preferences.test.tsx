@@ -75,24 +75,6 @@ describe("showing and hiding", () => {
 
     expect(queryOrNull(container, "#preferences-container")).not.toBeNull();
   });
-
-  test("it can be toggled programmatically, as the overflow menu does", () => {
-    const {container} = render();
-
-    flush(() => (window as any).togglePreferences());
-    expect(queryOrNull(container, "#preferences-container")).not.toBeNull();
-
-    flush(() => (window as any).togglePreferences());
-    expect(queryOrNull(container, "#preferences-container")).toBeNull();
-  });
-
-  test("the close button closes the panel", () => {
-    const {container} = open();
-
-    click(query(container, "#closePreferences"));
-
-    expect(queryOrNull(container, "#preferences-container")).toBeNull();
-  });
 });
 
 describe("the display language section", () => {
@@ -213,6 +195,38 @@ describe("navigating between sections", () => {
 
     expect(container.textContent).toContain("Layout");
   });
+
+  test("the backward chevron from the first section wraps to the last section", () => {
+    const {container} = open({versions: () => []});
+    expect(container.textContent).toContain("Display Language");
+
+    click(queryAll(container, "#preferences-container .material-icons")
+      .find(x => x.textContent === "chevron_left")!.parentElement!);
+
+    expect(container.textContent).toContain("Disable next/previous page precaching");
+    expect(Number(localStorage.preferencesIndex)).toBeGreaterThanOrEqual(0);
+
+    click(queryAll(container, "#preferences-container .material-icons")
+      .find(x => x.textContent === "chevron_left")!.parentElement!);
+
+    expect(container.textContent).toContain("Disable client-side API caching");
+    expect(Number(localStorage.preferencesIndex)).toBeGreaterThanOrEqual(0);
+  });
+
+  test("a negative stored section index wraps to a valid section", () => {
+    localStorage.preferencesIndex = "-1";
+    const {container} = open({versions: () => []});
+
+    expect(container.textContent).toContain("Disable next/previous page precaching");
+    expect(radios(container).length).toBeGreaterThan(0);
+  });
+
+  test("an out-of-range stored section index wraps to a valid section", () => {
+    localStorage.preferencesIndex = "100";
+    const {container} = open({versions: () => []});
+
+    expect(radios(container).length).toBeGreaterThan(0);
+  });
 });
 
 describe("version preferences", () => {
@@ -253,6 +267,23 @@ describe("version preferences", () => {
     radios(container).find(x => x.value === "Vilna Shas")!.click();
 
     expect(localStorage.preferredVersion_Talmud).toBe("Vilna Shas");
+  });
+
+  test("Yerushalmi offers Guggenheimer as default and stores William Davidson separately", () => {
+    localStorage.preferencesIndex = "2";
+    const {container} = open({
+      rendererType: "Yerushalmi",
+      versions: () => [{hebrew: "קורן - שטיינזלץ", english: "William Davidson"}],
+    });
+
+    expect(optionLabels(container)).toEqual([
+      "Guggenheimer — Vocalized (Default)",
+      "William Davidson",
+    ]);
+    radios(container).find(x => x.value === "William Davidson")!.click();
+
+    expect(localStorage.preferredVersion_Yerushalmi).toBe("William Davidson");
+    expect(localStorage.preferredVersion_Talmud).toBeUndefined();
   });
 });
 

@@ -100,4 +100,30 @@ describe("postWithRetry", () => {
 
     ajaxSpy.mockRestore();
   });
+
+  test("rejects immediately without retrying when shouldRetry returns false", async () => {
+    const consoleErrorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+    const onErrorSpy = jest.fn();
+    const forbiddenError = Object.assign(new Error("Forbidden"), {
+      status: 403,
+      statusText: "Forbidden",
+    });
+
+    let attemptCount = 0;
+    const ajaxSpy = jest.spyOn($, "ajax").mockImplementation((() => {
+      attemptCount++;
+      return Promise.reject(forbiddenError);
+    }) as any);
+
+    await expect(postWithRetry("/api/rsi-review-decision", sampleCorrectionData, {
+      onError: onErrorSpy,
+      shouldRetry: (errorResponse: any) => errorResponse?.status !== 403,
+    })).rejects.toBe(forbiddenError);
+
+    expect(attemptCount).toBe(1);
+    expect(onErrorSpy).not.toHaveBeenCalled();
+
+    ajaxSpy.mockRestore();
+    consoleErrorSpy.mockRestore();
+  });
 });

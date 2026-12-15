@@ -1,0 +1,354 @@
+{
+  "Rashi on Sanhedrin 60b:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:21:21.690Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לפי שיצאה זביחה</strong> - בפירוש מכלל שאר עבודות שנכללו בכלל וילך ויעבוד ומדה היא בתורה דדבר שהוא בכלל ויצא מן הכלל ללמד לא ללמד על עצמו יצא אלא ללמד על הכלל כולו יצא שאין הכלל הזה מחייב אלא עבודה הדומה לזבוח שהוא עבודת פנים ומהשתא לא נפקא לן דליחייב אהשתחואה שלא כדרכה דלאו עבודה היא בפנים מניין לרבות השתחואה:"
+  },
+  "Rashi on Sanhedrin 60b:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:22:12.887Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ה\"ג בסיפרי ת\"ל וילך ויעבוד אלהים אחרים וישתחו להם</strong> - דעל כרחיך לשלא כדרכה קאמר דאי דרכה לעבדה בכך בכלל ויעבוד הוא:"
+  },
+  "Rashi on Sanhedrin 60b:12:1": {
+    "dependsOn": [
+      "Sanhedrin 60b:12"
+    ],
+    "generatedAt": "2026-12-06T15:22:34.629Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עונש שמענו</strong> - דכתיב ביה וסקלתם דלעיל:"
+  },
+  "Rashi on Sanhedrin 60b:12:2": {
+    "dependsOn": [
+      "Rashi on Sanhedrin 60b:12:1",
+      "Sanhedrin 60b:12"
+    ],
+    "generatedAt": "2026-12-06T15:23:10.670Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אזהרה מניין ת\"ל כי לא תשתחוה לאל אחר</strong> - והאי נמי אם אינו ענין לכדרכה תנהו ענין לשלא כדרכה וספרים דכתוב בהו <span class=\"parenthesized\">(כי)</span> לא תשתחוה שיבוש הוא דהא מיתה הכא לא כתיבא:"
+  },
+  "Rashi on Sanhedrin 60b:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:23:53.635Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יכול שאני מרבה וכו'</strong> - דנימא השתחואה שיצא מן הכלל ללמד על הכלל כולו יצא דמה השתחואה מיוחד שהיא דרך כבוד וחייב עליה אף לשלא כדרכה אף כל שהוא דרך כבוד כגון אלו חייב:"
+  },
+  "Rashi on Sanhedrin 60b:13:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:24:23.392Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ל זובח</strong> - ואם השתחואה ללמד על הכלל באתה למה פרט לך זביחה הלא דרך כבוד הוא ומהשתחואה נפקא ליה אלא היא באתה ללמד על הכלל לומר לך זביחה בכלל היתה ויצאה מן הכלל להקיש לה כל הנכללות עמה ולומר לך מה זביחה מיוחדת עבודת פנים אף כל שהיא עבודת פנים חייבין עליה בחוץ לעבודת כוכבים ומשום דהשתחואה לא נפקא לן מהכא לחיובא הוצרכה השתחואה לחזור ולצאת כדי לדון בעצמה לבדה שיתחייבו עליה ואע\"פ שאין חייבין כיוצא בה ויצאה זביחה ללמד על הכלל כולו:"
+  },
+  "Rashi on Sanhedrin 60b:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:24:46.479Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">סד\"א</strong> - האי יחרם אתא לאורויי לן דאי אתרו ביה לקטלא וכרת כי לא אתרו ביה הוא כדלגבי שבת ועבודת כוכבים ועריות: ה\"ג ס\"ד אמינא אתרו ביה קטלא ולא אתרו ביה כרת קמ\"ל:"
+  },
+  "Rashi on Sanhedrin 60b:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:25:09.229Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אימא יצאה לן השתחואה ללמד על הכלל</strong> - ומתרבי מגפף ומנשק וכל שהוא דרך כבוד כהשתחואה וקא קשיא לי' לתנא א\"כ זובח למאי אתא תיפוק לי' מהשתחואה דהא עבודת כבוד הוא:"
+  },
+  "Rashi on Sanhedrin 60b:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:25:26.033Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לגופיה אתא</strong> - ולאורויי דאפי' לא שחט שחיטת עצמו לעבודת כוכבים אלא שוחט לעצמו וחשב בה ע\"מ לזרוק דמה לעבודת כוכבים חייב ואפי' לא זרק:"
+  },
+  "Rashi on Sanhedrin 60b:19:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:25:40.968Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:19:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דמחשבין מעבודה לעבודה</strong> - כלומר דמחשבה שהוא מחשב בשעת עבודה זו על עבודה אחרת מחשבה היא להתחייב עליה:"
+  },
+  "Rashi on Sanhedrin 60b:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:13:28.171Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אחד העובד</strong> - מפרש בגמרא:"
+  },
+  "Rashi on Sanhedrin 60b:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:13:43.630Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אחד המזבח ואחד המקטר וכו'</strong> - ובגמרא מוקים לה לכולה מתניתין בשאין דרכה של אותה עבודת כוכבים לעבדה בכך ואפ\"ה אהנך עבודות מיחייב כדיליף לה בברייתא:"
+  },
+  "Rashi on Sanhedrin 60b:1:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:14:07.107Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:1:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והמקבלו עליו באלוה</strong> - ואפי' אמירה בעלמא כגון האומר לו אלי אתה דאיתקש לזביחה דכתיב <span class=\"parenthesized\">(שמות לב)</span> וישתחוו לו ויזבחו לו ויאמרו אלה אלהיך ישראל ל\"א והמקבלו לאלוה שלא בפניו והאומר לו אלי אתה בפניו ותנא סיפא לגלויי רישא דאי תנא רישא הוה אמינא הני מילי בפניו אבל שלא בפניו לא תנא סיפא בפניו מכלל דרישא שלא בפניו ואפ\"ה חייב:"
+  },
+  "Rashi on Sanhedrin 60b:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:14:21.707Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל המגפף והמנשק</strong> - שלא כדרכה:"
+  },
+  "Rashi on Sanhedrin 60b:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:14:43.607Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עובר בלא תעשה</strong> - דלא תעבדם יתירא כתיבי חד בדברות ראשונות ואחרונות וחד לא תשתחוה לאלהיהם ולא תעבדם ולא תעשה כמעשיהם <span class=\"parenthesized\">(שמות כ״ג:כ״ד)</span> אם אינו ענין לכדרכה תנהו ענין לשלא כדרכה אבל מיתה לא מיחייב בשלא כדרכה אלא הני דפרט בהו קרא:"
+  },
+  "Rashi on Sanhedrin 60b:2:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:14:59.629Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:2:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הנודר בשמו</strong> - בלשון נדר קונם עלי כל פירות שבעולם בשם עבודת כוכבים פלונית אם ארחץ:"
+  },
+  "Rashi on Sanhedrin 60b:2:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:15:16.371Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:2:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והמקיים בשמו</strong> - שבועה נשבע מתרגם מקיים:"
+  },
+  "Rashi on Sanhedrin 60b:2:5": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:15:35.962Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:2:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עובר בלא תעשה</strong> - ושם אלהים אחרים לא תזכירו <span class=\"parenthesized\">(שם)</span>:"
+  },
+  "Rashi on Sanhedrin 60b:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:15:51.220Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הפוער עצמו</strong> - מתריז רעי בפניו וזהו עבודתו וחייב עליו מיתה:"
+  },
+  "Rashi on Sanhedrin 60b:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:16:08.856Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מרקוליס</strong> - מצדדין שלש אבנים אחת מכאן ואחת מכאן ואחת מלמעלה על גביהן וקורין אותם מרקוליס ועובדין אותה בזריקת האבנים:"
+  },
+  "Rashi on Sanhedrin 60b:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:16:24.825Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מאי אחד העובד</strong> - אטו כל הני לאו עובד נינהו:"
+  },
+  "Rashi on Sanhedrin 60b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:16:46.098Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אחד העובד</strong> - כל עבודה אף גפוף ונשוק אף דרך בזיון בכדרכה וחייב מיתה דכתיב וילך ויעבוד אלהים אחרים וכתיב בתריה וסקלתם באבנים ואזהרתיה מהכא ופן תדרוש לאלהיהם לאמר איכה יעבדו הגוים האלה את אלהיהם וגו' <span class=\"parenthesized\">(דברים יב)</span> דהיינו בכדרכה:"
+  },
+  "Rashi on Sanhedrin 60b:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:17:02.525Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואחד המזבח</strong> - אפי' שלא כדרכה בעבודות הללו כדיליף לקמן דכל עבודות הנעשות בפנים לגבוה חייבין עליה מיתה בעבודת כוכבים אפילו שלא כדרכה:"
+  },
+  "Rashi on Sanhedrin 60b:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:17:32.841Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולחשוב נמי זורק</strong> - דבשלמא מקבל ומוליך לא קשיא לן אף על גב דעבודת פנים הם דלא אשכחן דלהוו עבודות הנעשות לשם עבודת כוכבים כדאשכחן הנך זביחה ויזבחו לו <span class=\"parenthesized\">(שמות לב)</span> קטור אשר חלב זבחימו יאכלו <span class=\"parenthesized\">(דברים ל״ב:ל״ח)</span> ניסוך ישתו יין נסיכם <span class=\"parenthesized\">(שם)</span> ומיהו דם אשכחן בעבודת כוכבים בל אסיך נסכיהם מדם וכיון דגמרינן דכל עבודות פנים חייבין בהם אף שלא כדרכה נתנייה נמי:"
+  },
+  "Rashi on Sanhedrin 60b:6:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:17:50.042Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר אביי זורק בכלל ניסוך</strong> - דמתני' דהא קרא נמי ניסוך קרייה:"
+  },
+  "Rashi on Sanhedrin 60b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:18:48.848Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מנא הני מילי</strong> - דמחייב בהני עבודות אף בשלא כדרכה:"
+  },
+  "Rashi on Sanhedrin 60b:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:19:13.765Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אילו נאמר זובח יחרם הייתי אומר</strong> - באיזו זביחה בא הכתוב לענוש מיתה ודאי בזובח קדשים בחוץ קאמר שמצינו שהזהיר עליהם במקום אחר ולקמן פריך הרי כבר פרשו להם עונש אחר ונכרתה דכתיב גבי שחוטי חוץ:"
+  },
+  "Rashi on Sanhedrin 60b:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:19:45.227Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ל לאלהים יחרם</strong> - דבא הכתוב לעונשו מיתה דהאי יחרם לשון מיתה דכתיב <span class=\"parenthesized\">(ויקרא כ״ז:כ״ט)</span> כל חרם אשר יחרם מן האדם לא יפדה מות יומת זובח לאלהים כל אלהים במשמע ואפילו שלא כדרכה מדלא כתביה בלשון עבודה עובד לאלהים בזביחה יחרם שמע מינה אפילו אינה עבודה שלו קאמר וכל עבודות שבעולם לכדרכה נפקא לן בהו מיתה מוילך ויעבוד וגו' דמשמע דבר שהוא עבודה לו:"
+  },
+  "Rashi on Sanhedrin 60b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:20:36.069Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Sanhedrin 60b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בלתי לה' לבדו</strong> - ריקן ונטל כל העבודות מלעבדה בהן ונתנן לשם המיוחד משמע דאכל עבודות הראויות לשם קאמר:"
+  },
+  "Tosafot on Sanhedrin 60b:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:21:50.354Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Sanhedrin 60b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מניין לרבות השתחואה</strong> - וא\"ת ת\"ל מדאיתקש לזביחה דכתיב <span class=\"parenthesized\">(שמות ל״ב:ח׳)</span> וישתחוו לו ויזבחו לו כדיליף <span class=\"parenthesized\">(לקמן סנהדרין דף סג.)</span> האומר אלי אתה דכתיב ויאמרו לו אלה אלהיך ישראל וי\"ל דהתם הוי כדרכה דאותו עגל אורחיה בזביחה הוה והא דיליף מהתם אלי אתה משום דאלי אתה אורחיה בכל עבודת כוכבים:"
+  },
+  "Tosafot on Sanhedrin 60b:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:23:33.709Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Sanhedrin 60b:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אזהרה מניין</strong> - וא\"ת ות\"ל מהיכא דנפקא לי' אזהרה למגפף ומנשק מלא תעבדם כדפ\"ה במתני' וי\"ל דאי אתא לאזהרה דהשתחואה לא הוה מוקמינן ליה למגפף ומנשק:"
+  },
+  "Tosafot on Sanhedrin 60b:6:1": {
+    "dependsOn": [
+      "Rashi on Sanhedrin 60b:6:1",
+      "Rashi on Sanhedrin 60b:6:2",
+      "Jeremiah 7:18"
+    ],
+    "generatedAt": "2026-12-06T15:18:36.763Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Sanhedrin 60b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וליחשוב נמי זורק</strong> - <span class=\"rashi-quotation\">פירש הקונטרס</span> בשלמא מקבל ומוליך משום דלא אשכחן דליהוו עבודה הנעשות לשם עבודת כוכבים כדאשכחן גבי ניסוך ישתו יין נסיכם והיינו כר' יהודה דדריש בספרי להאי קרא דיין נסיכם גבי עובדי כוכבים אבל ר' נחמיה מוקי לה בישראל ומיהו לרבי נחמיה בלאו הכי אשכחן קראי בדברי קבלה וקטר לבעל והסך נסכים לאלהים אחרים <span class=\"parenthesized\">(ירמיהו ז׳:י״ח)</span>:"
+  },
+  "Tosafot on Sanhedrin 60b:8:1": {
+    "dependsOn": [
+      "Rashi on Sanhedrin 60b:8:1",
+      "Rashi on Sanhedrin 60b:8:2"
+    ],
+    "generatedAt": "2026-12-06T15:20:17.060Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Sanhedrin 60b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">זובח לאלהים יחרם</strong> - פ\"ה כל אלהים במשמע אפילו שלא כדרכה מדלא כתיב עובד לאלהים בזביחה יחרם ולא היה יכול לפרש דע\"כ לשלא כדרכה אתא דאי לכדרכה מוילך ויעבוד נפקא דה\"א לעולם לכדרכה ובא ללמדך על הכלל דאפי' כדרכה לא מחייבה אלא בעבודת פנים:"
+  },
+  "Tosafot on Sanhedrin 60b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-06T15:20:58.175Z",
+    "model": "gemini-4-hydrogen-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Sanhedrin 60b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">המקטר והמנסך מניין ת\"ל בלתי לה' לבדו</strong> - תימה דבסמוך יליף מיציאת זביחה ללמד על הכלל כולו וי\"ל דאי לאו בלתי לה' לבדו ה\"א מה זביחה שהיא עבודת דם ואתא לרבויי זורק אבל מקטר ומנסך לא:"
+  }
+}

@@ -85,6 +85,10 @@ export abstract class Book {
     return false;
   }
 
+  isYerushalmi(): boolean {
+    return false;
+  }
+
   isBibleBook(): boolean {
     return false;
   }
@@ -269,6 +273,10 @@ export class YerushalmiMasechet extends TalmudMasechet {
 
   bookNameForRef(): string {
     return `Jerusalem Talmud ${this.canonicalName}`;
+  }
+
+  isYerushalmi(): boolean {
+    return true;
   }
 
   rewriteSectionRef(section: string): string {
@@ -1148,48 +1156,48 @@ export const books = new BookIndex([
     ],
     end: "22b",
     refRewriting: {
-      "2a": "1.1.1-16",
-      "2b": "1.1.16-35",
-      "3a": "1.1.35-2.13",
-      "3b": "1.2.13-4.3",
-      "4a": "1.4.3-22",
-      "4b": "1.4.22-35",
-      "5a": "1.4.35-2.1.13",
-      "5b": "2.1.13-3.1",
+      "2a": "1.1.1-5",
+      "2b": "1.1.5-10",
+      "3a": "1.1.10-2.5",
+      "3b": "1.2.5-4.1",
+      "4a": "1.4.1-5",
+      "4b": "1.4.5-9",
+      "5a": "1.4.9-2.1.4",
+      "5b": "2.1.4-3.1",
       "6a": "2.3.1-4.1",
-      "6b": "2.4.1-23",
-      "7a": "2.4.23-5.10",
-      "7b": "2.5.10-3.1.11",
-      "8a": "3.1.11-2.5",
-      "8b": "3.2.5-21",
-      "9a": "3.2.21-3.5",
-      "9b": "3.3.5-4.1.2",
-      "10a": "4.1.2-2.1",
-      "10b": "4.2.1-15",
-      "11a": "4.2.15-3.4",
-      "11b": "4.3.4-4.1",
-      "12a": "4.4.1-22",
-      "12b": "4.4.22-42",
-      "13a": "4.4.42-5.1.10",
-      "13b": "5.1.10-30",
-      "14a": "5.1.30-58",
-      "14b": "5.1.58-3.8",
-      "15a": "5.3.8-4.18",
-      "15b": "5.4.18-6.1.14",
-      "16a": "6.1.14-34",
-      "16b": "6.1.34-2.1",
-      "17a": "6.2.1-32",
-      "17b": "6.2.32-3.14",
-      "18a": "6.3.14-4.11",
-      "18b": "6.4.11-31",
-      "19a": "6.4.31-7.2.5",
-      "19b": "7.2.5-18",
-      "20a": "7.2.18-3.13",
-      "20b": "7.3.13-39",
-      "21a": "7.3.39-8.1.6",
-      "21b": "8.1.6-3.2",
-      "22a": "8.3.2-4.12",
-      "22b": "8.4.12-15",
+      "6b": "2.4.1-5",
+      "7a": "2.4.5-5.4",
+      "7b": "2.5.4-3.1.3",
+      "8a": "3.1.3-2.2",
+      "8b": "3.2.2-8",
+      "9a": "3.2.8-3.1",
+      "9b": "3.3.1-4.1.1",
+      "10a": "4.1.1-2.1",
+      "10b": "4.2.1-4",
+      "11a": "4.2.4-3.2",
+      "11b": "4.3.2-4.1",
+      "12a": "4.4.1-5",
+      "12b": "4.4.5-9",
+      "13a": "4.4.9-5.1.3",
+      "13b": "5.1.3-12",
+      "14a": "5.1.12-21",
+      "14b": "5.1.21-3.2",
+      "15a": "5.3.2-4.10",
+      "15b": "5.4.10-6.1.5",
+      "16a": "6.1.5-11",
+      "16b": "6.1.11-2.1",
+      "17a": "6.2.1-7",
+      "17b": "6.2.7-3.3",
+      "18a": "6.3.3-4.2",
+      "18b": "6.4.2-7",
+      "19a": "6.4.7-7.2.1",
+      "19b": "7.2.1-7",
+      "20a": "7.2.7-3.2",
+      "20b": "7.3.2-7",
+      "21a": "7.3.7-8.1.1",
+      "21b": "8.1.1-3.1",
+      "22a": "8.3.1-4.4",
+      "22b": "8.4.4",
     },
   }),
   new TalmudMasechet({
@@ -1978,18 +1986,23 @@ export function internalLinkableRef(ref: string): QueryResult | undefined {
 export function regenerateWebBooks(): void {
   const data: Record<string, any> = {};
   for (const book of books.allBooks) {
-    data[book.canonicalName] = {
+    const entry: Record<string, any> = {
       hebrewName: book.hebrewName,
       start: book.start,
       end: book.end,
       isMasechet: book.isTalmud(),
     };
+    if (book.isYerushalmi()) {
+      entry.isYerushalmi = true;
+    }
+    data[book.canonicalName] = entry;
   }
 
   const output = `interface Book {
   start: string;
   end: string;
   isMasechet: boolean;
+  isYerushalmi?: boolean;
   hebrewName: string;
 }
 
