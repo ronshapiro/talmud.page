@@ -15,7 +15,7 @@ export interface Commentary {
 }
 
 interface Highlightable {
-  unhighlighted?: {he: sefaria.TextType, en: sefaria.TextType};
+  unhighlighted?: {he: sefaria.TextType, en: sefaria.TextType, rows?: Row[]};
   highlightColors?: Set<HighlightColor>;
 }
 

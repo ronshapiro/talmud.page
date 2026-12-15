@@ -347,13 +347,7 @@ describe("highlights from Drive", () => {
       .toEqual(["var(--highlight-yellow)"]);
   });
 
-  test("a highlight cannot reach text held in a comment's rows", () => {
-    // `addDriveComments.setHighlights` only rewrites `he`/`en`; the `rows` array is untouched.
-    // "Steinsaltz In-Depth" is the only commentary that uses rows, and it carries its text there
-    // with `he`/`en` empty, so highlighting it produces neither a mark nor a button indicator —
-    // and `applyHighlight` logs an error, since it was handed empty text to search.
-    // Recorded in FrontendTestingPlan.md under Observations, "Personal highlights cannot
-    // reach text stored in a comment's rows".
+  test("a highlight renders on text held in a comment's rows (Steinsaltz In-Depth)", () => {
     const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
 
     const app = mountRenderer([page({
@@ -369,7 +363,14 @@ describe("highlights from Drive", () => {
             en: "",
             sourceRef: "In-Depth",
             sourceHeRef: "עיון",
-            rows: [{hebrew: "טקסט מעמיק", english: "in depth text"}],
+            rows: [
+              {image: "<img src='diagram.png' />"},
+              {
+                hebrew: "טקסט מעמיק",
+                english: "in depth text",
+                ref: "Steinsaltz comment #0 on Berakhot 2a:1",
+              },
+            ],
           }]},
         },
       })],
@@ -379,10 +380,47 @@ describe("highlights from Drive", () => {
       }),
     });
 
-    expect(app.all("span-highlight")).toHaveLength(0);
-    expect(app.all(".show-buttons svg path")).toHaveLength(0);
-    expect(consoleError).toHaveBeenCalledWith("text content is undefined!");
+    expect(app.all(".show-buttons svg path").map(x => x.getAttribute("fill")))
+      .toEqual(["var(--highlight-yellow)"]);
+
+    click(app.find(".show-buttons a.steinsaltz-comments"));
+    const marks = app.all("span-highlight");
+    expect(marks.map(x => x.textContent)).toEqual(["טקסט מעמיק"]);
+    expect([...marks[0].classList]).toContain("highlighted-yellow");
+    expect(consoleError).not.toHaveBeenCalled();
     consoleError.mockRestore();
+  });
+
+  test("a highlight renders on array-backed commentary text (Chavruta)", () => {
+    const app = mountRenderer([page({
+      id: "2a",
+      sections: [segment({
+        ref: "Berakhot 2a:1",
+        he: "מאימתי",
+        en: "From when",
+        commentary: {
+          Chavruta: {comments: [{
+            ref: "Chavruta on Berakhot 2a:1",
+            he: ["פסקה ראשונה", "פסקה שנייה"],
+            en: "",
+            sourceRef: "Chavruta on Berakhot 2a:1",
+            sourceHeRef: "חברותא",
+          }]},
+        },
+      })],
+    })], {
+      driveClient: driveClientHighlighting({
+        "Chavruta on Berakhot 2a:1": [highlightOf("פסקה שנייה")],
+      }),
+    });
+
+    expect(app.all(".show-buttons svg path").map(x => x.getAttribute("fill")))
+      .toEqual(["var(--highlight-yellow)"]);
+
+    click(app.find(".show-buttons a.chavruta"));
+    const marks = app.all("span-highlight");
+    expect(marks.map(x => x.textContent)).toEqual(["פסקה שנייה"]);
+    expect([...marks[0].classList]).toContain("highlighted-yellow");
   });
 });
 

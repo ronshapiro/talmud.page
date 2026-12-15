@@ -1,6 +1,7 @@
 import {preOrderTraversal, isTextNode} from "./dom";
 import {HighlightCommentWithText} from "./google_drive/types";
 import {createSimpleIterativeMatcher} from "./matching";
+import {toFlatArray} from "../sefariaTextType";
 
 type HighlightingStyle = "email" | undefined;
 
@@ -22,7 +23,9 @@ function injectHighlighting(
       if (child.data.charAt(highlightedEnd - 1) === " ") {
         highlightedEnd -= 1;
       }
-      if (currentIndex + child.data.length >= start && currentIndex <= end) {
+      if (currentIndex + child.data.length > start
+          && currentIndex < end
+          && highlightedStart < highlightedEnd) {
         const before = document.createTextNode(child.data.substring(0, highlightedStart));
         const after = document.createTextNode(child.data.substring(highlightedEnd));
         const highlighted = document.createElement(
@@ -104,16 +107,13 @@ const STRATEGIES: ((
 
 export function applyHighlight(
   highlight: HighlightCommentWithText,
-  inputText: string | string[],
+  inputText: sefaria.TextType,
   highlightingStyle: HighlightingStyle = undefined,
   createMatcher = createSimpleIterativeMatcher,
 ): string | undefined {
-  if (Array.isArray(inputText)) {
-    // TODO: devise a strategy for multiline highlights
-    return undefined;
-  }
+  const html = Array.isArray(inputText) ? toFlatArray(inputText).join("<br>") : inputText;
   const el = document.createElement("div");
-  el.innerHTML = inputText;
+  el.innerHTML = html;
   const justText = el.textContent;
   if (!justText) {
     console.error("text content is undefined!");
