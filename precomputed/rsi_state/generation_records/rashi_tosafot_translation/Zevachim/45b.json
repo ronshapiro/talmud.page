@@ -159,6 +159,36 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ולא הותר מכללו</strong> - אצל ציבור:"
   },
+  "Rashi on Zevachim 45b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-17T13:59:41.776Z",
+    "model": "claude-sonnet-5-5-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 45b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שהיא בעולה ויורד</strong> - לעשיר בהמה ובדלות שתי תורים ובדלי דלות עשירית האיפה גבי שמיעת קול בויקרא:"
+  },
+  "Rashi on Zevachim 45b:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-17T13:59:55.980Z",
+    "model": "claude-sonnet-5-5-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 45b:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ובשתי ידיעות</strong> - נטמא וידע שנטמא ונעלמה ממנו טומאה ואכל את הקודש ולא ידע ומשאכל ידע אבל שיש בה ידיעה בסוף ואין בה ידיעה בתחלה שלפני אכילתו לא ידע מעולם בטומאה זו פטור והכי גמרי' לה בשבועות <span class=\"parenthesized\">(דף ד.)</span>:"
+  },
+  "Rashi on Zevachim 45b:9:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-17T14:00:07.585Z",
+    "model": "claude-sonnet-5-5-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Zevachim 45b:9:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והותרה מכללה</strong> - טומאת הגוף הותרה אצל ציבור בפסח דתנן <span class=\"parenthesized\">(פסחים דף עו:)</span> הפסח שבא בטומאה נאכל בטומאה:"
+  },
   "Tosafot on Zevachim 45b:6:1": {
     "dependsOn": [],
     "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 1624 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
