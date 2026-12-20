@@ -292,6 +292,15 @@ app.get("/translation-dashboard", (request, response) => {
 app.get("/api/translation-progress", (request, response) => {
   return response.json(getTranslationProgress());
 });
+app.get("/api/calendars", (request, response) => {
+  return new RealRequestMaker()
+    .makeRequest("/calendars")
+    .then(calendarData => response.json(calendarData))
+    .catch(error => {
+      request.logger.error(error);
+      return response.status(502).json({error: "Failed to fetch calendars from Sefaria."});
+    });
+});
 
 class PagesDontExistError extends Error {
   messageHebrew: string;

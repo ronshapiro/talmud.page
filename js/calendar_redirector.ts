@@ -4,7 +4,7 @@ import {isSiteLanguageHebrew} from "./settings";
 
 export function tryRedirect(englishTitle: string): void {
   $.ajax({
-    url: "https://sefaria.org/api/calendars",
+    url: "/api/calendars",
     type: "GET",
     success: (results: any): void => {
       for (const result of results.calendar_items) {
