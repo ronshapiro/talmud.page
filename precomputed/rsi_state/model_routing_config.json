@@ -1,8 +1,12 @@
 {
   "agy": {
     "default": {
-      "generateModel": "gemini-4-hydrogen-medium",
-      "critiqueModel": "gemini-4-hydrogen-medium"
+      "generateModel": "gemini-helium-medium",
+      "critiqueModel": "gemini-helium-medium"
+    },
+    "helium": {
+      "generateModel": "gemini-helium-medium",
+      "critiqueModel": "gemini-helium-medium"
     },
     "hydrogen": {
       "generateModel": "gemini-4-hydrogen-medium",
