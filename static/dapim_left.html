@@ -222,7 +222,10 @@
 
                 const fetchDaf = async () => {
                     try {
-                        const calendarResponse = await fetch('https://www.sefaria.org/api/calendars');
+                        const calendarResponse = await fetch('/api/calendars');
+                        if (!calendarResponse.ok) {
+                            throw new Error(`Calendars request failed with status ${calendarResponse.status}`);
+                        }
                         const calendarData = await calendarResponse.json();
                         const dafYomiItem = calendarData.calendar_items.find(item => item.title && item.title.en === "Daf Yomi");
                         const dafMatch = dafYomiItem?.ref?.match(/(.+?)\s(\d+)/);

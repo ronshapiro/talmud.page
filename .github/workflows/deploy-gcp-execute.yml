@@ -137,6 +137,7 @@ jobs:
         IGNORE_EMAIL_ADDRESSES: ${{ secrets.IGNORE_EMAIL_ADDRESSES }}
         RSI_REVIEW_KEY: ${{ secrets.RSI_REVIEW_KEY }}
         CREATE_ISSUE_ACCESS_TOKEN: ${{ secrets.CREATE_ISSUE_ACCESS_TOKEN }}
+        SEFARIA_API_KEY: ${{ secrets.SEFARIA_API_KEY }}
       run: |
         echo -n "${MAILJET_API_KEY}" > mailjet_api_key
         echo -n "${MAILJET_API_SECRET}" > mailjet_api_secret
@@ -145,6 +146,7 @@ jobs:
         echo "env_variables:" >> app.yaml
         echo "  RSI_REVIEW_KEY: '${RSI_REVIEW_KEY}'" >> app.yaml
         echo "  CREATE_ISSUE_ACCESS_TOKEN: '${CREATE_ISSUE_ACCESS_TOKEN}'" >> app.yaml
+        echo "  SEFARIA_API_KEY: '${SEFARIA_API_KEY}'" >> app.yaml
 
     - id: 'build'
       run: 'npm run parcel-prod'

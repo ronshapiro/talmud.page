@@ -1,5 +1,6 @@
 from source_formatting.html_parser import BaseHtmlTranslator
 from util.json_files import write_json
+import os
 import re
 import requests
 
@@ -59,8 +60,12 @@ class HtmlExtractor(BaseHtmlTranslator):
 
 
 def get_title(section, siman):
+    api_key = os.environ.get("SEFARIA_API_KEY", "").strip()
+    headers = {"x-api-key": api_key} if api_key else None
     response = requests.get(
-        f"https://www.sefaria.org/api/texts/Shulchan_Arukh,_{section.replace(' ', '_')}.{siman}")
+        f"https://www.sefaria.org/api/texts/Shulchan_Arukh,_{section.replace(' ', '_')}.{siman}",
+        headers=headers,
+    )
     first_segment = ""
     try:
         first_segment = response.json()["he"][0]

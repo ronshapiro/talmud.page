@@ -24,9 +24,22 @@ const STEINSALTZ_OPTIONS = {
   ...RETRY_OPTIONS,
 };
 
+function sefariaRequestOptions() {
+  const apiKey = process.env.SEFARIA_API_KEY?.trim();
+  if (!apiKey) {
+    return RETRY_OPTIONS;
+  }
+  return {
+    ...RETRY_OPTIONS,
+    headers: {
+      "x-api-key": apiKey,
+    },
+  };
+}
+
 export class RealRequestMaker extends RequestMaker {
   makeRequest<T>(endpoint: string): Promise<T> {
-    return fetch(`https://www.sefaria.org/api${encodeURI(endpoint)}`, RETRY_OPTIONS)
+    return fetch(`https://www.sefaria.org/api${encodeURI(endpoint)}`, sefariaRequestOptions())
       .then(x => x.json())
       .then(json => (json.error ? Promise.reject(json) : Promise.resolve(json)));
   }
