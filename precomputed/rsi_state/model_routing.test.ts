@@ -235,3 +235,25 @@ test("getTaskModelConfig resolves gemini-api backend with default, hydrogen, and
   expect(resolvedFlash.generateModel).toBe("gemini-3.8-flash");
   expect(resolvedFlash.critiqueModel).toBe("gemini-3.8-flash");
 });
+
+test("getTaskModelConfig resolves t3 backend default config", () => {
+  const t3Config = {
+    t3: {
+      default: {
+        generateModel: "default",
+        critiqueModel: "default",
+      },
+    },
+  };
+  writeJson(CONFIG_PATH, t3Config);
+
+  const resolved = getTaskModelConfig("any_task", {
+    configPath: CONFIG_PATH,
+    backend: "t3",
+  });
+  expect(resolved).toEqual({
+    backend: "t3",
+    generateModel: "default",
+    critiqueModel: "default",
+  });
+});

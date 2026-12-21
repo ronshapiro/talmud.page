@@ -16,7 +16,7 @@ Use this skill when asked to run continuous translation for Rashi and Tosafot in
 
 ```bash
 npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts <BookName> \
-  --backend <claude|agy|ollama|gemini-api> \
+  --backend <claude|agy|ollama|gemini-api|t3> \
   [--model-config <ConfigPreset>] \
   --continuous \
   --duration-hours <Hours>
@@ -24,7 +24,8 @@ npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts <BookName> \
 
 ### Key Parameters:
 - **`<BookName>`**: Tractate name or alias (e.g. `Chullin`, `Chulin`, `Menachot`, `all`). The CLI looks up book names by alias automatically, so you can pass names directly without looking them up.
-- **`--backend`**: `claude`, `agy` (Antigravity CLI), `ollama` (local server), or `gemini-api` .
+- **`--backend`**: `claude`, `agy` (Antigravity CLI), `ollama` (local server), `gemini-api`, or `t3` (T3 Code CLI via `t3 thread start --wait --json`).
+  - For `t3`, omit `--model` (or use `default`) to use the project's default T3 model, or pass `--model <provider>/<model>[?opt=val&...]` (or set `T3_PROVIDER` with `--model <model>`, and optional `T3_MODEL_OPTIONS`, `T3_PROJECT`, `T3_BASE_DIR`, `T3_CLI_PATH`).
 - **`--model-config`**: Named model preset defined in `model_routing_config.json` under the backend. Specifies the generator and critique model pairing.
 - **`--continuous`**: Runs continuously for the duration, automatically pausing on quota limits and checking hourly until quota recovers.
 - **`--duration-hours`**: Duration for the run.

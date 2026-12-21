@@ -36,11 +36,11 @@ async function main(): Promise<void> {
       },
       limit: {type: "number", describe: "cap the number of candidates processed"},
       backend: {
-        choices: ["claude", "agy", "claude-long-thread", "agy-long-thread", "ollama", "gemini-api"] as const,
-        describe: 'agent backend to use ("claude", "agy", "claude-long-thread", "agy-long-thread", "ollama", or "gemini-api")',
+        choices: ["claude", "agy", "claude-long-thread", "agy-long-thread", "ollama", "gemini-api", "t3"] as const,
+        describe: 'agent backend to use ("claude", "agy", "claude-long-thread", "agy-long-thread", "ollama", "gemini-api", or "t3")',
       },
       critiqueBackend: {
-        choices: ["claude", "agy", "ollama", "gemini-api"] as const,
+        choices: ["claude", "agy", "ollama", "gemini-api", "t3"] as const,
         alias: ["critique-backend"],
         describe: "backend to use for critique if different from --backend (e.g. agy to judge ollama)",
       },
@@ -92,7 +92,7 @@ async function main(): Promise<void> {
     console.error(
       "Usage: ts-node rashi_tosafot_translation_cli.ts [<BookName> | all] "
       + "[--section 77] [--start-page 10b] [--start-book <name>] [--limit 2] "
-      + "[--backend agy|claude] [--model-config <name>] [--model <name>] [--no-push] [--no-debug] "
+      + "[--backend agy|claude|ollama|gemini-api|t3] [--model-config <name>] [--model <name>] [--no-push] [--no-debug] "
       + "[--continuous] [--duration-hours 24] [--check-interval-minutes 60]");
     process.exitCode = 1;
     return;

@@ -80,5 +80,11 @@
       "generateModel": "gemini-3.8-flash",
       "critiqueModel": "gemini-3.8-flash"
     }
+  },
+  "t3": {
+    "default": {
+      "generateModel": "default",
+      "critiqueModel": "default"
+    }
   }
 }

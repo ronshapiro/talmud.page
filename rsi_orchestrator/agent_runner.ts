@@ -4,10 +4,18 @@ import * as os from "os";
 import * as path from "path";
 import {appendImageAttachmentsToPrompt, DecodedImage} from "./base64_images";
 import {runGeminiApi} from "./gemini_runner";
+import {runT3} from "./t3_runner";
 
 export {appendImageAttachmentsToPrompt};
 
-export type AgentBackend = "claude" | "agy" | "claude-long-thread" | "agy-long-thread" | "ollama" | "gemini-api";
+export type AgentBackend =
+  | "claude"
+  | "agy"
+  | "claude-long-thread"
+  | "agy-long-thread"
+  | "ollama"
+  | "gemini-api"
+  | "t3";
 
 export interface ToolUseRecord {
   name: string;
@@ -438,6 +446,7 @@ export const createAgyToolFilterShims = createToolFilterShims;
 export interface ExecStreamingOptions {
   cwd?: string;
   env?: NodeJS.ProcessEnv;
+  stdin?: string;
   timeout?: number;
   maxBuffer?: number;
   onStdoutLine?: (line: string) => void;
@@ -475,8 +484,15 @@ export function execFileWithStreaming(
       cwd: options.cwd,
       env: options.env,
       detached: useDetachedGroup,
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: [options.stdin !== undefined ? "pipe" : "ignore", "pipe", "pipe"],
     });
+
+    if (options.stdin !== undefined && child.stdin) {
+      child.stdin.on("error", () => {
+        // Ignore write errors (e.g. EPIPE) if the child exits before consuming stdin.
+      });
+      child.stdin.end(options.stdin);
+    }
 
     const killSpawnedChild = (signal: NodeJS.Signals) => {
       terminateChildProcess(child, signal, useDetachedGroup);
@@ -1263,6 +1279,8 @@ export function getAgentRunner(backend: AgentBackend = "claude"): AgentRunner {
   switch (backend) {
     case "gemini-api":
       return runGeminiApi;
+    case "t3":
+      return runT3;
     case "ollama":
       return runOllama;
     case "agy":
