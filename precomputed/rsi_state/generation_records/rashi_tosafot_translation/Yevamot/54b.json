@@ -119,6 +119,19 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">יש לה חייס</strong> - דמשפחת אב קרויה משפחה דכתיב ויתילדו על משפחותם לבית אבותם <span class=\"parenthesized\">(במדבר א׳:י״ח)</span>:"
   },
+  "Rashi on Yevamot 54b:19:3": {
+    "dependsOn": [
+      "Rashi on Yevamot 54b:19:2",
+      "Yevamot 54b:20"
+    ],
+    "generatedAt": "2026-12-21T09:22:26.453Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:19:3"
+    ],
+    "sourceText": "אחות אם ודאי קרובתו אבל אחות אב שמא ח\"ו אין זה אביו:"
+  },
   "Rashi on Yevamot 54b:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-11-24T12:43:00.789Z",
@@ -138,6 +151,91 @@
       "Rashi on Yevamot 54b:1:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">בבנים תליא</strong> - אם יש לה בנים אפילו מת אחיו:"
+  },
+  "Rashi on Yevamot 54b:22:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:22:41.823Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:22:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מה להלן מן האב</strong> - אם אחי אביו מן האב הוא הוי קרוב לענין גאולה יותר ומצות גאולה מוטל עליו יותר מקרובי האם אף כאן מן האב ולא מן האם:"
+  },
+  "Rashi on Yevamot 54b:23:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:22:53.180Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:23:1"
+    ],
+    "sourceText": "ה\"ג ממשפחתו יגאלנו משפחת אב קרויה משפחה כו':"
+  },
+  "Rashi on Yevamot 54b:24:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:23:11.525Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:24:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והא דתנן אמרו לו מתה אשתך כו'</strong> - כגון דינה בת לאה מיעקב ויוכבד בת לאה מחצרון ושרה בת חצרון מקטורה ורבקה בת קטורה מבתואל ומלכה בת בתואל מחנה וראובן נשא את מלכה והלך למדינת הים אמרו לו מתה אשתך ונשא את רבקה שהיא אחותה מאביה חזרו ואמרו לו מתה רבקה ונשא את שרה אחותה מאמה אמרו לו מתה שרה ונשא את יוכבד אחותה מאביה אמרו לו מתה יוכבד ונשא את דינה אחותה מאמה חזרו ואמרו לו כולן קיימות:"
+  },
+  "Rashi on Yevamot 54b:25:1": {
+    "dependsOn": [
+      "Yevamot 54b:25",
+      "Rashi on Yevamot 54b:24:1"
+    ],
+    "generatedAt": "2026-12-21T09:23:59.240Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:25:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מותר בראשונה</strong> - במלכה אשתו:"
+  },
+  "Rashi on Yevamot 54b:25:2": {
+    "dependsOn": [
+      "Rashi on Yevamot 54b:25:1"
+    ],
+    "generatedAt": "2026-12-21T09:24:21.734Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:25:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ובשלישית</strong> - שרה לפי שרבקה לא היו קדושיה קידושין וביאתה באונס הוא ומותר בשרה אחותה דתנן <span class=\"parenthesized\">(לקמן יבמות דף צז.)</span> נושאין על האנוסה:"
+  },
+  "Rashi on Yevamot 54b:25:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:24:35.299Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:25:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ובחמישית</strong> - דינה ואע\"פ שהיא אחות יוכבד הרביעית לפי שביאת יוכבד פיתוי היא ואינה קידושין מפני שהשלישית היו קידושיה קידושין:"
+  },
+  "Rashi on Yevamot 54b:25:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:24:46.871Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:25:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ופוטרות צרותיהן</strong> - אם מת וחלצו האחין לאחת מהן פוטרות צרותיהן:"
+  },
+  "Rashi on Yevamot 54b:25:5": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:24:57.330Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 54b:25:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואסור בשניה</strong> - מפני הראשונה וברביעית מפני השלישית:"
   },
   "Rashi on Yevamot 54b:2:1": {
     "dependsOn": [],
@@ -198,6 +296,26 @@
       "Rashi on Yevamot 54b:9:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">משכבי אשה</strong> - וכיון דבאשה הוי העראה משכב ממילא איתסרא בזכור דהא בזכור כתיב משכבי אשה:"
+  },
+  "Tosafot on Yevamot 54b:24:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:23:25.734Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 54b:24:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמרו לו מתה אשתך כו'</strong> - בתלתא הוה סגי אלא קמ\"ל דאף על פי שיש ערבוב שכל חמשתן שלשלת אחוה וצריך להוציא האסורות לא גזרינן הנך דשרינן אטו הנך דאסירן:"
+  },
+  "Tosafot on Yevamot 54b:25:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T09:25:12.081Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 54b:25:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">צרותיהן</strong> - איצטריך אע\"ג דס\"ד דמוטב שיחלוץ הצרות גזירה שלא יחלוץ לשניה או רביעית:"
   },
   "Tosafot on Yevamot 54b:4:1": {
     "dependsOn": [],

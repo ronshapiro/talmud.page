@@ -1,0 +1,332 @@
+{
+  "Rashi on Yevamot 80a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:11:56.319Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איתמר</strong> - גרסינן:"
+  },
+  "Rashi on Yevamot 80a:10:2": {
+    "dependsOn": [
+      "Rashi on Yevamot 80a:10:1",
+      "Yevamot 80a:6"
+    ],
+    "generatedAt": "2026-12-21T16:12:27.325Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מבן י\"ב עד י\"ח</strong> - אתינוקת קאי כרבי אליעזר דאמר נקבה כב\"ש ומרישא נמי שמעינן ליה דקאמר י\"ב ויום אחד ואי בתינוק אין זמנו להביא עד י\"ג שנה ויום אחד בפ' יוצא דופן <span class=\"parenthesized\">(נדה דף מו.)</span>:"
+  },
+  "Rashi on Yevamot 80a:10:3": {
+    "dependsOn": [
+      "Rashi on Yevamot 80a:10:1",
+      "Rashi on Yevamot 80a:10:2"
+    ],
+    "generatedAt": "2026-12-21T16:12:52.006Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:10:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מבן י\"ב</strong> - דפחות מי\"ב ולא הביאה ודאי קטנה היא דזמן הבאת ב' שערות לתינוקת מי\"ב ואילך בפ' יוצא דופן במסכת נדה <span class=\"parenthesized\">(שם)</span>:"
+  },
+  "Rashi on Yevamot 80a:10:4": {
+    "dependsOn": [
+      "Rashi on Yevamot 80a:10:1",
+      "Rashi on Yevamot 80a:10:2",
+      "Rashi on Yevamot 80a:10:3"
+    ],
+    "generatedAt": "2026-12-21T16:13:22.500Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:10:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נעשה סריס למפרע</strong> - איידי דאיירי בלשון זכר קתני סריס כיון שעברה שמנה עשרה כרבי אליעזר ולא הביא אע\"פ שחזר והביא אינו כלום דלא אמרינן כיון דהשתא אייתי איגלאי מילתא דעד השתא קטן הוה דבשערות תליא מילתא אלא בסריס מחזקינן ליה וחשבינן לה בת עונשין משנים עשר ואילך שהיתה ראויה להביא דאמר האי דלא אייתי משום דסריס הוה והא דתניא לקמן דאפילו הביא לאחר מכאן הרי הוא כסריס לכל דבריו למפרע הוא דקאמר ומשנים עשר הויא גדולה וסריס הוה:"
+  },
+  "Rashi on Yevamot 80a:10:5": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:13:41.531Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:10:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ושמואל אמר קטן היה באותה שעה</strong> - דלא מחזקינן ליה בגדול אלא משמונה עשר ואילך שהוא מוחזק בסריס והא דתניא לקמן הרי הוא כסריס לכל דבריו מכאן ולהבא קאמר אבל למפרע הוי קטן. והוא הדין נמי דאפילו לא הביא לאחר זמן קחשיב ליה שמואל קטן עד י\"ח ומשום רב נקיט ליה לאשמועינן רבותא דאע\"ג דחזר והביא סריס הוא:"
+  },
+  "Rashi on Yevamot 80a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:14:57.147Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לרב</strong> - דאמר נעשה גדול למפרע מי\"ב ואילך:"
+  },
+  "Rashi on Yevamot 80a:11:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:15:17.856Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:11:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איילונית לר\"מ יהא לה קנס</strong> - חמשים כסף אלמה תניא במסכת כתובות <span class=\"parenthesized\">(דף לה:)</span> איילונית אין לה לא קנס ולא פתוי באלו נערות ומוקמינן לה כר\"מ דאמר קטנה אין לה קנס ואיילונית הואיל ואין לה שערות קטנה היא בימים שהיתה ראויה לנערות ולא אמרינן כיון שעברו י\"ח ולא הביאה נעשית גדולה למפרע לחייב קנס את האונסה בימי נערות:"
+  },
+  "Rashi on Yevamot 80a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:15:52.741Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">א\"ל אביי מקטנותה יצתה לבגר</strong> - לעולם נעשית גדולה למפרע והא דאין לה קנס לר\"מ משום דמקטנותה יצתה לבגר דנערות בסימנים תלוין וזו שאין לה סימנים חשבינן כל ימי קטנותה קטנה ובימי נערות בוגרת וזו וזו לר\"מ אין לה קנס אבל לרבנן איילונית בימי קטנותה יש לה קנס דרבנן פליגי עליה ואמרי קטנה יש לה קנס ימי קטנות עד שנים עשר שנה ויום אחד:"
+  },
+  "Rashi on Yevamot 80a:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:16:07.379Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">א\"ל</strong> - רב יוסף שפיר קאמרת וכל כי הני מילי מעלייתא כו':"
+  },
+  "Rashi on Yevamot 80a:14:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:16:22.567Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">סימני סריס ואיילונית אין עושין בהן מעשה</strong> - להחזיקם בגדולים וסריסים עד שיהו בני עשרים ולא הביאו ומשנים עשר עד עשרים מצפים להם אם יביאו הרי הם קטנים עד עכשיו ואם לא יביאו גדולים הם:"
+  },
+  "Rashi on Yevamot 80a:14:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:16:35.933Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:14:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ובן ח'</strong> - שנולד לח' חדשים אין עושין בו מעשה להחזיקו כבן קיימא בשביל סימנים כלומר אע\"פ שגמרו סימני שערו וצפרניו כשנולד אפ\"ה לא אמרינן בר קיימא הוא ודאי עד שיהיה בן עשרים שנה:"
+  },
+  "Rashi on Yevamot 80a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:08:25.034Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שלא ראה שעה אחת בכשרותו</strong> - שלקה ממעי אמו:"
+  },
+  "Rashi on Yevamot 80a:1:2": {
+    "dependsOn": [
+      "Ritva on Yevamot 80a:1",
+      "Sefer HeArukh, Letter Tet 33"
+    ],
+    "generatedAt": "2026-12-21T16:08:55.787Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כיפה</strong> - אדול\"ר שאין קילוח השתן הולך למרחוק כשהוא מטיל כלפי מעלה ואין נעשה ככיפה:"
+  },
+  "Rashi on Yevamot 80a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:09:07.188Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דאפיה אימיה</strong> - לחם בתנור:"
+  },
+  "Rashi on Yevamot 80a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:09:17.284Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בטיהרא</strong> - שמחממתה חום התנור וחום הצהרים:"
+  },
+  "Rashi on Yevamot 80a:2:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:09:28.116Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:2:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שיכרא מרקא</strong> - שכר מזוג. ואיכא דאמרי חזק:"
+  },
+  "Rashi on Yevamot 80a:2:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:09:43.814Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:2:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולא ידענא מאי ניהו</strong> - כלומר ולא ידענא ממאי הוי. לישנא אחרינא ה\"ג היינו דשמענא לאמי כל שממעי אמו לקוי ולא ידענא מאי היא כלומר לא הוה ידענא אהיכא קאי אבל השתא ודאי ידענא דסריס חמה קמפרש ואזיל:"
+  },
+  "Rashi on Yevamot 80a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:09:54.885Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וליחוש שמא הבריא בינתים</strong> - שעה אחת ואשתכח דהוה ליה שעת הכושר:"
+  },
+  "Rashi on Yevamot 80a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:10:15.271Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בודקין אותו</strong> - בבכורות קאי. חוורור והמים הקבועים הרי זה מום ואיזה הוא חוורור הקבוע כל ששהה שמונים יום רבי חנינא בן אנטיגנוס אומר בודקין אותו שלש פעמים בתוך פ' יום בראש פ' ובאמצע פ' ובסוף פ' אבל בבדיקה תחלה וסוף לא סגי שמא בינתים עבר ונמצא שאין קבוע ולא אמרינן הואיל ותחלתו וסופו לקוי ודאי לא עבר:"
+  },
+  "Rashi on Yevamot 80a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:10:25.276Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לחד אבר</strong> - לעין:"
+  },
+  "Rashi on Yevamot 80a:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:10:36.454Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לכוליה גופא</strong> - סריס חמה מחמת חולי כל הגוף הוא:"
+  },
+  "Rashi on Yevamot 80a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:10:49.450Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יביאו ראיה</strong> - אם ב\"ד מצריכין את היבמה לחלוץ ולייבם יביאו קרובי היבמה ראיה שהוא בן כ' ותיפטר בלא חליצה ויבום:"
+  },
+  "Rashi on Yevamot 80a:6:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:11:04.860Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והוא הסריס</strong> - כלומר ונולדו בו סימני סריס. והכי מפרש בנדה בפ' יוצא דופן <span class=\"parenthesized\">(נדה דף מז:)</span> דאי לא נולדו לו סימני סריס אמרינן האי דלא מייתי משום קטנות הוא ומחזקינן ליה כקטן עד רוב שנותיו:"
+  },
+  "Rashi on Yevamot 80a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:11:16.494Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הזכר כדברי ב\"ה</strong> - אלמא לר' אליעזר סריס חמה לא חליץ:"
+  },
+  "Rashi on Yevamot 80a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:11:32.423Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ש כו'</strong> - כי מתני' וסמי הך דלעיל מקמי תרתי ושמע מינה מההיא הדר ביה. אי נמי מדקא מייתי מעשה דאלכסנדריא לדבריו ש\"מ מההיא דלעיל הדר ביה וממתניתין ליכא למיפשט הכי דקתני שיש לו רפואה משום דמשמע דמסברא קאמר הכי:"
+  },
+  "Rashi on Yevamot 80a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:11:47.173Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 80a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וכי תנן ההיא</strong> - הזכר כדברי ב\"ה לאו אמאי דאמרי לא חולץ אלא לאשמועי' דעד שיהא בן עשרים חשבינן ליה קטן אם לא הביא ומכאן ואילך אמרינן גדול הוא אם לא הביא אלא שהוא סריס וחייב בעונשין שבתורה:"
+  },
+  "Tosafot on Yevamot 80a:10:1": {
+    "dependsOn": [
+      "Yevamot 80a:10",
+      "Yevamot 80a:6",
+      "Yevamot 80a:7",
+      "Yevamot 80a:8"
+    ],
+    "generatedAt": "2026-12-21T16:14:10.174Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 80a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אכל חלב מבן י\"ב שנה ועד בן י\"ח</strong> - בנקבה איירי וכר' אליעזר ואיידי דנקט לשון זכר נקט סימני סריס ולא נקט סימני אילונית דלא מסתבר למימר דסברי לה כב\"ש:"
+  },
+  "Tosafot on Yevamot 80a:10:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:14:24.817Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 80a:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולאחר מכאן הביא שערות</strong> - רבותא נקט דאף על פי שהביא שערות לא אמרינן דאיגלאי מילתא למפרע שהיה קטן עד עכשיו שהביא שערות אלא חשיב ליה גדול לרב משתים עשרה ולשמואל מי\"ח:"
+  },
+  "Tosafot on Yevamot 80a:10:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:14:42.536Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 80a:10:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נעשה סריס למפרע</strong> - ולקי על חלב שאכל דלא חשיב התראת ספק אע\"ג דבשעת התראה היה ספק שמא יביא שערות קודם י\"ח דהשתא מיהא איגלאי למפרע שהיה גדול בשעת התראה ולא דמי להכה את זה וחזר והכה את זה <span class=\"parenthesized\">(מכות טז.)</span> דאף לאחר שהכה את שניהם לא ידיע איזהו אביו:"
+  },
+  "Tosafot on Yevamot 80a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T16:15:34.334Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 80a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אילונית לר\"מ יהא לה קנס</strong> - לשמואל ניחא כיון שימי קטנות נמשכים עד י\"ח א\"כ אין כאן נערות דימי נערות הם בששה חדשים הסמוכים לשתים עשרה כשפוסקין אז ימי קטנות אבל לרב יהא לה קנס שפוסקין בזאת ימי קטנות כמו בשאר נשים:"
+  },
+  "Tosafot on Yevamot 80a:15:1": {
+    "dependsOn": [
+      "Yevamot 80a:15"
+    ],
+    "generatedAt": "2026-12-21T16:17:10.822Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 80a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והא תניא בן שמונה אסור לטלטלו</strong> - ואם יכול להיות בר קיימא לא היה אסור לטלטלו ומשני הב\"ע שגמרו סימנים דע\"י סימנים יש היכירא להוציאו מתורת נפל בכ' שנה לרבנן כדאשכחן לרבי דכי גמרו סימנים חשיב בר קיימא בשלשים יום כשאר ולדות ומילתיה דר' אבהו כרבנן אבל אין לפרש דלרבנן אין יוצא לעולם מתורת נפל ולרבי בכ' שנה ור' אבהו כרבי דא\"כ כי פריך ארבה תוספאה כמאן כרבי הוה ליה למיפרך אר' אבהו דקאי ביה ועוד דאם כן רבה תוספאה אפילו כרבי לא אתי דלא חשיב לר' בר קיימא לומר דאישתהי אלא ע\"י הוכחה יתירא שחי כ' שנה אלא נראה לר\"י כדפירשנו ונראה דאפילו נגמרו סימנים דאסור לטלטלו דבתוספתא בתר ההיא דבן ח' הרי הוא כאבן ואסור לטלטלו קתני איזהו בן שמונה שלא כלו לו חדשיו והיינו אפילו גמרו דאין יוצא מתורת נפל בשלשים יום אלא ע\"י עשרים ומילתא דלא שכיח היא ואסור לטלטלו:"
+  }
+}
