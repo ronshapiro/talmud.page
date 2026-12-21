@@ -48,47 +48,9 @@ npm ci    # or npm install
 
 ---
 
-## 4. Optional: Ollama Setup (for Local Models on GPU)
-
-If generating translations using local models (e.g. Gemma 4 on an Nvidia A100 GPU in Colab Pro):
-
-1. **Install Ollama**:
-   ```bash
-   curl -fsSL https://ollama.com/install.sh | sh
-   ```
-
-2. **Start Ollama Service**:
-   ```bash
-   ollama serve > /tmp/ollama.log 2>&1 &
-   # Wait until server is responsive
-   until curl -s http://localhost:11434/api/tags >/dev/null 2>&1; do sleep 1; done
-   ```
-
-3. **Pull Model**:
-   `gemma4:31b` (~17 GB in standard Q4 quantization) is the largest dense Gemma 4 size and fits completely within the 40 GB VRAM of an A100 GPU on Colab Pro:
-   ```bash
-   ollama pull gemma4:31b
-   ```
-
-*(If using cloud backends like `--backend agy` or `--backend claude`, this step can be skipped entirely.)*
-
----
-
 ## 5. Launch Continuous RSI Translation
 
 Launch the continuous translation runner using the CLI:
-
-### Running with Ollama Gemma on A100 (Gemini 3.8 Flash Critique)
-
-The `gemma4-31b` preset under the `ollama` backend embeds the critique model (`gemini-3.8-flash-medium`) and critique backend (`agy`):
-
-```bash
-npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts all \
-  --backend ollama \
-  --model-config gemma4-31b \
-  --continuous \
-  --duration-hours 24
-```
 
 ### Running with Antigravity (`agy`) Cloud Backend
 
