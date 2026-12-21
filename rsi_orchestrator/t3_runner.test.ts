@@ -266,6 +266,17 @@ describe("t3_runner", () => {
       });
       expect(stderrErr?.isRateLimited).toBe(true);
       expect(stderrErr?.apiErrorStatus).toBe(429);
+
+      const plainStderrErr = asT3CliError({
+        code: 1,
+        stderr: "Pass modelSelection: the project has no default model.",
+      });
+      expect(plainStderrErr).toBeInstanceOf(AgentError);
+      expect(plainStderrErr?.backend).toBe("t3");
+      expect(plainStderrErr?.isRateLimited).toBe(false);
+      expect(plainStderrErr?.message).toBe(
+        "Pass modelSelection: the project has no default model.",
+      );
     });
   });
 

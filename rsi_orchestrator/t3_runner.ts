@@ -365,9 +365,15 @@ export function asT3CliError(error: unknown): AgentError | undefined {
     }
   }
 
-  const message = executionError?.stderr?.trim() || executionError?.message;
-  if (message && isRateLimitMessage(message)) {
-    return new AgentError(message, 429, "t3");
+  const message = executionError?.stderr?.trim()
+    || executionError?.stdout?.trim()
+    || executionError?.message;
+  if (message) {
+    return new AgentError(
+      message,
+      isRateLimitMessage(message) ? 429 : undefined,
+      "t3",
+    );
   }
   return undefined;
 }
