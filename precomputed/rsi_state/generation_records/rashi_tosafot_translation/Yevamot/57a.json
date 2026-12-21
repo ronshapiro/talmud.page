@@ -1,0 +1,277 @@
+{
+  "Rashi on Yevamot 57a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:07:53.138Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אליבא דהאי תנא קמיבעיא ליה</strong> - לר' יוחנן וכגון דאמה מישראל:"
+  },
+  "Rashi on Yevamot 57a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:08:23.757Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כשרות איתוספא בה</strong> - וראויה לכהונה ולאו קדושה לאקרויי קהל ומותרת לפצוע דכא ואוכלת ממה נפשך דאי נמי בקדושתיה קאי הרי זו מותרת לו ומשום פצוע דכא לא מיתסר בה דהא לא איקרי קהל:"
+  },
+  "Rashi on Yevamot 57a:12:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:08:36.252Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או דלמא קדושה נמי איתוספא בה</strong> - וקהל איקרי ואסורה לפצוע דכא ולא אכלה:"
+  },
+  "Rashi on Yevamot 57a:12:3": {
+    "dependsOn": [
+      "Yevamot 57a:11",
+      "Rashi on Yevamot 57a:12:4"
+    ],
+    "generatedAt": "2026-12-21T10:09:07.561Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:12:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לישנא אחרינא מפי המורה בת גר וגיורת קמיבעיא ליה</strong> - אליבא דראב\"י מאי כשרות איתוספא בהך דאמה מישראל לאקרויי קהל אבל בת גר וגיורת לאו קהל היא ואכלה שמותרת לפצוע דכא והאי לאו בקדושה קאי דתיתסר עליה משום כהונה:"
+  },
+  "Rashi on Yevamot 57a:12:4": {
+    "dependsOn": [
+      "Rashi on Yevamot 57a:12:1",
+      "Rashi on Yevamot 57a:12:2",
+      "Rashi on Yevamot 57a:12:3"
+    ],
+    "generatedAt": "2026-12-21T10:09:30.138Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:12:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או דלמא קדושה איתוספא בה</strong> - לינשא לכהונה והך דאין אמה מישראל נהי דקדושה לית בה כשרות מיהא אית בה ובכלל קהל היא ואסורה לפצוע דכא ולא אכלה ולשון ראשון נראה עיקר:"
+  },
+  "Rashi on Yevamot 57a:14:1": {
+    "dependsOn": [
+      "Yevamot 57a:14"
+    ],
+    "generatedAt": "2026-12-21T10:09:46.070Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לרבי יוסי</strong> - לא איצטריך נפש יתירא כדאמר לעיל דממה נפשך אכלה:"
+  },
+  "Rashi on Yevamot 57a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:02:10.050Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הא נמי אכלה</strong> - דקנין כספו היא ואוכלת דבר תורה ועד דבעיל לה דשוייה חללה אכלה:"
+  },
+  "Rashi on Yevamot 57a:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:02:24.581Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא אין לו להאכיל במקום אחר</strong> - שאין לך אשה שמותרת לו:"
+  },
+  "Rashi on Yevamot 57a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:02:35.612Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בבת גרים</strong> - דקסבר קהל גרים לא אקרי קהל ואינן בכלל לא יבא פצוע דכא ונושאה בהיתר ומאכילה תרומה:"
+  },
+  "Rashi on Yevamot 57a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:02:47.774Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והא בעי מיניה ר' יוחנן מרבי אושעיא</strong> - לקמן בשמעתין ולא פשיט ליה אי מאכילה בתרומה או לא:"
+  },
+  "Rashi on Yevamot 57a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:03:17.933Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איתמר</strong> - לשנויי קושיין אתא:"
+  },
+  "Rashi on Yevamot 57a:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:03:33.962Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הואיל ומאכילה בלא ידעה</strong> - היה נשוי כהן אשה ואוכלת בתרומה ונעשה פצוע דכא ובא עליה לא תאכל בתרומה דשוייה חללה דנבעלה לפסול לה ואם לא ידעה משנעשה פצוע דכא הרי זו אוכלת משנה היא בפ' הערל <span class=\"parenthesized\">(לקמן יבמות ע.)</span> אלמא מצינו פצוע דכא כהן מאכיל במקום אחר הלכך בקידושי עבירה נמי מאכיל כל זמן שלא עשאה חללה:"
+  },
+  "Rashi on Yevamot 57a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:04:24.498Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שכבר אכלה</strong> - כשהוא בריא:"
+  },
+  "Rashi on Yevamot 57a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:04:34.553Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דלית ליה פתרי</strong> - שאין יודע לפרשה:"
+  },
+  "Rashi on Yevamot 57a:8:1": {
+    "dependsOn": [
+      "Yevamot 57a:8"
+    ],
+    "generatedAt": "2026-12-21T10:05:14.973Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">למאן אי לר' יהודה כו'</strong> - הש\"ס הוא דקא בעי לה ומפרש ואזיל עד סיפא ופשטה אבל ר' אושעיא לא פשט בה מידי כדאמרן לעיל הא בעא מיניה כו':"
+  },
+  "Rashi on Yevamot 57a:8:2": {
+    "dependsOn": [
+      "Rashi on Yevamot 57a:8:1",
+      "Yevamot 57a:8",
+      "Rashi on Yevamot 57a:8:3",
+      "Rashi on Yevamot 57a:8:4"
+    ],
+    "generatedAt": "2026-12-21T10:05:57.853Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואית דמפרשי דלית ליה פתרי</strong> - אינה צריכה לפרש דלמאן קבעי לה אי לר' יהודה כו'. ושבוש הוא מפני שני דברים חדא דאמרן לעיל ולא פשט ליה ואם כן דרבי אושעיא קאמר לה לכולה מילתא הא פשטה במסקנא ועוד דקנסיב ואזיל לפרושי דלא צריכה ליה למיבעיא לן וקא נסיב בסיפא תא שמע אלמא צריכה רבא:"
+  },
+  "Rashi on Yevamot 57a:8:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:06:19.257Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בין בקדושתיה קאי כו'</strong> - לקמן בפרק הערל <span class=\"parenthesized\">(יבמות דף עו.)</span> מיבעיא לן כהן פצוע דכא מהו בגיורת בקדושתיה קאי ואסור כו' והכא בין בקדושתיה קאי כהן הנעשה פצוע דכא בין בקדושת כהן קאי ואסור בכל האסורות לכהונה בין לאו בקדושתיה קאי ואינו מוזהר מלישא אשה פגומה לא אכלה:"
+  },
+  "Rashi on Yevamot 57a:8:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:06:34.206Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:8:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי בקדושתיה קאי לא אכלה דהא אמר מר בת גר זכר כבת חלל זכר</strong> - ובת חלל פסולה לכהונה בפרק עשרה יוחסין וכיון דבקדושתיה קאי לא אכלה דאמרינן הרי זו פסולה לו ועשאה חללה בביאתו:"
+  },
+  "Rashi on Yevamot 57a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:06:49.139Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 57a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי לאו בקדושתיה קאי</strong> - ואינה אסורה לו משום קדושת כהן אפי' הכי לא אכלה שאסורה לו משום פצוע דכא דהאמרת קהל גרים איקרי קהל. פלוגתא דר' יהודה ור' יוסי בפרק עשרה יוחסין:"
+  },
+  "Tosafot on Yevamot 57a:10:1": {
+    "dependsOn": [
+      "Yevamot 57a:10"
+    ],
+    "generatedAt": "2026-12-21T10:07:39.610Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 57a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דהא אמר אף גר שנשא גיורת בתו כשרה לכהונה</strong> - אכתי צריך לטעמא דאית ליה קהל גרים לא אקרי קהל ולא חש להזכיר אלא נטר עד דקאמר אי לאו בקדושתיה קאי אכלה כו' דאי לא קאי סגי לה בטעם דקהל גרים לא איקרי קהל לחודיה:"
+  },
+  "Tosafot on Yevamot 57a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:08:06.688Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 57a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכי גרסינן דתנן רבי אליעזר בן יעקב אומר אשה בת גרים כו'</strong> - דמשנה היא במסכת ביכורים <span class=\"parenthesized\">(פ\"א משנה ה)</span> ולא קשיא דלא מייתי מתניתין דפרק בתרא דקדושין <span class=\"parenthesized\">(דף עז.)</span> דהך נמי משנה היא:"
+  },
+  "Tosafot on Yevamot 57a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:03:08.588Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 57a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והא בעא רבי יוחנן מר' אושעיא ולא פשיט ליה</strong> - מדרבי אושעיא אדרבי אושעיא פריך ותימה דלקמן מסקינן דרבי יוחנן בעי אליבא דר' אליעזר בן יעקב אבל אליבא דר' אלעזר ור' שמעון אפשר דמאכיל בבת גרים דר\"ש מכשיר גיורת פחותה מבת ג' לכהן ודלמא סבר נמי דקהל גרים לא מיקרי קהל ומיהו <span class=\"rashi-quotation\">בקונטרס</span> פי' דכולה סוגיא דהש\"ס מסיק לה אבל ר' אושעיא לא פשט מידי:"
+  },
+  "Tosafot on Yevamot 57a:3:1": {
+    "dependsOn": [
+      "Yevamot 57a:3",
+      "Yevamot 75a:13",
+      "Yevamot 75a:14",
+      "Yevamot 75a:15"
+    ],
+    "generatedAt": "2026-12-21T10:04:14.098Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 57a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אביי אמר הואיל ומאכילה בלא ידעה</strong> - תימה דבלא ידעה גופה אמאי מאכיל לאביי דמשתמרת לביאה פסולה היא וטעמא שכבר אכלה לית ליה לאביי כדקאמר בסמוך ורבא נמי היכי קאמר שאני התם שכבר אכלה הא אליבא דרבי אליעזר קיימא הכא ורבי אליעזר אית ליה בהערל <span class=\"parenthesized\">(לקמן יבמות עה.)</span> שכבר אכלה לא אמרינן אההיא מתנית' גופה דלא ידעה דקאמר מאן תנא משתמרת לביאה פסולה דאורייתא אכלה אמר ר' אלעזר במחלוקת שנויה ור' אלעזר ור' שמעון היא ורבי יוחנן אמר אפילו תימא רבי מאיר שאני התם שכבר אכלה ויש לומר דטעמא שכבר אכלה מהני לכ\"ע לענין זה שאוכלת לרבי אלעזר ור' שמעון אע\"פ שאין מאכיל במקום אחר ולא פליג ר\"א ורבי יוחנן אלא במאי דקאמר ר' יוחנן דאוכלת אפי' לרבי מאיר מטעם שכבר אכלה דלא חשיבא משתמרת לביאה פסולה כיון דתחילת אכילתה הוו נישואי כשרות והוי כאילו הן קיימין ועומדין עדיין שתאכל מכחן ומייתי אביי אפצוע דכא שקידש דחשיב יש לו להאכיל במקום אחר כיון שמאכיל בלא ידעה ורבא סבר דלא חשיב יש לו להאכיל במקום אחר כיון דאין מאכיל התם על ידי מעשה של עכשיו אלא ע\"י שכבר אכלה:"
+  },
+  "Tosafot on Yevamot 57a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-21T10:04:50.921Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 57a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אתא גברא רבה אחרינא ובעא מיניה מילתא אחריתי</strong> - כאן משמע שהיה ר\"ל גדול כשבא לפני רבי יוחנן כמו שפירש ר\"ת בב\"מ <span class=\"parenthesized\">(דף פד. ד\"ה אי)</span> שהיה לומד תורה לפני ר' אושעיא רבו של רבי יוחנן. [וע\"ע תוס' עירובין סה: ד\"ה ר\"ל]:"
+  },
+  "Tosafot on Yevamot 57a:9:1": {
+    "dependsOn": [
+      "Yevamot 57a:9"
+    ],
+    "generatedAt": "2026-12-21T10:07:17.057Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 57a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי לאו בקדושתיה קאי לא אכלה דהא אמר קהל גרים איקרי קהל</strong> - תימה דהוה ליה למימר בין בקדושתיה קאי בין לא קאי לא אכלה מהני תרי טעמי דבת גר זכר כבת חלל זכר ועוד דקהל גרים איקרי קהל דהא אפילו לא בקדושתיה קאי לא אכלה נמי מטעם דבת גר זכר כבת חלל זכר דהרי היא כחללה וחללה אינה אוכלת בתרומה כדמוכח בפרק בתרא דקדושין <span class=\"parenthesized\">(דף עז.)</span> ואי הוה טעמא דר' יהודה בבת גר זכר משום דכתיב מזרע ישראל כדמוכח התם הוה מצי למימר דלא הויא ממש כחללה אלא דוקא לינשא לכהונה אבל התם משמע דעיקר טעמא דרבי יהודה מק\"ו ומה חלל שבא מטיפה כשרה כו' ולפי זה אית לן לשוייה כחללה לגמרי:"
+  }
+}
