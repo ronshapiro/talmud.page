@@ -1,4 +1,205 @@
 {
+  "Rashi on Shevuot 31a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:57:09.515Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לבוש כמותו</strong> - שלא תגרום לנו לישא לך פנים או יסתתמו דברי שכנגדך מפני חשיבותך ואמר איך יאמינו בי בית דין על אדם חשוב כזה:"
+  },
+  "Rashi on Shevuot 31a:10:2": {
+    "dependsOn": [
+      "Rashi on Shevuot 31a:10:1"
+    ],
+    "generatedAt": "2026-12-22T06:57:31.944Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מדבר שקר תרחק</strong> - וכיון שאיש מריבו מסותם מעמיד זה את שקרו:"
+  },
+  "Rashi on Shevuot 31a:10:3": {
+    "dependsOn": [
+      "Jastrow, פּוּזְמְקֵי 1"
+    ],
+    "generatedAt": "2026-12-22T06:58:04.626Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:10:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">פוזמוקייכו</strong> - כמין אנפיליאות חשובים קלצונ\"ש בלע\"ז:"
+  },
+  "Rashi on Shevuot 31a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:58:30.058Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא תשא</strong> - אזהרה למקבל:"
+  },
+  "Rashi on Shevuot 31a:12:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:58:41.869Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קרי ביה לא תשיא</strong> - אזהרה לבעל דין:"
+  },
+  "Rashi on Shevuot 31a:12:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:58:52.438Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:12:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שמע שוא</strong> - שהמטעים דבריו שלא בפני בעל דינו אינו בוש מדברי שקר:"
+  },
+  "Rashi on Shevuot 31a:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:59:02.054Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואשר לא טוב עשה</strong> - פסוק זה בספר יחזקאל:"
+  },
+  "Rashi on Shevuot 31a:13:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:59:15.906Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">זה הבא בהרשאה</strong> - ומתעבר על ריב לא לו ושמא הראשון נוח לו ונוח לפשרה יותר מזה שאינו יכול לעשות פשרה בממון אחרים:"
+  },
+  "Rashi on Shevuot 31a:13:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:59:29.653Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:13:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שיש עליה עסיקין</strong> - עוררין כמו <span class=\"parenthesized\">(בראשית כ״ו:כ׳)</span> כי התעשקו עמו שמערערין על המחזיק בה וזה בא וקונה אותה ובוטח על חזקו שהוא איש זרוע:"
+  },
+  "Rashi on Shevuot 31a:14:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:59:55.321Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">למעוטי מלך</strong> - דתנן סנהדרין <span class=\"parenthesized\">(דף יח.)</span> לא מעיד ולא מעידין אותו:"
+  },
+  "Rashi on Shevuot 31a:14:2": {
+    "dependsOn": [
+      "Chokhmat Shlomo on Shevuot 31a:1",
+      "Steinsaltz comment #1 on Shevuot 31a:14",
+      "Steinsaltz comment #2 on Shevuot 31a:14",
+      "Steinsaltz comment #3 on Shevuot 31a:14"
+    ],
+    "generatedAt": "2026-12-22T07:00:47.197Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:14:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">משחק בקוביא</strong> - בעירבון. והמראה שקורין פרמייל\"ה:"
+  },
+  "Rashi on Shevuot 31a:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:01:02.284Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כל שכן מלך</strong> - דמדאורייתא לא חזי דכתיב <span class=\"parenthesized\">(דברים י״ז:ט״ו)</span> שום תשים עליך מלך שתהא אימתו עליך והבא להעיד צריך לעמוד לפני הדיין כדאמרן לעיל <span class=\"parenthesized\">(שבועות דף ל.)</span> ודרך בזיון הוא לו:"
+  },
+  "Rashi on Shevuot 31a:15:2": {
+    "dependsOn": [
+      "Judges 9:25"
+    ],
+    "generatedAt": "2026-12-22T07:01:33.767Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל משחק בקוביא מדאורייתא חזי</strong> - שלא פסלה תורה אלא עד חמס שנוטל בחזקה כמו <span class=\"parenthesized\">(שופטים ט)</span> ויגזלו את כל <span class=\"parenthesized\">(העובר)</span> דבעלי שכם ורבנן גזרו ביה ועשוהו גזלן מדבריהם ואמרו אסמכתא היא ולא קניא וכיון דמדאורייתא חזי חיילא עליה שבועה ורב אחא סבר הואיל וסוף סוף אי מסהיד לא מקבלינן ליה לא קרינן ביה והוא עד:"
+  },
+  "Rashi on Shevuot 31a:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:02:08.643Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בדון מינה ומינה בדון מינה ואוקי באתרה פליגי</strong> - פרשה שלמדה דבר מחבירתה בגזירה שוה אם תעמיד אותו דבר בזו בתורת מה שהיה עומד במקום שלמדתו משם דהואיל ולמדתו ממנו על כרחך ממנו תחזור ותלמדנו לכל משפטו או דון מינה ואוקי באתרה כלומר לאחר שלמדתו משם והבאתו לכאן העמידהו כאן בתורת שאר דברים המפורשים כאן והשתא מפרש לה ואזיל:"
+  },
+  "Rashi on Shevuot 31a:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:02:24.141Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ר' מאיר סבר דון מינה ומינה</strong> - לקמן <span class=\"parenthesized\">(שבועות דף לד.)</span> ילפינן שבועת העדות בגזירה שוה דתחטא תחטא משבועת הפקדון למושבע מפי עצמו דכתיבא בשבועת הפקדון ולא כתיבא בשבועת העדות:"
+  },
+  "Rashi on Shevuot 31a:18:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:02:41.270Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:18:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דון מינה</strong> - מה פקדון מושבע מפי עצמו חייב דכתיב <span class=\"parenthesized\">(ויקרא ה)</span> אשר ישבע עליו אף עדות מפי עצמו חייב ומינה מה פקדון אפי' שלא בב\"ד דהא ונשבע על שקר בין בבית דין בין שלא בבית דין משמע:"
+  },
+  "Rashi on Shevuot 31a:18:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:02:54.637Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:18:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אף בעדות</strong> - אע\"ג דמושבע מפי אחרים האמור בשבועת העדות אינו אלא בב\"ד כדאמרינן לקמן בשמעתין מפי עצמו דילפינן מפקדון אפילו שלא בבית דין ומייתינן ליה הכא כי התם:"
+  },
+  "Rashi on Shevuot 31a:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:03:06.242Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ורבנן סברי דון מינה</strong> - מה פקדון מושבע מפי עצמו חייב אף עדות מושבע מפי עצמו חייב:"
+  },
+  "Rashi on Shevuot 31a:19:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:03:19.884Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:19:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואוקי באתרה</strong> - כלומר לאחר שהבאתו לכלל שבועת העדות העמידהו כמשפט המפורש בשבועת העדות מה מושבע מפי אחרים האמור בשבועת העדות אינו אלא בבית דין אף מפי עצמו שהבאת לה ממקום אחר אינו אלא בבית דין:"
+  },
   "Rashi on Shevuot 31a:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-20T08:47:20.393Z",
@@ -48,6 +249,46 @@
       "Rashi on Shevuot 31a:7:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ואגלגל עליו שבועה</strong> - שאינו מודה לי במקצת ואשביענו על ידי גלגול או שבועת קרקעות שאין נשבעין עליהן אלא על ידי גלגול:"
+  },
+  "Rashi on Shevuot 31a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:56:55.916Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Shevuot 31a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שלא יהא אחד בעל דין ושנים עדים</strong> - והם בעלי דין:"
+  },
+  "Tosafot on Shevuot 31a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:58:17.977Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Shevuot 31a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שלא ישמע דברי בעל דין</strong> - בפ\"ק דסנהדרין <span class=\"parenthesized\">(דף ז:)</span> מפיק ליה משמוע בין אחיכם:"
+  },
+  "Tosafot on Shevuot 31a:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T06:59:43.339Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Shevuot 31a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">זה הבא בהרשאה</strong> - כשעושה בשביל שהוא אלם ובעל טענות שמתעבר על ריב לא לו אבל כשטורח להביא לחבירו מעותיו שאין חבירו יכול לטרוח מצוה קעביד:"
+  },
+  "Tosafot on Shevuot 31a:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-22T07:01:51.013Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Shevuot 31a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ורבנן הוא דפסלוהו</strong> - ואף על גב דאמר לקמן <span class=\"parenthesized\">(שבועות דף לב:)</span> הכל מודים בעד מיתה דחייב משום דרבנן אכשרוה ואזלינן בתר דרבנן בתר תרוייהו אזלינן לחייבו דהתם כיון דמדרבנן מועלת עדותו הרי יש כאן הפסד ממון במה שלא העיד והכא אע\"ג דמדרבנן לא מהני עדותו מידי כיון דמדאורייתא מהני מיחייב:"
   },
   "Tosafot on Shevuot 31a:3:1": {
     "dependsOn": [],
