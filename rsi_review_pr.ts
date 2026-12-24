@@ -159,6 +159,9 @@ export async function openReviewDecisionPr(
     if (resolvedEnglish !== undefined) {
       updatedEdit.english = resolvedEnglish;
     }
+    if (existing?.model !== undefined) {
+      updatedEdit.model = existing.model;
+    }
     updatedEdit.approved = reviewerUsername;
     edits[ref] = updatedEdit;
   } else {
