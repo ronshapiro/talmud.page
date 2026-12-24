@@ -191,6 +191,31 @@ describe("openReviewDecisionPr", () => {
     expect(result.prNumber).toEqual(1);
   });
 
+  test("approve preserves model field when present on the pending edit", async () => {
+    const github = new FakeGitHub({
+      "Zevachim 2a": {
+        "Zevachim 2a:1": {
+          hebrew: "א",
+          english: "a",
+          status: "pending",
+          model: "claude-sonnet-5",
+        },
+      },
+    });
+    await openReviewDecisionPr({
+      page: "Zevachim 2a",
+      ref: "Zevachim 2a:1",
+      decision: "approve",
+      hebrew: "ב",
+      english: "b",
+      reviewerIdentity: "ron",
+    }, "token", github.fetchImpl);
+
+    const branch = github.allPrs()[0].head.ref;
+    expect(github.contentOf(branch, "Zevachim 2a")["Zevachim 2a:1"])
+      .toEqual({hebrew: "ב", english: "b", approved: "ron", model: "claude-sonnet-5"});
+  });
+
   test("approve defaults approved to unknown when no reviewer identity is given", async () => {
     const github = new FakeGitHub({
       "Zevachim 2a": {"Zevachim 2a:1": {hebrew: "א", english: "a", status: "pending"}},

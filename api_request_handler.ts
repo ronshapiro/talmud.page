@@ -36,7 +36,6 @@ import {
   segmentCount,
 } from "./precomputed";
 import {aiEditsForPage} from "./precomputed/ai_edits";
-import {findGenerationRecord} from "./precomputed/rsi_state/generation_record";
 import {
   segmentationOverridesForPage,
   SegmentationMergeOverride,
@@ -1078,7 +1077,7 @@ export abstract class AbstractApiRequestHandler {
 
     const maybeModelComment = (ref: string) => {
       if (additions[ref].status !== "pending") return undefined;
-      const model = additions[ref].model ?? findGenerationRecord(this.pageRef(), ref)?.model ?? "AI";
+      const model = additions[ref].model ?? "AI";
       return new Comment(
         "Model",
         model,

@@ -373,7 +373,11 @@ export async function translateRashiTosafotComments(
       continue;
     }
     if (!generated) continue;
-    deps.writeEdit(candidate, {...generated.edit, status: "pending"});
+    deps.writeEdit(candidate, {
+      ...generated.edit,
+      status: "pending",
+      ...(generated.model ? {model: generated.model} : {}),
+    });
     deps.recordGeneration(candidate, generated);
     candidatesProcessed++;
   }

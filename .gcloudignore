@@ -17,6 +17,8 @@ pre-commit
 *_test.py
 test_data/
 *.test.js
+*.test.ts
+*.test.tsx
 
 .pre-commit-config.yaml
 
@@ -46,3 +48,10 @@ draw_images/
 
 precomputed/sugya_rewriting_temp
 precomputed/rsi_state/context_usage_log
+precomputed/rsi_state/generation_records
+
+rsi_orchestrator/
+.github/
+.agents/
+git-hooks/
+*.md

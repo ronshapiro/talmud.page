@@ -11,13 +11,8 @@ import {AbstractApiRequestHandler, Comment, InternalSegment} from "../api_reques
 import {FakeRequestMaker, TEST_DATA_ROOT} from "../request_makers";
 import {NoopLogger} from "../logger";
 import {aiEditsPath, writeAiEdit} from "../precomputed/ai_edits";
-import {
-  generationRecordPath,
-  upsertGenerationRecord,
-} from "../precomputed/rsi_state/generation_record";
 
 const TEST_PAGE = "__Test_Ai_Page__ 2a";
-const TEST_TASK_TYPE = "rashi_tosafot_translation";
 
 class TestHandler extends AbstractApiRequestHandler {
   makeId() { return "test-id"; }
@@ -38,24 +33,15 @@ function createHandler(): TestHandler {
 afterEach(() => {
   fs.rmSync(aiEditsPath(TEST_PAGE), {force: true});
   fs.rmSync("precomputed/ai_additions/__Test_Ai_Page__", {force: true, recursive: true});
-  fs.rmSync(generationRecordPath(TEST_TASK_TYPE, TEST_PAGE), {force: true});
-  fs.rmSync(`precomputed/rsi_state/generation_records/${TEST_TASK_TYPE}/__Test_Ai_Page__`, {force: true, recursive: true});
 });
 
-test("pending RSI comment gets Model subcomment from generation record", () => {
+test("pending RSI comment gets Model subcomment from Edit.model", () => {
   const commentRef = "Rashi on __Test_Ai_Page__ 2a:1:1";
   writeAiEdit(TEST_PAGE, commentRef, {
     hebrew: "עברית חדשה",
     english: "new english",
     status: "pending",
-  });
-  upsertGenerationRecord(TEST_TASK_TYPE, TEST_PAGE, commentRef, {
-    sourceRefs: [commentRef],
-    sourceText: "עברית מקורית",
     model: "claude-sonnet-5",
-    promptVersion: "v2",
-    generatedAt: "2026-09-08T00:00:00.000Z",
-    dependsOn: [],
   });
 
   const handler = createHandler();
@@ -97,21 +83,12 @@ test("pending RSI comment gets Model subcomment from generation record", () => {
   });
 });
 
-test("model field on Edit takes precedence over generation record", () => {
+test("pending RSI comment falls back to AI when Edit.model is absent", () => {
   const commentRef = "Rashi on __Test_Ai_Page__ 2a:1:1";
   writeAiEdit(TEST_PAGE, commentRef, {
     hebrew: "עברית חדשה",
     english: "new english",
     status: "pending",
-    model: "gemini-2.5-pro",
-  });
-  upsertGenerationRecord(TEST_TASK_TYPE, TEST_PAGE, commentRef, {
-    sourceRefs: [commentRef],
-    sourceText: "עברית מקורית",
-    model: "claude-sonnet-5",
-    promptVersion: "v2",
-    generatedAt: "2026-09-08T00:00:00.000Z",
-    dependsOn: [],
   });
 
   const handler = createHandler();
@@ -134,7 +111,7 @@ test("model field on Edit takes precedence over generation record", () => {
 
   const json = segment.toJson();
   const aiVersion = json.commentary!.Rashi.comments[0].commentary!.Versions.comments[0];
-  expect(aiVersion.commentary?.Model.comments[0].en).toBe("gemini-2.5-pro");
+  expect(aiVersion.commentary?.Model.comments[0].en).toBe("AI");
 });
 
 test("non-pending AI comment does not get a Model subcomment", () => {

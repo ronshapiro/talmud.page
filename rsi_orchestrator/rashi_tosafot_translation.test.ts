@@ -549,8 +549,24 @@ describe("translateRashiTosafotComments", () => {
       writeEdit,
       recordGeneration,
     }));
-    expect(writeEdit).toHaveBeenCalledWith(candidate(), {...gen.edit, status: "pending"});
+    expect(writeEdit).toHaveBeenCalledWith(candidate(), {
+      ...gen.edit,
+      status: "pending",
+      model: gen.model,
+    });
     expect(recordGeneration).toHaveBeenCalledWith(candidate(), gen);
+  });
+
+  test("omits model on written edit when generated model is undefined", async () => {
+    const writeEdit = jest.fn();
+    const gen = generated({model: undefined});
+    await translateRashiTosafotComments(fakeGenerationDeps({
+      listCandidates: () => [candidate()],
+      isFresh: () => false,
+      generate: async () => gen,
+      writeEdit,
+    }));
+    expect(writeEdit).toHaveBeenCalledWith(candidate(), {...gen.edit, status: "pending"});
   });
 
   test("skips writing when generate gives up (returns undefined)", async () => {
