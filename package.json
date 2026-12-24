@@ -41,6 +41,7 @@
   "scripts": {
     "test": "jest --colors",
     "compute-translation-progress": "ts-node --compiler-options '{\"lib\":[\"es2022\",\"dom\"]}' precomputed/translation_progress_data.ts",
+    "bundle-ai-additions": "ts-node --compiler-options '{\"lib\":[\"es2022\",\"dom\"]}' precomputed/bundle_ai_additions.ts",
     "get-context": "ts-node rsi_orchestrator/context_fetch_cli.ts",
     "get-refs": "ts-node rsi_orchestrator/context_fetch_cli.ts get-refs",
     "get-comment-refs": "ts-node rsi_orchestrator/context_fetch_cli.ts get-comment-refs",
@@ -49,7 +50,7 @@
     "search": "ts-node rsi_orchestrator/context_fetch_cli.ts search",
     "wikipedia": "ts-node rsi_orchestrator/context_fetch_cli.ts wikipedia",
     "dev": "nodemon --watch parcel.ts parcel.ts dev",
-    "parcel-prod": "npm run compute-translation-progress && ts-node parcel.ts prod",
+    "parcel-prod": "npm run compute-translation-progress && npm run bundle-ai-additions && ts-node parcel.ts prod",
     "deploy": "npm run parcel-prod && yes | gcloud --configuration talmud-page app deploy",
     "start": "node ./express_main.js",
     "gcp-build": "tsc --lib es2022,dom --downlevelIteration express_main.ts",

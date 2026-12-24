@@ -1,5 +1,5 @@
 import * as fs from "fs";
-import {readUtf8} from "../files";
+import {readAndParseGzippedJsonFile, readUtf8} from "../files";
 import {writeJson} from "../util/json_files";
 
 import {splitOnBookName} from "../refs";
@@ -16,6 +16,17 @@ export interface Edit {
 }
 
 export const OUTPUT_DIR = "precomputed/ai_additions";
+export const BUNDLED_OUTPUT_DIR = "precomputed/ai_additions_bundled";
+
+type BundledBookEdits = Record<string, Record<string, Edit>>;
+
+// Keep memory bounded on App Engine F1 instances while serving hot tractates from memory.
+const MAX_CACHED_BUNDLES = 6;
+const bundleCache = new Map<string, BundledBookEdits>();
+
+export function clearAiEditsBundleCache(): void {
+  bundleCache.clear();
+}
 
 export function aiEditsPath(page: string): string {
   if (!page.includes(" ")) {
@@ -25,15 +36,49 @@ export function aiEditsPath(page: string): string {
   return `${OUTPUT_DIR}/${book}/${pageName}.json`;
 }
 
-export function aiEditsForPage(page: string): Record<string, Edit> | undefined {
+export function aiEditsBundlePath(book: string, bundledDirectory = BUNDLED_OUTPUT_DIR): string {
+  return `${bundledDirectory}/${book}.json.gz`;
+}
+
+function readPerPageAiEdits(page: string): Record<string, Edit> | undefined {
   const fileName = aiEditsPath(page);
   if (!fs.existsSync(fileName)) return undefined;
   return JSON.parse(readUtf8(fileName)) as Record<string, Edit>;
 }
 
+function loadBundledBook(book: string): BundledBookEdits | undefined {
+  const cached = bundleCache.get(book);
+  if (cached) {
+    bundleCache.delete(book);
+    bundleCache.set(book, cached);
+    return cached;
+  }
+
+  const bundlePath = aiEditsBundlePath(book);
+  if (!fs.existsSync(bundlePath)) return undefined;
+
+  const loaded = readAndParseGzippedJsonFile<BundledBookEdits>(bundlePath);
+  if (bundleCache.size >= MAX_CACHED_BUNDLES) {
+    const oldestKey = bundleCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      bundleCache.delete(oldestKey);
+    }
+  }
+  bundleCache.set(book, loaded);
+  return loaded;
+}
+
+export function aiEditsForPage(page: string): Record<string, Edit> | undefined {
+  const perPage = readPerPageAiEdits(page);
+  if (perPage) return perPage;
+
+  const [book, pageName] = page.includes(" ") ? splitOnBookName(page) : [page, page];
+  return loadBundledBook(book)?.[pageName];
+}
+
 /** Read-modify-write a single ref's edit, preserving the rest of the page's edits. */
 export function writeAiEdit(page: string, ref: string, edit: Edit): void {
-  const edits = aiEditsForPage(page) ?? {};
+  const edits = readPerPageAiEdits(page) ?? {};
   edits[ref] = edit;
   const fileName = aiEditsPath(page);
   const directory = fileName.slice(0, fileName.lastIndexOf("/"));
