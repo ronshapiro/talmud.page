@@ -1,4 +1,5 @@
 import * as fs from "fs";
+import {WeightBasedLruCache} from "../cache";
 import {readAndParseGzippedJsonFile, readUtf8} from "../files";
 import {writeJson} from "../util/json_files";
 
@@ -22,10 +23,13 @@ type BundledBookEdits = Record<string, Record<string, Edit>>;
 
 // Keep memory bounded on App Engine F1 instances while serving hot tractates from memory.
 const MAX_CACHED_BUNDLES = 6;
-const bundleCache = new Map<string, BundledBookEdits>();
+function createBundleCache(): WeightBasedLruCache<BundledBookEdits> {
+  return new WeightBasedLruCache<BundledBookEdits>(MAX_CACHED_BUNDLES, () => 1);
+}
+let bundleCache = createBundleCache();
 
 export function clearAiEditsBundleCache(): void {
-  bundleCache.clear();
+  bundleCache = createBundleCache();
 }
 
 export function aiEditsPath(page: string): string {
@@ -48,23 +52,13 @@ function readPerPageAiEdits(page: string): Record<string, Edit> | undefined {
 
 function loadBundledBook(book: string): BundledBookEdits | undefined {
   const cached = bundleCache.get(book);
-  if (cached) {
-    bundleCache.delete(book);
-    bundleCache.set(book, cached);
-    return cached;
-  }
+  if (cached) return cached;
 
   const bundlePath = aiEditsBundlePath(book);
   if (!fs.existsSync(bundlePath)) return undefined;
 
   const loaded = readAndParseGzippedJsonFile<BundledBookEdits>(bundlePath);
-  if (bundleCache.size >= MAX_CACHED_BUNDLES) {
-    const oldestKey = bundleCache.keys().next().value;
-    if (oldestKey !== undefined) {
-      bundleCache.delete(oldestKey);
-    }
-  }
-  bundleCache.set(book, loaded);
+  bundleCache.put(book, loaded);
   return loaded;
 }
 
