@@ -1,0 +1,115 @@
+{
+  "Rashi on Nedarim 71a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:28:11.380Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אביה ובעלה האחרון מפירין נדריה</strong> - אפי' מה שנדרה באירוסי ראשון:"
+  },
+  "Rashi on Nedarim 71a:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:28:23.490Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לרשות עצמה</strong> - שלא ניסת לאחד מהן או שלא בגרה בתוך הזמן אביה ובעלה כו':"
+  },
+  "Rashi on Nedarim 71a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:28:38.826Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">[ונדריה עליה]</strong> - קרא יתירא הוא דלא איצטריך למיכתב דליכתוב רחמנא ואם היו תהיה לאיש ונדריה או מבטא שפתיה אלא עליה מופנה משום נדרים שנראו לארוס הראשון דיכול להפר ארוס אחרון:"
+  },
+  "Rashi on Nedarim 71a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:28:51.196Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תניא כוותיה דשמואל</strong> - דאפילו בנדרים שנראו לארוס ראשון מיפר בעל אחרון:"
+  },
+  "Rashi on Nedarim 71a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:29:03.805Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולא הספיק הבעל לשמוע כו'</strong> - דהיינו לא נראו לארוס ראשון:"
+  },
+  "Rashi on Nedarim 71a:4:3": {
+    "dependsOn": [
+      "Rashi on Nedarim 71a:4:2",
+      "Rashi on Nedarim 71a:4:4"
+    ],
+    "generatedAt": "2026-12-25T10:29:24.076Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שמע בעלה והיפר לר</strong> - דהשתא נראו לארוס ראשון:"
+  },
+  "Rashi on Nedarim 71a:4:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:29:36.602Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:4:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חוזר האב ומיפר חלקו של בעל</strong> - לפי שאין הבעל מיפר אלא בשותפות שבשעה שהפר עדיין לא שמע האב ובשביל הכי חוזר ומיפר חלקו של בעל עם חלקו:"
+  },
+  "Rashi on Nedarim 71a:5:1": {
+    "dependsOn": [
+      "Nedarim 71a:5",
+      "Nedarim 71a:4"
+    ],
+    "generatedAt": "2026-12-25T10:29:54.717Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הן הן דברי ב\"ש</strong> - דאפילו נדרים שנראו לארוס מיפר האב לחודיה:"
+  },
+  "Rashi on Nedarim 71a:5:2": {
+    "dependsOn": [
+      "Nedarim 71a:5",
+      "Maharsha: Chidushei Halachot on Nedarim 71a:2"
+    ],
+    "generatedAt": "2026-12-25T10:30:19.176Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל ב\"ה אומרים</strong> - אין אב יכול להפר לא חלקו ולא חלק חבירו עד שיהא ארוס אחד עמו הואיל ונראו לארוס:"
+  },
+  "Rashi on Nedarim 71a:5:3": {
+    "dependsOn": [
+      "Nedarim 71a:4",
+      "Rashi on Nedarim 71a:5:1",
+      "Rashi on Nedarim 71a:5:2"
+    ],
+    "generatedAt": "2026-12-25T10:30:52.251Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 71a:5:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">במאי פליגי</strong> - ב\"ש וב\"ה התם אמרי ב\"ש גבי שמע אביה והיפר לה ולא הספיק הבעל לשמוע עד שמת חוזר האב ומיפר חלקו של בעל ומפרשינן התם אליבא דב\"ש אינו צריך להפר חלקו אלא חלק הבעל בלבד וב\"ה אומרים אין יכול להפר חלק הבעל בלבד אלא א\"כ מיפר חלקו עמו והכא מוחלפת השיטה דב\"ש סברי דשמע בעלה והיפר לה ולא הספיק האב לשמוע עד שמת הבעל וחזר האב ומיפר חלקו סל בעל אינו הפרה עד שיכלול חלק הפרתו והפרת בעל בבת אחת והכא קאמרי ב\"ה אינו יכול להפר כלל בלא ארוס אחרון אלא הכא בהא קמיפלגי דהוו נדרים שנראו לארוס כדקתני שמע בעלה והפר לה הכא קאמרי"
+  }
+}
