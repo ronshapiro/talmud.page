@@ -79,6 +79,56 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">שדרך בני אדם לאכול שום</strong> - והיינו לילי שבת:"
   },
+  "Rashi on Nedarim 63b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:05:23.224Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 63b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">זהו כבודי</strong> - שלא אטול ממך:"
+  },
+  "Rashi on Nedarim 63b:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:06:02.443Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 63b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ויאמר לו</strong> - המדיר הריני כאילו נתקבלתי מה שבקשתי ממך:"
+  },
+  "Rashi on Nedarim 63b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:06:32.506Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 63b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הרי אלו מותרות ליהנות ממנו</strong> - שאר הנאה:"
+  },
+  "Rashi on Nedarim 63b:7:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:06:43.676Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 63b:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא לשם אישות</strong> - שנדר שלא תהנה ממנו דרך אישות:"
+  },
+  "Rashi on Nedarim 63b:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:07:34.637Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 63b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שלא נתכוון זה</strong> - המסרב בו אלא לאכילה ושתיה המרובה וכי אמר זה קונם לביתך כו' לא נתכוון לידור הנאה ממנו אלא לאכילה ושתיה מרובה נתכוון:"
+  },
   "Tosafot on Nedarim 63b:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-11-24T12:45:50.948Z",
@@ -138,5 +188,60 @@
       "Tosafot on Nedarim 63b:4:3"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">שדרך בני אדם לאכול שום</strong> - דהיינו ליל שבת שהוא מתקנת עזרא שיאכלו שום בע\"ש:"
+  },
+  "Tosafot on Nedarim 63b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:05:36.794Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 63b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">האומר לחבירו כו'</strong> - דברים שבלב כי הני דמוכחי הויין דברים ואע\"פ שלא פירש כמו שפירש חשבינן ליה:"
+  },
+  "Tosafot on Nedarim 63b:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:05:48.807Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 63b:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כור אחד של חטין וכו'</strong> - הני תרי בבי נתפרשו למעלה בפרק ארבעה נדרים <span class=\"parenthesized\">(נדרים דף כד.)</span>:"
+  },
+  "Tosafot on Nedarim 63b:6:1": {
+    "dependsOn": [
+      "Nedarim 63b:6"
+    ],
+    "generatedAt": "2026-12-25T08:06:22.200Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 63b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ר\"מ אמר עד שיתן</strong> - אבל ברישא מודה דקאמר [אם] אין אתה בא ונוטל וזה רגילות שיאמר זה הוא כבודי והיתירא מעליא הוא אבל הכא אין רגילות לומר התקבלתי מאחר שמפצירו שיתן לבנו:"
+  },
+  "Tosafot on Nedarim 63b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:06:56.302Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 63b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לשאת בת אחותו</strong> - אורחא דמילתא נקט כדאמר <span class=\"parenthesized\">(יבמות סב:)</span> הנושא בת אחותו עליו הכתוב אומר אז תקרא וה' יענה:"
+  },
+  "Tosafot on Nedarim 63b:7:2": {
+    "dependsOn": [
+      "Tosafot on Nedarim 63b:7:1",
+      "Nedarim 63b:7"
+    ],
+    "generatedAt": "2026-12-25T08:07:21.388Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 63b:7:2"
+    ],
+    "sourceText": "שלא נתכוון זה להכנס לביתו אלא לאכילה ושתיה סעודה גדולה שמפצירו בדבר:"
   }
 }

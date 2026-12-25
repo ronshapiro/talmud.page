@@ -43,6 +43,33 @@
     "model": "gemini-4-hydrogen-medium",
     "status": "pending"
   },
+  "Rashi on Nedarim 63b:5:1": {
+    "english": "<strong class=\"dibur-hamatchil\">This is my honor</strong> - that I should not take from you:",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Rashi on Nedarim 63b:6:1": {
+    "hebrew": "<strong class=\"dibur-hamatchil\">ויאמר לו</strong> - המדיר: \"הריני כאילו נתקבלתי מה שבקשתי ממך\":",
+    "english": "<strong class=\"dibur-hamatchil\">And he says to him</strong> - [That is,] the one who made the vow [says to him]: \"I am as though I have received what I requested from you\":",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Rashi on Nedarim 63b:7:1": {
+    "english": "<strong class=\"dibur-hamatchil\">These [women] are permitted to derive benefit from him</strong> - [i.e.,] other [forms of] benefit:",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Rashi on Nedarim 63b:7:2": {
+    "english": "<strong class=\"dibur-hamatchil\">Only for the purpose of marriage</strong> - [meaning] that he vowed that she should not benefit from him by way of marriage:",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Rashi on Nedarim 63b:8:1": {
+    "hebrew": "<strong class=\"dibur-hamatchil\">שלא נתכוון זה</strong> - המסרב בו, אלא לאכילה ושתיה המרובה; וכי אמר זה \"קונם לביתך כו'\", לא נתכוון לידור הנאה ממנו, אלא לאכילה ושתיה מרובה נתכוון:",
+    "english": "<strong class=\"dibur-hamatchil\">Because this [one] only intended</strong> - [that is,] the one who was urging him [intended] only [to invite him for] substantial eating and drinking; and when this [other one] said, \"Your house is <i>konam</i>, etc.,\" he did not intend to vow [to abstain from all] benefit from him, but rather he intended [only to vow against] substantial eating and drinking:",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
   "Tosafot on Nedarim 63b:1:1": {
     "hebrew": "<strong class=\"dibur-hamatchil\">והתניא</strong> - בניחותא. מכלל דרישא לא במעוברת? בתמיה! הא ודאי במעוברת איירי, דהא קתני \"עד אדר ראשון\"! אלא ודאי במעוברת, וקשיא רישא אסיפא. אלא רישא — דלא ידע דמעוברת, סיפא — דידע דמעוברת ונדר עד אדר שני; וקאמר דאדר סתם של מעוברת היינו אדר שני, דחדש העיבור אדר ראשון הוא ולא אדר שני. תדע, שהרי אדר הראשון משלשים יום, שני מ<abbr title=\"עשרים ותשעה\">כ\"ט</abbr>. ועוד, דמגילה ופורים בשני, אלמא ראשון חודש העיבור:",
     "english": "<strong class=\"dibur-hamatchil\">And it is taught</strong> - [This is read] as a statement [rather than a question]. Does [this] imply that the first clause is not [referring] to a leap year? [That is] astonishing! For surely it is speaking of a leap year, since it teaches \"until the first Adar\"! Rather, it is certainly [speaking] of a leap year, and [thus] the first clause contradicts the latter clause. Rather, the first clause [refers to] where he did not know that it was a leap year, [and] the latter clause [refers to] where he knew that it was a leap year and vowed until the second Adar; and [the <i>baraita</i>] is saying that an unspecified \"Adar\" of a leap year is the second Adar, because the intercalated month is the first Adar and not the second Adar. Know [that this is so], for the first Adar consists of thirty days, [and] the second of twenty-nine. And furthermore, [the reading of] the Megillah and Purim are in the second [Adar]; thus, the first [Adar] is the intercalated month.",
@@ -76,6 +103,35 @@
     "hebrew": "<strong class=\"dibur-hamatchil\">שדרך בני אדם לאכול שום</strong> - דהיינו ליל שבת, שהוא מתקנת עזרא שיאכלו שום <abbr title=\"בערב שבת\">בע\"ש</abbr>:",
     "english": "<strong class=\"dibur-hamatchil\">\"When it is customary for people to eat garlic\"</strong> - That is, Shabbat night, for it is from the enactment of Ezra that they should eat garlic on Shabbat eve:",
     "model": "gemini-4-hydrogen-medium",
+    "status": "pending"
+  },
+  "Tosafot on Nedarim 63b:5:1": {
+    "hebrew": "<strong class=\"dibur-hamatchil\">האומר לחבירו כו'</strong> - דברים שבלב כי הני דמוכחי הויין דברים, <abbr title=\"ואף על פי\">ואע\"פ</abbr> שלא פירש, כמו שפירש חשבינן ליה:",
+    "english": "<strong class=\"dibur-hamatchil\">One who says to another, etc.</strong> - Unspoken thoughts like these, which are evident, are [valid] words, and even though he did not explicitly state [it], we consider him as though he had stated [it]:",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Tosafot on Nedarim 63b:5:2": {
+    "english": "<strong class=\"dibur-hamatchil\">One <i>kor</i> of wheat, etc.</strong> - These two clauses were explained above in the chapter [entitled] Arba'ah Nedarim (Nedarim 24a):",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Tosafot on Nedarim 63b:6:1": {
+    "hebrew": "<strong class=\"dibur-hamatchil\"><abbr title=\"רבי מאיר\">ר\"מ</abbr> אמר עד שיתן</strong> - אבל ברישא מודה, דקאמר \"[אם] אין אתה בא ונוטל\", וזה רגילות שיאמר \"זה הוא כבודי\", והיתירא מעליא הוא. אבל הכא אין רגילות לומר \"התקבלתי\", מאחר שמפצירו שיתן לבנו:",
+    "english": "<strong class=\"dibur-hamatchil\">Rabbi Meir says: Until he gives</strong> - But in the first clause he agrees, where [the vower] says \"[if] you do not come and take [it],\" and it is customary to say \"this is my honor,\" and it is a valid dissolution [of the vow]. However, here it is not customary to say \"I have received [it],\" since he is urging him to give [it] to his son:",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Tosafot on Nedarim 63b:7:1": {
+    "hebrew": "<strong class=\"dibur-hamatchil\">לשאת בת אחותו</strong> - אורחא דמילתא נקט, כדאמר <span class=\"parenthesized\">(יבמות סב:)</span>: הנושא בת אחותו, עליו הכתוב אומר: \"אז תקרא וה' יענה\":",
+    "english": "<strong class=\"dibur-hamatchil\">To marry the daughter of his sister</strong> - [The Mishnah] took the usual manner of things [as its example], as it says (Yevamot 62b): One who marries the daughter of his sister, regarding him Scripture states: \"Then you shall call, and the Lord will answer\":",
+    "model": "gemini-helium-medium",
+    "status": "pending"
+  },
+  "Tosafot on Nedarim 63b:7:2": {
+    "hebrew": "שלא נתכוון זה להכנס לביתו, אלא לאכילה ושתיה — סעודה גדולה שמפצירו בדבר:",
+    "english": "This [person] did not intend [to prohibit himself] from entering his house, but rather [from] eating and drinking — a large meal that he was urging him about:",
+    "model": "gemini-helium-medium",
     "status": "pending"
   }
 }
