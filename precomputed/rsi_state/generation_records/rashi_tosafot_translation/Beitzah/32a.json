@@ -1,0 +1,325 @@
+{
+  "Rashi on Beitzah 32a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:48:43.625Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וממאי</strong> - דס\"ל לר\"מ בנר כשאר כלי חרס בשלמא שאר כלי חרס גדולים הם ואם אינן ראויין למים וליין ולדבר לח מפני שממחן חזו מיהו לדבר יבש כגון פירות אבל נר קטן הוא וכי לא חזי למלתיה למאי חזי ומשני חזי לקבולי ביה פשיטי:"
+  },
+  "Rashi on Beitzah 32a:11:1": {
+    "dependsOn": [],
+    "failureReason": "Avoid using an <abbr> tag on opening מתני'.",
+    "generatedAt": "2026-12-25T08:50:17.216Z",
+    "model": "gemini-helium-medium",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איכא דאמרי אמר רב יוסף</strong> - מתני' דקתני פחיתת הנר מנא הוא ר\"א ברבי צדוק היא דאמר לפני חקיקה לאו מנא הוא אבל חקיקה משוי ליה מנא:"
+  },
+  "Rashi on Beitzah 32a:11:2": {
+    "dependsOn": [
+      "Beitzah 32a:11"
+    ],
+    "generatedAt": "2026-12-25T08:50:50.161Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:11:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלפסין חרניות</strong> - מפרש לקמן קערות של בני עיירות שאינן בני כרכים גדולים ואין מקפידין על כלים נאים ומשנפשטה הקערה של חרס אוכלין בה בשר ואין ממתינין עד שתתחקק ותצרף בכבשן:"
+  },
+  "Rashi on Beitzah 32a:11:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:51:05.319Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:11:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">טהורות באהל המת</strong> - דלגבי אהל המת בעינן תוך לכלי חרס דכתיב וכל כלי פתוח <span class=\"parenthesized\">(במדבר י״ט:ט״ו)</span> משמע דיש לו פתח וכן לכל טומאת מגע:"
+  },
+  "Rashi on Beitzah 32a:11:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:51:24.866Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:11:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וטמאות במשא הזב</strong> - שהזב מטמא כלי חרס בהסט דנפקא לן בתורת כהנים מוכל כלי חרס אשר יגע בו הזב וגו' <span class=\"parenthesized\">(ויקרא ט״ו:י״א)</span> ודרשינן התם זה הסטו וכיון דמטמי ליה הסט מאבראי לא בעי תוך וקסבר ת\"ק כלי נינהו הואיל ומשתמשין בהן כמות שהן הלכך מקבלין טומאה בדבר הראוי לטמאן:"
+  },
+  "Rashi on Beitzah 32a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:52:23.022Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ר\"א אומר</strong> - אין להם שום טומאה דלאו כלי נינהו:"
+  },
+  "Rashi on Beitzah 32a:12:2": {
+    "dependsOn": [
+      "Rashi on Beitzah 32a:12:1",
+      "Rashi on Beitzah 32a:11:1",
+      "Rashi on Beitzah 32a:11:2",
+      "Rashi on Beitzah 32a:11:3",
+      "Rashi on Beitzah 32a:11:4"
+    ],
+    "generatedAt": "2026-12-25T08:52:54.642Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לפי שלא נגמרה מלאכתן</strong> - חקיקתן הא נחקקו מטמאות מדאפלוג באלפסין אלמא לר\"א חקיקה משויא להו מנא:"
+  },
+  "Rashi on Beitzah 32a:13:1": {
+    "dependsOn": [
+      "Beitzah 32a:13",
+      "Rashi on Beitzah 32a:12:1",
+      "Rashi on Beitzah 32a:12:2"
+    ],
+    "generatedAt": "2026-12-25T08:53:27.570Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דחזי לקבולי מידי</strong> - משנחקקו ומיהו קודם חקיקה לא דסופן ליחקק:"
+  },
+  "Rashi on Beitzah 32a:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:53:42.981Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לאוליירין</strong> - מחמי חמין ומרחצאות ואע\"ג דלצורך י\"ט הן עושין:"
+  },
+  "Rashi on Beitzah 32a:16:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:53:56.354Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מי שרי</strong> - להחם והלא גזרו על הרחיצה במסכת שבת <span class=\"parenthesized\">(דף לח: ודף מ.)</span> ואפילו הוחמו מבעוד יום וכל שכן להחם חמין לא הותר מעולם:"
+  },
+  "Rashi on Beitzah 32a:16:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:54:07.999Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:16:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">להזיע</strong> - מכניס הפחמים לתוכו ובני אדם נכנסין ומזיעין וקודם שגזרו על הזיעה נשנת משנה זו:"
+  },
+  "Rashi on Beitzah 32a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:44:18.059Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הוא דאמר כי האי תנא</strong> - שמואל דאמר לעיל דאפי' ביו\"ט אינו מפקיע דאמר כי האי תנא דאמר נמי בחותמות שבקרקע דאפילו ביו\"ט אין מפקיע:"
+  },
+  "Rashi on Beitzah 32a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:44:31.089Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תרצת לך רישא</strong> - דמלתא דשמואל בחותמות שבקרקע דמסייע ליה האי תנא:"
+  },
+  "Rashi on Beitzah 32a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:44:43.054Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">סיפא קשיא</strong> - דאמר שמואל ושל כלים אפילו בשבת מתיר ומפקיע וחותך והאי תנא תני ושל כלים בשבת מתיר אבל לא מפקיע ולא חותך:"
+  },
+  "Rashi on Beitzah 32a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:45:00.891Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הא מני רבי נחמיה היא</strong> - כלומר לעולם מותר להפקיע ולחתוך דאין בהם משום סתירה ולהאי תנא גופיה אם יכול להפקיע ולנתק בידו שרי והא דקאסר משום טלטול סכין קאסר ורבי נחמיה היא דאמר בערובין <span class=\"parenthesized\">(דף לה.)</span> אפילו תרווד ואפילו טלית אין ניטלין אלא לצורך תשמיש שהן מיוחדין לו וסכין לאוכלין הוא דמיוחד ולא לחותמות ובהא לא סבירא ליה לשמואל כוותיה:"
+  },
+  "Rashi on Beitzah 32a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:45:11.977Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי הכי</strong> - דרבי נחמיה היא:"
+  },
+  "Rashi on Beitzah 32a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:45:23.017Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שבות שבת</strong> - דטלטול שבות הוא ולא החמיר בטלטול יום טוב כבשל שבת:"
+  },
+  "Rashi on Beitzah 32a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:45:34.788Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מסיקין בכלים</strong> - דבני טלטול נמי נינהו ומטלטלן נמי להסיקן:"
+  },
+  "Rashi on Beitzah 32a:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:45:48.964Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אין מסיקין בשברי כלים</strong> - שנשברו בי\"ט דהשתא לא חזי לטלטול ואי משום דחזו להסקה אתמול לא להכי קיימי:"
+  },
+  "Rashi on Beitzah 32a:5:3": {
+    "dependsOn": [
+      "Rashi on Beitzah 32a:5:1",
+      "Rashi on Beitzah 32a:5:2",
+      "Rashi on Beitzah 32a:5:4"
+    ],
+    "generatedAt": "2026-12-25T08:46:09.850Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:5:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מסיקין בין בכלים כו'</strong> - דלית להו מוקצה:"
+  },
+  "Rashi on Beitzah 32a:5:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:46:27.110Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:5:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אין מסיקין לא בכלים</strong> - דאין ניטלין אלא לצורך תשמישן וכ\"ש בשברי כלים דנולד הוא והא רבי נחמיה היא ומציעתא ר\"ש וקמייתא רבי יהודה וש\"מ ביו\"ט א\"ר נחמיה דהא הסקה ביו\"ט קאי:"
+  },
+  "Rashi on Beitzah 32a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:46:41.241Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תרי תנאי</strong> - חד אמר שני ליה שבות שבת משבות י\"ט וחד אמר לא שני ליה:"
+  },
+  "Rashi on Beitzah 32a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:47:03.913Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אין פוחתין את הנר</strong> - ליטול אחד מן הביצים של יוצר ולתחוב אגרופו לתוכו לחקוק נר קרוייזי\"ל בלעז מפני שעושה כלי:"
+  },
+  "Rashi on Beitzah 32a:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:47:15.806Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואין עושין פחמין</strong> - דאינהו נמי כלי נינהו לצורפי זהב ופתילה נמי כלי היא להדלקה שצריכה עשייה ותקון:"
+  },
+  "Rashi on Beitzah 32a:8:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:47:26.305Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חותכן באור</strong> - בגמרא מפרש מאי שנא אור מסכין:"
+  },
+  "Rashi on Beitzah 32a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:48:02.302Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דפחיתת נר מנא הוא</strong> - קודם שצרפו בכבשן:"
+  },
+  "Rashi on Beitzah 32a:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:48:12.393Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">משנגמרה מלאכתן</strong> - חקיקתם:"
+  },
+  "Rashi on Beitzah 32a:9:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:48:27.993Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 32a:9:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">משיצרפו</strong> - משיחזקם ע\"י צירוף האור בכבשן מצרף בלשון חכמים מחזק ומקשה כלי חרס וכלי מתכות בדבר המחזקן בין <span class=\"parenthesized\">(ביד)</span> [במים] בין באור:"
+  },
+  "Tosafot on Beitzah 32a:11:1": {
+    "dependsOn": [
+      "Rashi on Beitzah 32a:11:1",
+      "Rashi on Beitzah 32a:11:2",
+      "Rashi on Beitzah 32a:11:3",
+      "Rashi on Beitzah 32a:11:4"
+    ],
+    "generatedAt": "2026-12-25T08:52:04.111Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Beitzah 32a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלפסין חרניות טהורות באהל המת</strong> - פי' רש\"י קערות של עיירות ואינן מקפידין על כלים נאים ומיד כשנפשט הכלי של חרס אוכלין בה ואין ממתינין עד שתתחקק ותצרף באש והן טהורין באהל המת שאין להם תוך ובעינן כלי פתוח וטמאות במשא הזב דהזב מטמא כלי חרס בהסט כדנפקא לן מכלי חרס אשר יגע בו איזהו מגעו שהוא ככולו הוי אומר זה הסטו דלא בעינן תוך ותימה דהואיל דאין להם תוך היכי מטמא בהסט הא אמרינן כל שאינו בא לכלל מגע אינו בא לכלל הסט לכך פי' ר\"ת ערניות יש להן תוך אלא שמכוסות למעלה ועומדות ליפתח ואותם של כפרים אין מקפידין ואוכלין כך עליהן וטהורות באהל המת דהא כלי צמיד פתיל טהור באהל המת ומיהו טמאים בהסט הואיל ועומדין ליפתח כדאמרינן. גבי צמיד פתיל שמא תסיטם אשתו וקאמר נמי כלי צמיד פתיל נצול באהל המת ואינו נצול במעת לעת שבנדה:"
+  },
+  "Tosafot on Beitzah 32a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T08:47:50.687Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Beitzah 32a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אין פוחתין את הנר</strong> - פירש רש\"י ליטול אחד מן הגולמים של יוצר ולתחוב אגרופו בתוכו ולחקוק נר שעושה כלי ותימה א\"כ פשיטא דאסור דאפילו אין עושה כלי גמור מ\"מ אסור להתחיל את הכלי וע\"ק מאי קא אמר עלה בגמרא מאימתי מקבלין טומאה משעה שנגמרה מלאכתן הואיל והוי כלי והא כיון דהוי קודם אפייתו בתנור אם כן הוי כלי אדמה וכלי אדמה אין מקבלין טומאה לכן נראה לפרש דאין פוחתין את הנר שכך רגילין לשום באוירו קודם אפייתו קש או דבר אחר כדי לשמור האויר בשעת אפייה שלא יפלו המחיצות יחד ויסתום האויר ולאחר אפייתו קצת מסלקין אותו דבר שבתוכו ועל זה קאמר אין פוחתין את הנר כלומר שאין מסירין מה שבתוכו דהוי כמו גמר כלי ונגמרה מלאכתו ולפי שרגילין לאחר שסלקו מה שבתוכו שמחזירין אותו לתנור כדי לצרפו היטב קאמר בגמרא מאן תנא דפחיתת נר מנא הוא וקאמר ר\"מ היא דקאמר דמקבלין טומאה כשסלק מה שמשימין בתוכו אע\"פ שלא החזירו אותו עדיין לתנור אלמא דפחיתת נר היינו גמר כלי ורבי יהושע קאמר משיצרפו בכבשן דאינו כלי עד שיחזיר אותו לתנור כדי לצורפו אם כן לדידיה פחיתה הוה שריא:"
+  }
+}
