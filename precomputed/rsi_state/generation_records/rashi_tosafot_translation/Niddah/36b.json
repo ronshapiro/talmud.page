@@ -276,6 +276,48 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">גדייה</strong> - שמתיה:"
   },
+  "Rashi on Niddah 36b:23:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-26T17:46:48.522Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Niddah 36b:23:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מדליקתא</strong> - שמא תכוה בגחלתי:"
+  },
+  "Rashi on Niddah 36b:24:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-26T17:47:02.542Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Niddah 36b:24:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אסיתא</strong> - משום דשמיה הכי דריש לשמיה הכי:"
+  },
+  "Rashi on Niddah 36b:25:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-26T17:47:37.167Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Niddah 36b:25:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עיילוה בחמימי</strong> - חולי חם:"
+  },
+  "Rashi on Niddah 36b:25:2": {
+    "dependsOn": [
+      "Rashi on Niddah 36b:25:1"
+    ],
+    "generatedAt": "2026-12-26T17:48:02.995Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Niddah 36b:25:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קרירי</strong> - חולי צונן:"
+  },
   "Rashi on Niddah 36b:2:1": {
     "costUsd": 0.0260265,
     "dependsOn": [],
@@ -468,6 +510,16 @@
       "Tosafot on Niddah 36b:22:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">גדייה</strong> - פרש\"י דרב אסי טעה בין רי\"ש לדלי\"ת ואין נראה אלא נראה דאיהו אמר ליה גדייה בדלי\"ת רפה כלומר משכהו בדברי טעם עד שיחזור כמו <span class=\"parenthesized\">(שמות יב)</span> משכו דמתרגמינן נגודו וכמו <span class=\"parenthesized\">(ב\"ב דף יג.)</span> גוד או איגוד והוא סבר גדייה בדגש כמו גודו אילנא:"
+  },
+  "Tosafot on Niddah 36b:24:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-26T17:47:19.068Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Niddah 36b:24:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איסי בן מהללאל</strong> - בערבי פסחים <span class=\"parenthesized\">(פסחים דף קיג:)</span> יש תנא דיש לו כל השמות הללו ועוד קרי ליה התם הוא יוסף הבבלי הוא יוסף איש הוצל ולא תנא אחר הוא כמו שיש מפרשין שם דהא בפרק הוציאו לו <span class=\"parenthesized\">(יומא דף נב:)</span> פריך מאיסי בן יהודה ליוסף איש הוצל והכא לא מייתי אלא שמות דאיסי דדמי לרב אסי:"
   },
   "Tosafot on Niddah 36b:2:1": {
     "costUsd": 0.025197,
