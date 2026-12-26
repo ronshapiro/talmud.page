@@ -185,102 +185,48 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">צריכות מחשבה</strong> - לאכילה ושוב תטמא טומאת אוכלין שיחשב עליהן לאחר תלישתן לאוכלן ואע\"ג דכבר חשב בחבורן שהרי נמלך עליהן לאדם:"
   },
-  "Rashi on Niddah 50b:2:1": {
+  "Rashi on Niddah 50b:1:2": {
     "dependsOn": [
-      "Niddah 50b:2",
-      "Rashi on Niddah 50b:2:1",
-      "Rashi on Niddah 50b:2:2",
-      "Rashi on Niddah 50b:2:3",
-      "Rashi on Niddah 50b:2:4",
-      "Rashi on Niddah 50a:1:1",
-      "Rashi on Niddah 50a:2:1",
-      "Rashi on Niddah 50b:1:1",
-      "Rashi on Berakhot 2a:1:1",
-      "Rashi on Berakhot 2a:1:2",
-      "Niddah 51a:1",
-      "Niddah 42b:1",
-      "Niddah 42b:2",
-      "Niddah 42b:3"
+      "Niddah 50b:1",
+      "Rashi on Niddah 50b:1:1"
     ],
-    "generatedAt": "2026-10-17T09:28:51.012Z",
-    "model": "gemini-3.8-flash-high",
-    "promptVersion": "v2",
+    "generatedAt": "2026-12-26T18:35:31.688Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
     "sourceRefs": [
-      "Rashi on Niddah 50b:2:1"
+      "Rashi on Niddah 50b:1:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">צריכות מחשבה</strong> - לאכילה ושוב תטמא מאיליה ותחזור ותטמא אוכלין במגע דהא מאיליה קודם מחשבה אין לה טומאה אלא בבית הבליעה:"
   },
-  "Rashi on Niddah 50b:2:2": {
-    "dependsOn": [
-      "Niddah 50b:2",
-      "Rashi on Niddah 50b:2:1",
-      "Rashi on Niddah 50b:2:3",
-      "Niddah 50b:9",
-      "Niddah 50b:10",
-      "Rashi on Niddah 50b:9:1",
-      "Niddah 51a:1",
-      "Niddah 51a:2",
-      "Niddah 51a:3",
-      "Niddah 51a:4",
-      "Niddah 51a:5",
-      "Niddah 51a:6",
-      "Niddah 51a:7",
-      "Niddah 51a:8",
-      "Niddah 51a:9",
-      "Rashi on Niddah 51a:5:1",
-      "Rashi on Niddah 51a:5:2",
-      "Rashi on Niddah 51a:6:1",
-      "Rashi on Niddah 51a:8:1",
-      "Rashi on Niddah 50b:8:1",
-      "Rashi on Niddah 50b:8:2",
-      "Rashi on Niddah 50b:8:3",
-      "Rashi on Niddah 51a:4:1",
-      "Rashi on Niddah 50b:1:1",
-      "Rashi on Niddah 50a:1:1",
-      "Rashi on Berakhot 2a:1:1",
-      "Rashi on Berakhot 2a:1:2",
-      "Rashi on Berakhot 2b:1:1",
-      "Rashi on Berakhot 4b:1:1"
-    ],
-    "generatedAt": "2026-10-17T09:31:30.096Z",
-    "model": "gemini-3.8-flash-high",
-    "promptVersion": "v2",
+  "Rashi on Niddah 50b:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-26T18:35:47.535Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
     "sourceRefs": [
-      "Rashi on Niddah 50b:2:2"
+      "Rashi on Niddah 50b:2:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ואינה צריכה הכשר</strong> - כדיליף לקמן בשמעתין כל שסופו לטמא טומאה חמורה אין צריך הכשר לא שום הכשר ירידת טומאה לא הכשר מים ולא הכשר שרץ אלא מאיליה בלא שום נגיעה:"
   },
-  "Rashi on Niddah 50b:2:3": {
-    "dependsOn": [
-      "Niddah 50b:2",
-      "Rashi on Niddah 50b:2:1",
-      "Rashi on Niddah 50b:2:2",
-      "Rashi on Niddah 50b:2:3",
-      "Rashi on Niddah 50b:2:4",
-      "Rashi on Niddah 50a:1:1",
-      "Rashi on Niddah 50a:2:1",
-      "Rashi on Niddah 50b:8:1",
-      "Rashi on Niddah 50b:8:2",
-      "Rashi on Niddah 50b:8:3",
-      "Rashi on Niddah 49b:1:1",
-      "Rashi on Niddah 49b:2:1",
-      "Rashi on Berakhot 2a:1:1",
-      "Rashi on Berakhot 2a:1:2",
-      "Rashi on Berakhot 2a:2:1",
-      "Rashi on Berakhot 2a:3:1",
-      "Rashi on Berakhot 2a:4:1",
-      "Rashi on Berakhot 2a:5:1",
-      "Rashi on Niddah 2a:1:1",
-      "Rashi on Niddah 2a:1:2",
-      "Rashi on Niddah 2a:2:1"
+  "Rashi on Niddah 50b:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-26T18:36:01.061Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Niddah 50b:2:2"
     ],
-    "generatedAt": "2026-10-17T09:33:30.770Z",
-    "model": "gemini-3.8-flash-high",
-    "promptVersion": "v2",
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלמא מחשבת חיים</strong> - דהא מחיים סתמא לאכילה ואפ\"ה לא מהניא ההיא מחשבה לטומאה דבעינן מחשבה בשעה שראוי לקבל טומאה ומחיים לאו בר קבולי טומאה הוא:"
+  },
+  "Rashi on Niddah 50b:2:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-26T18:36:12.462Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Niddah 50b:2:3"
     ],
-    "sourceText": "<strong class=\"dibur-hamatchil\">אלמא מחשבת חיים</strong> - דהא מחיים סתמא לאכילה ואפ\"ה לא מהניא ההיא מחשבה לטומאה דבעינן מחשבה בשעה שראוי לקבל טומאה ומחיים לאו בר קבולי טומאה הוא:"
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא נמי מחשבת חבור</strong> - הואיל ומחובר לאו בר קבולי טומאה לא שמה מחשבה:"
   },
   "Rashi on Niddah 50b:2:4": {
     "dependsOn": [

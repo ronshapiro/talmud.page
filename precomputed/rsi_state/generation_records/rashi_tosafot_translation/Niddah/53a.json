@@ -708,6 +708,19 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">כל בין השמשות</strong> - דרבי יהודה:"
   },
+  "Rashi on Niddah 53a:4:3": {
+    "dependsOn": [
+      "Rashi on Niddah 53a:4:1",
+      "Rashi on Niddah 53a:4:2"
+    ],
+    "generatedAt": "2026-12-26T18:48:08.996Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Niddah 53a:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יפה אתם אומרים</strong> - לרבנן דלא חיישי כיון דכל בין השמשות דר' יהודה לא חזאי:"
+  },
   "Rashi on Niddah 53a:4:4": {
     "dependsOn": [
       "Niddah 53a:4",
