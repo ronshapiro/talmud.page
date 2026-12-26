@@ -1,0 +1,256 @@
+{
+  "Rashi on Nedarim 69a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:05:10.265Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שמע אביה והפר לה</strong> - בו ביום ולא הספיק הבעל לשמוע שיפר לה עד שמת חוזר ומיפר חלקו של בעל ואין צריך להפר חלקו הואיל וכבר הפר:"
+  },
+  "Rashi on Nedarim 69a:1:2": {
+    "dependsOn": [
+      "Rashi on Nedarim 69a:1:1"
+    ],
+    "generatedAt": "2026-12-25T10:05:36.524Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ב\"ה אומרים אין יכול להפר</strong> - חלקו של בעל בלבד אא\"כ חוזר ומיפר חלקו עמו משום דסבירא להו מקליש היכא דהפר חר בלא חבריה ואכתי הוי הנדר שלם אלא שאין איסורא חמור כבתחלה וכיון דאכתי הנדר שלם הוא מיבעי ליה לבטל חלקו וחלק הבעל דנתרוקנה רשותו לו:"
+  },
+  "Rashi on Nedarim 69a:2:1": {
+    "dependsOn": [
+      "Nedarim 69a:2"
+    ],
+    "generatedAt": "2026-12-25T10:06:35.992Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ובית שמאי סברי מיגז קא גייז</strong> - כי קדם האב והפר חלקו חתכו לשנים ונתבטל חציו ועדיין חציו קיים וכשמיפר עכשיו חלקו של בעל הוי שלו מופר:"
+  },
+  "Rashi on Nedarim 69a:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:06:48.254Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ש\"מ</strong> - דתנאי היא ומקלש קליש כבית הלל:"
+  },
+  "Rashi on Nedarim 69a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:07:01.027Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יש שאלה בהקם</strong> - שאם קיימו לה נדרה האב והארוס ונשאלו על הקמתן מהו מי יש שאלה ויכולין להפר לה או לא:"
+  },
+  "Rashi on Nedarim 69a:3:2": {
+    "dependsOn": [
+      "Rashi on Nedarim 69a:3:1",
+      "Rashi on Nedarim 69a:3:3"
+    ],
+    "generatedAt": "2026-12-25T10:07:24.271Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יש שאלה בהפר</strong> - היכא דקיים האחד והיפר האחד יכול האחר לשאול על הקמתו במקום שהפר כבר השני והוי מופר:"
+  },
+  "Rashi on Nedarim 69a:3:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:07:40.840Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:3:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ענין אחר יש שאלה בהפר</strong> - כלו' את\"ל יש שאלה בהקם מי הוי מופר הנדר באותה שאלה דהקמה דאין צריך לומר לה בהפרתו או אין שאלה בהפר דלא הוי מופר אא\"כ מפר לה בעל או האב לאחר שנשאל דבאותה שאלה דהקמה לא הוי מופר לה:"
+  },
+  "Rashi on Nedarim 69a:3:4": {
+    "dependsOn": [
+      "Rashi on Nedarim 69a:3:1",
+      "Rashi on Nedarim 69a:3:2",
+      "Rashi on Nedarim 69a:3:3"
+    ],
+    "generatedAt": "2026-12-25T10:08:02.675Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:3:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ע\"א יש שאלה בהקם</strong> - שקיים לה הבעל או האב הנדר ואח\"כ הלך ונשאל עליו לחכם והתירו החכם מי אמרינן דכיון שקיים את הנדר שוב אין נשאלין עליו ולא הוי שאלה מעליא או דלמא כיון שהתירו חכם בטלה הקמתו וביטל הנדר:"
+  },
+  "Rashi on Nedarim 69a:3:5": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:08:23.046Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:3:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">את\"ל יש שאלה בהקם יש <span class=\"parenthesized\">(לה)</span> שאלה בהפר</strong> - כלומר במקום הפר שאם שמע את נדרה ולא רצה להפר אלא הלך ונשאל בו ביום על אותו נדר לחכם מאי מי אמרינן הואיל אם היא הולכת לחכם ונשאלת לו שיהא מתירה דהא לדברי הכל אם נשאלת לחכם יכול להתיר לה הכא נמי אם נשאל האב לחכם על נדר בתו יהא מותר הואיל ואי בעי מצי מיפר:"
+  },
+  "Rashi on Nedarim 69a:4:1": {
+    "dependsOn": [
+      "Rashi on Nedarim 69a:3:1",
+      "Rashi on Nedarim 69a:3:4",
+      "Rashi on Nedarim 69a:3:5"
+    ],
+    "generatedAt": "2026-12-25T10:09:13.595Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ש דאמר רבי יוחנן נשאלין על ההקם</strong> - באותו ענין שפירשתי ואין נשאלין על ההפר כמו כן:"
+  },
+  "Rashi on Nedarim 69a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:09:27.269Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ש נשאלין על ההקם</strong> - ללישנא קמא נשאלין על ההקם ומותרין להפר לה:"
+  },
+  "Rashi on Nedarim 69a:4:3": {
+    "dependsOn": [
+      "Rashi on Nedarim 69a:4:1",
+      "Rashi on Nedarim 69a:4:2"
+    ],
+    "generatedAt": "2026-12-25T10:09:51.863Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואין נשאלין על ההפר</strong> - דהיכא דקיים אחד והפר אחד אין נשאל אלא או כולו בשאלה או כולו בהפרה בעינן וללישנא בתרא נשאלין על ההקם ומותרין להפר לה אח\"כ ואין נשאלין על ההפר דאין הנדר מופר במה שמתיר החכם לבטל ההקמה אא\"כ מיפר לה בעל או אב לאח\"כ:"
+  },
+  "Rashi on Nedarim 69a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:10:19.932Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קיים ליכי קיים ליכי</strong> - תרי זימני ונשאל על הקמה ראשונה וביטלה:"
+  },
+  "Rashi on Nedarim 69a:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:10:29.972Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מהו</strong> - כלומר הקמה שניה דלא נשאל עליה בטלה באותו שאלה אי לא:"
+  },
+  "Rashi on Nedarim 69a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:10:58.298Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ש דאמר רבא</strong> - בפ' ואלו מותרין <span class=\"parenthesized\">(לעיל נדרים יח.)</span> שבועה שלא אוכל שבועה כו' דאמר רבא אם נשאל על הראשונה שניה חלה עליו ה\"נ אם נשאל על הקמה ראשונה שניה חלה עליו:"
+  },
+  "Rashi on Nedarim 69a:6:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:11:11.545Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 69a:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר קיים ליכי והדר אמר מופר ליכי</strong> - בתוך כדי דבור ובלשון הזה אמר בתוך כדי דבור ראשון ולא תיחול הקמה אא\"כ חלה הפרה מהו. מי ביטל ההקמה וקיים ההפרה אי לא:"
+  },
+  "Tosafot on Nedarim 69a:1:1": {
+    "dependsOn": [
+      "Nedarim 69a:1",
+      "Rashi on Nedarim 69a:1:1",
+      "Rashi on Nedarim 69a:1:2",
+      "Rashi on Nedarim 69a:2:1",
+      "Rashi on Nedarim 69a:2:2"
+    ],
+    "generatedAt": "2026-12-25T10:06:15.099Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 69a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר רבי נתן הן דברי ב\"ש</strong> - אהך סיפא קאי ובה\"א אינו יכול להפר האב ש\"מ - לב\"ש מיגז גייז אב שמיפר חלקו וחלק הבעל כדקאי הלכך הוריש לאב וב\"ה סברי מיקלש קליש בהפרה דאב ונדר גרוע הוא הלכך אין יכול הבעל להורישו לאב דהכי נמי מיגז גייז לא יצאו לבעל וי\"מ דב\"ה פליגי נמי ארישא דהפר הבעל ומת דאמר דמפר וב\"ה אומרים אינו יכול להפר כיון דהפר בעל מיקלש קליש [ונתגרע] הנדר ולא יועיל להתבטל ע\"י הפרה דאב גרידא ולב\"ש מיגז גייז ונשאר נדר חשוב ומועיל לבטלו הפרה דאב ויכול להיות דלא פליגי ברישא משום דהפרת הבעל נתבטל לפי שאינו קיים בשעת הפרת האב אי נמי שבתחלה לא הפר האב מתוך שחלקו קיים יפר לו חלק הבעל:"
+  },
+  "Tosafot on Nedarim 69a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:08:37.160Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 69a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יש שאלה בהקם</strong> - אם הקים הבעל ושאל לחכם מהו שיוכל הבעל להפר ובו ביום מיירי דאי ביום של אחריו לא מועיל השאלה דמוקם [הנדר] לעולם [וכ\"ש] כיון דקיים:"
+  },
+  "Tosafot on Nedarim 69a:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:08:47.702Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 69a:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יש שאלה בהפר</strong> - אם נשאל על הפרתו מי אמרינן שהנדר חזר לאיתנו או לא:"
+  },
+  "Tosafot on Nedarim 69a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:10:09.230Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 69a:4:1"
+    ],
+    "sourceText": "ת\"ש [דאמר ר\"י] נשאלים על ההקם ואין נשאלין על ההפר:"
+  },
+  "Tosafot on Nedarim 69a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:10:43.772Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 69a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בעי רבה קיים ליכי קיים ליכי ונשאל על הקמה ראשונה מהו</strong> - מי אמר דיכול להפר לפי דהקמה שניה אינה כלום שהרי לא חלתה על הראשון או דלמא כי משכחת רווחא חיילא:"
+  },
+  "Tosafot on Nedarim 69a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:11:29.054Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 69a:6:1"
+    ],
+    "sourceText": "ת\"ש [דאמר רבא אם] נשאל על הראשונה כשנשבע ב' שבועות שלא יאכל ככר זה דשבועה שניה לא חלתה מיד ומושבע ועומד מהראשונה שניה חלה עליו דכי משכח רווחא חיילא וה\"נ כי משכח רווחא חיילא:"
+  },
+  "Tosafot on Nedarim 69a:6:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-25T10:11:47.985Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 69a:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קיים ליכי מופר ליכי ולא תיחול הקמה עד דחיילא הפרה מהו</strong> - מי חיילא בתרא או קמא אבל לא מבעיא ליה [אם אמר] קיים ליכי ומופר ליכי ולא אמר לא תיחול הקמה עד למחר וכו' דהא ודאי הקמה שאמר תחלה חלה ולא הפרה ולא מיבעי למ\"ד תפוס לשון ראשון אלא אפילו לרבי יוסי דאמר אף בגמר דבריו אדם נתפס וחיילי תרוייהו גבי תמורת עולה ותמורת שלמים <span class=\"parenthesized\">(תמורה דף כה:)</span> היינו דוקא התם דיכולין לקיים שניהם אף זה אחר זה להביא בדמי חציה עולה וחציה שלמים אבל הכא דאי אפשר לחול זה אחר זה כיון דחל הראשון לא תחול אחריו שני:"
+  }
+}
