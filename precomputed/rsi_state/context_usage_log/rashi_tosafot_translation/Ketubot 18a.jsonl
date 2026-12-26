@@ -32,3 +32,7 @@
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Ketubot 18a:9:2","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-11-23T23:50:04.848Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Ketubot 18a:9:3","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-11-23T23:50:22.648Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Ketubot 18a:9:3","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-11-23T23:50:32.961Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Ketubot 18a:2:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Ketubot 18a:2\" --before 3","command":"npm run get-neighbors \"Ketubot 18a:2\" --before 3"}}],"model":"gemini-helium-medium","timestamp":"2026-12-25T08:02:21.208Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Ketubot 18a:2:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-25T08:02:29.464Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Ketubot 18a:2:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-25T08:02:38.643Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Ketubot 18a:2:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-25T08:02:45.553Z"}

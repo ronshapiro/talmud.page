@@ -201,6 +201,18 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">וקאמר ליה ר\"ש לתנא קמא</strong> - לאו לתנא קמא דברייתא קאמר דההיא רבנן היא אלא לתנא ששנה דברי ר\"מ בבית המדרש ואמר בשם ר\"מ שמעתי כל שאין בה כו':"
   },
+  "Rashi on Ketubot 14b:9:2": {
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-12-25T08:02:05.227Z",
+    "model": "gemini-helium-medium",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 14b:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי שמיע לך כו'</strong> - והכי קאמר איזו היא אלמנת עיסה כל שנטמע בה ספק חלל שאנו מכירין את פסולו שהיתה אמו ספק גרושה אבל שתוק חלל ואין אנו מכירין בו פסול כתנא קמא ומיהו בהא פליג רבי מאיר אתנא קמא דאיהו כל פסול דשתיק ביה פסיל ולרבי מאיר חלל שתוק הוא דפסול דסבר מסתייה דלא מפקי ליה מקהל ואם אני צווח יכריזו עלי ויודע פסולי בברור ועכשיו אין מכירין ישראל חללין שביניהם אבל שתוק ממזר כשר דהאי דשתיק סבר הכל יודעין שאיני ממזר דמכירין ישראל ממזרין שביניהן:"
+  },
   "Tosafot on Ketubot 14b:13:1": {
     "dependsOn": [],
     "generatedAt": "2026-11-23T22:32:34.315Z",
