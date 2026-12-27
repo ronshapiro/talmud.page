@@ -1,0 +1,32 @@
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:1:2","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:11.264Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:1:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:12.937Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:1:2","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:16.430Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:5:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:17.221Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:1:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:18.665Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:4:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:18.703Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:2:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Beitzah 39b:2\" --before 2","command":"npm run get-neighbors \"Beitzah 39b:2\" --before 2"}}],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:19.160Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:5:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:21.339Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:2:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:24.257Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:4:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:26.388Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:5:2","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:27.952Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:7:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:28.845Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:5:3","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:29.547Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:7:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:33.270Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:5:2","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:35.157Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:7:2","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:35.879Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:5:3","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:37.392Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Beitzah 39b:5:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Beitzah 39b:5\" --before 4 --lang he","command":"npm run get-neighbors \"Beitzah 39b:5\" --before 4 --lang he"}},{"name":"run_command","input":{"CommandLine":"npm run get-neighbors -- \"Beitzah 39b:5\" --before 4","command":"npm run get-neighbors -- \"Beitzah 39b:5\" --before 4"}}],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:37.688Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:9:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Beitzah 39b:9\" --before 3","command":"npm run get-neighbors \"Beitzah 39b:9\" --before 3"}}],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:37.908Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:7:2","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:44.517Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Beitzah 39b:5:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:45.044Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:11:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:46.781Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:11:2","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:49.453Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:11:3","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:50.412Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:9:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:51.518Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:11:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:51.568Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:10:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:51.974Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:11:3","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:54.897Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:11:2","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:54.943Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Beitzah 39b:10:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:12:56.101Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Beitzah 39b:10:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:13:02.620Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Beitzah 39b:10:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T16:13:09.174Z"}

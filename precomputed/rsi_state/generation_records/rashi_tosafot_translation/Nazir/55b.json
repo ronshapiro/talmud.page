@@ -1,0 +1,56 @@
+{
+  "Rashi on Nazir 55b:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:09:24.912Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 55b:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא לאו בנזירות מרובה וקאמר מתחיל ומונה מיד</strong> - מאותו יום שעומד בו ומשלים לאותן ימים שלפני חלוטו אבל ימי חלוטו מיהא אין עולין לו:"
+  },
+  "Rashi on Nazir 55b:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:09:27.160Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 55b:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בנזירות בת חמשים יום כו'</strong> - דאי אמרת דעולין לא פש ליה כדי גידול שיער לאחר תגלחת צרעתו הלכך דלבתר הכי מיבעי ליה למיתב תלתין יומין מנזיר דהא אית ליה גידול שיער:"
+  },
+  "Rashi on Nazir 55b:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:09:30.672Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 55b:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מתיב רמי בר חמא נזיר שהיה טמא בספק ומוחלט בספק</strong> - שנטמא בספק ביום ראשון של נזירות וספק הוא לו אם נחלט ונרפא ביום ראשון של נזירותו:"
+  },
+  "Tosafot on Nazir 55b:1:1": {
+    "dependsOn": [
+      "Nazir 55b:1"
+    ],
+    "generatedAt": "2026-12-27T20:09:57.326Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 55b:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דהא אית ליה גידול שער</strong> - צריך לומר דה\"ק ועל נזירות מועטת כי האי לא תקשי לך כדאקשת מעיקרא אילימא בנזירות מועטת הא בעינן גידול שיער ויסתור הקודמים דהא אית ליה גידול שער:"
+  },
+  "Tosafot on Nazir 55b:2:1": {
+    "dependsOn": [
+      "Gilyon HaShas on Nazir 55b:1"
+    ],
+    "generatedAt": "2026-12-27T20:10:22.551Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 55b:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מתיב רמי בר חמא נזיר שהיה טמא בספק</strong> - לו אולי נטמא במת ומוחלט בספק אולי הוחלט ומיירי בנזיר ודאי אך הוא ספק אם נטמא במת אם לא וכן הוא ספק אם הוא מצורע מוחלט או לא. הר\"ף:"
+  }
+}

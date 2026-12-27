@@ -1,0 +1,49 @@
+{
+  "Rashi on Beitzah 40b:1:1": {
+    "dependsOn": [
+      "Beitzah 40b:1"
+    ],
+    "generatedAt": "2026-12-27T16:14:32.773Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 40b:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא בגרוגרות וצמוקין</strong> - שהן מתחלה ראויין לאכילה והוא דחה אותן בידים להעלותן ליבשן ושוב אינן ראויין עד שייבשו אבל אלו לא דחה אותן בידים ואיכא דאכיל מנייהו הכי קא סלקא דעתיה מדפריש ליה מילתיה דר\"ש אלמא כר\"ש ס\"ל:"
+  },
+  "Rashi on Beitzah 40b:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:14:26.199Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 40b:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איבעית אימא הני</strong> - מדבריות שאין נכנסות לישוב כלל כגרוגרות וצמוקין דמיין שמקצה אותן מאצלו בידים:"
+  },
+  "Rashi on Beitzah 40b:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:14:30.794Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 40b:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואיבעית אימא</strong> - אין מוקצה לר\"ש קאמר ליה אבל לדידי יש מוקצה:"
+  },
+  "Rashi on Beitzah 40b:3:1": {
+    "dependsOn": [
+      "Beitzah 40b:3",
+      "Beitzah 40b:1",
+      "Rashi on Beitzah 40b:2:1",
+      "Rashi on Beitzah 40b:2:2"
+    ],
+    "generatedAt": "2026-12-27T16:14:58.913Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Beitzah 40b:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואב\"א</strong> - מתני' לדבריהם דרבנן דאית להו מוקצה קאמר להו:"
+  }
+}
