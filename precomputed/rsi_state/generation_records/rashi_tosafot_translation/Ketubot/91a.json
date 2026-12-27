@@ -1,0 +1,92 @@
+{
+  "Rashi on Ketubot 91a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:43:07.741Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 91a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בדינר מקרקעי קמיפלגי</strong> - אי בעינן ההוא מותר שיהא שם שתי כתובות ודינר מקרקעות והכא בדליכא מותר דינר אלא מטלטלי מש\"ה אמר ת\"ק דאין בני ראשונה נוטלין ואתא ר\"ש למימר הואיל ויש מותר דינר כל דהו שקלי:"
+  },
+  "Rashi on Ketubot 91a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:43:50.757Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 91a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומר סבר אפי' ממשעבדי</strong> - ר\"ש סבר חוב הוי מותר:"
+  },
+  "Rashi on Ketubot 91a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:44:07.523Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 91a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ה\"ג אי הכי ר\"ש אומר אם יש מותר דינר</strong> - ואברייתא קאי הואיל ובדאיכא מותר מוקמת לה אלא שמשועבד ור\"ש לקולא קאמר הכי איבעי ליה למימר הואיל ויש שם מותר דינר אלו נוטלין כו':"
+  },
+  "Rashi on Ketubot 91a:6:1": {
+    "dependsOn": [
+      "Ketubot 91a:6"
+    ],
+    "generatedAt": "2026-12-27T07:44:54.325Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 91a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וכ\"ת איפוך</strong> - פירושא דפרשי' בפלוגתייהו איפוך ואימא באין בניה של זו דקאמר ת\"ק אבני ראשונה קאי וקאמר דשקלי כתובת בנין דכרין ואתא ר\"ש למימר אם יש שם מותר דינר כולם נוטלין ואם לאו אלא פחות מדינר יש חולקים בשוה:"
+  },
+  "Rashi on Ketubot 91a:6:2": {
+    "dependsOn": [
+      "Rashi on Ketubot 91a:6:1",
+      "Ketubot 91a:2"
+    ],
+    "generatedAt": "2026-12-27T07:45:14.946Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 91a:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והא ת\"ק דמתני'</strong> - דקאמר ר\"ש עלייהו אפי' יש שם נכסים שאין להם אחריות אינם כלום:"
+  },
+  "Rashi on Ketubot 91a:6:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:45:27.627Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 91a:6:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דינר קאמר</strong> - דקתני היה שם יתר דינר כו' ות\"ק דמתני' הוא ת\"ק דברייתא:"
+  },
+  "Tosafot on Ketubot 91a:1:1": {
+    "dependsOn": [
+      "Ketubot 91a:1",
+      "Rashi on Ketubot 91a:1:1"
+    ],
+    "generatedAt": "2026-12-27T07:43:37.484Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 91a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומר סבר אפי' מטלטלי</strong> - פי' ר\"ש וקשה לי אם יש שם מותר דינר כיון שיש שם מותר דינר מיבעי ליה כדפריך בסמוך וי\"ל דעדיפא מינה פריך:"
+  },
+  "Tosafot on Ketubot 91a:5:1": {
+    "dependsOn": [
+      "Ketubot 91a:5"
+    ],
+    "generatedAt": "2026-12-27T07:44:31.550Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 91a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא הכא בפחות מדינר קמיפלגי</strong> - והשתא בעי למימר דלר\"ש ודאי סגי בפחות מדינר ותימה א\"כ הדרא קשיא לדוכתיה אם יש שם כיון שיש שם מיבעי ליה:"
+  }
+}
