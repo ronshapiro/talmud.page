@@ -161,6 +161,16 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">לא פסלה מן האחין</strong> - שמותרת לקרוביו כאנוסה וכמפותה דתנן <span class=\"parenthesized\">(יבמות דף צז.)</span> נושא אדם אנוסת אביו כו':"
   },
+  "Rashi on Ketubot 100b:26:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T17:48:54.589Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 100b:26:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולא פסלה מן הכהונה</strong> - משום גרושה שאין אלו גירושין אלא עקירת נשואים הראשונים דאמרה אי אפשי בקדושי אמי:"
+  },
   "Rashi on Ketubot 100b:4:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-27T16:47:15.605Z",
@@ -230,6 +240,18 @@
       "Tosafot on Ketubot 100b:20:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ולא מזונות</strong> - לא תימא שניה דאין לה מזונות ה\"מ לאחר מיתה אבל מחיים אית לה דהשתא אלמנה לכ\"ג דאית לה לאחר מיתה לית לה מחיים דלמא תתעכב גביה כדאמרי' ביש מותרות <span class=\"parenthesized\">(יבמות דף פה. ושם)</span> כ\"ש הך דלית לה לאחר מיתה [דמחיים נמי לית לה] ולא תימא נמי דמחיים לית לה אבל לאחר מיתה אית לה כאלמנה לכ\"ג דהא בהדיא קתני ביש מותרות <span class=\"parenthesized\">(ג\"ז שם)</span> אלמנה לכ\"ג אית לה מזונות שניה אין לה מזונות ויש לה מזונות דקאמר היינו בעל כרחך לאחר מיתה ודומיא דהכי אמרינן בשניה דאין לה:"
+  },
+  "Tosafot on Ketubot 100b:20:3": {
+    "dependsOn": [
+      "Ketubot 100b:20"
+    ],
+    "generatedAt": "2026-12-27T17:49:26.928Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 100b:20:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולא בלאות</strong> - במקום אחר פרש\"י מה שנותר משחקי הבגדים ואומר רבי דא\"כ ה\"ל למימר בלאותיה קיימין כדאמרינן בכל דוכתא לעיל בפ' אע\"פ <span class=\"parenthesized\">(כתובות דף סג:)</span> ועוד הא בלאות היינו בעל כרחיה מה שבלה ולא השחקים שנותרו דאמרינן בגמרא דממאנת אי דאיתנהו אידי ואידי שקלה. מ\"ר:"
   },
   "Tosafot on Ketubot 100b:23:1": {
     "dependsOn": [],
