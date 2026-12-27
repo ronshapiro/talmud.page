@@ -57,3 +57,5 @@
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Sukkah 15a:15:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npx ts-node rsi_orchestrator/context_fetch_cli.ts get-neighbors \"Sukkah 15a:15\" --before 2","command":"npx ts-node rsi_orchestrator/context_fetch_cli.ts get-neighbors \"Sukkah 15a:15\" --before 2"}}],"model":"gemini-3.8-flash-medium","timestamp":"2026-11-05T23:03:39.430Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Sukkah 15a:15:1","callKind":"generate","toolUses":[],"model":"gemini-3.8-flash-medium","timestamp":"2026-11-05T23:04:30.905Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Sukkah 15a:15:1","callKind":"critique","toolUses":[],"model":"gemini-3.8-flash-medium","timestamp":"2026-11-05T23:04:44.134Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Sukkah 15a:14:1","callKind":"generate","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T06:54:07.148Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Sukkah 15a:14:1","callKind":"critique","toolUses":[],"model":"gemini-helium-medium","timestamp":"2026-12-27T06:54:30.866Z"}
