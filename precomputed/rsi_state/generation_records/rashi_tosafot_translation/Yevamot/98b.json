@@ -1,4 +1,75 @@
 {
+  "Rashi on Yevamot 98b:10:1": {
+    "dependsOn": [
+      "Yevamot 98b:10"
+    ],
+    "generatedAt": "2026-12-27T06:39:44.645Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דוקא מיחלץ</strong> - מכל ארבעה הודאין והדר יבומי לחמישי:"
+  },
+  "Rashi on Yevamot 98b:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:40:20.821Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מאי הוא ושלשה</strong> - מאי איכפת לן אי חלצי לה הנך ארבעה גופייהו והאי דייבם לקמייתא לייבם נמי הך. ומשני לא ליבמה חד כו':"
+  },
+  "Rashi on Yevamot 98b:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:40:42.106Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכי גרסינן מקצתן אחין ומקצתן שאין אחין אחין חולצין שאינן אחין מייבמין מאי קאמר מקצתן אחין מן האב ומקצתן אחין מן האם</strong> - מקצתן של ודאין אחין לבני התערובות מן האב ומקצתן יש להן בהני תערובות אחין מן האם שלא מן האב לבד אחים שיש להן בתוכן מן האב כגון ראובן שנשא רחל וחנה וילדה לו רחל את יוסף גירשה לרחל ונשאה בועז ולו בן מאשה אחרת ונתעברה רחל וילדה היא וחנה אשתו של ראובן וג' נשים אחרות ה' זכרים במחבא ונתערבו נמצא שיש לו ליוסף בתערובות הללו ב' אחין אחד מן האב וא' מן האם בנה של חנה אחיו מן האב ובנה של רחל מבועז אחיו מן האם:"
+  },
+  "Rashi on Yevamot 98b:12:2": {
+    "dependsOn": [
+      "Rashi on Yevamot 98b:12:1"
+    ],
+    "generatedAt": "2026-12-27T06:41:03.350Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אחין מן האם חולצין</strong> - יוסף זה שיש לו בתערובות אח מן האם חולץ לכולן לפטור את אשת אחיו מן האב ואינו רשאי לייבם אחת מהן אפי' לאחר חליצתה מארבעה חבריו שמא יפגע באשת אחיו מאמו שהיא בכרת:"
+  },
+  "Rashi on Yevamot 98b:12:3": {
+    "dependsOn": [
+      "Rashi on Yevamot 98b:12:1",
+      "Rashi on Yevamot 98b:12:2",
+      "Maharshal: Chokhmat Shlomo on Yevamot 98b:2"
+    ],
+    "generatedAt": "2026-12-27T06:41:35.587Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:12:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואחין מן האב</strong> - ארבעה האחרים שאין להם בתערובות אלא אחין מן האב מייבמין כל אחת ואחת אחר שחלצה מן הארבעה ישאנה החמישי נמצא אחד מייבם שתים או יהיו לאחת ה' חליצות. והכי מיתוקמא לישנא קמייתא דשמעתא מקצתן אחין של ודאין אחין מן האם לאחד מן התערובות ומקצתן שאינן להם אחין מן האם אלא מן האב <span class=\"parenthesized\">(אחין חולצין)</span> אותן שהן אחין מן האם חולצין לכולם ושאינן אחין להן מן האם אלא מן האב מייבמין:"
+  },
+  "Rashi on Yevamot 98b:12:4": {
+    "dependsOn": [
+      "Rashi on Yevamot 98b:12:3",
+      "Yevamot 98b:13"
+    ],
+    "generatedAt": "2026-12-27T06:42:02.536Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:12:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מקצתן</strong> - של ודאין ותערובתן כהנים ומקצתן שאין כהנים כהנים חולצין לכולן ואי אפשר להם לייבם הואיל וחלצה ארבע חליצות שמא האחד החולץ לה היה יבמה וחליצתו חליצה וכהן אסור בה:"
+  },
   "Rashi on Yevamot 98b:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-21T20:23:42.493Z",
@@ -18,5 +89,179 @@
       "Rashi on Yevamot 98b:1:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">וחכמים אומרים יקיים</strong> - דלא דמיא לאחות האב מן האם דבההיא איכא למגזר משום אחותו מן האם דדמיא לה אבל אחות האם מן האב לא דמיא לאחותו מן האם:"
+  },
+  "Rashi on Yevamot 98b:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:35:10.679Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומותר באשת אחיו</strong> - ואפי' מאמו שנולד בהיותו עובד כוכבים ולא גזור רבנן משום אשת אחיו הנולד אחריו דבקורבה גזור רבנן אבל במידי דלא אתי אלא ע\"י קידושין לא גזור:"
+  },
+  "Rashi on Yevamot 98b:3:1": {
+    "dependsOn": [
+      "Yevamot 98b:3"
+    ],
+    "generatedAt": "2026-12-27T06:35:53.813Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נשא אשה ובתה</strong> - אגר דעלמא קאי שנשא בהיותו עובד כוכבים אשה ובתה ונתגיירו עמו דאילו האי דנולד בקדושה לא נסיב אשה ובתה. וא\"ת שנשא גיורות שנתגיירו האם והבת דלית להו קורבה דכקטן שנולד דמי למה לי גר אפי' בישראל נמי מצי למימר הכי:"
+  },
+  "Rashi on Yevamot 98b:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:36:04.938Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כונס אחת ומוציא אחת</strong> - דלא ליתי למישרי בישראל אשה ובתה:"
+  },
+  "Rashi on Yevamot 98b:3:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:36:15.117Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:3:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לכתחילה לא יכנוס</strong> - לקמן מפרש:"
+  },
+  "Rashi on Yevamot 98b:3:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:36:25.544Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:3:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מותר בחמותו</strong> - דכולי האי לא גזור רבנן:"
+  },
+  "Rashi on Yevamot 98b:3:5": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:36:35.768Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:3:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואיכא דתני אסור בחמותו</strong> - פלוגתייהו מפרש לקמן:"
+  },
+  "Rashi on Yevamot 98b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:37:58.991Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הנך דאמור רבנן יקיים</strong> - כגון אחותו מן האב וחברותיה:"
+  },
+  "Rashi on Yevamot 98b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:38:12.334Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קלש ליה איסורא</strong> - דלגבי ישראל אינה בשריפה:<br> פלוגתא דר' ישמעאל ור' עקיבא מפרש [לעיל] בהאשה רבה <span class=\"parenthesized\">(דף צד:)</span>:"
+  },
+  "Rashi on Yevamot 98b:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:38:43.174Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שנתערבו ולדותיהן</strong> - זכרים ויש לכל אחת בן ודאי שלא נתערב:"
+  },
+  "Rashi on Yevamot 98b:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:39:00.079Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ארבעה חולצין לאחת</strong> - בן ודאי של כל אחת מן הארבע חולץ לאחת מהן דכל חד ספק ליה באשת אחיו ובן החמישית ישאנה ממה נפשך אם אשת אחיו היא הרי טוב ואם לאו הרי חלץ לה יבמה:"
+  },
+  "Rashi on Yevamot 98b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:39:23.139Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Yevamot 98b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הוא ושלשה</strong> - זה שייבם חולץ לאחרת ושלשה עמו והחמישי מייבם ממה נפשך וחוזרים השנים הללו וחולצין לשלישית ושנים עמהן והחמישי מייבם וכן כולם ארבעה חולצין תחלה לפי שאין אחד רשאי לייבם עד שיחלצו לה הארבעה דלא ליפגע ביבמה לשוק. וה\"ה נמי דמצו ארבעה למיחלץ לכולהו והחמישי ישא את כולן אלא אמרינן בגמ' דהכי שפיר טפי דלמא לכל חד מתרמיא דידיה ומיקיימא מצות ייבום:"
+  },
+  "Tosafot on Yevamot 98b:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:42:13.500Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 98b:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מקצתן אחין</strong> - ברייתא היא ור\"ח גריס ת\"ר:"
+  },
+  "Tosafot on Yevamot 98b:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:35:34.890Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 98b:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אשת אביו</strong> - הך ברייתא כרבי אליעזר אבל רבי עקיבא פליג עליה ואסר אשת אביו ושרי אחות אביו וה\"ג פוסקין כר' עקיבא דר' אליעזר שמותי הוא ומיהו יש ליזהר כרבי אליעזר:"
+  },
+  "Tosafot on Yevamot 98b:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:36:49.646Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 98b:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נשא אשה ובתה</strong> - בנשאן כשהוא והן בנכריות איירי כמו שמדקדק <span class=\"rashi-quotation\">בקונטרס</span> ועוד יש לדקדק מדתני כונס אחת ואי בישראל איירי הוה ליה למימר יקיים אחת:"
+  },
+  "Tosafot on Yevamot 98b:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:37:12.356Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 98b:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אשה ובתה</strong> - וה\"ה אשה ואחותה מן האם או אשה ובת בתה אבל אשה ובת בנה או אשה ואחותה מן האב דהיינו שאר האב פשיטא שאין מוציא ושמא לכתחלה לא יכנוס או שמא כיון שאין האיסור בא אלא ע\"י קידושין אף לכתחלה יכנוס כדאמרינן שמותר באשת אחיו מאמו ולא גזרינן משום אחיו הנולד אחריו ל<span class=\"rashi-quotation\">פי' הקונט'</span>:"
+  },
+  "Tosafot on Yevamot 98b:4:1": {
+    "dependsOn": [
+      "Yevamot 98b:4"
+    ],
+    "generatedAt": "2026-12-27T06:37:45.948Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 98b:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מותר באשת אחיו מאי לאו דנסבה כשהוא גר</strong> - תימה לר\"י דאמאי שרינן כשהוא גר הא לעיל גזרינן באחותו מאמו משום דאתי לאחלופי הכא נמי וכ\"ת כיון שהוא ע\"י קידושין לא גזרינן והא חמותו דע\"י קידושין וקתני דאסור וי\"ל דשאני חמותו דע\"י קידושי עצמו אבל אשת אחיו דע\"י קידושי אחיו הוא ועוד דאשת אחיו בי אחיו לא שכיחא אבל אמה ובתה שכיחי אהדדי אי נמי חמותו נקראת על שמו דקרו לה חמתיה דפלניא אבל אשת אחיו לא מיקריא אשת אחי פלוני:"
+  },
+  "Tosafot on Yevamot 98b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:38:31.516Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Yevamot 98b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קלש לה איסורא</strong> - תימה דמ\"מ מאי משני אכתי איכא כרת דלא מיעטה הכתוב אלא משריפה כדאמרינן לעיל <span class=\"parenthesized\">(יבמות דף צד:)</span> וי\"ל דמ\"מ כיון דקליש איסורא לא רצו חכמים לגזור בגרים לאחר מיתה כיון דאף מחיים שריא מן הדין וא\"ת לאביי דאמר בהאשה רבה <span class=\"parenthesized\">(שם)</span> דלא שרי רבי עקיבא חמותו לאחר מיתה מאי איכא למימר וי\"ל דלאביי ודאי ליכא מאן דתני מותר בחמותו:"
   }
 }

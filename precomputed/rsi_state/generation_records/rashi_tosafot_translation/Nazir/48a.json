@@ -1,0 +1,192 @@
+{
+  "Rashi on Nazir 48a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:03:19.718Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לגזירה שוה לכדרבי דתניא רבי אומר</strong> - לאביו ולאמו לאחיו ולאחותו לא יטמא להם במותם כי נזר וגו' והאי קרא בנזיר כתיב:"
+  },
+  "Rashi on Nazir 48a:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:03:34.278Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אין לי</strong> - שמיטמא לאביו ולאמו בנגעם ובזיבתם אלא נזיר כ\"ג מנין:"
+  },
+  "Rashi on Nazir 48a:1:3": {
+    "dependsOn": [
+      "Nazir 48a:1"
+    ],
+    "generatedAt": "2026-12-27T07:03:53.606Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:1:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמרת לא יאמר אמו בכ\"ג</strong> - שיש לנו ללמוד מן הדין שאינו מיטמא שהרי ק\"ו הוא כו':"
+  },
+  "Rashi on Nazir 48a:1:4": {
+    "dependsOn": [
+      "Rashi on Nazir 48a:1:1",
+      "Rashi on Nazir 48a:1:2",
+      "Rashi on Nazir 48a:1:3"
+    ],
+    "generatedAt": "2026-12-27T07:04:12.317Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:1:4"
+    ],
+    "sourceText": "אין כהן הדיוט מיטמא לאחיו אלא אם כן ישנו אחיו מאביו:"
+  },
+  "Rashi on Nazir 48a:1:5": {
+    "dependsOn": [
+      "Rashi on Nazir 48a:1:4"
+    ],
+    "generatedAt": "2026-12-27T07:04:31.203Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:1:5"
+    ],
+    "sourceText": "אין כ\"ג מיטמא לאחיו מאמו ולא מאביו ולא אפי' לאביו אע\"פ שאין כהן הדיוט מיטמא לאחיו אלא בשביל שבא מכח אביו:"
+  },
+  "Rashi on Nazir 48a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:05:48.929Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אם זכיתה מן הדין</strong> - אם למדת מן הדין שאין כ\"ג מיטמא לאמו מה תלמוד לומר אמו אלא מופנה כו':"
+  },
+  "Rashi on Nazir 48a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:06:00.581Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אשכחן כ\"ג</strong> - דמיטמא למת מצוה נזיר מנלן:"
+  },
+  "Rashi on Nazir 48a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:07:00.190Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ל על <span class=\"parenthesized\">(כל)</span> נפש מת בנפש אדם הכתוב מדבר</strong> - שלא מצינו שנקרא נפש מת אלא אדם בלבד:"
+  },
+  "Rashi on Nazir 48a:6:2": {
+    "dependsOn": [
+      "Nazir 48a:6"
+    ],
+    "generatedAt": "2026-12-27T07:07:26.709Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בנפש המטמאה לו לאדם בביאה</strong> - כיון שנכנס עמהם באהל הכתוב מדבר ואיזו זו נפש אדם ולא נפש בהמה וכיון דעל נפש מת לא יבא מדבר בנפש אדם ומשמע בין קרובי' בין רחוקים ולמה חזר הכתוב ואמר לאביו ולאמו אלא לאביו הוא דלא מיטמא כו':"
+  },
+  "Rashi on Nazir 48a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:08:19.564Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 48a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עד שלא יאמר</strong> - שמיטמא למת מצוה הייתי מביאו מן הדין שנזיר מיטמא למת מצוה מה כ\"ג כו':"
+  },
+  "Tosafot on Nazir 48a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:08:52.698Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או אינו</strong> - אלא לכך כתיב לאביו ולאמו לומר לך דמותר ליטמא לשאר מתים רחוקים וטעמא איכא למימר דשמא אקרובים אזהריה רחמנא מפני [שמיצר] עליהם וזהו זילותא דנזיר דאיקרי קדוש אבל רחוקים שאינו נעצב עליהם לא אזהריה רחמנא אמרת ק\"ו מכהן גדול דעל כרחיך סברא זאת לא אמיתית היא שהרי [בכ\"ג] הוא איפכא:"
+  },
+  "Tosafot on Nazir 48a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:04:50.881Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולאמו שנכתב בכ\"ג לגזירה שוה</strong> - לנזיר דכתיב בנזיר לא יטמא להם במותם ודרשינן במותם יתירא דהא כתיב ברישיה דקרא על כל נפשות מת למה לי במותם לומר לך במותם הוא דאינו מיטמא אבל מיטמא הוא לנגעם ולזיבתם נראה דעיקר קרא לנגעם איצטריך דס\"ד אמינא דמצורע חשיב כמת ולזיבתם נקט אגב נגעם:"
+  },
+  "Tosafot on Nazir 48a:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:05:37.071Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואין לי אלא בנזיר</strong> - שמותר ליטמא לנגעם ולזיבתם כ\"ג מנין אמרת לא יאמר אמו בכ\"ג דאינו צריך ומה במקום שכהן הדיוט מיטמא לאחיו מאביו דכתיב לאחיו וסבירא ליה דגמר אחוה אחוה מבני יעקב כי היכי דילפינן לענין יבום ביבמות <span class=\"parenthesized\">(דף יז:)</span> הרי עדיפא משפחת אב ממשפחת אם לגבי כהן הדיוט אין כ\"ג מיטמא לאביו [מקום] שאין כהן הדיוט מיטמא לאחיו מאמו אינו דין שאין כ\"ג מיטמא לאמו אם זכיתה מן הדין א\"כ מה ת\"ל אמו בכ\"ג וא\"ת ומה צריך קל וחומר הרי כבר אמר דעל כל נפשות מת אזהר רחמנא אקרובים ועל כרחך כדפרישי' ואמו נמי בכלל כל הקרובי' א\"כ למה כתיב אמו בפירוש על כרחיך מייתרא לג\"ש וי\"ל דאי לאו ק\"ו הוה אמינא אע\"ג דאסר קרובים מעל כל נפשות מת וכתיב נמי לאביו לאו למעוטי מת מצוה אלא למעוטי אם דמיטמא לה דהוה אמינא דווקא קרובים דמצד האב דגריעי טפי משום דאינה קורבא ודאית אלא חזקה בעלמא אבל אמו דודאי ילדתו ליטמא לה כדאמר לקמן האי סברא ע\"כ איצטריך קל וחומר ללמד דאין זו סברא שהרי בכהן הדיוט אנו מחשיבים קורבא דאב טפי מן האם ומהשתא אייתר אביו ואמו בכהן גדול אביו לומר דמיטמא למת מצוה ואמו לגזירה שוה ואם תאמר אכתי מנלן דאביו בא למת מצוה הא איצטריך לגופיה דלא לימא דלאמו למעוטי לאביו דיטמא לאביו דקורבא דאב עדיפא דמתייחס אחריו כדלקמן ונראה לומר דהתנא תפס לדין ק\"ו לרווחא דמלתא כק\"ו דלעיל והך ברייתא כרבי ישמעאל דבסמוך ולית ליה האי צריכותא דלקמן דאמו ודאי ילדתו דלקמן אליבא דר\"ע קאמר ליה אבל לר' ישמעאל בלאו ק\"ו אייתר לאמו שהיא בכלל שאר קרובים דאפי' אי נכתב לאביו לא הוה אמינא דלמעוטי אמו קאתי משום דודאי ילדתו דלית ליה הנך סברות דלקמן הלכך כי כתיב על כל נפשות מת כולהו קרובים במשמע אייתר לאביו למת מצוה ואייתר לאמו לגזירה שוה וקל וחומר לרווחא דמילתא:"
+  },
+  "Tosafot on Nazir 48a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:06:27.394Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכי גרסינן אשכחנא כהן גדול דמיטמא למת מצוה נזיר מנלן</strong> - תימה תיפוק ליה מגזירה שוה דאמו אמו כמו שאנו לומדים כהן גדול מנזיר לענין נגעם וזיבתם ה\"נ ניהדר ונילף נזיר מכהן גדול לענין מת מצוה דאין גזירה שוה למחצה נראה למהר\"ף אי לאו דנפקא לן מת מצוה בנזיר מקרא אחרינא הוה אמינא דכולה גזירה שוה דאמו אמו אתיא למת מצוה אבל לענין למעוטי נגעם וזיבתם בין בכהן הדיוט ובין בכהן גדול כיון דמצורע איתקש למת דהוה ליה כעוקר קרא ממשמעותיה ע\"י ג\"ש להכי איצטריך למילף מת מצוה בנזיר מקרא אחרינא:"
+  },
+  "Tosafot on Nazir 48a:5:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:06:46.439Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כל ימי הזירו לה' על <span class=\"parenthesized\">(כל)</span> נפש מת לא יבא שומע אני נפש בהמה במשמע</strong> - אי לא כתיב מת אלא נפש שנאמר ומכה נפש בהמה ישלמנה ת\"ל נפש מת בנפש אדם הכתוב מדבר דבהמה לא איקרי מת אע\"ג דכתיב <span class=\"parenthesized\">(שמות כ״א:ל״ד)</span> והמת יהיה לו מת סתמא איקרי נפש מת לא איקרי:"
+  },
+  "Tosafot on Nazir 48a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:07:42.215Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ר' ישמעאל אומר אין צריך</strong> - למעוטי בהמה מנפש מת דהא הוא אומר לא יבא בנפש המטמא בביאה היינו באהל הכתוב מדבר ואילו נבילה לא מטמאה באוהל:"
+  },
+  "Tosafot on Nazir 48a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:08:04.636Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לאביו ולאמו</strong> - בנזיר כתיב ד' פרטי לאביו ולאמו לאחיו ולאחותו לא יטמא להם במותם לאביו ולאמו אינו מיטמא אבל מיטמא למת מצוה מסקנא דברייתא זו דלאביו בא לגלויי על נפש מת דאיירי בקרובין ולאמו לגזירה שוה לכדרבי ולאחיו למת מצוה ומפיק ליה האי סברא כמו שנושא ונותן בברייתא עד דיליף ליה מאחיו אי נמי התנא ידע בטוב דלא נפיק מת מצוה אלא מלאחיו והאי דקאמר לאביו ולאמו הוי כמו [וגו'] ולעולם סומך אלאחיו:"
+  },
+  "Tosafot on Nazir 48a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:08:34.334Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 48a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עד שלא יאמר</strong> - קרא בנזיר דמיטמא למת מצוה יש לי בדין בקל וחומר למשמע מיניה דנזיר מיטמא למת מצוה ומה כהן גדול שקדושתו קדושת עולם מיטמא למת מצוה מקרא כדלעיל:"
+  }
+}
