@@ -39,6 +39,16 @@ import {
   isLongThreadBackend,
   LongThreadSessionManager,
 } from "./long_thread_session";
+import {
+  ConversationHealthWarning,
+  ConversationWatchdogConfig,
+  TaskLogger,
+} from "./parallel_logger";
+import {
+  createQueueWorker,
+  QueueWorkerStrategy,
+  WorkQueue,
+} from "./work_queue";
 
 export {LongThreadSessionManager, isLongThreadBackend};
 
@@ -118,6 +128,7 @@ export interface GenerationDeps {
   critique: (candidate: TranslationCandidate, edit: Edit) => Promise<CritiqueOutcome>;
   shouldStop?: () => boolean;
   onExhaustedAttempts?: (failure: ExhaustedAttemptsInfo) => void;
+  logger?: TaskLogger;
 }
 
 function sumCost(...costs: (number | undefined)[]): number | undefined {
@@ -299,7 +310,8 @@ export async function generateWithSelfCritique(
   if (deps.shouldStop?.()) {
     return undefined;
   }
-  console.error(
+  const logger = deps.logger ?? console;
+  logger.error(
     `Giving up on ${candidate.ref} after ${MAX_GENERATION_ATTEMPTS} attempts `
     + `(marking for human attention): ${lastReason}`);
   deps.onExhaustedAttempts?.({
@@ -320,66 +332,156 @@ export interface TranslationRunResult {
   stoppedDueToSignal?: boolean;
 }
 
+export interface CandidateExecutionContext {
+  workerId: number;
+  logger: TaskLogger;
+  onActivity?: (detail?: string) => void;
+  onSubcommand?: (command: string) => void;
+}
+
 export interface TranslationDeps {
   listCandidates: () => TranslationCandidate[];
   isFresh: (candidate: TranslationCandidate) => boolean;
   // May reject — translateRashiTosafotComments stops the whole run on an AgentError with
   // isRateLimited, and skips just this candidate on any other error.
-  generate: (candidate: TranslationCandidate) => Promise<GeneratedEdit | undefined>;
-  writeEdit: (candidate: TranslationCandidate, edit: Edit) => void;
+  generate: (
+    candidate: TranslationCandidate,
+    context?: CandidateExecutionContext,
+  ) => Promise<GeneratedEdit | undefined>;
+  writeEdit: (
+    candidate: TranslationCandidate,
+    edit: Edit,
+    context?: CandidateExecutionContext,
+  ) => void;
   recordGeneration: (candidate: TranslationCandidate, generated: GeneratedEdit) => void;
   shouldStop?: () => boolean;
+  queueWorker?: QueueWorkerStrategy<TranslationCandidate>;
+  concurrency?: number;
+  logger?: TaskLogger;
+  watchdogConfig?: ConversationWatchdogConfig;
+  enableWatchdogTimer?: boolean;
+  onConversationWarning?: (warning: ConversationHealthWarning) => void;
+  now?: () => number;
+  debug?: boolean;
 }
 
 export async function translateRashiTosafotComments(
   deps: TranslationDeps,
 ): Promise<TranslationRunResult> {
+  const queue = new WorkQueue<TranslationCandidate>(deps.listCandidates());
+  const queueWorker = deps.queueWorker ?? createQueueWorker<TranslationCandidate>({
+    concurrency: deps.concurrency,
+    logger: deps.logger,
+    watchdogConfig: deps.watchdogConfig,
+    enableWatchdogTimer: deps.enableWatchdogTimer,
+    onConversationWarning: deps.onConversationWarning,
+    now: deps.now,
+    debug: deps.debug,
+  });
+
   let candidatesProcessed = 0;
-  for (const candidate of deps.listCandidates()) {
-    if (deps.shouldStop?.()) {
-      return {rateLimited: false, candidatesProcessed, stoppedDueToDeadline: true};
-    }
-    if (deps.isFresh(candidate)) continue;
-    let generated;
-    try {
-      // Deliberately sequential — see the same rationale in triage_suggestions.ts.
-      // eslint-disable-next-line no-await-in-loop
-      generated = await deps.generate(candidate);
-    } catch (e) {
-      if (e instanceof AgentError && e.isCancelled) {
-        return {
-          rateLimited: false,
-          candidatesProcessed,
-          stoppedDueToDeadline: true,
-          stoppedDueToSignal: true,
-        };
+  let stoppedDueToDeadline = false;
+  let stoppedDueToSignal = false;
+  let rateLimited = false;
+  let rateLimitError: AgentError | undefined;
+  let rateLimitedRef: string | undefined;
+  let rateLimitedCandidateIndex = Infinity;
+
+  const drainResult = await queueWorker.drain(queue, {
+    getItemLabel: candidate => candidate.ref,
+    shouldStop: deps.shouldStop,
+    shouldSkip: deps.isFresh,
+    processItem: async ({index, item: candidate}, context, control) => {
+      let generated: GeneratedEdit | undefined;
+      try {
+        generated = context.isParallel
+          ? await deps.generate(candidate, context)
+          : await deps.generate(candidate);
+      } catch (e) {
+        if (e instanceof AgentError && e.isCancelled) {
+          stoppedDueToSignal = true;
+          stoppedDueToDeadline = true;
+          control.stop();
+          if (context.isParallel) {
+            context.logger.error(`Cancelled ${candidate.ref}`);
+          }
+          return "cancelled";
+        }
+        if (deps.shouldStop?.()) {
+          stoppedDueToDeadline = true;
+          control.stop();
+          return "stopped";
+        }
+        if (e instanceof AgentError && e.isRateLimited) {
+          const isFirstRateLimit = !rateLimited;
+          if (!rateLimited || index < rateLimitedCandidateIndex) {
+            rateLimited = true;
+            rateLimitError = e;
+            rateLimitedRef = candidate.ref;
+            rateLimitedCandidateIndex = index;
+          }
+          control.stop();
+          if (context.isParallel) {
+            context.logger.error(`Hit usage limit (${e.message})`);
+          }
+          if (isFirstRateLimit) {
+            // Every remaining candidate would fail against the same wall — stop the run rather
+            // than burn through it logging the identical failure. Subscription usage limits are
+            // the expected budget signal under self-hosted billing; see
+            // RecursiveSelfImprovingAgentPlan.md.
+            await control.logRunError(`Stopping: hit the usage limit (${e.message})`);
+          }
+          return "rate-limited";
+        }
+        context.logger.error(`Skipping ${candidate.ref}: ${e}`);
+        return "error";
       }
-      if (deps.shouldStop?.()) {
-        return {rateLimited: false, candidatesProcessed, stoppedDueToDeadline: true};
+
+      if (!generated) {
+        return deps.shouldStop?.() ? "stopped" : "skipped";
       }
-      if (e instanceof AgentError && e.isRateLimited) {
-        // Every remaining candidate would fail against the same wall — stop the run rather than
-        // burn through it logging the identical failure. Subscription usage limits are the
-        // expected budget signal under self-hosted billing; see RecursiveSelfImprovingAgentPlan.md.
-        console.error(`Stopping: hit the usage limit (${e.message})`);
-        return {
-          rateLimited: true,
-          rateLimitError: e,
-          rateLimitedRef: candidate.ref,
-          candidatesProcessed,
-        };
-      }
-      console.error(`Skipping ${candidate.ref}: ${e}`);
-      continue;
-    }
-    if (!generated) continue;
-    deps.writeEdit(candidate, {
-      ...generated.edit,
-      status: "pending",
-      ...(generated.model ? {model: generated.model} : {}),
-    });
-    deps.recordGeneration(candidate, generated);
-    candidatesProcessed++;
+
+      const acceptedGeneration = generated;
+      const pendingEdit: Edit = {
+        ...acceptedGeneration.edit,
+        status: "pending",
+        ...(acceptedGeneration.model ? {model: acceptedGeneration.model} : {}),
+      };
+      await context.runExclusive(() => {
+        if (context.isParallel) {
+          deps.writeEdit(candidate, pendingEdit, context);
+        } else {
+          deps.writeEdit(candidate, pendingEdit);
+        }
+        deps.recordGeneration(candidate, acceptedGeneration);
+      });
+      candidatesProcessed += 1;
+      return "saved";
+    },
+  });
+
+  if (stoppedDueToSignal) {
+    return {
+      rateLimited: false,
+      candidatesProcessed,
+      stoppedDueToDeadline: true,
+      stoppedDueToSignal: true,
+    };
+  }
+  if (rateLimited) {
+    return {
+      rateLimited: true,
+      rateLimitError,
+      rateLimitedRef,
+      candidatesProcessed,
+    };
+  }
+  if (stoppedDueToDeadline || drainResult.stoppedByShouldStop) {
+    return {
+      rateLimited: false,
+      candidatesProcessed,
+      stoppedDueToDeadline: true,
+    };
   }
   return {rateLimited: false, candidatesProcessed};
 }
@@ -387,20 +489,29 @@ export async function translateRashiTosafotComments(
 export interface ContinuousTranslationDeps {
   listCandidates: () => TranslationCandidate[];
   isFresh: (candidate: TranslationCandidate) => boolean;
-  generate: (candidate: TranslationCandidate) => Promise<GeneratedEdit | undefined>;
-  writeEdit: (candidate: TranslationCandidate, edit: Edit) => void;
+  generate: (
+    candidate: TranslationCandidate,
+    context?: CandidateExecutionContext,
+  ) => Promise<GeneratedEdit | undefined>;
+  writeEdit: (
+    candidate: TranslationCandidate,
+    edit: Edit,
+    context?: CandidateExecutionContext,
+  ) => void;
   recordGeneration: (candidate: TranslationCandidate, generated: GeneratedEdit) => void;
   onProgress?: () => Promise<void>;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
   durationMs: number;
   checkIntervalMs?: number;
-  logger?: {
-    log: (msg: string) => void;
-    error: (msg: string) => void;
-  };
+  logger?: TaskLogger;
   shouldStop?: () => boolean;
   signal?: AbortSignal;
+  concurrency?: number;
+  watchdogConfig?: ConversationWatchdogConfig;
+  enableWatchdogTimer?: boolean;
+  onConversationWarning?: (warning: ConversationHealthWarning) => void;
+  debug?: boolean;
 }
 
 export interface ContinuousTranslationSummary {
@@ -459,10 +570,12 @@ export async function runContinuousTranslation(
   let totalPauses = 0;
   let resumeFromRef: string | undefined;
 
+  const effectiveConcurrency = Math.max(1, Math.floor(deps.concurrency ?? 1));
   logger.log(
     `Starting continuous translation mode for ${deps.durationMs / 3600000} hours `
     + `(until ${new Date(deadline).toISOString()}), checking quota every `
-    + `${Math.round(checkIntervalMs / 60000)} minutes on exhaustion.`);
+    + `${Math.round(checkIntervalMs / 60000)} minutes on exhaustion`
+    + `${effectiveConcurrency > 1 ? `, concurrency ${effectiveConcurrency}` : ""}.`);
 
   while (now() < deadline) {
     if (isStopping()) {
@@ -499,6 +612,13 @@ export async function runContinuousTranslation(
       writeEdit: deps.writeEdit,
       recordGeneration: deps.recordGeneration,
       shouldStop: () => isStopping() || now() >= deadline,
+      concurrency: deps.concurrency,
+      logger,
+      watchdogConfig: deps.watchdogConfig,
+      enableWatchdogTimer: deps.enableWatchdogTimer,
+      onConversationWarning: deps.onConversationWarning,
+      now,
+      debug: deps.debug,
     });
 
     totalProcessed += result.candidatesProcessed;
@@ -831,6 +951,8 @@ export interface TaskExecutionOptions {
   critiqueModel?: string;
   modelConfig?: string;
   debug?: boolean;
+  logger?: TaskLogger;
+  onActivity?: (detail?: string) => void;
   onSubcommand?: (command: string) => void;
   sessionManager?: LongThreadSessionManager;
   signal?: AbortSignal;
@@ -853,8 +975,9 @@ export async function generateViaAgent(
   }
   const model = options?.model ?? modelConfig.generateModel;
   const runner = getAgentRunner(backend);
+  const logger = options?.logger ?? console;
   if (options?.debug) {
-    console.log(`  [generate] running ${backend} (${model ?? "default model"})...`);
+    logger.log(`  [generate] running ${backend} (${model ?? "default model"})...`);
   }
 
   const {images} = extractBase64Images(candidate.hebrewSource, {ref: candidate.ref});
@@ -867,7 +990,7 @@ export async function generateViaAgent(
     const sessionInfo = options.sessionManager.prepareGenerateSession(
       candidate,
       backend,
-      Boolean(priorFeedback),
+      priorFeedback !== undefined && priorFeedback.length > 0,
     );
     sessionId = sessionInfo.sessionId;
     resumeSession = sessionInfo.isResume;
@@ -887,6 +1010,8 @@ export async function generateViaAgent(
       model,
       allowedTools: CONTEXT_FETCH_ALLOWED_TOOLS,
       debug: options?.debug,
+      logger,
+      onActivity: options?.onActivity,
       sessionId,
       resumeSession,
       signal: options?.signal,
@@ -947,8 +1072,9 @@ export async function critiqueViaAgent(
       ? modelConfig.critiqueModel
       : (options?.model ?? modelConfig.critiqueModel));
   const runner = getAgentRunner(critiqueBackend);
+  const logger = options?.logger ?? console;
   if (options?.debug) {
-    console.log(`  [critique] running ${critiqueBackend} (${model ?? "default model"})...`);
+    logger.log(`  [critique] running ${critiqueBackend} (${model ?? "default model"})...`);
   }
 
   const {images} = extractBase64ImagesForCritique(candidate.hebrewSource, edit, candidate.ref);
@@ -977,6 +1103,8 @@ export async function critiqueViaAgent(
       model,
       allowedTools: CONTEXT_FETCH_ALLOWED_TOOLS,
       debug: options?.debug,
+      logger,
+      onActivity: options?.onActivity,
       sessionId,
       resumeSession,
       signal: options?.signal,
@@ -1042,9 +1170,12 @@ export async function generateAndRecord(
     sessionManager,
   };
 
+  const logger = effectiveOptions.logger ?? console;
+
   try {
     return await generateWithSelfCritique(candidate, {
       shouldStop: options?.shouldStop,
+      logger,
       onExhaustedAttempts: (failure) => {
         if (options?.onExhaustedAttempts) {
           options.onExhaustedAttempts(failure);
@@ -1054,7 +1185,7 @@ export async function generateAndRecord(
       },
       generate: (currentCandidate, priorFeedback) => {
         if (effectiveOptions.debug && priorFeedback) {
-          console.log(`  [retry] feedback from previous attempt: ${priorFeedback}`);
+          logger.log(`  [retry] feedback from previous attempt: ${priorFeedback}`);
         }
         return generateViaAgent(currentCandidate, priorFeedback, effectiveOptions);
       },
@@ -1062,9 +1193,9 @@ export async function generateAndRecord(
         const outcome = await critiqueViaAgent(currentCandidate, edit, effectiveOptions);
         if (effectiveOptions.debug) {
           if (outcome.verdict.valid) {
-            console.log(`  [critique] accepted`);
+            logger.log(`  [critique] accepted`);
           } else {
-            console.log(`  [critique] rejected: ${outcome.verdict.reason ?? "(no reason provided)"}`);
+            logger.log(`  [critique] rejected: ${outcome.verdict.reason ?? "(no reason provided)"}`);
           }
         }
         return outcome;
@@ -1117,11 +1248,24 @@ export interface ManagedTranslationOptions {
     executionControl: {
       signal: AbortSignal;
       shouldStop: () => boolean;
+      workerId?: number;
+      logger?: TaskLogger;
+      onActivity?: (detail?: string) => void;
+      onSubcommand?: (command: string) => void;
     },
   ) => Promise<GeneratedEdit | undefined>;
-  writeEdit: (candidate: TranslationCandidate, edit: Edit) => void;
+  writeEdit: (
+    candidate: TranslationCandidate,
+    edit: Edit,
+    context?: CandidateExecutionContext,
+  ) => void;
   recordGeneration: (candidate: TranslationCandidate, generated: GeneratedEdit) => void;
   commitAndPush?: () => Promise<void>;
+  concurrency?: number;
+  watchdogConfig?: ConversationWatchdogConfig;
+  enableWatchdogTimer?: boolean;
+  onConversationWarning?: (warning: ConversationHealthWarning) => void;
+  debug?: boolean;
   continuous?: {
     durationMilliseconds: number;
     checkIntervalMilliseconds?: number;
@@ -1230,13 +1374,25 @@ export async function runTranslationWithSignalHandling(
 
   const sharedDeps = {
     isFresh: options.isFresh,
-    generate: (candidate: TranslationCandidate) => options.generate(candidate, {
+    generate: (
+      candidate: TranslationCandidate,
+      context?: CandidateExecutionContext,
+    ) => options.generate(candidate, {
       signal: cancelAbortController.signal,
       shouldStop: () => cancelRequested,
+      workerId: context?.workerId,
+      logger: context?.logger,
+      onActivity: context?.onActivity,
+      onSubcommand: context?.onSubcommand,
     }),
     writeEdit: options.writeEdit,
     recordGeneration: options.recordGeneration,
     shouldStop: () => stopRequested,
+    concurrency: options.concurrency,
+    watchdogConfig: options.watchdogConfig,
+    enableWatchdogTimer: options.enableWatchdogTimer,
+    onConversationWarning: options.onConversationWarning,
+    debug: options.debug,
   };
 
   function runTranslation(): Promise<unknown> {
@@ -1259,6 +1415,7 @@ export async function runTranslationWithSignalHandling(
     return translateRashiTosafotComments({
       ...sharedDeps,
       listCandidates: options.listCandidates,
+      logger,
     });
   }
 

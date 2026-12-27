@@ -414,12 +414,12 @@ export const runT3: AgentRunner = async (
     outputSchemaPath: options.outputSchemaPath,
   });
 
+  const logger = options.logger ?? console;
   if (options.debug) {
     const modelLabel = modelSpec.provider && modelSpec.model
       ? `${modelSpec.provider}/${modelSpec.model}`
       : "default";
-    // eslint-disable-next-line no-console
-    console.log(`  [agent] Running t3 (model: ${modelLabel})...`);
+    logger.log(`  [agent] Running t3 (model: ${modelLabel})...`);
   }
 
   const effectiveTimeoutMilliseconds = options.timeoutMs ?? DEFAULT_AGENT_TIMEOUT_MS;
@@ -445,6 +445,9 @@ export const runT3: AgentRunner = async (
       stdin: effectivePrompt,
       timeout: effectiveTimeoutMilliseconds,
       maxBuffer: 1024 * 1024 * 32,
+      onStdoutLine: () => {
+        options.onActivity?.();
+      },
       onChild: (child) => {
         childProcess = child;
         unregisterChild = registerActiveChildProcess(child, {

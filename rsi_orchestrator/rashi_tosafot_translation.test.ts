@@ -1789,3 +1789,385 @@ describe("runTranslationWithSignalHandling", () => {
     expect(exitCalls).toEqual([0]);
   });
 });
+
+describe("parallel translation mode", () => {
+  test("runs up to concurrency conversations in parallel and flushes isolated logs per conversation", async () => {
+    const candidates = [
+      candidate({ref: "comment-1"}),
+      candidate({ref: "comment-2"}),
+      candidate({ref: "comment-3"}),
+      candidate({ref: "comment-4"}),
+      candidate({ref: "comment-5"}),
+    ];
+
+    let activeCount = 0;
+    let maxActiveCount = 0;
+    const writtenRefs: string[] = [];
+    const loggedBlocks: string[] = [];
+    const gates: Map<string, () => void> = new Map();
+
+    const runPromise = translateRashiTosafotComments({
+      listCandidates: () => candidates,
+      isFresh: () => false,
+      concurrency: 3,
+      enableWatchdogTimer: false,
+      logger: {
+        log: message => loggedBlocks.push(message),
+        error: () => {},
+      },
+      generate: async (currentCandidate, context) => {
+        activeCount += 1;
+        maxActiveCount = Math.max(maxActiveCount, activeCount);
+        context?.logger.log(`[Candidate] ${currentCandidate.ref}`);
+        context?.logger.log(`  [generate] running for ${currentCandidate.ref}`);
+        await new Promise<void>(resolve => {
+          gates.set(currentCandidate.ref, resolve);
+        });
+        context?.logger.log(`  [critique] accepted for ${currentCandidate.ref}`);
+        activeCount -= 1;
+        return generated();
+      },
+      writeEdit: (currentCandidate, _edit, context) => {
+        context?.logger.log(`Saved pending edit for ${currentCandidate.ref}`);
+        writtenRefs.push(currentCandidate.ref);
+      },
+      recordGeneration: () => {},
+    });
+
+    // Wait for first 3 workers to start in parallel
+    await new Promise(resolve => setImmediate(resolve));
+    expect(maxActiveCount).toBe(3);
+    expect(activeCount).toBe(3);
+    expect(loggedBlocks).toEqual([]);
+
+    const releaseGate = (ref: string) => {
+      const release = gates.get(ref);
+      expect(release).toBeDefined();
+      release!();
+    };
+
+    // Complete comment-2 first; worker should immediately pick up comment-4
+    releaseGate("comment-2");
+    await new Promise(resolve => setTimeout(resolve, 10));
+    expect(gates.has("comment-4")).toBe(true);
+    expect(loggedBlocks).toHaveLength(1);
+    expect(loggedBlocks[0]).toContain("[Candidate] comment-2");
+    expect(loggedBlocks[0]).toContain("Saved pending edit for comment-2");
+    expect(loggedBlocks[0]).not.toContain("comment-1");
+    expect(loggedBlocks[0]).not.toContain("comment-3");
+
+    // Release remaining conversations
+    releaseGate("comment-1");
+    releaseGate("comment-3");
+    await new Promise(resolve => setTimeout(resolve, 10));
+    expect(gates.has("comment-5")).toBe(true);
+    releaseGate("comment-4");
+    releaseGate("comment-5");
+
+    const result = await runPromise;
+    expect(result).toEqual({rateLimited: false, candidatesProcessed: 5});
+    expect(writtenRefs.sort()).toEqual([
+      "comment-1",
+      "comment-2",
+      "comment-3",
+      "comment-4",
+      "comment-5",
+    ]);
+    expect(loggedBlocks).toHaveLength(5);
+    // Every flushed block belongs cleanly to exactly one comment
+    for (const block of loggedBlocks) {
+      const candidateLines = block.split("\n").filter(line => line.startsWith("[Candidate] "));
+      expect(candidateLines).toHaveLength(1);
+    }
+  });
+
+  test("continues other parallel workers when one conversation fails with a non-rate-limit error", async () => {
+    const writtenRefs: string[] = [];
+    const loggedBlocks: string[] = [];
+
+    const result = await translateRashiTosafotComments({
+      listCandidates: () => [
+        candidate({ref: "comment-1"}),
+        candidate({ref: "comment-2"}),
+        candidate({ref: "comment-3"}),
+      ],
+      isFresh: () => false,
+      concurrency: 2,
+      enableWatchdogTimer: false,
+      logger: {
+        log: message => loggedBlocks.push(message),
+        error: () => {},
+      },
+      generate: async (currentCandidate, context) => {
+        context?.logger.log(`[Candidate] ${currentCandidate.ref}`);
+        if (currentCandidate.ref === "comment-1") {
+          throw new Error("transient failure");
+        }
+        return generated();
+      },
+      writeEdit: currentCandidate => writtenRefs.push(currentCandidate.ref),
+      recordGeneration: () => {},
+    });
+
+    expect(result).toEqual({rateLimited: false, candidatesProcessed: 2});
+    expect(writtenRefs.sort()).toEqual(["comment-2", "comment-3"]);
+    expect(loggedBlocks.some(block => block.includes("[ERROR] Skipping comment-1: Error: transient failure"))).toBe(true);
+  });
+
+  test("stops dispatching new candidates on rate limit and records earliest rate-limited ref", async () => {
+    const startedRefs: string[] = [];
+    const writtenRefs: string[] = [];
+    const errorLogs: string[] = [];
+    let releaseFirst!: () => void;
+    const firstGate = new Promise<void>(resolve => {
+      releaseFirst = resolve;
+    });
+
+    const runPromise = translateRashiTosafotComments({
+      listCandidates: () => [
+        candidate({ref: "comment-1"}),
+        candidate({ref: "comment-2"}),
+        candidate({ref: "comment-3"}),
+        candidate({ref: "comment-4"}),
+      ],
+      isFresh: () => false,
+      concurrency: 2,
+      enableWatchdogTimer: false,
+      logger: {
+        log: () => {},
+        error: message => errorLogs.push(message),
+      },
+      generate: async currentCandidate => {
+        startedRefs.push(currentCandidate.ref);
+        if (currentCandidate.ref === "comment-2") {
+          throw new AgentError("Rate limit exceeded", 429, "claude");
+        }
+        if (currentCandidate.ref === "comment-1") {
+          await firstGate;
+          return generated();
+        }
+        return generated();
+      },
+      writeEdit: currentCandidate => writtenRefs.push(currentCandidate.ref),
+      recordGeneration: () => {},
+    });
+
+    await new Promise(resolve => setTimeout(resolve, 10));
+    releaseFirst();
+
+    const result = await runPromise;
+    expect(result.rateLimited).toBe(true);
+    expect(result.rateLimitedRef).toBe("comment-2");
+    expect(result.candidatesProcessed).toBe(1);
+    expect(writtenRefs).toEqual(["comment-1"]);
+    // Neither comment-3 nor comment-4 was started after rate limit
+    expect(startedRefs.sort()).toEqual(["comment-1", "comment-2"]);
+    expect(errorLogs.some(line => line.includes("Stopping: hit the usage limit"))).toBe(true);
+  });
+
+  test("first SIGINT in parallel mode finishes all in-flight comments and skips queued ones", async () => {
+    const startedRefs: string[] = [];
+    const writtenRefs: string[] = [];
+    const exitCalls: number[] = [];
+    const stopAgents = jest.fn(() => 0);
+    const commitAndPush = jest.fn(async () => {});
+    const gates: Map<string, () => void> = new Map();
+    let signalHandler!: RsiSignalHandler;
+
+    const runPromise = runTranslationWithSignalHandling({
+      isContinuous: false,
+      concurrency: 2,
+      enableWatchdogTimer: false,
+      listCandidates: () => [
+        candidate({ref: "comment-1"}),
+        candidate({ref: "comment-2"}),
+        candidate({ref: "comment-3"}),
+      ],
+      isFresh: () => false,
+      generate: async (currentCandidate, executionControl) => {
+        startedRefs.push(currentCandidate.ref);
+        await new Promise<void>(resolve => {
+          gates.set(currentCandidate.ref, resolve);
+        });
+        expect(executionControl.signal.aborted).toBe(false);
+        expect(executionControl.shouldStop()).toBe(false);
+        return generated();
+      },
+      writeEdit: currentCandidate => writtenRefs.push(currentCandidate.ref),
+      recordGeneration: () => {},
+      commitAndPush,
+      signalOptions: {
+        signals: [],
+        stopAgents,
+        logger: {log: () => {}, error: () => {}},
+        exit: code => exitCalls.push(code),
+      },
+      onSignalHandlerReady: handler => {
+        signalHandler = handler;
+      },
+    });
+
+    await new Promise(resolve => setImmediate(resolve));
+    expect(startedRefs.sort()).toEqual(["comment-1", "comment-2"]);
+
+    const sigintPromise = signalHandler.handleSignal("SIGINT");
+    expect(stopAgents).not.toHaveBeenCalled();
+
+    gates.get("comment-1")?.();
+    gates.get("comment-2")?.();
+    await Promise.all([runPromise, sigintPromise]);
+
+    expect(startedRefs.sort()).toEqual(["comment-1", "comment-2"]);
+    expect(writtenRefs.sort()).toEqual(["comment-1", "comment-2"]);
+    expect(commitAndPush).toHaveBeenCalledTimes(1);
+    expect(exitCalls).toEqual([0]);
+  });
+
+  test("warns when a parallel conversation shows signs of being stuck", async () => {
+    const warnings: string[] = [];
+    let releaseConversation!: () => void;
+    const gate = new Promise<void>(resolve => {
+      releaseConversation = resolve;
+    });
+
+    const runPromise = translateRashiTosafotComments({
+      listCandidates: () => [candidate({ref: "stuck-comment"}), candidate({ref: "fast-comment"})],
+      isFresh: () => false,
+      concurrency: 2,
+      logger: {log: () => {}, error: () => {}},
+      watchdogConfig: {
+        inactivityThresholdMilliseconds: 25,
+        longRunningThresholdMilliseconds: 10_000,
+        checkIntervalMilliseconds: 15,
+      },
+      onConversationWarning: warning => {
+        warnings.push(warning.message);
+        releaseConversation();
+      },
+      generate: async currentCandidate => {
+        if (currentCandidate.ref === "stuck-comment") {
+          await gate;
+        }
+        return generated();
+      },
+      writeEdit: () => {},
+      recordGeneration: () => {},
+    });
+
+    const result = await runPromise;
+    expect(result.candidatesProcessed).toBe(2);
+    expect(warnings.length).toBeGreaterThanOrEqual(1);
+    expect(warnings[0]).toContain("stuck-comment");
+    expect(warnings[0]).toContain("no activity");
+  });
+
+  test("runContinuousTranslation supports parallel concurrency across quota pauses", async () => {
+    const freshSet = new Set<string>();
+    const candidates = [
+      candidate({ref: "a"}),
+      candidate({ref: "b"}),
+      candidate({ref: "c"}),
+    ];
+    let currentTime = 0;
+    let quotaRestored = false;
+
+    const summary = await runContinuousTranslation({
+      listCandidates: () => candidates,
+      isFresh: current => freshSet.has(current.ref),
+      concurrency: 2,
+      enableWatchdogTimer: false,
+      generate: async current => {
+        if (current.ref === "b" && !quotaRestored) {
+          throw new AgentError("quota exceeded", 429, "claude");
+        }
+        return generated();
+      },
+      writeEdit: current => freshSet.add(current.ref),
+      recordGeneration: () => {},
+      durationMs: 24 * 60 * 60 * 1000,
+      checkIntervalMs: 60 * 60 * 1000,
+      now: () => currentTime,
+      sleep: async milliseconds => {
+        currentTime += milliseconds;
+        quotaRestored = true;
+      },
+      logger: {log: () => {}, error: () => {}},
+    });
+
+    expect(summary).toEqual({
+      totalProcessed: 3,
+      totalPauses: 1,
+      stoppedReason: "all_completed",
+    });
+    expect(Array.from(freshSet).sort()).toEqual(["a", "b", "c"]);
+  });
+
+  test("generateViaAgent and critiqueViaAgent route debug logs and activity callbacks to provided logger", async () => {
+    const buildPageSkeletonSpy = jest.spyOn(pageSkeleton, "buildPageSkeleton").mockReturnValue({
+      page: "Menachot 98a",
+      segments: [{ref: "Menachot 98a:1", commentary: {Rashi: 1}}],
+    });
+    const recordContextUsageSpy = jest
+      .spyOn(contextUsageLog, "recordContextUsage")
+      .mockImplementation(() => {});
+    const loggedLines: string[] = [];
+    const customLogger = {
+      log: (message: string) => loggedLines.push(message),
+      error: (message: string) => loggedLines.push(`ERR:${message}`),
+    };
+    const onActivity = jest.fn();
+    const mockRunner = jest.fn()
+      .mockImplementationOnce(async (_prompt, runnerOptions) => {
+        expect(runnerOptions?.logger).toBe(customLogger);
+        expect(runnerOptions?.onActivity).toBe(onActivity);
+        runnerOptions?.onActivity?.();
+        return {
+          text: JSON.stringify({hebrew: "מקור.", english: "source."}),
+          model: "claude-sonnet-5",
+          costUsd: 0.01,
+          toolUses: [],
+        };
+      })
+      .mockImplementationOnce(async (_prompt, runnerOptions) => {
+        expect(runnerOptions?.logger).toBe(customLogger);
+        expect(runnerOptions?.onActivity).toBe(onActivity);
+        runnerOptions?.onActivity?.();
+        return {
+          text: JSON.stringify({valid: true}),
+          model: "claude-sonnet-5",
+          costUsd: 0.002,
+          toolUses: [],
+        };
+      });
+    const getAgentRunnerSpy = jest.spyOn(agentRunner, "getAgentRunner").mockReturnValue(mockRunner);
+
+    try {
+      const testCandidate = candidate({
+        book: "Menachot",
+        section: "98a",
+        page: "Menachot 98a",
+        ref: "Rashi on Menachot 98a:1:1",
+      });
+      const generatedResult = await generateViaAgent(testCandidate, undefined, {
+        backend: "claude",
+        debug: true,
+        logger: customLogger,
+        onActivity,
+      });
+      await critiqueViaAgent(testCandidate, generatedResult.edit, {
+        backend: "claude",
+        debug: true,
+        logger: customLogger,
+        onActivity,
+      });
+
+      expect(onActivity).toHaveBeenCalledTimes(2);
+      expect(loggedLines.some(line => line.includes("[generate] running claude"))).toBe(true);
+      expect(loggedLines.some(line => line.includes("[critique] running claude"))).toBe(true);
+    } finally {
+      buildPageSkeletonSpy.mockRestore();
+      recordContextUsageSpy.mockRestore();
+      getAgentRunnerSpy.mockRestore();
+    }
+  });
+});

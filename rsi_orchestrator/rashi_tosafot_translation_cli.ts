@@ -6,6 +6,10 @@ import {writeAiEdit} from "../precomputed/ai_edits";
 import {commitAndPushPendingCandidates, makeRealCommitPendingDeps} from "./commit_pending";
 import {getTaskModelConfig} from "../precomputed/rsi_state/model_routing";
 import {
+  ConversationWatchdogConfig,
+  resolveParallelConcurrency,
+} from "./parallel_logger";
+import {
   generateAndRecord,
   isFreshTranslation,
   listCandidatesForAllBooks,
@@ -76,10 +80,55 @@ async function main(): Promise<void> {
         default: 60,
         describe: "interval in minutes to wait before re-checking quota when exhausted (default: 60)",
       },
+      concurrency: {
+        type: "number",
+        alias: ["parallel", "parallelism"],
+        requiresArg: true,
+        describe: "number of comment conversations to run in parallel (requires a positive integer; default: 1)",
+      },
+      stuckThresholdSeconds: {
+        type: "number",
+        alias: ["stuck-threshold-seconds"],
+        describe: "warn if a parallel conversation has no activity for this many seconds (default: 120)",
+      },
+      slowThresholdSeconds: {
+        type: "number",
+        alias: ["slow-threshold-seconds"],
+        describe: "warn if a parallel conversation runs longer than this many seconds (default: 300)",
+      },
     })
     .parseSync();
 
-  const isContinuous = Boolean(FLAGS.continuous || FLAGS.durationHours !== undefined);
+  let concurrency: number;
+  try {
+    concurrency = resolveParallelConcurrency({
+      concurrency: FLAGS.concurrency,
+    });
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+    return;
+  }
+
+  const watchdogConfig: ConversationWatchdogConfig = {};
+  if (FLAGS.stuckThresholdSeconds !== undefined) {
+    if (!Number.isFinite(FLAGS.stuckThresholdSeconds) || FLAGS.stuckThresholdSeconds <= 0) {
+      console.error("--stuck-threshold-seconds must be a positive number.");
+      process.exitCode = 1;
+      return;
+    }
+    watchdogConfig.inactivityThresholdMilliseconds = FLAGS.stuckThresholdSeconds * 1000;
+  }
+  if (FLAGS.slowThresholdSeconds !== undefined) {
+    if (!Number.isFinite(FLAGS.slowThresholdSeconds) || FLAGS.slowThresholdSeconds <= 0) {
+      console.error("--slow-threshold-seconds must be a positive number.");
+      process.exitCode = 1;
+      return;
+    }
+    watchdogConfig.longRunningThresholdMilliseconds = FLAGS.slowThresholdSeconds * 1000;
+  }
+
+  const isContinuous = FLAGS.continuous || FLAGS.durationHours !== undefined;
   const durationHours = FLAGS.durationHours ?? 24;
   const checkIntervalMs = (FLAGS.checkIntervalMinutes ?? 60) * 60 * 1000;
 
@@ -93,6 +142,7 @@ async function main(): Promise<void> {
       "Usage: ts-node rashi_tosafot_translation_cli.ts [<BookName> | all] "
       + "[--section 77] [--start-page 10b] [--start-book <name>] [--limit 2] "
       + "[--backend agy|claude|ollama|gemini-api|t3] [--model-config <name>] [--model <name>] [--no-push] [--no-debug] "
+      + "[--parallel <N> | --concurrency <N>] [--stuck-threshold-seconds 120] [--slow-threshold-seconds 300] "
       + "[--continuous] [--duration-hours 24] [--check-interval-minutes 60]");
     process.exitCode = 1;
     return;
@@ -146,7 +196,8 @@ async function main(): Promise<void> {
       + `${FLAGS.modelConfig ? ` (preset: ${FLAGS.modelConfig})` : ""}`
       + ` | Generation: ${FLAGS.model ?? resolvedModelConfig.generateModel}`
       + ` | Critique Backend: ${effectiveCritiqueBackend}`
-      + ` | Critique Model: ${effectiveCritiqueModel}`);
+      + ` | Critique Model: ${effectiveCritiqueModel}`
+      + `${concurrency > 1 ? ` | Concurrency: ${concurrency}` : ""}`);
   }
 
   function getCandidates(): TranslationCandidate[] {
@@ -162,7 +213,15 @@ async function main(): Promise<void> {
     return candidates;
   }
 
-  const sessionManager = new LongThreadSessionManager();
+  const sessionManagersByWorker = new Map<number, LongThreadSessionManager>();
+  function getSessionManagerForWorker(workerId = 1): LongThreadSessionManager {
+    let manager = sessionManagersByWorker.get(workerId);
+    if (!manager) {
+      manager = new LongThreadSessionManager();
+      sessionManagersByWorker.set(workerId, manager);
+    }
+    return manager;
+  }
 
   const performCommitAndPush = async () => {
     console.log("\nCommitting and pushing pending candidates...");
@@ -173,7 +232,8 @@ async function main(): Promise<void> {
   };
 
   console.log(
-    `[Signal] Process PID: ${process.pid}. Send SIGINT to finish the current comment and `
+    `[Signal] Process PID: ${process.pid}. Send SIGINT to finish the `
+    + `${concurrency > 1 ? "active comments" : "current comment"} and `
     + "create PR (send SIGINT twice to cancel and quit immediately), or SIGTERM/SIGUSR1/SIGUSR2 "
     + "to stop immediately.");
 
@@ -195,11 +255,17 @@ async function main(): Promise<void> {
 
   await runTranslationWithSignalHandling({
     isContinuous,
+    concurrency,
+    watchdogConfig,
+    debug: FLAGS.debug,
     listCandidates: isContinuous ? getCandidates : listBatchCandidates,
     isFresh: isFreshTranslation,
     generate: (candidate, executionControl) => {
+      const candidateLogger = executionControl.logger ?? console;
       if (FLAGS.debug) {
-        console.log(`\n[Candidate] ${candidate.ref}`);
+        candidateLogger.log(
+          concurrency > 1 ? `[Candidate] ${candidate.ref}` : `\n[Candidate] ${candidate.ref}`,
+        );
       }
       return generateAndRecord(candidate, {
         backend: effectiveBackend,
@@ -208,14 +274,18 @@ async function main(): Promise<void> {
         model: FLAGS.model,
         modelConfig: FLAGS.modelConfig,
         debug: FLAGS.debug,
-        sessionManager,
+        logger: candidateLogger,
+        onActivity: executionControl.onActivity,
+        onSubcommand: executionControl.onSubcommand,
+        sessionManager: getSessionManagerForWorker(executionControl.workerId),
         signal: executionControl.signal,
         shouldStop: executionControl.shouldStop,
       });
     },
-    writeEdit: (candidate, edit) => {
+    writeEdit: (candidate, edit, context) => {
+      const candidateLogger = context?.logger ?? console;
       if (FLAGS.debug) {
-        console.log(`Saved pending edit for ${candidate.ref}`);
+        candidateLogger.log(`Saved pending edit for ${candidate.ref}`);
       }
       writeAiEdit(candidate.page, candidate.ref, edit);
     },
