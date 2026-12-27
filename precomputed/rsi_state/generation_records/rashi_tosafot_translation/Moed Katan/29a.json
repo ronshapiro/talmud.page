@@ -1,0 +1,34 @@
+{
+  "Rashi on Moed Katan 29a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T05:40:38.138Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 29a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כציפורי בפי הוושט</strong> - כחבל שיש בו קשר ויוצא בקושי מן התורן:"
+  },
+  "Rashi on Moed Katan 29a:1:2": {
+    "dependsOn": [
+      "Rashi on Moed Katan 29a:1:1"
+    ],
+    "generatedAt": "2026-12-27T05:40:56.608Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 29a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">פיטורי</strong> - שקושרין שתי ספינות ביחד:"
+  },
+  "Rashi on Moed Katan 29a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T05:41:13.144Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 29a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ילכו מחיל אל חיל</strong> - שילכו מבית המדרש לבית הכנסת ומבית הכנסת לבית המדרש אחר יראה אל אלהים בציון יזכנו אל עליון:"
+  }
+}

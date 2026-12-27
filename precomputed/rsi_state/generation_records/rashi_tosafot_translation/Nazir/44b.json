@@ -39,5 +39,223 @@
       "Rashi on Nazir 44b:1:3"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אמר לו רבי טרפון מה בין זה למצורע שאף כן</strong> - שנינו במצורע שאף הוא תגלחת שניה בשביעי כדמפרש ביה קרא <span class=\"parenthesized\">(ויקרא י״ד:ח׳-ט׳)</span> וגילח את כל שערו ורחץ במים וטהר וישב מחוץ לאהלו שבעת ימים וביום השביעי יגלח את כל שערו ומביא קרבנותיו בשמיני בת\"כ ואם גילח בשמיני מביא קרבנותיו בשמיני:"
+  },
+  "Rashi on Nazir 44b:2:1": {
+    "dependsOn": [
+      "Nazir 44b:2",
+      "Rashi on Nazir 44b:1:3",
+      "Rashi on Nazir 44b:2:2"
+    ],
+    "generatedAt": "2026-12-27T06:10:19.715Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר לו</strong> - אין ביניהן כלום לענין הבאת קרבן:"
+  },
+  "Rashi on Nazir 44b:2:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:10:34.366Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:2:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא שזה</strong> - הנזיר טהרתו תלויה בימיו בשביעי כיון שהוזה וטבל הוי טהור כדכתיב וגילח ראשו ביום טהרתו דמשמע שכבר הוא טהור ועומד כשהוא מגלח ואפילו אם אינו מגלח בו ביום:"
+  },
+  "Rashi on Nazir 44b:2:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:10:47.986Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:2:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומצורע טהרתו תלויה בתגלחתו</strong> - שאם טבל קודם שמגלח עדיין אינו טהור עד שמגלח דכתיב והיה ביום השביעי יגלח את כל שערו והדר ורחץ את בשרו במים וטהר:"
+  },
+  "Rashi on Nazir 44b:2:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:11:05.239Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:2:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ונזיר אינו מביא קרבנותיו</strong> - אלא א\"כ היה מעורב שמש שטובל בשביעי ומביא קרבנותיו בשמיני וכן אם לא טבל בשביעי עד לשמיני אינו יכול להביא קרבנותיו בו ביום עד התשיעי אבל מצורע המגלח וטובל ביום שמיני שלו יכול להביא קרבנותיו בו ביום ואינו צריך הערב שמש לפי שהוא טהור ועומד משעת טבילה ראשונה שטבל בתגלחת הראשונה דהא כתיב ביה וטהר:"
+  },
+  "Rashi on Nazir 44b:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:11:20.262Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קיבלה מיניה</strong> - רבי טרפון שאם גילח נזיר בשמיני שיכול להביא קרבנותיו בו ביום ואינו צריך הערב שמש [שמיני עצמו] ואינו צריך להמתין עד התשיעי:"
+  },
+  "Rashi on Nazir 44b:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:11:34.362Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ש דתני הלל גילח נזיר בשמיני מביא קרבנותיו בתשיעי</strong> - וש\"מ לא קיבלה מיניה:"
+  },
+  "Rashi on Nazir 44b:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:12:22.269Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר רבא</strong> - לעולם קיבלה והא דאמרת אם איתא דקיבלה מיניה לייתי בשמיני לא קשיא דכי אמרי אם גילח בשמיני מביא קרבנותיו בשמיני:"
+  },
+  "Rashi on Nazir 44b:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:12:44.347Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דטבל בשביעי</strong> - שהיה לו הערב שמש והא דתני הלל מביא קרבנותיו בתשיעי כגון דלא טבל בשביעי עד שמיני ור\"ע לטעמיה דאמר נזיר אינו מביא קרבנותיו אלא במעורב שמש: ואיכא דמפרשי אליבא דר\"ע במתני' דמצורע שגילח בשמיני אינו מביא קרבנותיו עד בתשיעי לפי שאינו מביא אלא במעורב שמש בתשיעי ושבשתא היא דבהדיא קתני לה בת\"כ דאם גילח בשמיני מביא קרבנותיו בשמיני והכי נמי א\"ל רבי טרפון להתם מה בין זה לנזיר:"
+  },
+  "Rashi on Nazir 44b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:13:17.585Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר אביי אשכחתינהו לחבריה דרב נתן בר הושעיא דיתבי וקאמרי ובא לפני ה' וגו' בזמן שטבל ועשה הערב שמש</strong> - מדכתיב וכי יטהר הזב מזובו וספר לו שבעת ימים וכתיב בתריה וביום השמיני יביא שתי תורים או שני בני יונה ובא לפני ה' אל פתח אהל מועד ונתנם אל הכהן דמשמע אימתי הוא בא לפני ה' להביא כדאמרינן התם ובא לפני ה' מלמד שהוא חייב בטיפול הבאתן והיינו ביום השמיני דהיינו לאחר שטבל והעריב שמשו אלמא דכי עשה הערב שמש אין דמותר ליכנס לעזרה לא עשה הערב שמש לא:"
+  },
+  "Rashi on Nazir 44b:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:14:22.683Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלמא קסבר טבול יום של זב כזב דמי</strong> - דכי היכי דזב אסור ליכנס במחנה לויה דהיינו בעזרה הכי נמי טבול יום של זב:"
+  },
+  "Rashi on Nazir 44b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:15:03.179Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 44b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא מעתה גבי נזיר</strong> - דכתיב וגלח את ראשו ביום טהרתו ביום השביעי יגלחנו וכתיב בתריה וביום השמיני יביא שתי תורים וגו' נימא נמי הכי אימתי הוא בא בזמן שטבל והעריב שמשו אבל מקמי הכי לא:"
+  },
+  "Tosafot on Nazir 44b:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:09:24.847Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומגלח בשביעי ויביא קרבנו בשמיני</strong> - כדכתיב בפרשה וגלח <span class=\"parenthesized\">(את)</span> ראשו ביום טהרתו ביום השביעי יגלחנו וביום השמיני יביא שתי תורים וכבש לאשם:"
+  },
+  "Tosafot on Nazir 44b:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:09:50.217Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">א\"ל ר' טרפון מה בין זה למצורע</strong> - ששמעתי ממך שנאמר בפרשת מצורע בתגלחת שניה והיה ביום [השביעי] יגלח את כל שערו וכבס בגדיו במים וטהר וביום [השמיני] יקח שני כבשים וכבשה אחת וגו' שמעתי ממך דמצורע יגלח בשמיני ויביא קרבנו בתשיעי: א\"ל שזה טהרתו תלויה בימיו אחר [הזיית] ג' וז' ומצורע טהרתו תלויה בתגלחת אף כי טבל בז' צריך לטבול פעם אחרת אחר גילוח ואם כן הוי טבול יום לגלח עד ח' נקרא טבול יום ואינו מביא קרבנותיו אלא א\"כ היה מעורב שמש שהרי הקפיד הכתוב שיטהר מטומאת מצורע בהבאת קרבנותיו [אם כן] אין בידו לשלח קרבנות:"
+  },
+  "Tosafot on Nazir 44b:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:11:47.155Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קיבלה מיניה</strong> - רבי טרפון מר' עקיבא נזיר שגילח בשמיני מביא קרבנותיו [בשמיני] או לא:"
+  },
+  "Tosafot on Nazir 44b:3:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:12:03.950Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:3:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דתני הלל גילח בשמיני</strong> - מביא קרבנותיו בתשיעי וקים ליה להש\"ס דגבי נזיר מתנייא והשתא מדתניא בשלמא אי לא קבלה מיניה הא מני ר\"ט היא אלא אי ס\"ד דקבלה לכ\"ע ליתי קרבנותיו בשמיני:"
+  },
+  "Tosafot on Nazir 44b:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:12:57.787Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הא דלא טבל בשביעי</strong> - הא דתני הלל שהמתין לטבול עד בשמיני הואיל וקפיד רחמנא שיביא נזיר קרבנו בטהרה ובעודו טבול יום לא יביא קרבנות גם לא ישלח קרבנות:"
+  },
+  "Tosafot on Nazir 44b:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:13:38.727Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר אביי</strong> - הא דתניא גבי זב כתיב בפרשת מצורע וכי יטהר הזב מזובו וספר לו שבעת ימים וכבס בגדיו ורחץ במים חיים וטהר וביום השמיני יקח לו שתי תורים ובא לפני ה' אל פתח אהל מועד ונתנם אל הכהן וכפר עליו הכהן וטהר וגו' אימתי הוא בא כשטבל מבעוד יום ועשה הערב שמש:"
+  },
+  "Tosafot on Nazir 44b:5:2": {
+    "dependsOn": [
+      "Tosafot on Nazir 44b:5:1"
+    ],
+    "generatedAt": "2026-12-27T06:14:08.330Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:5:2"
+    ],
+    "sourceText": "<span class=\"parenthesized\">(ובת\"כ)</span> מצאתי כך יכול יטבול בו ביום שמיני פי' שיוכל להמתין מלטבול עד יום השמיני ת\"ל ובא לפני ה' כיצד הוא בא אלא טבל מבעוד יום ועשה הערב שמש ואל תתמה היכי פשיטא ליה לתנא דטבול יום אסור ליכנס למחנה לויה דקאמר כיצד נכנס אלא אם כן טבל מבעוד יום הלא טבול יום דמת מותר ליכנס במחנה לויה וכן משמע בסמוך דיש לומר דמשמע ליה קרא הכי ובא לפני ה' ביום השמיני מכלל דקודם יום השמיני אסור ליכנס:"
+  },
+  "Tosafot on Nazir 44b:6:1": {
+    "dependsOn": [
+      "Nazir 44b:6"
+    ],
+    "generatedAt": "2026-12-27T06:14:48.879Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלמא קסבר טבול יום כזב דמי</strong> - כך היו אומרים חברייהו דרבי נתן ברבי הושעיא אחרי שאנו רואין דס\"ל לתנא דטבול יום דאסור ליכנס במחנה לויה אף כי טבול יום דמת ושרץ מותרין מכלל דסבירא ליה לתנא דטבול יום דזב כזב <span class=\"parenthesized\">(דבפרק קמא)</span> לענין דאין שוחטין וזורקין עליו ואם המתין וטבל עד יום השמיני לא יוכל לשלוח קרבנות דאין שוחטין וזורקין עליו דהכי איתא בפ' שני דכריתות <span class=\"parenthesized\">(דף י.)</span> דלמ\"ד טבול יום דזב כזב דמי אין שוחטין וזורקין עליו ואני שמעתי שמצי לדקדק טבול יום כזב הואיל דטומאה יוצאה עליו מגופו אפילו בבעל שתי ראיות שאינו מחוסר כפורים דאסור ליכנס במחנה לויה:"
+  },
+  "Tosafot on Nazir 44b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:15:19.997Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואמינא להו אנא אלא מעתה</strong> - כלומר לפי מה שסתמו דבריהן ולא פירשו מהיכא מוכיח התנא דטבול יום דזב אסור ליכנס במחנה לויה ואתם סוברים שמוכיח [מדכתיב] ובא ביום השמיני מכלל דאם טבל [בשמיני] הואיל והוא טבול יום אסור ליכנס:"
+  },
+  "Tosafot on Nazir 44b:7:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:15:35.968Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 44b:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דכתיב</strong> - בפרשת נשא גבי נזיר טמא וגילח ראשו ביום טהרתו ביום השביעי יגלחנו וביום השמיני יביא שתי תורים או שני בני יונה אל הכהן פתח אהל מועד וגו' והביא כבש בן שנתו לאשם וגו' ה\"נ אימתי הוא מביא כשטבל ועשה הערב שמש:"
   }
 }
