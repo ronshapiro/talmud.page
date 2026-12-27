@@ -39,17 +39,18 @@ billing.
 - `rashi_tosafot_translation_cli.ts` — the CLI entrypoint for the above, kept in a separate file
   because `yargs` is ESM-only and breaks under jest; the core module stays importable by its test
   file this way. `--section`/`--limit` bound a run to one page / a handful of candidates. Supports
-  parallel comment conversations (`--parallel` / `--parallel N` / `--concurrency N`), where each
-  active conversation writes to its own temporary log file, flushes the full log atomically under
-  a lock when the conversation finishes, and is monitored by a watchdog (`parallel_logger.ts`) that
-  warns on signs of stuck or overly long conversations (inactivity, long total duration, excessive
-  tool calls, or repeated subcommands, tunable via `--stuck-threshold-seconds` and
-  `--slow-threshold-seconds`). Supports a continuous mode (`--continuous`, `--duration-hours 24`)
-  that runs as much as possible, pausing and checking hourly when quota is exhausted and resuming
-  when available. Listens for termination signals (`SIGINT`, `SIGTERM`, `SIGUSR1`, `SIGUSR2`): a
-  first `SIGINT` finishes translating the active comment(s), commits and pushes pending candidates,
-  creates or updates the PR, and exits cleanly; a second `SIGINT` (or `SIGTERM`/`SIGUSR1`/`SIGUSR2`)
-  cancels active agents immediately.
+  parallel comment conversations via `--parallel <N>` / `--concurrency <N>` (backed by the generic
+  `WorkQueue` + `SequentialQueueWorker` / `ParallelQueueWorker` strategies in `work_queue.ts`),
+  where each active conversation writes to its own temporary log file, flushes the full log
+  atomically under a lock when the conversation finishes, and is monitored by a watchdog
+  (`parallel_logger.ts`) that warns on signs of stuck or overly long conversations (inactivity,
+  long total duration, excessive tool calls, or repeated subcommands, tunable via
+  `--stuck-threshold-seconds` and `--slow-threshold-seconds`). Supports a continuous mode
+  (`--continuous`, `--duration-hours 24`) that runs as much as possible, pausing and checking hourly
+  when quota is exhausted and resuming when available. Listens for termination signals (`SIGINT`,
+  `SIGTERM`, `SIGUSR1`, `SIGUSR2`): a first `SIGINT` finishes translating the active comment(s),
+  commits and pushes pending candidates, creates or updates the PR, and exits cleanly; a second
+  `SIGINT` (or `SIGTERM`/`SIGUSR1`/`SIGUSR2`) cancels active agents immediately.
 - `signal_handler.ts` — graceful process shutdown coordinator for RSI runners. Intercepts OS signals,
   draining the active comment on first `SIGINT` before committing/pushing PR work and exiting cleanly,
   and immediately cancelling active agent child processes via `agent_runner.ts` and forcing exit

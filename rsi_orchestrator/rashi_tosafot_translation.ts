@@ -40,21 +40,29 @@ import {
   LongThreadSessionManager,
 } from "./long_thread_session";
 import {
-  AsyncLock,
   ConversationHealthWarning,
   ConversationWatchdogConfig,
-  ParallelLogCoordinator,
   resolveParallelConcurrency,
   TaskLogger,
 } from "./parallel_logger";
+import {
+  createQueueWorker,
+  QueueWorkerStrategy,
+  WorkExecutionContext,
+  WorkQueue,
+} from "./work_queue";
 
 export {
   ConversationHealthWarning,
   ConversationWatchdogConfig,
+  createQueueWorker,
   isLongThreadBackend,
   LongThreadSessionManager,
+  QueueWorkerStrategy,
   resolveParallelConcurrency,
   TaskLogger,
+  WorkExecutionContext,
+  WorkQueue,
 };
 
 /**
@@ -360,6 +368,7 @@ export interface TranslationDeps {
   ) => void;
   recordGeneration: (candidate: TranslationCandidate, generated: GeneratedEdit) => void;
   shouldStop?: () => boolean;
+  queueWorker?: QueueWorkerStrategy<TranslationCandidate>;
   concurrency?: number;
   logger?: TaskLogger;
   watchdogConfig?: ConversationWatchdogConfig;
@@ -369,33 +378,21 @@ export interface TranslationDeps {
   debug?: boolean;
 }
 
-async function translateRashiTosafotCommentsInParallel(
+export async function translateRashiTosafotComments(
   deps: TranslationDeps,
-  concurrency: number,
 ): Promise<TranslationRunResult> {
-  if (deps.shouldStop?.()) {
-    return {rateLimited: false, candidatesProcessed: 0, stoppedDueToDeadline: true};
-  }
-
-  const eligibleCandidates = deps.listCandidates().filter(candidate => !deps.isFresh(candidate));
-  if (eligibleCandidates.length === 0) {
-    return {rateLimited: false, candidatesProcessed: 0};
-  }
-
-  const coordinator = new ParallelLogCoordinator({
-    outputLogger: deps.logger ?? console,
-    watchdog: deps.watchdogConfig,
-    now: deps.now,
+  const queue = new WorkQueue<TranslationCandidate>(deps.listCandidates());
+  const queueWorker = deps.queueWorker ?? createQueueWorker<TranslationCandidate>({
+    concurrency: deps.concurrency,
+    logger: deps.logger,
+    watchdogConfig: deps.watchdogConfig,
     enableWatchdogTimer: deps.enableWatchdogTimer,
-    onWarning: deps.onConversationWarning,
+    onConversationWarning: deps.onConversationWarning,
+    now: deps.now,
+    debug: deps.debug,
   });
-  const writeLock = new AsyncLock();
-  const workerCount = Math.min(concurrency, eligibleCandidates.length);
 
-  let nextCandidateIndex = 0;
-  let completedCount = 0;
   let candidatesProcessed = 0;
-  let stopDispatching = false;
   let stoppedDueToDeadline = false;
   let stoppedDueToSignal = false;
   let rateLimited = false;
@@ -403,141 +400,78 @@ async function translateRashiTosafotCommentsInParallel(
   let rateLimitedRef: string | undefined;
   let rateLimitedCandidateIndex = Infinity;
 
-  if (deps.debug) {
-    await coordinator.logLocked(
-      `[Parallel] Running ${workerCount} parallel conversation(s) for `
-      + `${eligibleCandidates.length} candidate(s) (temp logs: ${coordinator.tempDirectory}).`,
-    );
-  }
-
-  const runWorker = async (workerId: number): Promise<void> => {
-    while (!stopDispatching) {
-      if (deps.shouldStop?.()) {
-        stoppedDueToDeadline = true;
-        stopDispatching = true;
-        break;
-      }
-      if (nextCandidateIndex >= eligibleCandidates.length) {
-        break;
-      }
-      const candidateIndex = nextCandidateIndex;
-      nextCandidateIndex += 1;
-      const candidate = eligibleCandidates[candidateIndex];
-      if (deps.isFresh(candidate)) {
-        completedCount += 1;
-        continue;
-      }
-
-      const conversation = coordinator.startConversation(candidate.ref, workerId);
-      const context: CandidateExecutionContext = {
-        workerId,
-        logger: conversation.logger,
-        onActivity: conversation.recordActivity,
-        onSubcommand: conversation.recordSubcommand,
-      };
-
+  const drainResult = await queueWorker.drain(queue, {
+    getItemLabel: candidate => candidate.ref,
+    shouldStop: deps.shouldStop,
+    shouldSkip: deps.isFresh,
+    processItem: async ({index, item: candidate}, context, control) => {
       let generated: GeneratedEdit | undefined;
       try {
-        // eslint-disable-next-line no-await-in-loop
-        generated = await deps.generate(candidate, context);
+        generated = context.isParallel
+          ? await deps.generate(candidate, context)
+          : await deps.generate(candidate);
       } catch (e) {
         if (e instanceof AgentError && e.isCancelled) {
           stoppedDueToSignal = true;
           stoppedDueToDeadline = true;
-          stopDispatching = true;
-          conversation.logger.error(`Cancelled ${candidate.ref}`);
-          completedCount += 1;
-          // eslint-disable-next-line no-await-in-loop
-          await conversation.finish("cancelled", {
-            completed: completedCount,
-            total: eligibleCandidates.length,
-          });
-          break;
+          control.stop();
+          if (context.isParallel) {
+            context.logger.error(`Cancelled ${candidate.ref}`);
+          }
+          return "cancelled";
         }
         if (deps.shouldStop?.()) {
           stoppedDueToDeadline = true;
-          stopDispatching = true;
-          completedCount += 1;
-          // eslint-disable-next-line no-await-in-loop
-          await conversation.finish("stopped", {
-            completed: completedCount,
-            total: eligibleCandidates.length,
-          });
-          break;
+          control.stop();
+          return "stopped";
         }
         if (e instanceof AgentError && e.isRateLimited) {
           const isFirstRateLimit = !rateLimited;
-          if (!rateLimited || candidateIndex < rateLimitedCandidateIndex) {
+          if (!rateLimited || index < rateLimitedCandidateIndex) {
             rateLimited = true;
             rateLimitError = e;
             rateLimitedRef = candidate.ref;
-            rateLimitedCandidateIndex = candidateIndex;
+            rateLimitedCandidateIndex = index;
           }
-          stopDispatching = true;
-          conversation.logger.error(`Hit usage limit (${e.message})`);
-          completedCount += 1;
-          // eslint-disable-next-line no-await-in-loop
-          await conversation.finish("rate-limited", {
-            completed: completedCount,
-            total: eligibleCandidates.length,
-          });
+          control.stop();
+          if (context.isParallel) {
+            context.logger.error(`Hit usage limit (${e.message})`);
+          }
           if (isFirstRateLimit) {
-            // eslint-disable-next-line no-await-in-loop
-            await coordinator.errorLocked(`Stopping: hit the usage limit (${e.message})`);
+            // Every remaining candidate would fail against the same wall — stop the run rather
+            // than burn through it logging the identical failure. Subscription usage limits are
+            // the expected budget signal under self-hosted billing; see
+            // RecursiveSelfImprovingAgentPlan.md.
+            await control.logRunError(`Stopping: hit the usage limit (${e.message})`);
           }
-          break;
+          return "rate-limited";
         }
-        conversation.logger.error(`Skipping ${candidate.ref}: ${e}`);
-        completedCount += 1;
-        // eslint-disable-next-line no-await-in-loop
-        await conversation.finish("error", {
-          completed: completedCount,
-          total: eligibleCandidates.length,
-        });
-        continue;
+        context.logger.error(`Skipping ${candidate.ref}: ${e}`);
+        return "error";
       }
 
       if (!generated) {
-        completedCount += 1;
-        const finishStatus = deps.shouldStop?.() ? "stopped" : "skipped";
-        // eslint-disable-next-line no-await-in-loop
-        await conversation.finish(finishStatus, {
-          completed: completedCount,
-          total: eligibleCandidates.length,
-        });
-        continue;
+        return deps.shouldStop?.() ? "stopped" : "skipped";
       }
 
       const acceptedGeneration = generated;
-      // eslint-disable-next-line no-await-in-loop
-      await writeLock.runExclusive(() => {
-        deps.writeEdit(candidate, {
-          ...acceptedGeneration.edit,
-          status: "pending",
-          ...(acceptedGeneration.model ? {model: acceptedGeneration.model} : {}),
-        }, context);
+      const pendingEdit: Edit = {
+        ...acceptedGeneration.edit,
+        status: "pending",
+        ...(acceptedGeneration.model ? {model: acceptedGeneration.model} : {}),
+      };
+      await context.runExclusive(() => {
+        if (context.isParallel) {
+          deps.writeEdit(candidate, pendingEdit, context);
+        } else {
+          deps.writeEdit(candidate, pendingEdit);
+        }
         deps.recordGeneration(candidate, acceptedGeneration);
       });
       candidatesProcessed += 1;
-
-      completedCount += 1;
-      // eslint-disable-next-line no-await-in-loop
-      await conversation.finish("saved", {
-        completed: completedCount,
-        total: eligibleCandidates.length,
-      });
-    }
-  };
-
-  try {
-    const workerPromises: Promise<void>[] = [];
-    for (let workerNumber = 1; workerNumber <= workerCount; workerNumber++) {
-      workerPromises.push(runWorker(workerNumber));
-    }
-    await Promise.all(workerPromises);
-  } finally {
-    coordinator.dispose();
-  }
+      return "saved";
+    },
+  });
 
   if (stoppedDueToSignal) {
     return {
@@ -555,70 +489,12 @@ async function translateRashiTosafotCommentsInParallel(
       candidatesProcessed,
     };
   }
-  if (stoppedDueToDeadline) {
+  if (stoppedDueToDeadline || drainResult.stoppedByShouldStop) {
     return {
       rateLimited: false,
       candidatesProcessed,
       stoppedDueToDeadline: true,
     };
-  }
-  return {rateLimited: false, candidatesProcessed};
-}
-
-export async function translateRashiTosafotComments(
-  deps: TranslationDeps,
-): Promise<TranslationRunResult> {
-  const effectiveConcurrency = Math.max(1, Math.floor(deps.concurrency ?? 1));
-  if (effectiveConcurrency > 1) {
-    return translateRashiTosafotCommentsInParallel(deps, effectiveConcurrency);
-  }
-
-  const logger = deps.logger ?? console;
-  let candidatesProcessed = 0;
-  for (const candidate of deps.listCandidates()) {
-    if (deps.shouldStop?.()) {
-      return {rateLimited: false, candidatesProcessed, stoppedDueToDeadline: true};
-    }
-    if (deps.isFresh(candidate)) continue;
-    let generated;
-    try {
-      // eslint-disable-next-line no-await-in-loop
-      generated = await deps.generate(candidate);
-    } catch (e) {
-      if (e instanceof AgentError && e.isCancelled) {
-        return {
-          rateLimited: false,
-          candidatesProcessed,
-          stoppedDueToDeadline: true,
-          stoppedDueToSignal: true,
-        };
-      }
-      if (deps.shouldStop?.()) {
-        return {rateLimited: false, candidatesProcessed, stoppedDueToDeadline: true};
-      }
-      if (e instanceof AgentError && e.isRateLimited) {
-        // Every remaining candidate would fail against the same wall — stop the run rather than
-        // burn through it logging the identical failure. Subscription usage limits are the
-        // expected budget signal under self-hosted billing; see RecursiveSelfImprovingAgentPlan.md.
-        logger.error(`Stopping: hit the usage limit (${e.message})`);
-        return {
-          rateLimited: true,
-          rateLimitError: e,
-          rateLimitedRef: candidate.ref,
-          candidatesProcessed,
-        };
-      }
-      logger.error(`Skipping ${candidate.ref}: ${e}`);
-      continue;
-    }
-    if (!generated) continue;
-    deps.writeEdit(candidate, {
-      ...generated.edit,
-      status: "pending",
-      ...(generated.model ? {model: generated.model} : {}),
-    });
-    deps.recordGeneration(candidate, generated);
-    candidatesProcessed++;
   }
   return {rateLimited: false, candidatesProcessed};
 }

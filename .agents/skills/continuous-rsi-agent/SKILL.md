@@ -30,7 +30,7 @@ npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts <BookName> \
 - **`--continuous`**: Runs continuously for the duration, automatically pausing on quota limits and checking hourly until quota recovers.
 - **`--duration-hours`**: Duration for the run.
 - **`--start-page` / `--section`** (optional): Start or bound processing to specific pages (e.g. `--start-page 10b` or `--section 2a`).
-- **`--parallel [N]` / `--concurrency <N>`** (optional): Run multiple comment translation conversations concurrently (bare `--parallel` defaults to 4). Each conversation buffers to its own temp log, flushes under a lock on completion, and emits watchdog warnings if a conversation appears stuck or slow (`--stuck-threshold-seconds`, `--slow-threshold-seconds`).
+- **`--parallel <N>` / `--concurrency <N>`** (optional): Run `N` comment translation conversations concurrently (requires a positive integer). Each conversation buffers to its own temp log, flushes under a lock on completion, and emits watchdog warnings if a conversation appears stuck or slow (`--stuck-threshold-seconds`, `--slow-threshold-seconds`).
 
 ## 2. Antigravity Execution Flags
 

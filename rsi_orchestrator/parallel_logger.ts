@@ -8,7 +8,6 @@ export interface TaskLogger {
   error: (message: string) => void;
 }
 
-export const DEFAULT_PARALLEL_CONCURRENCY = 4;
 export const DEFAULT_INACTIVITY_THRESHOLD_MILLISECONDS = 2 * 60 * 1000; // 2 minutes
 export const DEFAULT_LONG_RUNNING_THRESHOLD_MILLISECONDS = 5 * 60 * 1000; // 5 minutes
 export const DEFAULT_EXCESSIVE_TOOL_CALLS_THRESHOLD = 10;
@@ -78,14 +77,19 @@ export interface ParallelLogCoordinatorOptions {
 
 /**
  * Resolves the effective worker concurrency from `--concurrency` and `--parallel` CLI options.
- * Supports `--parallel` (defaults to DEFAULT_PARALLEL_CONCURRENCY), `--parallel 4`,
- * or `--concurrency 4`. Returns 1 when neither option enables parallelism.
+ * Both flags require a positive integer >= 1 (bare `--parallel` without a number is rejected).
+ * Returns 1 when neither option is specified.
  */
 export function resolveParallelConcurrency(options: {
-  concurrency?: number;
+  concurrency?: unknown;
   parallel?: unknown;
 }): number {
   const parsePositiveInteger = (rawValue: unknown, flagName: string): number => {
+    if (typeof rawValue === "boolean" || rawValue === "") {
+      throw new Error(
+        `${flagName} requires a positive integer >= 1 (e.g. ${flagName} 4).`,
+      );
+    }
     const parsedNumber = typeof rawValue === "number" ? rawValue : Number(rawValue);
     if (!Number.isInteger(parsedNumber) || parsedNumber < 1) {
       throw new Error(
@@ -99,15 +103,11 @@ export function resolveParallelConcurrency(options: {
     return parsePositiveInteger(options.concurrency, "--concurrency");
   }
 
-  if (options.parallel === undefined || options.parallel === false) {
-    return 1;
+  if (options.parallel !== undefined) {
+    return parsePositiveInteger(options.parallel, "--parallel");
   }
 
-  if (options.parallel === true || options.parallel === "") {
-    return DEFAULT_PARALLEL_CONCURRENCY;
-  }
-
-  return parsePositiveInteger(options.parallel, "--parallel");
+  return 1;
 }
 
 /**

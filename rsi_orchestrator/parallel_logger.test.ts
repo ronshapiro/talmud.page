@@ -2,7 +2,6 @@ import * as fs from "fs";
 import {
   AsyncLock,
   ConversationHealthWarning,
-  DEFAULT_PARALLEL_CONCURRENCY,
   formatDuration,
   ParallelLogCoordinator,
   resolveParallelConcurrency,
@@ -11,25 +10,27 @@ import {
 describe("resolveParallelConcurrency", () => {
   test("defaults to 1 when neither concurrency nor parallel is provided", () => {
     expect(resolveParallelConcurrency({})).toBe(1);
-    expect(resolveParallelConcurrency({parallel: false})).toBe(1);
   });
 
-  test("uses default parallel concurrency when bare --parallel is set", () => {
-    expect(resolveParallelConcurrency({parallel: true})).toBe(DEFAULT_PARALLEL_CONCURRENCY);
-    expect(resolveParallelConcurrency({parallel: ""})).toBe(DEFAULT_PARALLEL_CONCURRENCY);
+  test("rejects bare --parallel without a numeric value", () => {
+    expect(() => resolveParallelConcurrency({parallel: true})).toThrow(/--parallel requires a positive integer/);
+    expect(() => resolveParallelConcurrency({parallel: false})).toThrow(/--parallel requires a positive integer/);
+    expect(() => resolveParallelConcurrency({parallel: ""})).toThrow(/--parallel requires a positive integer/);
+    expect(() => resolveParallelConcurrency({concurrency: true})).toThrow(/--concurrency requires a positive integer/);
   });
 
   test("parses numeric --parallel and --concurrency values", () => {
     expect(resolveParallelConcurrency({parallel: 3})).toBe(3);
     expect(resolveParallelConcurrency({parallel: "6"})).toBe(6);
     expect(resolveParallelConcurrency({concurrency: 5})).toBe(5);
-    expect(resolveParallelConcurrency({concurrency: 2, parallel: true})).toBe(2);
+    expect(resolveParallelConcurrency({concurrency: 2, parallel: 4})).toBe(2);
   });
 
-  test("rejects non-positive or non-integer concurrency values", () => {
+  test("rejects non-positive, NaN, or non-integer concurrency values", () => {
     expect(() => resolveParallelConcurrency({concurrency: 0})).toThrow(/--concurrency/);
     expect(() => resolveParallelConcurrency({concurrency: -2})).toThrow(/--concurrency/);
     expect(() => resolveParallelConcurrency({concurrency: 1.5})).toThrow(/--concurrency/);
+    expect(() => resolveParallelConcurrency({concurrency: Number.NaN})).toThrow(/--concurrency/);
     expect(() => resolveParallelConcurrency({parallel: "abc"})).toThrow(/--parallel/);
     expect(() => resolveParallelConcurrency({parallel: 0})).toThrow(/--parallel/);
   });

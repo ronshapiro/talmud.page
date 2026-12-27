@@ -80,11 +80,9 @@ async function main(): Promise<void> {
       },
       concurrency: {
         type: "number",
-        alias: ["parallelism"],
-        describe: "number of comment conversations to run in parallel (default: 1)",
-      },
-      parallel: {
-        describe: "run multiple comment conversations in parallel (defaults to 4, or pass a count e.g. --parallel 4)",
+        alias: ["parallel", "parallelism"],
+        requiresArg: true,
+        describe: "number of comment conversations to run in parallel (requires a positive integer; default: 1)",
       },
       stuckThresholdSeconds: {
         type: "number",
@@ -103,7 +101,6 @@ async function main(): Promise<void> {
   try {
     concurrency = resolveParallelConcurrency({
       concurrency: FLAGS.concurrency,
-      parallel: FLAGS.parallel,
     });
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
@@ -143,7 +140,7 @@ async function main(): Promise<void> {
       "Usage: ts-node rashi_tosafot_translation_cli.ts [<BookName> | all] "
       + "[--section 77] [--start-page 10b] [--start-book <name>] [--limit 2] "
       + "[--backend agy|claude|ollama|gemini-api|t3] [--model-config <name>] [--model <name>] [--no-push] [--no-debug] "
-      + "[--parallel [N] | --concurrency N] [--stuck-threshold-seconds 120] [--slow-threshold-seconds 300] "
+      + "[--parallel <N> | --concurrency <N>] [--stuck-threshold-seconds 120] [--slow-threshold-seconds 300] "
       + "[--continuous] [--duration-hours 24] [--check-interval-minutes 60]");
     process.exitCode = 1;
     return;
