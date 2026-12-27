@@ -1,4 +1,128 @@
 {
+  "Rashi on Gittin 71b:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:58:52.856Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">טעמא דלא אמר להם תנו</strong> - בלא כתבו דכיון דאמר להם כתבו מקפיד היה בדבר שלא יאמרו לאחר ויכתוב שבושת הוא לו לגלות שאינו יודע לכתוב גט ובהא אפי' ר\"מ מודה. לקמן בפרק התקבל שאם אמר כתבו גט לאשתי אפילו אמר לב\"ד לא עשאם ב\"ד להרשות את אחרים על כך:"
+  },
+  "Rashi on Gittin 71b:10:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:59:13.859Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הא אמר תנו</strong> - גט לאשתי ולא אמר כתבו אומרים לאחרים ויכתבו ויתנו דעשאן ב\"ד ועל כרחין כגון שהיו שלשה דאילו לשנים אפי' ר\"מ מודה שאפי' לא אמר כתבו אלא תנו צריכים הם עצמם לכתוב דהכי תנן לקמן אמר לשנים תנו גט לאשתי או לשלשה כתבו ותנו גט לאשתי יכתבו הם עצמם ויתנו אבל אמר לשלשה תנו יאמרו לאחרים ויכתבו ויתנו מפני שעשאם ב\"ד דברי ר\"מ ופליג רבי יוסי עליה דאפילו לשלשה נמי אע\"ג דלא אמר כתבו צריכין הם עצמם לכתוב ומתניתין דנקט כתבו משמע דאי לא אמר כתבו לא הוי פסיל האי גיטא וכגון שהיו שלשה ורבי מאיר היא:"
+  },
+  "Rashi on Gittin 71b:10:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:59:30.470Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:10:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דאמר מילי מימסרן לשליח</strong> - דרך ארץ הוא לעשות שליח דברים והוי נמי בדברים שלוחו של אדם כמותו הלכך היכא דהוו ג' דאיכא למימר עשאן ב\"ד לומר לאחרים אמרו לסופר ויכתוב ולעדים ויחתומו:"
+  },
+  "Rashi on Gittin 71b:11:1": {
+    "dependsOn": [
+      "Gittin 71b:11",
+      "Gittin 71b:9",
+      "Rashi on Gittin 71b:10:1",
+      "Rashi on Gittin 71b:10:2",
+      "Rashi on Gittin 71b:10:3"
+    ],
+    "generatedAt": "2026-12-27T07:00:02.849Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עד שיאמר לסופר כתוב</strong> - משמע דאין לך צד היתר לומר לאחרים לכתוב אלא השומע מפיו הוא יכתוב ואפילו שלשה ואפי' לא אמר כתבו:"
+  },
+  "Rashi on Gittin 71b:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:00:14.717Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא במאי עסקינן</strong> - הך סיפא דקתני עד שיאמר לסופר עצמו:"
+  },
+  "Rashi on Gittin 71b:13:2": {
+    "dependsOn": [
+      "Rashi on Gittin 71b:13:1",
+      "Rashi on Gittin 71b:13:3"
+    ],
+    "generatedAt": "2026-12-27T07:01:00.989Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דלא אמר תנו</strong> - בלא כתבו והכי קאמר האומר כתבו אינו כשר אלא א\"כ אמר לסופר עצמו:"
+  },
+  "Rashi on Gittin 71b:13:3": {
+    "dependsOn": [
+      "Rashi on Gittin 71b:13:1",
+      "Rashi on Gittin 71b:13:2"
+    ],
+    "generatedAt": "2026-12-27T07:01:30.777Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:13:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי הכי</strong> - כיון דאיכא צד היתר לומר לאחרים הכי איבעי ליה למיתני אינו גט עד שיאמר תנו בלא כתבו וכל שכן פשיטא דכי אמר לסופר עצמו אלא ודאי דוקא קאמר סיפא באומר תנו:"
+  },
+  "Rashi on Gittin 71b:15:1": {
+    "dependsOn": [
+      "Gittin 71b:15"
+    ],
+    "generatedAt": "2026-12-27T07:02:48.574Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והכא במאי עסקינן דלא אמר לשלשה</strong> - ובשנים מודה ר\"מ דאפילו אמר תנו כותבין הן עצמן דלא עשאם ב\"ד:"
+  },
+  "Rashi on Gittin 71b:15:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:03:07.990Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:15:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא כולה רבי יוסי היא</strong> - והא דנקט ברישא כתובו לאו למידק דאילו אמר תנו בלא כתבו אומרים לאחרים ויכתבו אלא היינו טעמא דפסול דלא אמר אמרו והכי דייקת מינה טעמא דלא אמר אמרו הא אמר לשנים אמרו לפלוני ויכתוב ולפלוני ופלוני ויחתומו ואמרו לאותו סופר וכתב ולאותן עדים וחתמו שפיר דמי דמודי רבי יוסי בהא שהרי עשאן שלוחין לכך:"
+  },
+  "Rashi on Gittin 71b:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:03:55.451Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וא\"ר ירמיה חתם סופר שנינו</strong> - לא תימא דמתכשר גט בחתימת עד אחד וכתב יד סופר שני אלא הכי קאמר חתם הסופר בגט עד ועד שני עמו כשר:"
+  },
+  "Rashi on Gittin 71b:17:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:04:26.349Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:17:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואמר רב חסדא</strong> - מתני' דמכשר להחתים סופר בגט:"
+  },
   "Rashi on Gittin 71b:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-11-27T06:06:18.541Z",
@@ -110,6 +234,72 @@
       "Rashi on Gittin 71b:7:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אפיקחת בעל כרחה</strong> - מתגרשת ואע\"פ שלא מדעתה:"
+  },
+  "Rashi on Gittin 71b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:58:09.463Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמרו לו</strong> - לבריא או לשכיב מרע חכם:"
+  },
+  "Rashi on Gittin 71b:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:58:22.371Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נכתוב גט לאשתך</strong> - שלא תיזקק ליבם:"
+  },
+  "Rashi on Gittin 71b:9:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T06:58:35.576Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 71b:9:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואמר להם כתובו</strong> - והם אמרו לו לסופר כו':"
+  },
+  "Tosafot on Gittin 71b:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:01:53.964Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Gittin 71b:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא במאי עסקינן דלא אמר תנו</strong> - וא\"ת וכי לא ידע שיקשה לו עד שיאמר תנו מיבעי ליה דמכח זה דקדק תחלה דסיפא כרבי יוסי מדקתני עד שיאמר לסופר כתוב ולא קתני עד שיאמר תנו וי\"ל דהמתרץ סבר דלהכי לא תנא עד שיאמר תנו משום דכבר שמעינן ליה מדיוקא דרישא דקתני כתבו משמע הא אמר תנו נותנין ולהכי אשמועינן בסיפא דבכתבו לא מהני עד שיאמר לסופר כתוב וטעמא דרישא קמפרש דלהכי לא מהני מה שעשו אחרים בלשון כתובו משום דמילי לא מימסרן לשליח ולא מהני עד שיאמר לסופר כתוב ולעדים חתומו ופריך עד שיאמר תנו מיבעי ליה דכיון דלא שמעינן ליה אלא מדיוקא דרישא הוה ליה למיתני בסיפא בהדיא עד שיאמר תנו:"
+  },
+  "Tosafot on Gittin 71b:14:1": {
+    "dependsOn": [
+      "Tosafot on Gittin 71b:13:1"
+    ],
+    "generatedAt": "2026-12-27T07:02:27.878Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Gittin 71b:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא במאי עסקינן דלא אמר לתלתא</strong> - ה\"נ תימה וכי לא ידע שיקשה לו עד שיאמר לג' מיבעי ליה ועוד דאי בדלא אמר לתלתא מאי איריא כתבו תנו נמי לא מהני וי\"ל דהשתא מוקי רישא בכל ענין בין אמר לב' בין אמר לשלשה ומשום שלשה נקט כתבו דהא אם אמר תנו נותנין ולהכי לא מצי למיתני בסיפא עד שיאמר לשלשה דהא בשלשה נמי מיירי דכתבו לא מהני אפי' בשלשה ומ\"מ פריך דה\"ל למיתני בסיפא ולפרש בהדיא עד שיאמר לשלשה תנו:"
+  },
+  "Tosafot on Gittin 71b:15:1": {
+    "dependsOn": [
+      "Gittin 71b:15",
+      "Maharsha: Chidushei Halachot on Gittin 71b:3",
+      "Gittin 71b:9"
+    ],
+    "generatedAt": "2026-12-27T07:03:39.112Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Gittin 71b:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכא במאי עסקינן דלא אמר אמרו</strong> - סלקא דעתא דלא שייך לאקשויי עד שיאמר אמרו מיבעי ליה דניחא ליה למינקט דומיא דרישא שהבעל מצוה לעדים עצמם לעשות אבל אומר אמרו אומר לאחרים שיאמרו לעדים לעשות וא\"ת השתא דמוקי לה כרבי יוסי אמאי נקט כתבו הוה ליה למינקט תנו וכ\"ש כתבו ועוד כיון דכתבו לאו דוקא והוא הדין תנו נימא דהוא הדין נמי אמרו ותיתי שפיר סיפא עד שיאמר לסופר כתוב כו' ויש לומר דלא חש למיתני תנו דמסיפא שמעינן דהוא הדין תנו מדלא תנא עד שיאמר תנו:"
   },
   "Tosafot on Gittin 71b:7:1": {
     "dependsOn": [

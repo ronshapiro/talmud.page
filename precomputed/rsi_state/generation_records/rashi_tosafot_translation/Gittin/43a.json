@@ -255,6 +255,18 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">ואם תמצא לומר חצייך מקודשת לי אינה מקודשת</strong> - ובעית למפשט הא מינה דכי היכי דמקדש חצי אשה אינה מקודשת הואיל דלא מצינן למימר דהכי קאמר לה דתנסיב אחרינא בהדי דאיתתא לא חזיא לתרי ואשתכח דפלגא הוא דקדיש הכא נמי חצי איש שקידש לא הוו קידושין לא דמי דהתם שייר בקנינו דהוה ליה לקדשה לכולה אבל האי לא שייר מידי דכל מה דחזי למעבד עבד:"
   },
+  "Tosafot on Gittin 43a:10:1": {
+    "dependsOn": [],
+    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
+    "generatedAt": "2026-12-27T06:57:22.273Z",
+    "model": "gemini-helium-medium",
+    "needsHumanAttention": true,
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Gittin 43a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי אמרת קדושיו לאו קדושין יורשין מנא ליה</strong> - תימה דמה תולה יורשין בקידושין והלא בנו מן הפנויה יורשו כדאמר <span class=\"parenthesized\">(יבמות דף ק:)</span> גבי עשרה כהנים שפירש אחד מהן ובעל דהולד שתוקי שמשתקין אותו מנכסי אביו משום דלא ידעי' אבוה מנו ואפי' בנו ממזר מערוה דלא תפסי בה קידושין תנן בפרק שני דיבמות <span class=\"parenthesized\">(דף כב.)</span> דהוי בנו לכל דבר והיינו ליורשו והכא אי תפסי בה קידושין גרע טפי דאתי צד עבדות ומשתמש בא\"א כדאמרינן [בהחולץ] <span class=\"parenthesized\">(שם דף מה.)</span> וי\"ל דסבר הש\"ס דאם איתא דלאו בר קדושין הוא אין בנו מתייחס אחריו ולא דמי לעריות דתפסי בה קדושין לעלמא אבל האי דלאו בר קדושין הוא בשום מקום אין הבן מתייחס אחריו:"
+  },
   "Tosafot on Gittin 43a:6:1": {
     "dependsOn": [],
     "generatedAt": "2026-11-26T19:17:12.765Z",
