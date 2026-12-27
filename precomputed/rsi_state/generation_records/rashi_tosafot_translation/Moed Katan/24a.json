@@ -1,4 +1,98 @@
 {
+  "Rashi on Moed Katan 24a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:31:06.676Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דמסתפינא מיניה</strong> - בקושיות:"
+  },
+  "Rashi on Moed Katan 24a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:31:37.633Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מחליף וקורע</strong> - אע\"פ שאינו שעת חימום:"
+  },
+  "Rashi on Moed Katan 24a:13:1": {
+    "dependsOn": [
+      "Moed Katan 24a:13"
+    ],
+    "generatedAt": "2026-12-27T04:31:55.075Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כבוד אביו</strong> - שנו אבל לכולי עלמא אין קורע אלא בשעת חימום:"
+  },
+  "Rashi on Moed Katan 24a:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:32:42.325Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ממאן שמיעא</strong> - לרב אושעיא הא דאמר אין מתאחין שמע מינה האי דאמר אין מתאחין אבוה דרב אושעיא:"
+  },
+  "Rashi on Moed Katan 24a:16:1": {
+    "dependsOn": [
+      "Jastrow, אוּנְקְלַי II 1"
+    ],
+    "generatedAt": "2026-12-27T04:33:11.976Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אונקלי</strong> - שייפינ\"ש חלוק שקורעו:"
+  },
+  "Rashi on Moed Katan 24a:16:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:33:22.683Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:16:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בתוך ביתו</strong> - שבצינעא מותר לנהוג אבילות בשבת:"
+  },
+  "Rashi on Moed Katan 24a:16:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:33:34.251Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:16:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">דפריס סודריה ארישיה</strong> - בשבת משום עטיפה דנהיג אבילות:"
+  },
+  "Rashi on Moed Katan 24a:18:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:35:16.795Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:18:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כל ל' יום יוצא בחיק</strong> - בן ל' יום מוציאו בחיק לבית הקברות ולא בארון:"
+  },
+  "Rashi on Moed Katan 24a:18:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:35:30.402Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:18:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל לא באיש אחד</strong> - שאין מתייחדין עם האשה:"
+  },
   "Rashi on Moed Katan 24a:4:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-10T18:06:03.408Z",
@@ -8,6 +102,173 @@
       "Rashi on Moed Katan 24a:4:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אבל רבתי</strong> - מסכת שמחות:"
+  },
+  "Rashi on Moed Katan 24a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:27:10.305Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">גוייתו</strong> - כל גופו ואיכא דאמרי אבר שלו:"
+  },
+  "Rashi on Moed Katan 24a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:27:22.790Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">פריעת הראש</strong> - שמגלה האבל ראשו בשבת ואינו מתעטף וחזרת קרע לאחוריו וזקיפת המטה חובה בשבת:"
+  },
+  "Rashi on Moed Katan 24a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:27:35.541Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נעילת הסנדל</strong> - דלאו כולי עלמא סיימי מסאנייהו בשבת ולא מוכח דאבל הוא:"
+  },
+  "Rashi on Moed Katan 24a:7:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:27:47.083Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא כולי עלמא מגלי רישייהו</strong> - בשבת ואע\"פ שמתעטף לא מיחזי כאבל:"
+  },
+  "Rashi on Moed Katan 24a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:27:58.991Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בשעת חימום</strong> - בשעת התחלת הצער בשעת מיתה:"
+  },
+  "Rashi on Moed Katan 24a:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:28:14.565Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וכל עטיפה שאינה כעטיפת ישמעאלים</strong> - הלכך כיון דכל ימי שבוע שהוא אבל מתעטף כישמעאל אם אינו נוטלה בשבת נראה כנוהג אבילות דכ\"ע לא נהיגי בעטיפה זו אלא אבלים בלבד:"
+  },
+  "Rashi on Moed Katan 24a:8:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:28:27.666Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מחוי ר\"נ</strong> - עטיפת ישמעאלים:"
+  },
+  "Rashi on Moed Katan 24a:8:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:28:39.666Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:8:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">גובי דיקנא</strong> - גומות שבלחי למטה מפיו:"
+  },
+  "Rashi on Moed Katan 24a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:30:10.687Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא שנו</strong> - פריעת הראש בשבת דצריך לגלות חוטמו ושפמו וזקנו שהיה מכוסה בימי אבלו להודיע כי אין אבילות בשבת:"
+  },
+  "Rashi on Moed Katan 24a:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:30:27.248Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Moed Katan 24a:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא שאין מנעלים ברגליו אבל יש מנעלים ברגליו מנעליו מוכיחים עליו</strong> - דאינו אבל אבל לגלות ראשו אינו צריך ואם בא להתעטף בצינעא אפי' כעטיפת הישמעאלים אין בכך כלום:"
+  },
+  "Tosafot on Moed Katan 24a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:31:26.045Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וכל קרע שאינו בשעת חימום אינו קרע</strong> - נראה דהא דאמר לעיל <span class=\"parenthesized\">(מועד קטן דף כ:)</span> מי שנזדמן לו חלוק בתוך ז' אע\"פ שאינו שעת חימום שמא דוקא כגון שקרע כבר והכא מיירי בשלא קרע עדיין א\"נ כגון שאין לו חלוק בשעה ראשונה חייב לקרוע כשיהיה לו אפי' שלא בשעת חימום ולי נראה דבכל שעה שיוכל להתחמם על מתו אפי' לזמן מרובה אחר מיתתו קרוי שפיר בשעת חימום כמו שאמרו ברבנן משום דמדכרי שמעתייהו הוא הדין נמי בכל מת שיוכל להתחמם עליו והא דפריך בסמוך ולא משני הכי משום דבלאו הכי משני שפיר:"
+  },
+  "Tosafot on Moed Katan 24a:13:1": {
+    "dependsOn": [
+      "Moed Katan 24a:13",
+      "Moed Katan 20b:6",
+      "Tosafot on Moed Katan 20b:5:1"
+    ],
+    "generatedAt": "2026-12-27T04:32:29.014Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי תניא ההיא בכבוד אביו ואמו</strong> - ומכאן קשה לי על מה שפי' למעלה <span class=\"parenthesized\">(דף כ:)</span> דגרסי' רבי חנניא מי שאין לו אלא חלוק אחד דמיירי בכה\"ג דמחליף וקורע דהא גבי אביו ואמו אמר הכא מחליף וקורע כל שבעה ולעיל <span class=\"parenthesized\">(שם)</span> אמרי' על אביו ואמו קורע לעולם וצ\"ע:"
+  },
+  "Tosafot on Moed Katan 24a:16:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:33:56.930Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכי א\"ר יוחנן דברים שבצינעא נוהג</strong> - פסק בהלכות גדולות כר' יוחנן לאפוקי מרב ושמואל דאמרי לעיל תשמיש המטה רשות ודברים שבצינעא הוא ובפ\"ק דכתובות <span class=\"parenthesized\">(דף ד.)</span> נמי קאמר עלה מסייע ליה לר' יוחנן דאביי ורבא סברי כוותיה ואע\"ג דקיימא לן <span class=\"parenthesized\">(לעיל מועד קטן דף יח. כב.)</span> הלכה כדברי המיקל ה\"מ במחלוקת של תנאים אבל במילתא דאמוראי לא אמרן מספקא לי כי היכי דשרי בתוך ביתו הני דברים דקריעה אי הוה אסור נעילת הסנדל בצנעא וכל שאר דברים:"
+  },
+  "Tosafot on Moed Katan 24a:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:34:13.041Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עצרת כשבת</strong> - וכ\"ש ר\"ה ויוה\"כ ר\"ג אומר ר\"ה ויוה\"כ כרגלים וכ\"ש עצרת לאחר חורבן ולישנא לא אתי שפיר דהוה ליה למתני ר\"ג אומר אף ר\"ה ויוה\"כ כו':"
+  },
+  "Tosafot on Moed Katan 24a:17:2": {
+    "dependsOn": [
+      "Sanhedrin 21a:3",
+      "Moed Katan 19a:6-9"
+    ],
+    "generatedAt": "2026-12-27T04:34:44.479Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:17:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וחכמים אומרים לא כדברי זה כו'</strong> - ולא שייך למימר היינו תנא קמא דנימא כולהו אתו לפרש מילתא דתנא קמא כי ההיא דלא ירבה לו נשים בפרק ב' דסנהדרין <span class=\"parenthesized\">(דף כא.)</span> וההיא <span class=\"parenthesized\">(דהמקדש)</span>:"
+  },
+  "Tosafot on Moed Katan 24a:17:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T04:35:02.694Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:17:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הלכה כר\"ג</strong> - תימה כיון דאמר שמואל <span class=\"parenthesized\">(לעיל מועד קטן דף יח. כב.)</span> הלכה כדברי המיקל באבל אמאי איצטריך למיפסק הלכה כר\"ג וי\"ל דחומרא נמי היא דאם קברו סמוך לחשיכה ולא היה לו שעה אחת לנהוג בו אבילות או קברוהו נכרים ביום טוב או שמע שמועה קרובה ביום טוב אם הם כרגלים אינם עולים למנין שבעה ואם הם כשבת עולים:"
   },
   "Tosafot on Moed Katan 24a:1:1": {
     "dependsOn": [],
@@ -28,5 +289,30 @@
       "Tosafot on Moed Katan 24a:3:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">הא אחר שלא פרע כו'</strong> - אע\"ג דפשטי' דקרא הא אחר פורע ופורם ואם הם יעשו ימותו נראה דאסמכתא בעלמא הוא דהא לא מייתי להו סוף פרק הנשרפין <span class=\"parenthesized\">(סנהדרין דף פג.)</span> גבי אלו שבמיתה:"
+  },
+  "Tosafot on Moed Katan 24a:8:1": {
+    "dependsOn": [
+      "Moed Katan 24a:8",
+      "Maharsha: Chidushei Halachot on Moed Katan 24a:2"
+    ],
+    "generatedAt": "2026-12-27T04:29:56.862Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ושמואל לטעמיה</strong> - פי' בתוספ' הרב דרב סבר דעטיפת הראש שאינה כעטיפת ישמעאלים הויא עטיפה ומסתמא רב ושמואל הלכה כרב יש מפרשין דרחיצת ידים דקאמר הכא רשות היינו כמ\"ד פרק במה מדליקין <span class=\"parenthesized\">(שבת דף כה:)</span> דבלא אבילות הוא רשות אבל לר\"נ בר יצחק דאמר התם ואני אומר מצוה באבל נמי הוי מצוה ולא רשות ונראה דלא צריך למימר הכי אלא הכי פירושו הכא דמשום אבילות אינו חובה להראות אבילות בשבת:"
+  },
+  "Tosafot on Moed Katan 24a:9:1": {
+    "dependsOn": [
+      "Moed Katan 24a:9"
+    ],
+    "generatedAt": "2026-12-27T04:30:53.625Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Moed Katan 24a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא שנו שאין לו מנעלים ברגליו</strong> - תימה דכי היכי דמנעליו מוכיחין עליו אמאי לא אמרי' אחד מהני מוכיחין ונמצא דאינו חובה כי אם האחד ושמא במנעלים יש הוכחה יותר:"
   }
 }
