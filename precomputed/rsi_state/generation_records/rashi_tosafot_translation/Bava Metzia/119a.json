@@ -1,0 +1,69 @@
+{
+  "Rashi on Bava Metzia 119a:1:1": {
+    "dependsOn": [
+      "Bava Batra 81a:2"
+    ],
+    "generatedAt": "2026-12-27T16:11:32.160Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 119a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אילן היוצא מן הגזע וכו'</strong> - בלוקח אילן אחד בתוך של חבירו דקי\"ל בבבא בתרא <span class=\"parenthesized\">(דף פא.)</span> דדברי הכל לא קנה קרקע ואילן קטן היוצא <span class=\"parenthesized\">(מן הגזע או)</span> מן השרשין לית דינא ולית דיינא דקרקע גמורה היא ומן הגזע נמי רבי מאיר סבר שדי נופו בתר עיקרו והתם מפרש מאי גזע ומאי שרשין גזע כל שרואה פני חמה שרשין שאין רואין פני חמה ואע\"ג דשבח נוף העליון לבעל האילן כדקתני התם הגדילו לא ישפה התם הוא דאדעתא דהכי נחת שכל זמן שיהא ראויין לעשות פרי יהא בקרקע וישא ענף ופירי אבל אילן אחר העולה מן הגזע אילנא אחרינא הוא:"
+  },
+  "Rashi on Bava Metzia 119a:1:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:11:15.282Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 119a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חייב בערלה</strong> - גרסי' לר\"מ דאילן הוא לעצמו דגזע הסמוך לקרקע בתוך שלשה כקרקע הוא ואף על גב דלא מארעא ממש יניק שדי נופו בתר עיקרו:"
+  },
+  "Rashi on Bava Metzia 119a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:11:14.890Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 119a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מגיע לעיקרו ואינו מגיע לנופו</strong> - כגון שנוטה נופו למטה:"
+  },
+  "Rashi on Bava Metzia 119a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:11:27.819Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 119a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קמיה דשבור מלכא</strong> - לי נראה שבור מלכא ממש ומלך פרס היה ובקי בדינים ואמרוה להא דר\"ש דמתני' קמיה וקלסה ואמר אפריון נמטייה לר\"ש יקבל חן מאתנו על דבר זה ואית דאמרי שבור מלכא שמואל דבכמה דוכתי קרי ליה הכי ואין מיושב בה דמאי אמרוה אי להא דר\"ש דמתני' אטו שמואל לא הוה ידע לה למתני' ואי להא דאפרים ספרא אטו אי לא אמר ריש לקיש הלכה כר\"ש שמואל מי לא קים בדיני למיקלסיה לר\"ש עד דשמע משמיה דריש לקיש דהלכתא כוותיה:"
+  },
+  "Rashi on Bava Metzia 119a:5:2": {
+    "dependsOn": [
+      "Translation on Rashi on Bava Metzia 119a:5:2"
+    ],
+    "generatedAt": "2026-12-27T16:11:25.362Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 119a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אפריון</strong> - חן שלנו:"
+  },
+  "Tosafot on Bava Metzia 119a:5:1": {
+    "dependsOn": [
+      "Rashi on Bava Metzia 119a:5:1",
+      "Rashi on Bava Metzia 119a:5:2"
+    ],
+    "generatedAt": "2026-12-27T16:11:36.816Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Bava Metzia 119a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שבור מלכא</strong> - נראה לפרש כ<span class=\"rashi-quotation\">פי' הקונטרס</span> דשבור מלכא היה בקי בהלכות כדאמרינן בסוף מסכת ע\"ז <span class=\"parenthesized\">(דף עו:)</span> שנעץ הסכין עשר פעמים בקרקע קשה כשחתך האתרוג בסכין לרב יהודה:"
+  }
+}

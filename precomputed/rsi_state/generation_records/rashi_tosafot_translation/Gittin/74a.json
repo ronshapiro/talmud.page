@@ -99,6 +99,53 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">נתנה</strong> - לפני מותו אינה זקוקה ליבם:"
   },
+  "Rashi on Gittin 74a:18:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:14:35.171Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 74a:18:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא נתנה זקוקה ליבם</strong> - ולא סגי לה ליתן ליורשים:"
+  },
+  "Rashi on Gittin 74a:18:3": {
+    "dependsOn": [
+      "Rashi on Gittin 74a:18:1",
+      "Rashi on Gittin 74a:18:2",
+      "Rashi on Gittin 74a:18:4",
+      "Gittin 74a:18",
+      "Rashi on Gittin 74a:19:1",
+      "Rashba on Gittin 74a:19:1"
+    ],
+    "generatedAt": "2026-12-27T16:15:16.673Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 74a:18:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומ\"ס</strong> - ר\"ש:"
+  },
+  "Rashi on Gittin 74a:18:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:14:43.658Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 74a:18:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לי</strong> - משמע אפילו ליורשים כשאיני:"
+  },
+  "Rashi on Gittin 74a:19:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:14:47.144Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 74a:19:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל דכו\"ע תנאה הוי</strong> - ולא תלה הגט בשעת מתן מעות דאי לכשתתן קאמר נהי נמי דלי ואפילו ליורשי משמע מיהו הוה ליה גט לאחר מיתה:"
+  },
   "Rashi on Gittin 74a:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-27T07:39:04.829Z",
@@ -118,6 +165,26 @@
       "Rashi on Gittin 74a:1:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">שאינה צריכה הימנו גט שני</strong> - אם מת דסמוך למיתה הוי גט:"
+  },
+  "Rashi on Gittin 74a:20:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:14:43.550Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 74a:20:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כאומר מעכשיו דמי</strong> - דה\"ק מעכשיו יהא גט ע\"מ שתקיימי התנאי:"
+  },
+  "Rashi on Gittin 74a:21:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T16:14:47.412Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Gittin 74a:21:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא נחלקו</strong> - אלא במהיום ולאחר מיתה דרבנן מספקא להו אי תנאה הוי אי חזרה הוי ולרבי ודאי תנאה הוי:"
   },
   "Rashi on Gittin 74a:2:1": {
     "dependsOn": [],
