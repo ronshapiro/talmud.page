@@ -1,4 +1,14 @@
 {
+  "Rashi on Ketubot 101a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:51:59.112Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אי דאיתנהו</strong> - קיימין:"
+  },
   "Rashi on Ketubot 101a:10:2": {
     "dependsOn": [],
     "generatedAt": "2026-12-27T17:48:53.693Z",
@@ -8,6 +18,26 @@
       "Rashi on Ketubot 101a:10:2"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אידי ואידי אית לה</strong> - שאין לנו לקונסה:"
+  },
+  "Rashi on Ketubot 101a:10:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:51:57.524Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:10:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי דליתנהו</strong> - קיימין:"
+  },
+  "Rashi on Ketubot 101a:10:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:52:22.246Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:10:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אידי ואידי</strong> - בין נכסי מלוג בין דצאן ברזל לית לה שיכול לומר שלי הוצאתי שהרי ברשות ב\"ד נשאתיה וכשאוציאנה אחזור מה שקבלתי עלי בכתובה ובנכסי מלוג נמי אע\"פ שלא ברשות הוציאם מיהו יכול לומר אין לי להחזירן עד שאגרשנה שמא תמות בחיי ואירשנה:"
   },
   "Rashi on Ketubot 101a:11:1": {
     "dependsOn": [],
@@ -19,6 +49,188 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אי דאיתנהו אידי ואידי שקלא</strong> - שהרי הוא מוציאה מדעת:"
   },
+  "Rashi on Ketubot 101a:11:2": {
+    "dependsOn": [
+      "Rashi on Ketubot 101a:11:1",
+      "Rashi on Ketubot 101a:11:3",
+      "Ketubot 101a:11"
+    ],
+    "generatedAt": "2026-12-27T19:53:25.666Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:11:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי דליתנהו</strong> - ומפני שלא היה לו להעלות בדעתו שמא תמצא אילונית אתה פוטרו אם באת לחלוק בהן:"
+  },
+  "Rashi on Ketubot 101a:11:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:52:01.952Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:11:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">איפכא מבעי ליה נכסי מלוג דברשותה קיימי</strong> - שלא היה לו לבלותן וללובשן:"
+  },
+  "Rashi on Ketubot 101a:11:4": {
+    "dependsOn": [
+      "Rashi on Ketubot 101a:11:3",
+      "Rashi on Ketubot 101a:11:5",
+      "Ketubot 101a:11"
+    ],
+    "generatedAt": "2026-12-27T19:53:23.818Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:11:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אית לה</strong> - אי סבירא לך עיילא ליה גלימא קרנא הוי:"
+  },
+  "Rashi on Ketubot 101a:11:5": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:52:03.396Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:11:5"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נכסי צאן ברזל</strong> - שהוא קבל עליו אחריותן ברשות הוציאן:"
+  },
+  "Rashi on Ketubot 101a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:52:15.647Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אשניה</strong> - שהם נשואי עבירה וטעמא דידה משום קנסא וכגון דליתנהו:"
+  },
+  "Rashi on Ketubot 101a:12:2": {
+    "dependsOn": [
+      "Rashi on Ketubot 101a:12:1"
+    ],
+    "generatedAt": "2026-12-27T19:53:20.389Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:12:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וקנסו רבנן כו'</strong> - כלומר מדינא איפכא מיבעי ליה אלא חכמים הפכו את הדבר לעקור מהן תורת נשואין קנסו אותה ממה שהיה ראוי לגבות משלו ומאי ניהו מנה מאתים ומזונות ובלאות דנכסי מלוג שהוציא שלא ברשות:"
+  },
+  "Rashi on Ketubot 101a:12:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:04.794Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:12:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולדידיה בדידה</strong> - ואותו קנסו במה שהיה ראוי לו משלה בלאות דנכסי צאן ברזל שהוציא ברשות:"
+  },
+  "Rashi on Ketubot 101a:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:06.147Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ש\"מ מדרב כהנא</strong> - דאמר שניה אין לה בלאות דנכסי מלוג וטעמא משום דקנסו רבנן לדידה בדידיה הא אשה כשרה גובה אותן ממנו ואע\"ג דלא איתנהו:"
+  },
+  "Rashi on Ketubot 101a:13:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:11.194Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עיילא ליה גלימא</strong> - בנכסי מלוג שלא שמוה עליו בנדונייתה:"
+  },
+  "Rashi on Ketubot 101a:13:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:12.889Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:13:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קרנא הוי</strong> - וקיים לאשה לימכר וליקח בו קרקע והוא אוכל פירות ולא אמרינן לבישתה הן הן פירותיה ונכסי בה וניזיל:"
+  },
+  "Rashi on Ketubot 101a:14:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:11.253Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:14:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והאמר רב נחמן</strong> - בהאשה:"
+  },
+  "Rashi on Ketubot 101a:15:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:10.494Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:15:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל תוספת יש לה</strong> - דמתנה בעלמא יהיב לה בחיבת ביאה:"
+  },
+  "Rashi on Ketubot 101a:16:1": {
+    "dependsOn": [
+      "Ketubot 101a:16"
+    ],
+    "generatedAt": "2026-12-27T19:53:28.060Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:16:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">[נשים שאמרו בהן חכמים</strong> - לשון אין להן כתובה יש להן תוספת] נשים שאמרו חכמים לשון יוצאות שלא בכתובה כל תורת גיבוי הפקיעו מהן:"
+  },
+  "Rashi on Ketubot 101a:17:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:14.412Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:17:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עוברת על דת</strong> - בפ' המדיר <span class=\"parenthesized\">(לעיל כתובות עב.)</span>:"
+  },
+  "Rashi on Ketubot 101a:17:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:12.055Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:17:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וחברותיה</strong> - נמצאו עליה נדרים או מומין והמקללת יולדיו בפניו:"
+  },
+  "Rashi on Ketubot 101a:17:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:11.123Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:17:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והיוצאת משום שם רע</strong> - שזינתה:"
+  },
+  "Rashi on Ketubot 101a:17:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:16.787Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:17:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מה שבפניה</strong> - בנכסי מלוג קאמר:"
+  },
   "Rashi on Ketubot 101a:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-27T17:48:52.837Z",
@@ -28,6 +240,50 @@
       "Rashi on Ketubot 101a:1:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">יוצאה בגט צריכה להמתין</strong> - ואע\"ג דליכא לספוקי קטנה במעוברת לא חילקו חכמים בתקנתן בנשואות:"
+  },
+  "Rashi on Ketubot 101a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:52:35.125Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אליבא דר\"א כ\"ע לא פליגי</strong> - כלומר הא דאמרת שמואל דאמר כר' יהושע ולא כרבי אליעזר שפיר קאמרת דמודה שמואל דלרבי אליעזר אין כתובה לשום קטנה דהשתא ירושתה ומציאתה דמדידה לדידיה קאמר דלא מיתוקמא בה תקנתא דרבנן כ\"ש כתובתה דמדידיה לדידה שהרי כשתקנו חכמים נשואין ליתומה ע\"י אמה ואחיה להנאתה ולטובתה תקנו כדאמרינן ביבמות בפ' חרש שנשא את הפקחת כדי שלא יהו נוהגים בה הפקר שאין קטנה יודעת לשמור עצמה מלהתפתות:"
+  },
+  "Rashi on Ketubot 101a:8:1": {
+    "dependsOn": [
+      "Ketubot 101a:8"
+    ],
+    "generatedAt": "2026-12-27T19:53:21.199Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי פליגי אליבא דרבי יהושע</strong> - כלומר הא דאמרת דרב כר\"א ולא כרבי יהושע ליתא דרב אפילו לר' יהושע אמרה:"
+  },
+  "Rashi on Ketubot 101a:8:2": {
+    "dependsOn": [
+      "Rashi on Ketubot 101a:8:1"
+    ],
+    "generatedAt": "2026-12-27T19:53:20.516Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ע\"כ לא קאמר ר' יהושע</strong> - דמעשיה קיימין אלא מדידה לדידיה כגון ירושתה ומעשה ידיה ומציאתה שיהו לבעל כי היכי דלא לימנעו מלישא אותה וחכמים גזרו שתנשא כדי שלא ינהגו בה הפקר:"
+  },
+  "Rashi on Ketubot 101a:8:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:51:56.950Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל מדידיה לדידה</strong> - כגון כתובה ותנאי כתובה:"
   },
   "Rashi on Ketubot 101a:9:1": {
     "dependsOn": [],
@@ -58,6 +314,71 @@
       "Rashi on Ketubot 101a:9:3"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">נכסי צאן ברזל</strong> - הנישומין בכתובתה ודא נדוניא דהנעלת ליה מבית אבוה והוא מקבל עליו אחריות להחזירן לה כשתצא ממנו:"
+  },
+  "Rashi on Ketubot 101a:9:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:51:55.905Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Ketubot 101a:9:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אבל</strong> - בלאות דנכסי צאן ברזל אית לה:"
+  },
+  "Tosafot on Ketubot 101a:10:1": {
+    "dependsOn": [
+      "Ketubot 101a:10"
+    ],
+    "generatedAt": "2026-12-27T19:53:40.157Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 101a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אילימא אממאנת אי דליתנהו אידי ואידי לית לה</strong> - בהנך שבלה שלא כדין מיירי שכלה הקרן דאי בבלה כדין מאי מסיק בתר הכי גבי אילונית אי דליתנהו איפכא מיבעי ליה למה יש לו לשלם פירות שאכל כדין אלא ודאי שלא כדין איירי והשתא נמי אתיא שפיר הא דאמרינן ביבמות פרק ב\"ש <span class=\"parenthesized\">(יבמות דף קז.)</span> אי אמרת נשואה תמאן שמיט ואכיל לה ומה בכך יתחייב לשלם מה שלא אכל כדין והיה דוחק רבי שמא היא לא תמצא עדים אבל עכשיו א\"צ דפטור כדפרישית והא דתנן דממאנת אין לה פירות לא פירות שאכל קאמר דאפי' קרן גופיה אם אכלו אין לה אלא איצטריך לאשמועינן דאין לה פירות שליקט אפילו הן מונחין בעין בביתו ואין לפרש פירות דממאנת תקנת פירות כגון פירקונה דהיכי דמי אם מיאנה ואח\"כ נשבית פשיטא ונשבית נמי ומיאנה בעודה שבויה פשיטא דבאלמנה נמי כי האי גוונא נשבית בחיי בעלה ומת אמרינן בפ' נערה <span class=\"parenthesized\">(לעיל כתובות דף נב.)</span> שאין יורשין חייבים לפדותה מיהו איכא לפרושי כגון שנשבית ולוותה ופדתה את עצמה ומיאנה דכי האי גוונא מיירי דאין לה מזונות כדמפרש לקמן בפ' בתרא <span class=\"parenthesized\">(כתובות דף קז:)</span>. מ\"ר:"
+  },
+  "Tosafot on Ketubot 101a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:06.781Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 101a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הכי גריס רבינו חננאל וקנסו רבנן לדידיה בדידיה ולדידה בדידה</strong> - פי' אותה קנסו בנכסי מלוג שלה ואותו קנסו בנכסי צאן ברזל שהן שלו ברשותו וקשיא לי מאי קנס קנסו אותו כך דין כל מגרשי נשותיהן לפרוע נכסי צאן ברזל וי\"ל דזהו קנס שהוא סבור להרויח ואין לו:"
+  },
+  "Tosafot on Ketubot 101a:12:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:53:05.625Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 101a:12:2"
+    ],
+    "sourceText": "הדרן עלך אלמנה ניזונת"
+  },
+  "Tosafot on Ketubot 101a:2:1": {
+    "dependsOn": [
+      "Ketubot 101a:2",
+      "Ketubot 100b:26"
+    ],
+    "generatedAt": "2026-12-27T19:53:26.989Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 101a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תנינא כולהו</strong> - דכתובה נמי תנינא דהא שמואל תני ממאנת:"
+  },
+  "Tosafot on Ketubot 101a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T19:52:20.523Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Ketubot 101a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כללו של דבר אינה כאשתו כו'</strong> - מצינו למימר דאתיא לרבויי דאם היא בת ישראל לכהן לא תאכל בתרומה ואם היא בת כהן לישראל תאכל דהכי תנן בפ' ב\"ש <span class=\"parenthesized\">(יבמות קז:)</span> ר' אליעזר אומר אין מעשה קטנה כלום בת ישראל לכהן לא תאכל בת כהן לישראל תאכל:"
   },
   "Tosafot on Ketubot 101a:5:1": {
     "dependsOn": [],

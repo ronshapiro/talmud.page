@@ -1,0 +1,226 @@
+{
+  "Rashi on Nedarim 87a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:31:35.454Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והא גבי קרעים דכתיב על על</strong> - דמשמע שאם מתו לו שנים קרובים או שלשה שחייב לקרוע על כל אחד בפני עצמו:"
+  },
+  "Rashi on Nedarim 87a:1:2": {
+    "dependsOn": [
+      "Rashi on Nedarim 87a:1:1",
+      "Nedarim 87a:1"
+    ],
+    "generatedAt": "2026-12-27T20:33:10.689Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:1:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">על שאול ועל יהונתן בנו ועל עם ה'</strong> - דהיינו פרטא:"
+  },
+  "Rashi on Nedarim 87a:2:1": {
+    "dependsOn": [
+      "Nedarim 87a:2",
+      "Nedarim 87a:1",
+      "Rashi on Nedarim 87a:1:1",
+      "Rashi on Nedarim 87a:1:2"
+    ],
+    "generatedAt": "2026-12-27T20:33:13.122Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ותניא מת אביו וקרע ואח\"כ נמצא שהוא בנו</strong> - שמת ולא אביו יצא ידי קריעה דעל על לאו דוקא הכא נמי אותה לאו דוקא:"
+  },
+  "Rashi on Nedarim 87a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:17.904Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כאן בסתם כאן במפרש</strong> - גבי קריעה שקרע סתם שלא על אביו ולא על בנו אבל במתניתין כגון שהפר בפירוש לשם בתו והלכך כיון דנמצא שאינו כך צריך להפר לשם אשתו שנדרה:"
+  },
+  "Rashi on Nedarim 87a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:03.192Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והתניא לא יצא ידיי קריעה</strong> - וקשיין ברייתא אהדדי:"
+  },
+  "Rashi on Nedarim 87a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:08.121Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והתניא</strong> - דמסייע לרב אשי:"
+  },
+  "Rashi on Nedarim 87a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:31.766Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והלכתא תוך כדיי דבור</strong> - דהחוזר תוך כדי דבור כדבור דמי לכולהו מילי:"
+  },
+  "Rashi on Nedarim 87a:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:32.706Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חוץ ממגדף</strong> - מברך את השם:"
+  },
+  "Rashi on Nedarim 87a:8:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:32.560Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ועובד עבודת כוכבים</strong> - האומר לעבודת כוכבים אלי אתה דאדבור לחודיה חייב:"
+  },
+  "Rashi on Nedarim 87a:8:4": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:32.476Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:8:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והמקדש</strong> - אשה והמגרשה אע\"פ שחוזר בתוך כדי דבור אינה חזרה:"
+  },
+  "Rashi on Nedarim 87a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:40.895Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nedarim 87a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמרה קונם תאנים וענבים שאיני טועמת קיים לתאנים כל הנדר קיים</strong> - אף הענבים שאין יכול להפר שוב אפילו אענבים קסבר נדר שהוקם מקצתו הוקם כולו ובגמרא מפרש יקימנו יקים ממנו:"
+  },
+  "Tosafot on Nedarim 87a:10:1": {
+    "dependsOn": [
+      "Nedarim 87a:10"
+    ],
+    "generatedAt": "2026-12-27T20:33:18.564Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מני מתניתין רבי ישמעאל היא דתניא וכו' קיים [לתאנים] כולו קיים</strong> - דהכי משמע יקימנו יקים ממנו מדלא כתיב יקיים וכתיב יקימנו דרשינן מלפניו ולאחריו:"
+  },
+  "Tosafot on Nedarim 87a:1:1": {
+    "dependsOn": [
+      "Nedarim 87a:1"
+    ],
+    "generatedAt": "2026-12-27T20:33:08.141Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:1:1"
+    ],
+    "sourceText": "והא גבי קריעה דכתיב על שאול ועל יהונתן דמיניה שמעינן קריעה על כל מת ומת ותניא אמרו לו מת אביו וקרע ואחר כך אמרו שהוא בנו יצא ידי קריעה אף על פי שלא קרע על זה הכי נמי נימא דאותה לאו דוקא ואם הפר לאשתו ונמצאת בתו מופר:"
+  },
+  "Tosafot on Nedarim 87a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:16.655Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הא בסתם</strong> - הך קריעה דקרע סתם למי שהוא ומתניתין במפרש שאמר אני מיפר לאשתי:"
+  },
+  "Tosafot on Nedarim 87a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:17.164Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:5:1"
+    ],
+    "sourceText": "רב אשי אמר כאן שנמצא שהוא בנו תוך כדי דבור של קריעה דהוי כאילו לא קרע אלא לאחר שמיעה והא דתניא לא יצא ידי קריעה שנמצא לאחר כדי דבור:"
+  },
+  "Tosafot on Nedarim 87a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:17.402Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והתניא</strong> - בניחותא:"
+  },
+  "Tosafot on Nedarim 87a:7:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:22.242Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אמר רבי שמעון בן פזי</strong> - מהא עיקר ראייתו וק\"ק לישנא דוהא תניא דהא לא מייתי מידי אלא ממילתא דרבי שמעון בן פזי:"
+  },
+  "Tosafot on Nedarim 87a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:33.140Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והלכתא תוך כדי דבור כדבור דמי</strong> - פירש ה\"ר אליעזר לא ידענא מנין לו ופירש דמדרבנן הוא כדי שישיב אדם וישאל בהפסק ממכרו ולא יפסיד וקשה דהא גבי דינין דאורייתא הוא כגון גבי מנחת חיטין מן השעורין וגבי שבועת העדות אמרינן ליה וצ\"ל דהוי דאורייתא:"
+  },
+  "Tosafot on Nedarim 87a:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:32.389Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מגדף ועובד עבודת כוכבים</strong> - אפילו חוזר בו תוך כדי דבור קטלינן ליה ומקדש אשה ואחר כך חוזר בו וכן מגרש ואחר כך מבטל הגט לאו כל כמיניה:"
+  },
+  "Tosafot on Nedarim 87a:9:1": {
+    "dependsOn": [
+      "Nedarim 87a:10"
+    ],
+    "generatedAt": "2026-12-27T20:33:21.221Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קיים לחצאין קיים</strong> - דדרשינן בגמרא יקימנו יקים ממנו <span class=\"parenthesized\">(הפר ממנו)</span> הפר לחצאין אינו מופר כלל דהפרה במקצת לא הוי הפרה ואע\"ג דאמר נדר שהותר מקצתו הותר כולו שאני בין הפרה להתרת חכם:"
+  },
+  "Tosafot on Nedarim 87a:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T20:32:38.186Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nedarim 87a:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">הרי אלו שני נדרים</strong> - אם קיים לענבים לא קיים לתאנים:"
+  }
+}
