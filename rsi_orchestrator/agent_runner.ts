@@ -4,9 +4,10 @@ import * as os from "os";
 import * as path from "path";
 import {appendImageAttachmentsToPrompt, DecodedImage} from "./base64_images";
 import {runGeminiApi} from "./gemini_runner";
+import {TaskLogger} from "./parallel_logger";
 import {runT3} from "./t3_runner";
 
-export {appendImageAttachmentsToPrompt};
+export {appendImageAttachmentsToPrompt, TaskLogger};
 
 export type AgentBackend =
   | "claude"
@@ -30,6 +31,8 @@ export interface AgentOptions {
   backend?: AgentBackend;
   dangerouslySkipPermissions?: boolean;
   debug?: boolean;
+  logger?: TaskLogger;
+  onActivity?: (detail?: string) => void;
   onToolUse?: (toolUse: ToolUseRecord) => void;
   sessionId?: string;
   resumeSession?: boolean;
@@ -809,6 +812,7 @@ export const runHeadlessAgy: AgentRunner = async (prompt, options = {}) => {
     ...(shims ? {PATH: `${shims.shimDir}:${process.env.PATH ?? ""}`} : {}),
   };
 
+  const logger = options.logger ?? console;
   const seenStepIndices = new Set<number>();
   let childProcess: ChildProcess | undefined;
   let unregisterChild: (() => void) | undefined;
@@ -847,6 +851,7 @@ export const runHeadlessAgy: AgentRunner = async (prompt, options = {}) => {
         }
       },
       onStdoutLine: (line) => {
+        options.onActivity?.();
         let parsed: AgyStreamLine;
         try {
           parsed = JSON.parse(line) as AgyStreamLine;
@@ -872,7 +877,7 @@ export const runHeadlessAgy: AgentRunner = async (prompt, options = {}) => {
             if (cmd) {
               if (options.allowedTools && !isCommandAllowed(cmd, options.allowedTools)) {
                 if (options.debug) {
-                  console.log(`    [subcommand blocked] ${cmd}`);
+                  logger.log(`    [subcommand blocked] ${cmd}`);
                 }
                 if (childProcess) {
                   terminateChildProcess(childProcess, "SIGKILL");
@@ -884,7 +889,7 @@ export const runHeadlessAgy: AgentRunner = async (prompt, options = {}) => {
                 );
               }
               if (options.debug) {
-                console.log(`    [subcommand] ${cmd}`);
+                logger.log(`    [subcommand] ${cmd}`);
               }
             }
             options.onToolUse?.(toolUse);
@@ -1078,6 +1083,7 @@ export const runHeadlessClaude: AgentRunner = async (prompt, options = {}) => {
     ...(shims ? {PATH: `${shims.shimDir}:${process.env.PATH ?? ""}`} : {}),
   };
 
+  const logger = options.logger ?? console;
   let childProcess: ChildProcess | undefined;
   let unregisterChild: (() => void) | undefined;
   const abortListener = () => {
@@ -1110,6 +1116,7 @@ export const runHeadlessClaude: AgentRunner = async (prompt, options = {}) => {
           }
         },
         onStdoutLine: (line) => {
+          options.onActivity?.();
           let parsed: {type?: string};
           try {
             parsed = JSON.parse(line) as {type?: string};
@@ -1124,7 +1131,7 @@ export const runHeadlessClaude: AgentRunner = async (prompt, options = {}) => {
                 if (cmd) {
                   if (options.allowedTools && !isCommandAllowed(cmd, options.allowedTools)) {
                     if (options.debug) {
-                      console.log(`    [subcommand blocked] ${cmd}`);
+                      logger.log(`    [subcommand blocked] ${cmd}`);
                     }
                     if (childProcess) {
                       terminateChildProcess(childProcess, "SIGKILL");
@@ -1136,7 +1143,7 @@ export const runHeadlessClaude: AgentRunner = async (prompt, options = {}) => {
                     );
                   }
                   if (options.debug) {
-                    console.log(`    [subcommand] ${cmd}`);
+                    logger.log(`    [subcommand] ${cmd}`);
                   }
                 }
                 options.onToolUse?.(toolUse);
@@ -1220,10 +1227,11 @@ export const runOllama: AgentRunner = async (prompt, options = {}) => {
   if (!options.model) {
     throw new AgentError("The ollama backend requires a model (e.g. gemma4:e4b)", undefined, "ollama");
   }
+  const logger = options.logger ?? console;
   const host = (process.env.OLLAMA_HOST ?? DEFAULT_OLLAMA_HOST).replace(/\/$/, "");
   const baseUrl = /^https?:\/\//.test(host) ? host : `http://${host}`;
   if (options.debug) {
-    console.log(`  [agent] Running ollama (model: ${options.model})...`);
+    logger.log(`  [agent] Running ollama (model: ${options.model})...`);
   }
   const userMessage: {role: "user"; content: string; images?: string[]} = {
     role: "user",

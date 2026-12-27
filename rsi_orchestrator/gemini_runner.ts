@@ -370,11 +370,11 @@ export const runGeminiApi: AgentRunner = async (
     );
   }
 
+  const logger = options.logger ?? console;
   const requestedModel = options.model ?? DEFAULT_GEMINI_MODEL;
   const {apiModel, thinkingLevel} = parseGeminiModelAndThinkingLevel(requestedModel);
   if (options.debug) {
-    // eslint-disable-next-line no-console
-    console.log(`  [agent] Running gemini-api (model: ${requestedModel})...`);
+    logger.log(`  [agent] Running gemini-api (model: ${requestedModel})...`);
   }
 
   const contentParts: Array<{
@@ -460,6 +460,7 @@ export const runGeminiApi: AgentRunner = async (
       throw new AgentError(errorMessage, statusNumber, "gemini-api");
     }
 
+    options.onActivity?.();
     const usage = response.usageMetadata;
     const turnCost = calculateGeminiCostUsd(requestedModel, usage);
     if (turnCost !== undefined) {
