@@ -1,4 +1,14 @@
 {
+  "Rashi on Bava Metzia 109b:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:52:11.594Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נפלו לה</strong> - לאשה משניסת מת אביה ונפלו לה בירושה:"
+  },
   "Rashi on Bava Metzia 109b:2:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-27T07:00:06.978Z",
@@ -111,6 +121,149 @@
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">אלא אי אמרת ריבעא ממש</strong> - דינר וחצי והאריס יטול שליש שהן שני דינרין:"
   },
+  "Rashi on Bava Metzia 109b:4:3": {
+    "dependsOn": [
+      "Rashi on Bava Metzia 109b:4:1",
+      "Rashi on Bava Metzia 109b:4:2"
+    ],
+    "generatedAt": "2026-12-27T14:47:25.211Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">פסידא לבעה\"ב</strong> - חצי דינר ממחציתו:"
+  },
+  "Rashi on Bava Metzia 109b:5:1": {
+    "dependsOn": [
+      "Bava Metzia 109b:5"
+    ],
+    "generatedAt": "2026-12-27T14:47:45.249Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ולימא ליה</strong> - שתלא אנת מנתא דידך הב ליה לאריסא שיטרח בו החצי שלך שהיה מוטל עלי לעשות ואתה אוכל פירות הב ליה לאריסא ועלי לנכות מחלקי כפי המגיע לו והיינו ריבעא ממש דינר וחצי כיצד טול אתה שלשה רבעי הכרם לחלקך מהן תתן השליש לאריס נמצאת אוכל כל השנה חצי פירות הכרם בלא יציאה:"
+  },
+  "Rashi on Bava Metzia 109b:5:2": {
+    "dependsOn": [
+      "Rashi on Bava Metzia 109b:5:1",
+      "Bava Metzia 109b:5",
+      "Rashi on Bava Metzia 109b:4:1",
+      "Rashi on Bava Metzia 109b:4:2",
+      "Rashi on Bava Metzia 109b:4:3"
+    ],
+    "generatedAt": "2026-12-27T14:48:24.804Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מנתא דידי מאי דבעינא עבידנא ביה</strong> - אני אמכור לאחרים הרביע המגיע לידי ולא שייך גבאי למיתן מנתא לאריסא דהא מזבנינא ומסתלקנא הקונה ירד ויעשה ויאכל ואם באת לקנותו הרי אין עלי לעשות לך ותאכל את פירותי בחנם אם תתנהו לאריס לישקול מיניה וביה שוה חצי דינר והדינר ישאר לך והיינו תרי תילתי שהרי עכשיו אתה קונה ממני ולעולם ריבעא ממש קאמר רב פפא <span class=\"parenthesized\">(ואין בעל הבית מפסיד כלום שעד עתה היה אוכל חצי הפירות ומעתה אוכל שני שלישים דהיינו ארבעה דינרים)</span>:"
+  },
+  "Rashi on Bava Metzia 109b:5:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:48:43.946Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:5:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי מטית לשחיטת קדשים</strong> - הכרתי בך שאתה חדוד ויודע להעמיק ולהקשות וכי מטית למסכת זבחים שהיא עמוקה תא אקשי לי ואתן לב לתרץ לפי שאלתך ויש אומרים דחויי מדחיה ולא היא דעל כרחיך קבולי קיבלה חדא דקושיא מעליא היא ועוד מדקאמר קסבר רב אשי למימר מכלל דמסקנא לאו הכי הוא:"
+  },
+  "Rashi on Bava Metzia 109b:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:48:57.874Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">קופא סבא פלגא</strong> - גפן שהזקינה בכרם הרי הוא כשאר זמורות שחולקין בהם ונוטל בה שתלא פלגא כשאר פירות דכיון דאורחה בהכי אדעתא דהכי נחת:"
+  },
+  "Rashi on Bava Metzia 109b:6:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:49:12.597Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:6:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שטפה נהר</strong> - ובאו לחלק העצים הוה ליה כי שתלא דמיסתלק בלא זמניה ושקיל ריבעא שטפה נהרא פעמים שעוקרין לגמרי ופעמים ששוטף את הקרקע ומכחישו ואין ראוי לצמוח בו כלום עד זמן מרובה:"
+  },
+  "Rashi on Bava Metzia 109b:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:49:22.897Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ההוא גברא דמשכין פרדיסא לחבריה</strong> - משכן לו כרם במשכנתא דסורא א\"נ בנכייתא:"
+  },
+  "Rashi on Bava Metzia 109b:7:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:49:35.451Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וקש</strong> - הזקין ובזמנו שהיה ראוי לכך:"
+  },
+  "Rashi on Bava Metzia 109b:7:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:49:46.663Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:7:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">פירא הוי</strong> - עצים שבו ויטלם המלוה:"
+  },
+  "Rashi on Bava Metzia 109b:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:50:21.727Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יבש האילן</strong> - במשכנתא קאי:"
+  },
+  "Rashi on Bava Metzia 109b:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:50:32.637Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מה נקצץ בזמנו</strong> - שאין אדם קוצץ אילן שעושה פירות אלא בזמנו שחדל לו מעשות פרי:"
+  },
+  "Rashi on Bava Metzia 109b:9:1": {
+    "dependsOn": [
+      "Bava Metzia 109b:9"
+    ],
+    "generatedAt": "2026-12-27T14:51:06.836Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Bava Metzia 109b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בלא זמנו</strong> - ומודה אביי בלא זמנו שחדל לעשות פרי דכיון דלאו אורחיה לאו פירא הוא ולאו אדעתא דהכי נחת:"
+  },
+  "Tosafot on Bava Metzia 109b:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:52:39.603Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Bava Metzia 109b:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נפלו לה זיתים זקנים ימכרו וילקח בהן קרקע ובעל אוכל פירות</strong> - אבל לא יקצוץ עצים אלמא קרנא הוי וקשה לאביי דאמר עצים פרי הוי במקום שאין פרי אחר ותימה דמאי פריך דהתם ע\"כ מיירי שעושין קצת פירות מדפליג התם רבי יהודה ואמר לא תמכור מפני שבח בית אביה ומוקי ליה התם בשדה שאינה שלה ואי ליכא פירות כלל מה שבח בית אביה יש הלא בעל השדה לא יניחם לעמוד שם יותר אחר שנתייבשו והבעל יקוץ אותם לעצים וכן משמע נמי מעיקרא דבעי לאוקמי פלוגתייהו בנפלו לה זיתים בשדה שלה ופליגי אבל בשדה שאינה שלה דברי הכל ימכרם ופריך והא עבדים ושפחות זקנים דהוי כנפלו בשדה שאינה שלה ופליגי והנהו עבדים ושפחות ע\"כ כשעושין קצת מלאכה דאי לאו הכי מה מכירה שייך בהם דמי יקנה וה\"נ מיירי דאיכא בזיתים קצת פירי ולכך הוו קרנא אפילו לאביי ולפי שאין עושין אלא פירות מועטין ילקח בהן קרקע ויאכל פירות וזהו טובת שניהם אבל בשמעתין דליכא פרי אז העצים מיקרו פרי לאביי וי\"ל דמ\"מ מוכח שפיר דקרנא הוי אפילו כשיבש לגמרי ולהכי קאמר תנא קמא ילקח בהן קרקע אפילו מעתה שעושין קצת פירות לטובתו של בעל ופליג ארשב\"ג דאמר לא תמכור משום שבח בית אביה ולא חיישינן לטובת הבעל כל זמן שעושין קצת פירות עד שתייבש לגמרי ואז ילקח בהן קרקע אבל לאביי דאמר פרי הוי וכשייבש לגמרי נוטל בעל הבית הכל אם כן אין זה טובת הבעל מה שלקח בהן קרקע ואוכל פירות משלו כי טוב לו יותר להמתין מעט עד שתייבש לגמרי ויהא הכל שלו:"
+  },
   "Tosafot on Bava Metzia 109b:1:1": {
     "dependsOn": [],
     "generatedAt": "2026-12-27T06:59:52.356Z",
@@ -120,5 +273,50 @@
       "Tosafot on Bava Metzia 109b:1:1"
     ],
     "sourceText": "<strong class=\"dibur-hamatchil\">וספר מתא כמותרין ועומדין</strong> - <span class=\"rashi-quotation\">פי' בקונטרס</span> משום דשבשתא כיון דעל על לכך חשיב פסידא דלא הדר וליתא דרבא גופיה אית ליה בפ' לא יחפור <span class=\"parenthesized\">(ב\"ב דף כא. ושם)</span> דשבשתא ממילא נפקא אלא להכי קרי ליה הכא פסידא דלא הדר לפי שבאותה שעה שלימדו שיבושים נתבטל לו לימוד של אמת:"
+  },
+  "Tosafot on Bava Metzia 109b:7:1": {
+    "dependsOn": [
+      "Bava Metzia 109b:7"
+    ],
+    "generatedAt": "2026-12-27T14:50:10.836Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Bava Metzia 109b:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">רבא אמר קרנא הוי</strong> - וא\"ת והא קופא סבא פלגא ודוחק לומר דפליג רבא אדרב מניומי וי\"ל דקופא סבא פלגא משום דשתלא שקיל אפילו בגוף הקרקע פלגא וכי מסתלק בלא זמניה הוא דשקיל ריבעא משום דעליו לשלם אפילו מה שהבעל יצטרך ליתן לאריס שישמור חלקו שהיה מוטל על השתלא לשמור וכן שטפה נהרא ריבעא דאדעתא דהכי נחית שאם יסתלק בלא זימניה באיזה ענין שיסתלק שלא יקח אלא ריבעא ובקופא סבא שאין עוד מה לשמור שקיל פלגא אבל הכא המלוה אין לו בגוף כלום אלא בפירות:"
+  },
+  "Tosafot on Bava Metzia 109b:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:50:49.668Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Bava Metzia 109b:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">מה נקצץ בזמנו</strong> - דאין דרך לקצוץ שלא בזמנו ולהפסיד פירות ועוד דאמרינן בפרק לא יחפור <span class=\"parenthesized\">(ב\"ב דף כו.)</span> האי דיקלא דטעון קבא אסור למיקציה ואית דגרסי איפכא יבש בזמנו ואין נראה לר\"י:"
+  },
+  "Tosafot on Bava Metzia 109b:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T14:51:24.070Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Bava Metzia 109b:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לא מה יבש שלא בזמנו</strong> - יבש משמע שלא בזמנו מדלא קתני הזקין ואע\"ג דהזקין נמי משמע שלא בזמנו כדאמרינן בסמוך אימא והזקינו הזקינו משמע בין בזמנו בין שלא בזמנו אבל יבש לא משמע אלא שלא בזמנו:"
+  },
+  "Tosafot on Bava Metzia 109b:9:2": {
+    "dependsOn": [
+      "Bava Metzia 109b:9",
+      "Maharsha: Chidushei Halachot on Bava Metzia 109b:2"
+    ],
+    "generatedAt": "2026-12-27T14:52:00.852Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Bava Metzia 109b:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אף נקצץ שלא בזמנו</strong> - וא\"ת ואמאי איצטריך למימר אף נקצץ שלא בזמנו והא מעיקרא לא פריך אלא מיבש דהוה דומיא דנקצץ אבל מנקצץ בזמנו לא פריך משום דאיכא למימר דנקצץ בזמנו היינו לאחר שיבש שלא בזמנו והשתא דשני ליה מיבש תו לא קשיא ליה לאביי וי\"ל דמעיקרא נמי קשיא ליה מנקצץ דנקצץ משמע סתמא אחר שיבש בזמנו כמו שדרכו והא דקאמר מה נקצץ בזמנו אף יבש בזמנו משום שרוצה להקשות משניהם אי נמי לא איצטריך אלא לאפוקי דלא נידוק איפכא נקצץ דומיא דיבש כדמשני בתר הכי:"
   }
 }
