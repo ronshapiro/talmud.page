@@ -7,7 +7,7 @@ import {runGeminiApi} from "./gemini_runner";
 import {TaskLogger} from "./parallel_logger";
 import {runT3} from "./t3_runner";
 
-export {appendImageAttachmentsToPrompt, TaskLogger};
+export {appendImageAttachmentsToPrompt};
 
 export type AgentBackend =
   | "claude"

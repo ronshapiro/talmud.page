@@ -42,28 +42,15 @@ import {
 import {
   ConversationHealthWarning,
   ConversationWatchdogConfig,
-  resolveParallelConcurrency,
   TaskLogger,
 } from "./parallel_logger";
 import {
   createQueueWorker,
   QueueWorkerStrategy,
-  WorkExecutionContext,
   WorkQueue,
 } from "./work_queue";
 
-export {
-  ConversationHealthWarning,
-  ConversationWatchdogConfig,
-  createQueueWorker,
-  isLongThreadBackend,
-  LongThreadSessionManager,
-  QueueWorkerStrategy,
-  resolveParallelConcurrency,
-  TaskLogger,
-  WorkExecutionContext,
-  WorkQueue,
-};
+export {LongThreadSessionManager, isLongThreadBackend};
 
 /**
  * Translates and punctuates Rashi/Tosafot comments — the first task type on the new agentic

@@ -7,12 +7,14 @@ import {commitAndPushPendingCandidates, makeRealCommitPendingDeps} from "./commi
 import {getTaskModelConfig} from "../precomputed/rsi_state/model_routing";
 import {
   ConversationWatchdogConfig,
+  resolveParallelConcurrency,
+} from "./parallel_logger";
+import {
   generateAndRecord,
   isFreshTranslation,
   listCandidatesForAllBooks,
   listCandidatesForBook,
   recordGenerationForCandidate,
-  resolveParallelConcurrency,
   runTranslationWithSignalHandling,
   TASK_TYPE,
   TranslationCandidate,
