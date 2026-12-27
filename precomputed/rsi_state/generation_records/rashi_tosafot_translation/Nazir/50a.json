@@ -1,0 +1,394 @@
+{
+  "Rashi on Nazir 50a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:35:06.109Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ש</strong> - חלב נבלה שהמחהו באור שהתיכו באור:"
+  },
+  "Rashi on Nazir 50a:10:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:35:16.353Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">טמא</strong> - דעדיין אוכל ראוי הוא:"
+  },
+  "Rashi on Nazir 50a:10:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:35:27.871Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:10:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">המחהו בחמה טהור</strong> - דפרחה טומאתו:"
+  },
+  "Rashi on Nazir 50a:10:4": {
+    "dependsOn": [
+      "Rashi on Nazir 50a:10:1",
+      "Rashi on Nazir 50a:10:2",
+      "Rashi on Nazir 50a:10:3"
+    ],
+    "generatedAt": "2026-12-27T07:35:48.440Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:10:4"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי ס\"ד דיש נצל לבהמה אפי' המחהו</strong> - בחמה ליהוי טמא כי חזר וקרש:"
+  },
+  "Rashi on Nazir 50a:11:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:36:46.071Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:11:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">לעולם אימא לך דיש נצל לבהמה</strong> - והכא היינו טעמא דכי המחהו בחמה טהור דאימת קא ממחי ליה חמה לבתר דאסרח וכיון דאסרח תו לא חזי אפי' לאכילת כלב ומשום הכי טהור ואינו מטמא אפי' בטומאה קלה:"
+  },
+  "Rashi on Nazir 50a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:36:56.861Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תנן התם כל הניצוק טהור</strong> - כל משקין שמריקין מכלי אל כלי אע\"פ שנטמא תחתון וקילוח יורד משפה לשפה לא נעשה חיבור כדי לטמא העליון:"
+  },
+  "Rashi on Nazir 50a:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:37:22.953Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חוץ מדבש הזיפים</strong> - מאותו דבש שהוא עבה ויכולין לזייפו לערב בו משקין אחרים וזיפים משמע לשון זיוף כדמפ' במס' סוטה בפ' בתרא <span class=\"parenthesized\">(דף מח:)</span>:"
+  },
+  "Rashi on Nazir 50a:13:2": {
+    "dependsOn": [
+      "Exodus 16:31",
+      "Rashi on Nazir 50a:13:1"
+    ],
+    "generatedAt": "2026-12-27T07:37:56.496Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:13:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">והצפיחית</strong> - כמו כצפיחית בדבש <span class=\"parenthesized\">(שמות ט״ז:ל״א)</span> ברישקרי\"ש בלע\"ז והואיל והן עבין נעשה תחתון כמו מחובר לעליון שהקילוח היורד למטה למשקין טמאין נעשה כולו טמא ואפילו העליון אבל דבש שלנו שאינו עב הואיל וצלול הוא ניצוק שבו טהור ככל המשקין:"
+  },
+  "Rashi on Nazir 50a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:27:46.004Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ועדיין יאמר על אבר ממנו מגלח</strong> - ובלבד שיהא עליו בשר כראוי ואע\"פ שאין עליו כזית בשר על מת כולו לא כ\"ש:"
+  },
+  "Rashi on Nazir 50a:2:1": {
+    "dependsOn": [
+      "Nazir 50a:2"
+    ],
+    "generatedAt": "2026-12-27T07:28:23.336Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי אמר ר\"מ דעל מת מגלח כי ההיא דאמר ר' יוחנן לא נצרכה אלא לנפל כו'</strong> - ובמס' חולין קאי וה\"נ בנפל שלא נתקשרו אבריו בגידין יפה יפה אמר ר\"מ דמיטמא ואע\"פ שאין עליו בשר:"
+  },
+  "Rashi on Nazir 50a:3:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:28:56.678Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ורבא אמר</strong> - כי אמר ר\"מ ברוב בניינו של מת או ברוב מניינו שאין עליהן כזית בשר ואין בין כולו רובע הקב עצמות דאע\"ג דבעלמא לא הוי חשיב לענין טומאת אהל אא\"כ שיהא בהן רובע עצמות גבי נזיר הוי חשוב כמת שלם הואיל דאית ביה רוב בניינו או רוב מניינו שהוא מיטמא עליו ומגלח עליהם:"
+  },
+  "Rashi on Nazir 50a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:29:39.310Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">שקרש</strong> - שנימוח ואח\"כ קרש:"
+  },
+  "Rashi on Nazir 50a:4:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:29:52.586Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:4:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ומוהל שהרתיח</strong> - שיצא מבשר המת כמין מים והרתיח ליקרש ע\"י רתיחות שהרתיח דכל הני נצל כבשר המת דמי ונזיר מגלח עליו:"
+  },
+  "Rashi on Nazir 50a:4:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:30:04.208Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:4:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">נצל</strong> - לשון הפרש כמו ויצל אלהים <span class=\"parenthesized\">(בראשית לא)</span>:"
+  },
+  "Rashi on Nazir 50a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:30:32.379Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">היכי דמי אילימא דלא ידעינן</strong> - אי ההיא משקה דקרש הוי מן המת כלומר דידעינן ודאי דלאו ממת הוא:"
+  },
+  "Rashi on Nazir 50a:5:2": {
+    "dependsOn": [
+      "Rashi on Nazir 50a:5:1"
+    ],
+    "generatedAt": "2026-12-27T07:30:56.662Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:5:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי קרש אמאי מיטמא</strong> - הא ידעי' דלאו ממת הוא:"
+  },
+  "Rashi on Nazir 50a:5:3": {
+    "dependsOn": [
+      "Rashi on Nazir 50a:5:1",
+      "Rashi on Nazir 50a:5:2"
+    ],
+    "generatedAt": "2026-12-27T07:31:15.276Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:5:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ואי מן המת הוא</strong> - בודאי אפילו לא קרש אמאי לא מטמא:"
+  },
+  "Rashi on Nazir 50a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:31:49.752Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">א\"ר ירמיה בסתם</strong> - כלומר ספוקי מספקא לן אי דמת הוי אי לא הלכך אי קרש ודאי מגופיה של מת הוא ולא כיחו וניעו ואי לא קרש דלמא כיחו וניעו הוא דהא ליכא כיחו וניעו במת טמא דכל המשקים היוצאים ממת טהורין חוץ מן הדם:"
+  },
+  "Rashi on Nazir 50a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:32:18.701Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">כי גמירי</strong> - דנצל מטמא ההוא דאתי מאדם אבל נצל דאתי מבהמה לא מטמא כנבלה:"
+  },
+  "Rashi on Nazir 50a:7:2": {
+    "dependsOn": [
+      "Nazir 50a:7"
+    ],
+    "generatedAt": "2026-12-27T07:33:09.649Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:7:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">או דלמא לא שנא והניחא</strong> - דלא איצטריך ליה למיבעי אית ליה נצל או לא אליבא דמ\"ד דטומאה חמורה כלומר דטומאת נבלה הוי לעולם כל זמן דחזי לאכילה לגר הלכך כיון דנצל הוא לא חזי לאכילת אדם לא מטמא:"
+  },
+  "Rashi on Nazir 50a:9:1": {
+    "dependsOn": [
+      "Nazir 50a:9"
+    ],
+    "generatedAt": "2026-12-27T07:34:23.946Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא למ\"ד דטומאה חמורה לעולם הוא עד דמיפסל מאכילת כלב הכא מאי</strong> - מי אמרי' כיון דאכתי חזי לאכילת כלב אכתי מטמא כזית נבלה או דלמא כיון דנמוח כעפרא בעלמא דמי ולא מטמא טומאה קלה:"
+  },
+  "Rashi on Nazir 50a:9:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:34:34.228Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Rashi on Nazir 50a:9:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עד לכלב</strong> - כל זמן שלא תיפסל מאכילת כלב שאינה מוסרחת כ\"כ שהכלב אינו רוצה לאוכלה:"
+  },
+  "Tosafot on Nazir 50a:10:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:36:04.550Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:10:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ש המחהו באור טמא</strong> - גבי נבלת עוף טהור מיתניא <span class=\"parenthesized\">(חולין דף קכ.)</span> המחהו לשומן של נבלת עוף טהור באור טמא דמשום הכי לא נפסל מלאכול לכלב כדמעיקרא דדרך להמחות שומן באור:"
+  },
+  "Tosafot on Nazir 50a:10:2": {
+    "dependsOn": [
+      "Nazir 50a:10"
+    ],
+    "generatedAt": "2026-12-27T07:36:30.472Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:10:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">בחמה טהור</strong> - דכשנימוח בחמה הוא מסריח מחום השמש ואינו ראוי לאכילת אדם ולכך הוא טהור ואי ס\"ד יש נצל לבהמה וה\"ה לנבלת עוף טהור אפילו בחמה נמי ליטמא דאכתי הוא ראוי לכלב אלא ש\"מ דאין נצל ולכך הוא טהור אבל באור מיהא כיון שהמחהו בידים עדיף מנצל דלא הוי אלא כשנרקב ונמחה מעצמו ומשני אימת קא ממחו לבתר דקא מסרח ובתר דאסרח מכח החמה מבאיש למאד דה\"ל כעפרא דאף לכלב אינו ראוי ולא דמי לנצל דבהמה שנמחה בלא חמה וראוי אכתי לכלב:"
+  },
+  "Tosafot on Nazir 50a:12:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:37:09.494Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:12:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">תנן התם</strong> - בפרק [חמישי] דמכשירין כל הנצוק טהור שאם יצק ועירה משקין טהורים לתוך משקין טמאין מלמעלה למטה לא נטמאו הטהורים דנצוק אינו חיבור לא לטומאה ולא לטהרה:"
+  },
+  "Tosafot on Nazir 50a:13:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:38:14.329Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:13:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">חוץ מן דבש הזיפים</strong> - בפרק בתרא דסוטה <span class=\"parenthesized\">(דף מח:)</span> מפרש רבי יוחנן מאי זיפים דבש שמזייפין אותו לפי שהוא עב יותר מדאי ומשימין בו מים ואינו ניכר רשב\"ל אומר על שם מקומו שנאמר זיף וטלם ובעלות וצפיחית כמו כצפיחית בדבש כלומר שרודה אותו מן הכוורת מעורב עם השעוה ובערוך פירש עיסה שמטוגנת בדבש באלו נצוק טמא דמתוך שהוא עב [הרבה] חשיב אוכל וכאילו העליון והתחתון מעורבין יחד זה בזה ולכך הנצוק הוי חיבור:"
+  },
+  "Tosafot on Nazir 50a:1:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:28:01.417Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:1:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עדיין</strong> - יכול להקשות ולומר על אבר ממנו מגלח כדתנן במתניתין ומיירי דאפילו אין עליו כזית בשר כדתנן פ\"ק דאהלות שהאברים אין להם שיעור כל שכן על מת שלם ואכתי מאי קמשמע לן על המת:"
+  },
+  "Tosafot on Nazir 50a:2:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:28:40.226Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:2:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא כדאמר ר' יוחנן לא נצרכה אלא לנפל שלא נתקשרו אבריו בגידין</strong> - [ואית] בו כזית בשר ואבר מאותו נפל אינו מטמא באהל כיון שאין בו גידין דלא מיקרי אבר אלא עצם ובשר וגידין ועל כל המת מגלח אע\"פ שאין לו עדיין גידין והא דקאמר הכא כדאמר ר' יוחנן פי' רבינו יצחק דאמתניתין דאהלות אמרה דקתני המת וכזית מן המת דמטמא באהל מוקי לה רבי יוחנן בנפל שלא נתקשרו אבריו בגידין:"
+  },
+  "Tosafot on Nazir 50a:3:1": {
+    "dependsOn": [
+      "Nazir 50a:3"
+    ],
+    "generatedAt": "2026-12-27T07:29:29.913Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:3:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">רבא אמר לא נצרכה אלא לרוב בנינו ולרוב מנינו שאין בהם רובע עצמות</strong> - והיינו על המת דקתני במתני' דליכא אבר שלם ולרבותא נקט שאין בהם רובע עצמות דשיעורא דנזיר הוא בחצי קב <span class=\"parenthesized\">(אלא לרבותא)</span> דאע\"פ שאין בו רובע עצמות הוא מגלח כיון שיש בו רוב הבנין או רוב המנין אבל אם אין בו רוב הבנין או רוב המנין אינו מגלח אא\"כ יש בו חצי קב כדאמרינן במתני' דאין מגלח על אהל רובע עצמות ואית ספרים דגרסי לא נצרכה אלא לשדרה וגולגולת שאין בו רובע עצמות והכי נמי בפרקין לקמן <span class=\"parenthesized\">(נזיר דף נג. ושם)</span> פריך והאמר רבא לא נצרכה אלא לשדרה וגולגולת שאין בו רובע עצמות ולא מצינו שאמר רבא בעלמא אם לא כאן ולכך הגיהו בספרים כן ולא גרסי' ליה דהיכי מצינן למימר דעל המת דמתני' איירי בשדרה וגולגולת והא קתני במתני' בהדיא ועל השדרה ועל הגולגולת לכך יש לגרוס [אלא] לרוב בנין דלא תניא במתני' בפירוש ומהאי טעמא נמי ניחא אמאי לא משני רבא אמתני' דאהלות כדמשני הכא על המת דקתני התם לרוב בנינו או לרוב מנינו משום דבמתני' דבאהלות קתני בהדיא על רוב בנין או על רוב מנין דמטמא באהל הלכך ליכא לפרושי התם על המת אלא כר' יוחנן וא\"כ לר' יוחנן תנא ושייר במתני' רוב בנינו ורוב מנינו אי ס\"ל דנזיר מגלח עלייהו:"
+  },
+  "Tosafot on Nazir 50a:4:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:30:18.139Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:4:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">ת\"ר איזהו נצל בשר המת שקרש</strong> - כך היא ברייתא בשר המת שקרש שנימוח הבשר מתחלה ואח\"כ קרש וכן מוהל שהרתיח מוהל היוצא מן המת והרתיחו באור והעלה רתיחות היינו נצל וכזית מטמא באהל:"
+  },
+  "Tosafot on Nazir 50a:5:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:31:34.317Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:5:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">היכי דמי אי לא ידעי' דדידיה הוא</strong> - כלומר שאין אנו יודעים אם המוהל הזה מבשר המת שנימוח או מכיחו וניעו שהן טהורים כי קריש מאי הוי היכי מגלח על הספק ואי דידעינן דדידיה הוא ואע\"ג דלא קריש נמי ול\"ל דקריש כיון דידעינן שהוא מבשר המת:"
+  },
+  "Tosafot on Nazir 50a:6:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:32:07.378Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:6:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">א\"ר ירמיה בסתם</strong> - כלומר דידעינן דבא מזה המת אבל לא ידעינן מוהל זה מבשרו או מכיחו קירש ודאי מוהל הוא הבא מבשר המת ואי לא קירש כיחו וניעו הוא וה\"נ יש לפרש גבי הרתיח דלא ידעינן וכי הרתיח והעלה רתיחות ודאי מוהל הבא מהמת הוא וזהו נצל לא הרתיח כיחו וניעו הוא:"
+  },
+  "Tosafot on Nazir 50a:7:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:33:25.133Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:7:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">יש נצל לבהמה</strong> - כזית מן הנבלה שנרקב מאליו ונימוח מי מטמא במגע ובמשא או לאו ולא לענין גילוח דנזיר קבעי:"
+  },
+  "Tosafot on Nazir 50a:8:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:33:35.046Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:8:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">טומאה חמורה</strong> - היינו טומאת נבילות לטמא אדם במגע ובמשא:"
+  },
+  "Tosafot on Nazir 50a:8:2": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:33:52.492Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:8:2"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">עד לגר</strong> - עד שתפסל מלאכול לגר כדכתיב <span class=\"parenthesized\">(דברים יד)</span> לגר אשר בשעריך תתננה ואכלה הראויה לגר קרויה נבילה לטמא במגע ובמשא והכא כיון שאינה ראויה לא מטמא וליכא למיבעי מידי אי יש נצל דאפילו אם תימצי לומר דיש נצל לבהמה הכא טהורה כיון דכבר נפסלה מאכילת גר:"
+  },
+  "Tosafot on Nazir 50a:8:3": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:34:06.114Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:8:3"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">וטומאה קלה</strong> - פי' שאר אוכלין שאינן מטמאין אלא כביצה לשאר אוכלין ומשקין ומטמאין טומאת אוכלין עד שיפסלו מאכילת כלב ומהאי סיומא לא נפקא מידי לסוגיא דידן אלא אגב רישא נקטיה:"
+  },
+  "Tosafot on Nazir 50a:9:1": {
+    "dependsOn": [],
+    "generatedAt": "2026-12-27T07:34:52.683Z",
+    "model": "gemini-helium-medium",
+    "promptVersion": "v3",
+    "sourceRefs": [
+      "Tosafot on Nazir 50a:9:1"
+    ],
+    "sourceText": "<strong class=\"dibur-hamatchil\">אלא למ\"ד טומאה חמורה עד לכלב מאי</strong> - כלומר לדידיה איכא למיבעי מי הוי של בהמה חשיב כבשר נבלה ומטמאה לאדם במגע ובמשא שהרי אכתי ראוי לכלב הוא או לא גמירי נצל בהמה להחשב כבשר ואע\"ג דראוי לכלב עפרא בעלמא הוי ואינו מטמא:"
+  }
+}
