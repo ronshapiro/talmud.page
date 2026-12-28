@@ -152,8 +152,8 @@
   "Tosafot on Yevamot 49a:11:1": {
     "dependsOn": [],
     "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-28T22:08:44.357Z",
-    "model": "gemini-4-neon-medium",
+    "generatedAt": "2026-12-28T23:05:25.994Z",
+    "model": "gemini-4-neon-xhigh",
     "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [

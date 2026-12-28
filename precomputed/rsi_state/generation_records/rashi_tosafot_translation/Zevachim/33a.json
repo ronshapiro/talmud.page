@@ -244,8 +244,8 @@
   "Tosafot on Zevachim 33a:5:1": {
     "dependsOn": [],
     "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-28T22:21:31.081Z",
-    "model": "gemini-4-neon-medium",
+    "generatedAt": "2026-12-28T22:50:24.362Z",
+    "model": "gemini-4-neon-xhigh",
     "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [
