@@ -244,9 +244,9 @@
   },
   "Tosafot on Bava Metzia 97a:14:2": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T11:01:27.890Z",
-    "model": "gemini-helium-medium",
+    "failureReason": "The proposed Hebrew changes 'איני יודע' to 'אינו יודע' in 'דאי בעי אומר \"אינו יודע\"!'.",
+    "generatedAt": "2026-12-28T21:16:55.197Z",
+    "model": "gemini-4-neon-medium",
     "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [

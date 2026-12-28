@@ -187,10 +187,8 @@
   },
   "Tosafot on Avodah Zarah 73b:17:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-14T08:16:33.580Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:04:06.931Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Avodah Zarah 73b:17:1"
