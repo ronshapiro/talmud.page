@@ -216,11 +216,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ועשאו וילון טהור מן המדרס</strong> - וכגון דעבד ביה שינוי מעשה כדאמר בפרק במה אשה <span class=\"parenthesized\">(שבת ד' נח:)</span> דאין עולין מטומאתן אלא בשינוי מעשה ובמסכת כלים בפרק הכרים <span class=\"parenthesized\">(מ\"ו)</span> מפרש איזו היא שינוי מעשה דתנן סדין שהוא טמא מדרס עשאה וילון טהור מן המדרס אבל טמאה טמא מת מאימתי טהרתה ב\"ש אומרים משיתפר וב\"ה אומרים משיקשר ר\"ע אומר משיקבע וכי באיזה מדרס נגע זה לפי מה שהוא ר\"ל דלא אמרינן שבע ליה טומאה צ\"ל דאיירי בבגד שלא נקפל משדרס עליו הזב ועוד צ\"ל דלא מיירי בשדרס עליו ברגלו ערום או נעול או בדבר שמטמא מדרס דא\"כ אתיא ליה מדרס ומגע בבת אחת ובבת אחת לא אמרינן שבע ליה טומאה כדמסקי' אלא כגון שיש פשוטי כלי עץ מפסיקין או דברים שאין מטמאין מדרס:"
   },
   "Tosafot on Menachot 24b:3:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-13T13:59:40.544Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Menachot 24b:3"
+    ],
+    "generatedAt": "2026-12-28T21:50:07.581Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Menachot 24b:3:1"

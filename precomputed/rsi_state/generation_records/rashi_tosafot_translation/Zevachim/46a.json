@@ -111,10 +111,8 @@
   },
   "Rashi on Zevachim 46a:2:2": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-17T17:08:08.700Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:23:45.541Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Zevachim 46a:2:2"
@@ -263,10 +261,8 @@
   },
   "Tosafot on Zevachim 46a:6:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-17T17:13:43.090Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:24:41.679Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 46a:6:1"
@@ -275,10 +271,8 @@
   },
   "Tosafot on Zevachim 46a:7:1": {
     "dependsOn": [],
-    "failureReason": "The expansion in <abbr title=\"בפרק\">פ'</abbr> is inaccurate because פ' stands for פרק, not בפרק.",
-    "generatedAt": "2026-12-17T17:14:53.062Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:24:07.759Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 46a:7:1"

@@ -210,12 +210,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ורבי יוחנן אמר קדושה חלה על העוברין</strong> - ואם הקדיש עובר במעי אמו חולין קדיש ואם הפריש חטאת מעוברת הוי כמפריש שתי חטאות לאחריות ולא הוי כולד חטאת אלא הולד קדושתו קדושת הפה מכח האדם ולא מכח האם לא מצינו ולד חטאת דאזיל למיתה אלא במקדיש חטאת ריקנית ועיברה:"
   },
   "Tosafot on Temurah 10a:12:4": {
-    "costUsd": 0.4949278999999999,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T21:41:56.787Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:57:50.593Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Temurah 10a:12:4"

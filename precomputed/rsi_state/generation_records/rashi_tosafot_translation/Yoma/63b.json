@@ -211,10 +211,8 @@
   },
   "Tosafot on Yoma 63b:2:1": {
     "dependsOn": [],
-    "failureReason": "Do not wrap וגו', וכו', הקב\"ה, רש\"י, or חז\"ל in <abbr> tags. Leave them untouched without <abbr> as they are recognized solely by their abbreviation.",
-    "generatedAt": "2026-12-25T10:49:58.228Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:12:54.000Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 63b:2:1"

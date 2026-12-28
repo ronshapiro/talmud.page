@@ -121,12 +121,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">וקדשה לה</strong> - ראשונה קידשה את המקום וכשנכנסה אחרונה לשם לא נפסלה ביוצא שלא עברה במקום חול אלא במקום מקודש:"
   },
   "Rashi on Shevuot 15b:15:2": {
-    "costUsd": 0.1631038,
     "dependsOn": [],
-    "failureReason": "The proposed Hebrew inserts the explanatory word ולכן in a span but leaves the original 'או' before 'שתיהן יאכלו', which makes the sentence ungrammatical and misleading; it also adds a comma. English '[and therefore]' is unsupported by the original structure.",
-    "generatedAt": "2026-11-29T03:08:14.049Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:51:29.730Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 15b:15:2"
@@ -134,12 +131,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">כי הדדי נינהו</strong> - שתיהן מקדשות יחד או שתיהן יאכלו או שתיהן ישרפו:"
   },
   "Rashi on Shevuot 15b:16:1": {
-    "costUsd": 0.1927357,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-29T03:09:01.046Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:51:46.074Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 15b:16:1"
@@ -213,12 +207,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">נבנייה ביום טוב</strong> - יגמור את הבנין ביום טוב:"
   },
   "Rashi on Shevuot 15b:5:2": {
-    "costUsd": 0.1000916,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T19:03:17.953Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:51:56.359Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 15b:5:2"

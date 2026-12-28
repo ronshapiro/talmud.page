@@ -171,10 +171,8 @@
   },
   "Tosafot on Meilah 13a:10:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-02T21:33:19.785Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:42:51.911Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Meilah 13a:10:1"

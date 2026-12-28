@@ -99,12 +99,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מה היו עושין בה</strong> - להכשירה לשנה הבאה דאין לך שנה שאין בה מותר קטורת משלשת מנים יתירים שמפטמין בכל שנה למלוא חפנים ביוה\"כ ואי אפשר שיכנסו כולם בחפניו כדתניא בכריתות <span class=\"parenthesized\">(דף ו:)</span> אחת לששים או לשבעים שנה היתה חציה של שיריים:"
   },
   "Rashi on Shevuot 10b:9:4": {
-    "costUsd": 0.0869914,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T03:08:05.164Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:50:35.344Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 10b:9:4"

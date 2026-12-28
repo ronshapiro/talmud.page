@@ -66,12 +66,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">פורקה</strong> - הזר אין צריך כהן לסתור סידורה אלא הזר בעצמו:"
   },
   "Rashi on Yoma 27b:4:1": {
-    "costUsd": 0.1816578,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T13:35:33.414Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:03:10.279Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 27b:4:1"

@@ -91,10 +91,8 @@
   },
   "Rashi on Yoma 64b:7:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T11:09:51.270Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:13:41.460Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 64b:7:1"
@@ -132,11 +130,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">יעמד חי ולא שחבירו מת</strong> - לעיל כי קאמר דטעמא דרבי יוחנן משום דכתיב בהם לא הוה מצי למימר דטעמא משום דכתיב יעמד חי ולא שכבר עמד ואע\"ג דלא ידע לברייתא מכל מקום טעמא דידיה מהאי קרא ובשאר קרבנות מודה לדרב דילפינן ממום עובר דהא אפילו בשאר קרבנות פליג עליה דרב דסבירא ליה בעלי חיים נדחין ואפילו דיחוי מעיקרו הוי דיחוי כההיא דבהמה של שני שותפין וצריך לומר דתניא כוותיה דרבי יוחנן ולא מטעמיה דטעמא דר' יוחנן מבהם כדלעיל דסבירא ליה בעלי חיים נדחין והאי תנא סבר אין דיחוי אלא בשחוטין דיליף מבעל מום עובר כרב בשאר קרבנות לבד מהכא דגלי קרא יעמד חי:"
   },
   "Tosafot on Yoma 64b:6:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T11:08:31.162Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Yoma 64b:6",
+      "Rashi on Yoma 64b:6:1",
+      "Rashi on Yoma 64b:6:2"
+    ],
+    "generatedAt": "2026-12-28T22:14:53.371Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 64b:6:1"

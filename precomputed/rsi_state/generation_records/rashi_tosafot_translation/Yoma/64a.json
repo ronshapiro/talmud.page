@@ -110,11 +110,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הא על ידי תערובת מרצו כדתנן כו'</strong> - וסבירא ליה כרבי אליעזר א\"נ אפילו כרבנן אע\"ג דפליגי עליה רבנן התם בברייתא רבנן דמתני' שרו מדאורייתא כדמשמע לישנא דמתניתין דלא אסרו אלא אבר הנשאר אבל אותם שקרבו ועלו למערכה לא ירדו ומדרבנן הוא דאסרי לכתחילה כדמשמע לישנא דמתניתין אפי' קרבו כולם חוץ מאחד מהם יצא לבית השריפה:"
   },
   "Tosafot on Yoma 64a:12:1": {
-    "dependsOn": [],
-    "failureReason": "The proposed Hebrew misuses `<abbr title=\"שלש\">שלשה</abbr>` on a non-abbreviated word (שלשה is not an abbreviation).",
-    "generatedAt": "2026-12-25T11:01:41.416Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Yoma 64a:12",
+      "Zevachim 77b:4",
+      "Zevachim 77b:3"
+    ],
+    "generatedAt": "2026-12-28T22:13:16.953Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 64a:12:1"

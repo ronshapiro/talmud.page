@@ -165,11 +165,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מעיקרא לא</strong> - דאם נולד קודם הרגל אינו מגלח ברגל הואיל והיה יכול לגלח קודם הרגל:"
   },
   "Rashi on Moed Katan 14a:3:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-10T11:59:35.562Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Moed Katan 14a:3"
+    ],
+    "generatedAt": "2026-12-28T21:43:55.801Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Moed Katan 14a:3:1"

@@ -21,10 +21,8 @@
   },
   "Rashi on Shevuot 20b:12:1": {
     "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 673 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-12-03T18:33:35.182Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:53:42.668Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 20b:12:1"
@@ -193,10 +191,8 @@
   },
   "Tosafot on Shevuot 20b:4:1": {
     "dependsOn": [],
-    "failureReason": "The proposed Hebrew wraps the non-abbreviated word \"לרבי\" in an <abbr> tag and applies an <abbr> tag to the chapter number \"בפ\"ב\".",
-    "generatedAt": "2026-12-03T18:28:49.652Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:54:37.662Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 20b:4:1"

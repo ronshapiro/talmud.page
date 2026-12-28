@@ -174,11 +174,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">התם איכא שיעורא</strong> - מעיקרא שלם הוא ונחלק הלכך כשחזר ועירבו חזר שמו עליו:"
   },
   "Rashi on Zevachim 31a:6:2": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-08T07:15:04.463Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Zevachim 31a:6:1"
+    ],
+    "generatedAt": "2026-12-28T22:18:01.697Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Zevachim 31a:6:2"

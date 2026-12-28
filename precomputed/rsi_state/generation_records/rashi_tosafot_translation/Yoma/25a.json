@@ -11,12 +11,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הראש והרגל</strong> - של ימין בכהן אחד ושני הידים בכהן שני:"
   },
   "Rashi on Yoma 25a:10:10": {
-    "costUsd": 0.20762709999999998,
     "dependsOn": [],
-    "failureReason": "The added explanation word 'שהוא' is wrongly inserted before the bracketed [האחד]. It should not interrupt the source phrase 'בפייס זה [האחד]', and the English doesn't reflect it.",
-    "generatedAt": "2026-11-28T03:12:45.514Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:01:30.290Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 25a:10:10"
@@ -255,12 +252,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">כדקתני רב שמואל בר יהודה</strong> - לקמן בפרק ג' <span class=\"parenthesized\">(יומא דף לה:)</span> שהיו אמותיהן של כהנים עושות לבניהם משלהם כמין בגדי כהונה להראות תפארת עושרן ונוי מלאכתן וכמה הן מהדרות מצות דקתני כהן שעשתה לו אמו כתונת לובשה ועובד בה עבודת יחיד:"
   },
   "Rashi on Yoma 25a:6:1": {
-    "costUsd": 0.23318040000000004,
-    "dependsOn": [],
-    "failureReason": "The proposed Hebrew adds a colon after the closing parenthesized citation, which is a punctuation change but the English renders the quote with an ellipsis that omits words ('לשרת' to 'העומדים') not reflected as such in the Hebrew.",
-    "generatedAt": "2026-11-28T03:09:45.631Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Deuteronomy 18:7"
+    ],
+    "generatedAt": "2026-12-28T22:01:40.756Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 25a:6:1"
@@ -312,12 +308,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מאי לאו באותן שזכו לפייס</strong> - תימה הוא מאי מייתי רב נחמן מהכא כיון דרב ששת מצי דחי לה ואדרבה טפי יש ראיה לרב ששת מכאן כדקאמר הכי נמי מסתברא ורב נחמן איצטריך לשנויי בדוחק וי\"ל משום דלעיל מינה איירי בזוכין בעבודה דקתני ראב\"י אומר המעלה אברים לכבש הוא מעלה על גב המזבח והדר קתני מסרון לחזנים והיינו נמי דקאמר רב ששת בסמוך מנא אמינא לה ולא מייתי מהא דהכא דקאמר איהו גופיה ה\"נ מסתברא אלא מהא ליכא למשמע מינא דדייקא כמר וכמר:"
   },
   "Tosafot on Yoma 25a:4:1": {
-    "costUsd": 0.21634599999999998,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T03:08:54.121Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:02:10.671Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 25a:4:1"

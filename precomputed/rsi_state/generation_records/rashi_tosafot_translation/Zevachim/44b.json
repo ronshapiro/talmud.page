@@ -141,10 +141,8 @@
   },
   "Rashi on Zevachim 44b:1:3": {
     "dependsOn": [],
-    "failureReason": "The proposed Hebrew wraps the full, non-abbreviated word \"עשרה\" in an <abbr title=\"עשרה\"> tag.",
-    "generatedAt": "2026-12-17T12:29:53.249Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:22:21.929Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Zevachim 44b:1:3"
@@ -272,11 +270,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">זה גזל הגר</strong> - דאע\"ג דמכפר לא הוה אמינא דליהוי לכהן אלא מידי דמותר למזבח ולא ממונא ובספרים ישנים גריס גזל הגר בהדיא כתיב ביה בפרשת נשא דכתיב לכהן לו יהיה ו<span class=\"rashi-quotation\">בקונטרס</span> לא גריס ליה משום דחטאות ואשמות ושאר אימורים בפרשה בהדיא כתיבי כל אחד ואחד במקומו וסדרן לו הכתוב לאהרן כאן מפני מחלוקתו של קרח:"
   },
   "Tosafot on Zevachim 44b:10:2": {
-    "dependsOn": [],
-    "failureReason": "The proposed Hebrew improperly wraps the unabbreviated word 'פרק' in <abbr title=\"בפרק\">פרק</abbr>, and mispunctuates 'לה' לכהן' as 'לה': \"לכהן\"' (which the English mistranslates as \"there: 'To the priest'\" instead of \"'To the Lord, to the priest'\").",
-    "generatedAt": "2026-12-17T12:35:53.926Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Menachot 45b:24:1"
+    ],
+    "generatedAt": "2026-12-28T22:23:24.864Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 44b:10:2"
@@ -285,10 +283,8 @@
   },
   "Tosafot on Zevachim 44b:11:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-17T12:37:25.857Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:23:06.469Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 44b:11:1"

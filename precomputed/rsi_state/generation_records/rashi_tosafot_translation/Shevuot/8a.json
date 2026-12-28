@@ -264,12 +264,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">והאי חלוק להחמיר</strong> - שאם לא ימצא שעירה אלא בדמים יקרים יביאנה בעל כרחו:"
   },
   "Tosafot on Shevuot 8a:10:1": {
-    "costUsd": 0.3397826,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-27T21:46:31.655Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:56:42.219Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 8a:10:1"

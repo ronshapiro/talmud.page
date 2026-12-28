@@ -100,3 +100,11 @@
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:9:1","callKind":"critique","toolUses":[],"costUsd":0.0171473,"model":"claude-sonnet-5-5","timestamp":"2026-11-29T08:27:48.786Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 32a:9:1","callKind":"generate","toolUses":[],"costUsd":0.0548393,"model":"claude-sonnet-5-5","timestamp":"2026-11-29T08:27:53.582Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 32a:9:1","callKind":"critique","toolUses":[],"costUsd":0.0178473,"model":"claude-sonnet-5-5","timestamp":"2026-11-29T08:27:55.715Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:2:4","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:05:36.976Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:3:4","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:05:41.520Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:2:4","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:05:52.529Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:3:4","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:05:55.618Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:4:2","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:06:10.523Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:4:2","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:06:27.624Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:7:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Yoma 32a:7\" --before 3","command":"npm run get-neighbors \"Yoma 32a:7\" --before 3"}},{"name":"run_command","input":{"CommandLine":"npm run get-refs '[\"Yoma 32a:4\",\"Yoma 32a:5\"]' -- --lang he","command":"npm run get-refs '[\"Yoma 32a:4\",\"Yoma 32a:5\"]' -- --lang he"}}],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:06:45.783Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 32a:7:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:07:08.344Z"}

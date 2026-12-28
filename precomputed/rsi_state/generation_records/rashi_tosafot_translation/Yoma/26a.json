@@ -11,12 +11,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הואיל ומשמרות מתחדשות</strong> - ומשמר שעבד שחרית אינו עובד בין הערבים:"
   },
   "Rashi on Yoma 26a:11:1": {
-    "costUsd": 0.2604617,
     "dependsOn": [],
-    "failureReason": "English '[that we said]' is fine, but the Hebrew adds a comma outside the span and the English omits translating 'שהיו מפייסין' faithfully—'that' is bracketed as explanatory while 'דאמרינן' is rendered awkwardly; more importantly 'we said' duplicates the span, yet 'they would hold a lottery for the afternoon [offering] as well' adds 'as well' not in the Hebrew.",
-    "generatedAt": "2026-11-28T08:23:16.398Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:02:21.621Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 26a:11:1"

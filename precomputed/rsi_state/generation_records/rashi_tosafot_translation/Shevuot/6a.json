@@ -11,12 +11,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">שבזה ושבזה</strong> - על כרחך על ראשון ושני קאמר שכן לשון משנה והכי קאמר אדמדם שבראשון ושני סימן פתיכת אודם שבהם נכרת במקום אחר כגון טיפת דם בחלב ומראיהן לא אדום ולא לבן אלא כיין המזוג וסביבותיו לבן. אלא שאדמומיתו של שלג עזה כלומר לבנה משל סיד ושל סיד דיהה הימנה ומדקתני הכי בסיפא שמעינן לרישא דשבזה ושבזה דקאמר בשלג וסיד קאמר אלמא סדר משנתו של רבי עקיבא סיד אחר שלג:"
   },
   "Rashi on Shevuot 6a:1:1": {
-    "costUsd": 0.09663820000000001,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-27T11:17:45.860Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:55:34.676Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 6a:1:1"
@@ -90,12 +87,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מפני מה כו'</strong> - כדמפרש בעי ואזיל יאמרו מקרום כו':"
   },
   "Rashi on Shevuot 6a:3:3": {
-    "costUsd": 0.2566584,
     "dependsOn": [],
-    "failureReason": "The English gloss \"going around in circles, i.e., answering a question with a question\" is speculative and unsupported, and the identification of the speaker and questioner (Rabbi Akiva and Yehoshua) is unverified and doesn't fit the Hebrew's grammar.",
-    "generatedAt": "2026-11-27T11:21:11.172Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:55:29.617Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 6a:3:3"

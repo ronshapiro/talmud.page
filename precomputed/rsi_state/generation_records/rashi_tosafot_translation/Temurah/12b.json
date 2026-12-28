@@ -200,12 +200,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">וכתיב מים חיים אל כלי</strong> - דמשמע דהמים יהיו נתונין אל כלי ולא אל העפר דאל כלי משמע עפר ברישא פסול:"
   },
   "Tosafot on Temurah 12b:3:1": {
-    "costUsd": 0.4934634,
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T21:47:48.128Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Temurah 12b:3",
+      "Rashi on Temurah 12b:3:1",
+      "Rashi on Temurah 12b:3:2"
+    ],
+    "generatedAt": "2026-12-28T21:58:54.609Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Temurah 12b:3:1"

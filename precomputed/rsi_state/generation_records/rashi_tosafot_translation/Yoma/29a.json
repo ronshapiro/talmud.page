@@ -44,12 +44,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">וסימניך תנורא שגירא</strong> - תנורא שהוסק ביום פעמים ושלש חם הוא ונוח להסיקו בעצים מועטים:"
   },
   "Rashi on Yoma 29a:2:1": {
-    "costUsd": 0.1344336,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T18:48:21.073Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:03:25.157Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 29a:2:1"
@@ -134,12 +131,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הניחא למ\"ד</strong> - פלוגתא במסכת מגילה <span class=\"parenthesized\">(דף ז.)</span> איכא למאן דאמר מטמאה את הידים ואיכא למ\"ד דאינה מטמאה את הידים דלאו ספר היא:"
   },
   "Rashi on Yoma 29a:6:1": {
-    "costUsd": 0.0903903,
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T18:49:50.711Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Yoma 29a:6",
+      "Yoma 29a:3",
+      "Yoma 29a:4"
+    ],
+    "generatedAt": "2026-12-28T22:03:49.502Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 29a:6:1"
@@ -147,12 +145,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מוקים לה כרבי בנימין בר יפת</strong> - כלומר דריש להאי שחר כר' בנימין בר יפת:"
   },
   "Rashi on Yoma 29a:6:2": {
-    "costUsd": 0.09660479999999999,
     "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 433 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-11-28T18:50:15.543Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:04:09.975Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 29a:6:2"
@@ -248,12 +243,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מאי דהוה הוה</strong> - אי אפשר להחזירה:"
   },
   "Tosafot on Yoma 29a:9:1": {
-    "costUsd": 0.6603969,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T18:56:27.062Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:06:21.472Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 29a:9:1"

@@ -191,10 +191,8 @@
   },
   "Tosafot on Yoma 60a:7:1": {
     "dependsOn": [],
-    "failureReason": "The proposed Hebrew wraps the chapter number פ\"ב in an <abbr> tag and inaccurately expands it as \"פרק\" instead of omitting <abbr> on chapter numbers.",
-    "generatedAt": "2026-12-25T06:02:35.467Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:11:07.289Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 60a:7:1"

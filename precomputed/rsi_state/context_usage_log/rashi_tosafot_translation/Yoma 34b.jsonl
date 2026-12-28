@@ -37,3 +37,8 @@
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 34b:8:3","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-07T20:42:14.674Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 34b:8:1","callKind":"generate","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-07T20:42:41.320Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 34b:8:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-07T20:42:54.289Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 34b:6:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:08:59.895Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 34b:6:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:11:49.247Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 34b:6:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:15:18.533Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 34b:6:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:18:31.506Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 34b:6:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run search \"Shabbat 117a\" \"בברזי\"","command":"npm run search \"Shabbat 117a\" \"בברזי\""}}],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:21:10.436Z"}

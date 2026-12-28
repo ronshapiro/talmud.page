@@ -21,10 +21,8 @@
   },
   "Rashi on Moed Katan 23b:12:1": {
     "dependsOn": [],
-    "failureReason": "The English wraps \"Only there\" in <strong class=\"dibur-hamatchil\"> with a \" - \" separator as if it were a quoted lemma, whereas the Hebrew has no dibur-hamatchil and puts \"הא דקאמר רבן גמליאל התם\" inside <span class=\"explanation\"> as an added explanation.",
-    "generatedAt": "2026-12-10T18:05:33.394Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:48:47.510Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Moed Katan 23b:12:1"

@@ -251,10 +251,8 @@
   },
   "Tosafot on Yoma 61a:3:1": {
     "dependsOn": [],
-    "failureReason": "In the proposed Hebrew, `<abbr title=\"פירש רש\"י\">פרש\"י</abbr>` contains an unescaped double quote inside the `title` attribute, breaking the HTML.",
-    "generatedAt": "2026-12-25T06:11:32.481Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:11:57.121Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 61a:3:1"

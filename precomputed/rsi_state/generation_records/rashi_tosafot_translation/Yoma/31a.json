@@ -99,12 +99,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">חוץ משל אולם</strong> - שגבהו ארבעים ורחבו עשרים:"
   },
   "Tosafot on Yoma 31a:1:1": {
-    "costUsd": 0.33093439999999996,
-    "dependsOn": [],
-    "failureReason": "The abbr expansion for פרש\"י is wrong: it should be \"פירש רש\"י\" (Rashi explained), not \"פירוש\".",
-    "generatedAt": "2026-11-29T03:11:37.967Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Yoma 31a:1:1",
+      "Yoma 31a:1"
+    ],
+    "generatedAt": "2026-12-28T22:05:10.741Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 31a:1:1"

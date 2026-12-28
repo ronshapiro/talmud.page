@@ -260,11 +260,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">גמר בערכך בערכך</strong> - וא\"ת רבנן אי אית להו גזירה שוה דבערכך בערכך א\"כ [ואם] נפש למה לי ואי לית להו א\"כ אשם גזילות בכסף שקלים מנא להו ואומר ר\"ת דאע\"ג דאית להו איצטריך ואם נפש שלא יהא ספיקו חמור מודאו דכי האי גוונא אמר פ' דם שחיטה <span class=\"parenthesized\">(כריתות כב:)</span> ורבנן אע\"ג דכתיב זאת תורת איצטריך ואם נפש כו' דאי מתורה אחת הני מילי לשאר אשמות אבל אשם תלוי לא יהא חמור ספיקו מודאו וא\"ת לרבנן מגזירה שוה דבערכך נמי נילף אשם תלוי בספק מעילות וי\"ל דבערכך לא משמע להקיש אלא לענין כסף שקלים ומהאי טעמא נמי איצטריך לר\"ע ואם נפש לספק מעילות:"
   },
   "Tosafot on Zevachim 48a:19:1": {
-    "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 403 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-12-17T17:55:50.673Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Zevachim 48a:19:1"
+    ],
+    "generatedAt": "2026-12-28T22:25:21.499Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 48a:19:1"

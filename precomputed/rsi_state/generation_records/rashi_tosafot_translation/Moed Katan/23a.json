@@ -101,10 +101,8 @@
   },
   "Tosafot on Moed Katan 23a:5:1": {
     "dependsOn": [],
-    "failureReason": "Full non-abbreviated words (שלשה, פירש, שני) are wrapped in <abbr> tags, and <abbr title=\"הרב רבי יונה\">ה\"ר</abbr> יונה duplicates יונה in the expansion.",
-    "generatedAt": "2026-12-10T17:52:16.685Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:48:20.495Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 23a:5:1"
@@ -112,11 +110,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">עד שיעברו שלשה רגלים</strong> - עד שיהיה שלשה רגלים בלא שמחה ולא ישכח אהבת אשתו אי נמי כדי שישא אשה אחרת ולא יהא זכור מן הראשונה [שלא] יהא ב' דעות במטה ועוד פן יזכירנה אהבת אשתו לקנטרה ודומיא דהכא אמרי' לעיל <span class=\"parenthesized\">(מועד קטן ד' כא:)</span> מתה אשתו ונשא אשה אחרת אינו רשאי ליכנס לביתו כו' פירש ה\"ר יונה דאין שייך לפסוק כרבי יהודה דאמר שני רגלים משום דקי\"ל לעיל <span class=\"parenthesized\">(מועד קטן ד' כב.)</span> כדברי המיקל באבל דהא מילתא דפליגי בה הכא אין זו באבל דימי אבלו כלו להן:"
   },
   "Tosafot on Moed Katan 23a:7:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-10T17:53:31.679Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Moed Katan 23a:7",
+      "Moed Katan 23a:5",
+      "Tosafot on Moed Katan 19a:11:2"
+    ],
+    "generatedAt": "2026-12-28T21:49:16.810Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 23a:7:1"
@@ -124,11 +124,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ואמר לאחותה בבית הקברות</strong> - לאו דוקא שהאבל כל שבעה אסור וריב\"א מפרש דזו היא האשה שאומר בזבחים פ' טבול יום <span class=\"parenthesized\">(זבחים ד' ק.)</span> שמתה בערב הפסח ואמרי' לעיל אפי' יום אחד אפילו שעה אחת בטלה ממנו גזרת שבעה ומיהו משמע שסובר כאותו הפירוש שפי' למעלה בשם ה\"ר יונה שאסור ברחיצה עד הערב זהו מבעוד יום ודין הניחה לו בנים קטנים מיד מותר לישא ולבעול וכן אין לו בנים פירשתי בתוספות יבמות <span class=\"parenthesized\">(ד' מג: ושם)</span> וכן בכתובות פ\"ק <span class=\"parenthesized\">(ד' ד.)</span> ובתשובות ומה שאמר במס' שמחות <span class=\"parenthesized\">(פ\"ז)</span> בהאי מילתא דנסיב לאלתר ולא בא עליה עד זמן מרובה והאי דאמרינן אין לו מי שישמשנו מותר ואין צריך להמתין שלשה רגלים כתבתי במקום אחר:"
   },
   "Tosafot on Moed Katan 23a:8:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-10T17:56:54.149Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Maharsha: Chidushei Halachot on Moed Katan 23a:1"
+    ],
+    "generatedAt": "2026-12-28T21:50:44.520Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 23a:8:1"

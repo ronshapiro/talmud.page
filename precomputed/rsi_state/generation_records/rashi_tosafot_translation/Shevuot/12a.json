@@ -11,12 +11,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אבל הכא גזירה לאחר כפרה אטו קודם כפרה</strong> - אי מכשרת חטאת צבור ליקרב עולה לאחר שנתכפרו צבור באחר וניתן זה לקיץ המזבח אתי לאכשורי נמי לעולה קודם כפרה שסתמו לשם חטאת עומד:"
   },
   "Rashi on Shevuot 12a:12:1": {
-    "costUsd": 0.11436790000000001,
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T08:24:38.953Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Shevuot 12a:12"
+    ],
+    "generatedAt": "2026-12-28T21:51:18.554Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 12a:12:1"

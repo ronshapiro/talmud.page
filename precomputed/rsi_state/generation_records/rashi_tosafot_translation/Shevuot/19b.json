@@ -240,11 +240,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">עשו ספק ידיעה כידיעה</strong> - לא דמי לנגע בכעדשה דריש פירקא <span class=\"parenthesized\">(דף יד:)</span> ולא ידע אי כזית מטמא אי בכעדשה מטמא דהתם הוא מסופק אי שייכא כלל טומאה במה שנגע אבל הכא פשיטא ליה דאיכא טומאה הלכך הוי ליה ידיעה טפי:"
   },
   "Tosafot on Shevuot 19b:7:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-03T18:13:11.394Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Shevuot 19b:7",
+      "Shevuot 19b:3",
+      "Shevuot 19b:4"
+    ],
+    "generatedAt": "2026-12-28T21:53:26.096Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 19b:7:1"

@@ -63,3 +63,5 @@
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Zevachim 36a:17:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-08T09:09:11.046Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Zevachim 36a:17:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Zevachim 36a:17\" --before 3","command":"npm run get-neighbors \"Zevachim 36a:17\" --before 3"}}],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-08T09:09:42.245Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Zevachim 36a:17:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-08T09:09:50.828Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Zevachim 36a:11:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:18:42.412Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Zevachim 36a:11:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:19:01.724Z"}

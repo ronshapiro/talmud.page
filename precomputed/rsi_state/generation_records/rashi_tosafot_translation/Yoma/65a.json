@@ -140,11 +140,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ואמר ר' אושעיא</strong> - שני ירעה אפי' לרבי שהרי לא הופרש לאיבוד:"
   },
   "Rashi on Yoma 65a:3:1": {
-    "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 732 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-12-25T11:12:48.613Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Yoma 65a:2",
+      "Rashi on Yoma 65a:2:1",
+      "Rashi on Yoma 65a:2:2"
+    ],
+    "generatedAt": "2026-12-28T22:15:56.356Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 65a:3:1"
@@ -253,10 +255,8 @@
   },
   "Rashi on Yoma 65a:9:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T11:16:04.411Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:15:33.668Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 65a:9:1"
@@ -275,10 +275,8 @@
   },
   "Tosafot on Yoma 65a:11:1": {
     "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 1114 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-12-25T11:18:26.743Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:17:16.741Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 65a:11:1"

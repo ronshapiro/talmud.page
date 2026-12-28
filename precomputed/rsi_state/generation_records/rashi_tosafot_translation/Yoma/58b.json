@@ -50,11 +50,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">זה מזבח הזהב</strong> - דאילו מזבח החיצון לאו לפני ה' הוא:"
   },
   "Rashi on Yoma 58b:1:2": {
-    "dependsOn": [],
-    "failureReason": "The Proposed Hebrew misuses an <abbr> tag on \"אמתים\", which is a full word meaning \"two cubits\" rather than an abbreviation, and \"שתי\" is not an accurate expansion.",
-    "generatedAt": "2026-12-25T05:37:42.960Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Menachot 66b:5"
+    ],
+    "generatedAt": "2026-12-28T22:11:10.834Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 58b:1:2"

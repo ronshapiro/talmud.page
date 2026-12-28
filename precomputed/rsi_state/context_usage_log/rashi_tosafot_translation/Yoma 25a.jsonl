@@ -102,3 +102,9 @@
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 25a:12:1","callKind":"critique","toolUses":[],"costUsd":0.0210993,"model":"claude-sonnet-5-5","timestamp":"2026-11-28T03:13:05.147Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 25a:12:2","callKind":"generate","toolUses":[],"costUsd":0.0382413,"model":"claude-sonnet-5-5","timestamp":"2026-11-28T03:13:08.068Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 25a:12:2","callKind":"critique","toolUses":[],"costUsd":0.0169513,"model":"claude-sonnet-5-5","timestamp":"2026-11-28T03:13:10.083Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 25a:10:10","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:01:22.982Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 25a:10:10","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:01:30.288Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 25a:6:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-refs '[\"Deuteronomy 18:7\"]' --on \"Rashi on Yoma 25a:6:1\"","command":"npm run get-refs '[\"Deuteronomy 18:7\"]' --on \"Rashi on Yoma 25a:6:1\""}}],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:01:31.444Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 25a:6:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:01:40.753Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 25a:4:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:01:57.167Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 25a:4:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:02:10.668Z"}

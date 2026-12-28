@@ -88,12 +88,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אינו בא אלא להוציא כף ומחתה</strong> - שהניח בין הבדים כדכתיב ונתן את הקטרת על האש וגו':"
   },
   "Rashi on Yoma 32a:2:4": {
-    "costUsd": 0.2225517,
     "dependsOn": [],
-    "failureReason": "The English leaves out the word \"המחלפות\" and renders the garbled clause 'כסידרן בפרשה כך סדר עבודתם' awkwardly, so it doesn't match the Hebrew. The added span \"את\" also makes the Hebrew read oddly.",
-    "generatedAt": "2026-11-29T08:23:51.856Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:05:52.531Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 32a:2:4"
@@ -145,12 +142,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ואי כסידרן</strong> - של עבודות כתיב מקרא זה:"
   },
   "Rashi on Yoma 32a:3:4": {
-    "costUsd": 0.11225410000000001,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-29T08:24:46.655Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:05:55.621Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 32a:3:4"
@@ -169,12 +163,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ולבש את בגדיו</strong> - שמונה בגדים המיוחדים לו כל ימות השנה:"
   },
   "Rashi on Yoma 32a:4:2": {
-    "costUsd": 0.08990030000000002,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-29T08:25:35.238Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:06:27.626Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 32a:4:2"
@@ -215,12 +206,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">וחמש עבודות הן</strong> - אתיא בין לרבי בין לר\"י:"
   },
   "Rashi on Yoma 32a:7:1": {
-    "costUsd": 0.2330162,
-    "dependsOn": [],
-    "failureReason": "The proposed Hebrew has a bogus `<span class=\"explanation\">מ</span>` before `ממורחץ`, which adds a stray letter and doesn't make the original `מורחץ` into `ממורחץ`. It also leaves the original word intact only if the span is removed.",
-    "generatedAt": "2026-11-29T08:27:13.188Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Yoma 32a:7",
+      "Yoma 32a:4",
+      "Yoma 32a:5"
+    ],
+    "generatedAt": "2026-12-28T22:07:08.346Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 32a:7:1"

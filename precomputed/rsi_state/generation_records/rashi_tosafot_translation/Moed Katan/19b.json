@@ -140,11 +140,15 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ראשיכם אל תפרעו</strong> - הא שאר אבלים חייבים משמע:"
   },
   "Tosafot on Moed Katan 19b:10:1": {
-    "dependsOn": [],
-    "failureReason": "The English translates \"ע\"כ פי' בתוספות\" as \"Thus far is Rashi's explanation, in the Tosafot,\" inaccurately inserting \"Rashi's\" without brackets, and the Hebrew also wraps the non-abbreviated \"אי נמי\" in an <abbr> tag.",
-    "generatedAt": "2026-12-10T12:59:39.432Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Moed Katan 19b:10:1",
+      "Rashi on Moed Katan 19b:10:2",
+      "Moed Katan 19b:10",
+      "Chidushei Halachot on Moed Katan 19b:2",
+      "Chidushei Halachot on Moed Katan 19b:3"
+    ],
+    "generatedAt": "2026-12-28T21:47:23.057Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 19b:10:1"
