@@ -1,0 +1,6 @@
+# Parcel v1 minifies with terser 3.x, which cannot parse ES2020+ syntax such as
+# optional chaining (?.) or nullish coalescing (??). Explicitly retain ie 11 so
+# @babel/preset-env keeps transpiling modern syntax down to ES5 even after ie 11
+# dropped below the > 0.25% market share threshold in caniuse-lite.
+> 0.25%
+ie 11
