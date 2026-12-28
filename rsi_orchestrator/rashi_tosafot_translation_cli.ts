@@ -3,6 +3,10 @@ import {hideBin} from "yargs/helpers";
 import {books} from "../books";
 import {splitOnBookName} from "../refs";
 import {writeAiEdit} from "../precomputed/ai_edits";
+import {
+  listNeedsHumanRecords,
+  readGenerationRecord,
+} from "../precomputed/rsi_state/generation_record";
 import {commitAndPushPendingCandidates, makeRealCommitPendingDeps} from "./commit_pending";
 import {getTaskModelConfig} from "../precomputed/rsi_state/model_routing";
 import {
@@ -95,6 +99,18 @@ async function main(): Promise<void> {
         type: "number",
         alias: ["slow-threshold-seconds"],
         describe: "warn if a parallel conversation runs longer than this many seconds (default: 300)",
+      },
+      needsHuman: {
+        type: "boolean",
+        default: false,
+        alias: ["needs-human"],
+        describe: "only retry candidates whose generation record is marked with needsHumanAttention",
+      },
+      talmudOnly: {
+        type: "boolean",
+        default: false,
+        alias: ["talmud-only"],
+        describe: "only include Talmud masechtot when processing across books",
       },
     })
     .parseSync();
@@ -200,17 +216,61 @@ async function main(): Promise<void> {
       + `${concurrency > 1 ? ` | Concurrency: ${concurrency}` : ""}`);
   }
 
+  const attemptedNeedsHumanRefs = new Set<string>();
+
+  function listNeedsHumanCandidates(): TranslationCandidate[] {
+    const candidates: TranslationCandidate[] = [];
+    for (const item of listNeedsHumanRecords(TASK_TYPE)) {
+      if (attemptedNeedsHumanRefs.has(item.ref)) continue;
+      const [parsedBook, section] = splitOnBookName(item.page);
+      const book = books.byCanonicalName[parsedBook];
+      if (!book) continue;
+      if (FLAGS.talmudOnly && !book.isTalmud()) continue;
+      if (bookName && bookName !== "all" && book.canonicalName !== bookName) continue;
+      if (FLAGS.section && !section.startsWith(FLAGS.section)) continue;
+      const commentator: TranslationCandidate["commentator"] = item.ref.startsWith("Tosafot on ")
+        ? "Tosafot"
+        : "Rashi";
+      candidates.push({
+        page: item.page,
+        book: book.canonicalName,
+        section,
+        ref: item.ref,
+        commentator,
+        hebrewSource: item.record.sourceText,
+      });
+    }
+    return candidates;
+  }
+
   function getCandidates(): TranslationCandidate[] {
+    if (FLAGS.needsHuman) {
+      return listNeedsHumanCandidates();
+    }
     let candidates: TranslationCandidate[];
     if (!bookName || bookName === "all") {
       candidates = listCandidatesForAllBooks({startBook, startPage});
     } else {
       candidates = listCandidatesForBook(books.byCanonicalName[bookName], {startPage});
     }
+    if (FLAGS.talmudOnly) {
+      candidates = candidates.filter(
+        candidate => books.byCanonicalName[candidate.book]?.isTalmud(),
+      );
+    }
     if (FLAGS.section) {
       candidates = candidates.filter(candidate => candidate.section.startsWith(FLAGS.section!));
     }
     return candidates;
+  }
+
+  function isCandidateFresh(candidate: TranslationCandidate): boolean {
+    if (FLAGS.needsHuman) {
+      if (attemptedNeedsHumanRefs.has(candidate.ref)) return true;
+      const record = readGenerationRecord(TASK_TYPE, candidate.page, candidate.ref);
+      return !record?.needsHumanAttention;
+    }
+    return isFreshTranslation(candidate);
   }
 
   const sessionManagersByWorker = new Map<number, LongThreadSessionManager>();
@@ -243,7 +303,7 @@ async function main(): Promise<void> {
     // already-fresh candidates at the start of the page silently does nothing (found the hard
     // way: a real --limit 1 run picked an already-generated candidate, skipped it, and exited
     // with zero output and zero work done).
-    candidates = candidates.filter(candidate => !isFreshTranslation(candidate));
+    candidates = candidates.filter(candidate => !isCandidateFresh(candidate));
     const sliced = FLAGS.limit !== undefined ? candidates.slice(0, FLAGS.limit) : candidates;
     if (FLAGS.debug) {
       console.log(
@@ -259,8 +319,11 @@ async function main(): Promise<void> {
     watchdogConfig,
     debug: FLAGS.debug,
     listCandidates: isContinuous ? getCandidates : listBatchCandidates,
-    isFresh: isFreshTranslation,
+    isFresh: isCandidateFresh,
     generate: (candidate, executionControl) => {
+      if (FLAGS.needsHuman) {
+        attemptedNeedsHumanRefs.add(candidate.ref);
+      }
       const candidateLogger = executionControl.logger ?? console;
       if (FLAGS.debug) {
         candidateLogger.log(
