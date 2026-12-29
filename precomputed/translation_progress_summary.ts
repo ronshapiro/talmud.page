@@ -65,8 +65,22 @@ export interface TranslationProgressData {
 }
 
 export function roundPercentage(numerator: number, denominator: number): number {
-  if (denominator === 0) return 0;
-  return Math.round((numerator / denominator) * 1000) / 10;
+  if (denominator === 0 || numerator <= 0) return 0;
+  if (numerator >= denominator) return 100;
+  const rounded = Math.round((numerator / denominator) * 1000) / 10;
+  if (rounded >= 100) return 99.9;
+  if (rounded <= 0) return 0.1;
+  return rounded;
+}
+
+/**
+ * Returns the number of pages that actually have Rashi/Tosafot comments to translate,
+ * excluding pages with zero comments so completion percentages reach 100% cleanly.
+ */
+export function translatablePageCount(
+  progress: Pick<MasechetProgress, "totalPages" | "noCommentsPages">,
+): number {
+  return Math.max(progress.totalPages - progress.noCommentsPages, 0);
 }
 
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -152,7 +166,7 @@ export function computeProgressSummary(
     noCommentsPages,
     totalComments,
     translatedComments,
-    percentCompletePages: roundPercentage(completePages, totalPages),
+    percentCompletePages: roundPercentage(completePages, totalPages - noCommentsPages),
     percentTranslatedComments: roundPercentage(translatedComments, totalComments),
     updatedAt,
   };

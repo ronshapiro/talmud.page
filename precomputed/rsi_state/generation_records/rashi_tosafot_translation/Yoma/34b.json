@@ -160,11 +160,15 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">רבי אומר של ערבית משל שחרית</strong> - נ\"ל דאיכא בינייהו ציבור שלא היו להם נסכים אלא לאחד מהן למאן דאמר דגמר של ערבית משל שחרית א\"כ שחרית עיקר ויקריבום שחרית ולמאן דאמר גמר שחרית מערבית יקריבום ערבית:"
   },
   "Tosafot on Yoma 34b:6:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-28T23:12:30.546Z",
+    "dependsOn": [
+      "Yoma 34b:6",
+      "Rashi on Yoma 34b:6:1",
+      "Rashi on Yoma 34b:6:2",
+      "Yoma 34b:4",
+      "Rashi on Shabbat 117a:3:2"
+    ],
+    "generatedAt": "2026-12-29T07:47:19.114Z",
     "model": "gemini-4-neon-xhigh",
-    "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 34b:6:1"

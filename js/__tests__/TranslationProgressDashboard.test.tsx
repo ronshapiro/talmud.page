@@ -403,6 +403,49 @@ describe("TranslationProgressDashboard zero-comment tractates", () => {
     selectSortOrder(container, "alphabetical");
     expect(renderedTractates(container)).toEqual(["Berakhot", "Meilah", "Shekalim", "Tamid"]);
   });
+
+  test("marks a tractate with no-comment pages as 100% complete once all translatable pages finish", () => {
+    const bavaBatra: MasechetProgress = {
+      canonicalName: "Bava Batra",
+      hebrewName: "בבא בתרא",
+      seder: "Nezikin",
+      sederHebrew: "נזיקין",
+      totalPages: 350,
+      completePages: 343,
+      partialPages: 0,
+      notStartedPages: 0,
+      noCommentsPages: 7,
+      totalComments: 2559,
+      translatedComments: 2559,
+      percentCompletePages: 100,
+      percentTranslatedComments: 100,
+      pages: [],
+    };
+    const progressData: TranslationProgressData = {
+      summary: {
+        totalPages: 350,
+        completePages: 343,
+        partialPages: 0,
+        notStartedPages: 0,
+        noCommentsPages: 7,
+        totalComments: 2559,
+        translatedComments: 2559,
+        percentCompletePages: 100,
+        percentTranslatedComments: 100,
+        updatedAt: "2026-12-29T00:00:00.000Z",
+      },
+      masechtot: [bavaBatra],
+      timeline: [],
+    };
+    const container = mount(<TranslationProgressDashboard initialData={progressData} />);
+
+    expect(query(container, ".card-complete .metric-subtext").textContent).toBe("out of 343 (100%)");
+    expect(query(container, ".masechet-completion-badge").textContent).toBe("100% Complete");
+    expect(query(container, ".masechet-page-counts").textContent).toContain("7 no comments");
+    expect(
+      (query(container, ".progress-segment-complete") as HTMLElement).style.width,
+    ).toBe("100%");
+  });
 });
 
 function buildTimelineProgressData(

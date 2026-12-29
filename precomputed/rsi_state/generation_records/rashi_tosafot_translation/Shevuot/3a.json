@@ -245,10 +245,16 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מהן לחיוב מהן לפטור</strong> - אהאי שינויא ואשינויא דמלקות ה\"מ למיפרך מסיפא דמוכח דמתני' לענין חיוב קרבן וא\"ת בשלמא כי מוקי לה כר' ישמעאל דאע\"ג דאינו חייב אלא על העתיד מ\"מ שפיר תני בהו שהן ארבע הואיל וקעביד איסורא במזיד אבל כי מוקי כר' עקיבא אמאי תני ליה כלל כיון דשוגג הוא ולא מייתי קרבן וי\"ל דמ\"מ חשיב להו שפיר שהן ארבע הואיל וקעביד איסורא בשוגג:"
   },
   "Tosafot on Shevuot 3a:1:1": {
-    "costUsd": 0.39509389999999994,
-    "dependsOn": [],
-    "generatedAt": "2026-11-27T11:13:40.673Z",
-    "model": "claude-sonnet-5-5",
+    "dependsOn": [
+      "Chidushei Halachot on Shevuot 3a:1",
+      "Chidushei Halachot on Shevuot 3a:3",
+      "Chidushei Halachot on Shevuot 3a:4",
+      "Chidushei Halachot on Shevuot 3a:5",
+      "Nazir 57b:2",
+      "Nazir 57b:3"
+    ],
+    "generatedAt": "2026-12-29T07:09:49.466Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 3a:1:1"

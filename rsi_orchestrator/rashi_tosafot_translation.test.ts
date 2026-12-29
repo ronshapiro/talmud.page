@@ -2,6 +2,7 @@ import * as contextUsageLog from "../precomputed/rsi_state/context_usage_log";
 import * as generationRecordModule from "../precomputed/rsi_state/generation_record";
 import * as modelRouting from "../precomputed/rsi_state/model_routing";
 import * as pageSkeleton from "../precomputed/rsi_state/page_skeleton";
+import * as aiEditsModule from "../precomputed/ai_edits";
 import {Edit} from "../precomputed/ai_edits";
 import * as agentRunner from "./agent_runner";
 import * as contextFetch from "./context_fetch";
@@ -1442,7 +1443,7 @@ describe("base64 image decoding, placeholders, and restoration", () => {
       expect(TASK_TYPE).toBe("rashi_tosafot_translation");
     });
 
-    test("recognizes freshness from generation record", () => {
+    test("recognizes freshness from generation record when non-empty English edit exists", () => {
       const readSpy = jest.spyOn(generationRecordModule, "readGenerationRecord")
         .mockImplementation((taskType: string) => {
           if (taskType === TASK_TYPE) {
@@ -1457,13 +1458,70 @@ describe("base64 image decoding, placeholders, and restoration", () => {
           }
           return undefined;
         });
+      const editsSpy = jest.spyOn(aiEditsModule, "aiEditsForPage")
+        .mockReturnValue({
+          "Rashi on Zevachim 2a:1:1": {hebrew: "מקור:", english: "Source."},
+        });
 
       try {
         const testCandidate = candidate({hebrewSource: "מקור"});
         expect(isFreshTranslation(testCandidate)).toBe(true);
       } finally {
         readSpy.mockRestore();
+        editsSpy.mockRestore();
       }
+    });
+
+    test("treats candidate as stale when generation record exists but English edit is missing", () => {
+      const readSpy = jest.spyOn(generationRecordModule, "readGenerationRecord")
+        .mockReturnValue({
+          sourceRefs: ["Rashi on Zevachim 2a:1:1"],
+          sourceText: "מקור",
+          model: "claude-sonnet-5-5",
+          promptVersion: "v3",
+          generatedAt: "2026-11-22T00:00:00.000Z",
+          dependsOn: [],
+        });
+      const editsSpy = jest.spyOn(aiEditsModule, "aiEditsForPage")
+        .mockReturnValue({
+          "Rashi on Zevachim 2a:1:1": {hebrew: "מקור:"},
+        });
+
+      try {
+        const testCandidate = candidate({hebrewSource: "מקור"});
+        expect(isFreshTranslation(testCandidate)).toBe(false);
+
+        editsSpy.mockReturnValue(undefined);
+        expect(isFreshTranslation(testCandidate)).toBe(false);
+      } finally {
+        readSpy.mockRestore();
+        editsSpy.mockRestore();
+      }
+    });
+
+    test("retries in generateWithSelfCritique when generated edit omits English translation", async () => {
+      const generate = jest.fn<Promise<GeneratedEdit>, [TranslationCandidate, string?]>()
+        .mockResolvedValueOnce(generated({edit: {hebrew: "מקור:"}, costUsd: 0.01}))
+        .mockResolvedValueOnce(generated({edit: {hebrew: "מקור:", english: "Source."}, costUsd: 0.01}));
+      const critique = jest.fn(async () => validOutcome);
+
+      const result = await generateWithSelfCritique(candidate(), {generate, critique});
+
+      expect(result?.edit).toEqual({hebrew: "מקור:", english: "Source."});
+      expect(generate).toHaveBeenCalledTimes(2);
+      expect(generate.mock.calls[1][1]).toContain('Missing required non-empty "english"');
+      expect(critique).toHaveBeenCalledTimes(1);
+    });
+
+    test("verifyProposedHebrewWording includes the first mismatched word snippet", () => {
+      const verification = verifyProposedHebrewWording(
+        "אחד שניים שלוש ארבע חמש",
+        "אחד שניים שבע ארבע חמש",
+      );
+      expect(verification.valid).toBe(false);
+      expect(verification.reason).toContain("First mismatch at word 3");
+      expect(verification.reason).toContain('expected "אחד שניים שלוש ארבע חמש"');
+      expect(verification.reason).toContain('got "אחד שניים שבע ארבע חמש"');
     });
 
     test("recordGenerationForCandidate records promptVersion v3 under TASK_TYPE", () => {

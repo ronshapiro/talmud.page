@@ -242,11 +242,14 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הגה\"ה מכלל דתרוייהו סבירא להו טומאה דחויה היא בציבור</strong> - והא דאמר רב תחליפא משמיה דרבא זאת אומרת הותרה היא בציבור בפ\"ק דיומא <span class=\"parenthesized\">(דף ו:)</span> זאת אומרת ולא סבירא ליה:"
   },
   "Tosafot on Zevachim 33a:5:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-28T22:50:24.362Z",
+    "dependsOn": [
+      "Zevachim 33a:5",
+      "Zevachim 33a:9",
+      "Zevachim 33a:10",
+      "Chullin 83b:6"
+    ],
+    "generatedAt": "2026-12-29T07:35:17.362Z",
     "model": "gemini-4-neon-xhigh",
-    "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 33a:5:1"

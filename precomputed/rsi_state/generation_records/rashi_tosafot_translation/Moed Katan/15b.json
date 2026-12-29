@@ -220,10 +220,16 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ורחיצה בכלל סיכה</strong> - תימה אדבעי מהו ברחינה אמאי לא בעי מהו בסיכה:"
   },
   "Tosafot on Moed Katan 15b:6:1": {
-    "costUsd": 0.0887086,
-    "dependsOn": [],
-    "generatedAt": "2026-11-27T05:39:45.931Z",
-    "model": "claude-sonnet-5-5",
+    "dependsOn": [
+      "Gilyon HaShas on Moed Katan 15b:2",
+      "Daniel 10:3",
+      "Yoma 78a:10",
+      "Taanit 13a:8",
+      "Shabbat 109a:1",
+      "Taanit 13b:7"
+    ],
+    "generatedAt": "2026-12-29T07:09:58.936Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 15b:6:1"

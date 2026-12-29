@@ -17,6 +17,7 @@ import {
   TALMUD_TRACTATE_NAMES,
   TranslationProgressData,
 } from "./translation_progress_data";
+import {roundPercentage} from "./translation_progress_summary";
 
 describe("translation_progress", () => {
   let progressData: TranslationProgressData;
@@ -123,10 +124,19 @@ describe("translation_progress", () => {
       noCommentsPages: 1,
       totalComments: 100,
       translatedComments: 50,
-      percentCompletePages: 40,
+      percentCompletePages: 41.7,
       percentTranslatedComments: 50,
       updatedAt: "2026-11-22T00:00:00.000Z",
     });
+  });
+
+  test("roundPercentage never rounds incomplete totals to 100% or non-zero totals to 0%", () => {
+    expect(roundPercentage(0, 0)).toBe(0);
+    expect(roundPercentage(0, 140862)).toBe(0);
+    expect(roundPercentage(1, 140862)).toBe(0.1);
+    expect(roundPercentage(140843, 140862)).toBe(99.9);
+    expect(roundPercentage(140861, 140862)).toBe(99.9);
+    expect(roundPercentage(140862, 140862)).toBe(100);
   });
 
   test("contains all 38 Talmud tractates in correct order", () => {
