@@ -211,6 +211,75 @@ test("approved AI comment with approved username does not get pendingReview or M
   expect(aiVersion.commentary?.Model).toBeUndefined();
 });
 
+test("pending AI comment with pendingApprovals exposes pendingApprovalsCount", () => {
+  const commentRef = "Rashi on __Test_Ai_Page__ 2a:1:1";
+  writeAiEdit(TEST_PAGE, commentRef, {
+    hebrew: "עברית חדשה",
+    english: "new english",
+    status: "pending",
+    pendingApprovals: ["alice@example.com", "bob@example.com"],
+    model: "claude-sonnet-5",
+  });
+
+  const handler = createHandler();
+  const segment = new InternalSegment({
+    hebrew: "עברית",
+    english: "english",
+    ref: `${TEST_PAGE}:1`,
+  });
+  const rashi = new Comment(
+    "Rashi",
+    "עברית מקורית",
+    "",
+    commentRef,
+    commentRef,
+    'רש"י',
+  );
+  segment.commentary.addComment(rashi);
+
+  (handler as any).addAiAdditions([segment]);
+
+  const json = segment.toJson();
+  const aiVersion = json.commentary!.Rashi.comments[0].commentary!.Versions.comments[0];
+  expect(aiVersion.pendingReview).toBe(TEST_PAGE);
+  expect(aiVersion.pendingApprovalsCount).toBe(2);
+  expect(aiVersion.commentary?.Model).toBeDefined();
+});
+
+test("approved AI comment with multiple approvers does not get pendingReview or Model subcomment", () => {
+  const commentRef = "Rashi on __Test_Ai_Page__ 2a:1:1";
+  writeAiEdit(TEST_PAGE, commentRef, {
+    hebrew: "עברית מאושרת",
+    english: "approved english",
+    approved: ["alice@example.com", "bob@example.com", "charlie@example.com"],
+    model: "claude-sonnet-5",
+  });
+
+  const handler = createHandler();
+  const segment = new InternalSegment({
+    hebrew: "עברית",
+    english: "english",
+    ref: `${TEST_PAGE}:1`,
+  });
+  const rashi = new Comment(
+    "Rashi",
+    "עברית מקורית",
+    "",
+    commentRef,
+    commentRef,
+    'רש"י',
+  );
+  segment.commentary.addComment(rashi);
+
+  (handler as any).addAiAdditions([segment]);
+
+  const json = segment.toJson();
+  const aiVersion = json.commentary!.Rashi.comments[0].commentary!.Versions.comments[0];
+  expect(aiVersion.pendingReview).toBeUndefined();
+  expect(aiVersion.pendingApprovalsCount).toBeUndefined();
+  expect(aiVersion.commentary?.Model).toBeUndefined();
+});
+
 test("AI comment with abbreviation expansion and explanation retains canReplaceParent true", () => {
   const commentRef = "Rashi on __Test_Ai_Page__ 2a:1:1";
   const sourceHebrew = 'מתני\' כ"א תקיעות מפרש להו בפ\' החליל';

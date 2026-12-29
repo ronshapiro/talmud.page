@@ -28,6 +28,8 @@ export interface PendingOfflineRsiDecision extends RsiDecisionInput {
 interface DecisionResponse {
   url?: string;
   prNumber?: number;
+  approvalCount?: number;
+  requiredApprovals?: number;
 }
 
 export const AUTO_DISMISS_DELAY_MILLISECONDS = 10000;
@@ -132,7 +134,7 @@ let flushGeneration = 0;
 
 async function sendSingleDecision(
   pendingDecision: PendingOfflineRsiDecision,
-  reviewKey: string,
+  reviewKey: string | undefined,
   currentGeneration: number,
 ): Promise<boolean> {
   const {id, ...decisionFields} = pendingDecision;
@@ -160,7 +162,7 @@ async function sendSingleDecision(
   try {
     const response = await postWithRetry("/api/rsi-review-decision", {
       ...decisionFields,
-      key: reviewKey,
+      ...(reviewKey ? {key: reviewKey} : {}),
       knownPrNumber,
     }, {
       onError: (errorText) => {
@@ -189,9 +191,16 @@ async function sendSingleDecision(
       const link = response?.url
         ? ` — <a href="${response.url}" target="_blank">view PR</a>`
         : "";
+      const isPartialApproval = decision === "approve"
+        && response?.approvalCount !== undefined
+        && response?.requiredApprovals !== undefined
+        && response.approvalCount < response.requiredApprovals;
+      const successText = isPartialApproval
+        ? `Recorded approval (${response.approvalCount}/${response.requiredApprovals}) for ${ref}${link}`
+        : `${label} ${ref}${link}`;
       showSnackbarWithAutoDismiss(dismissButtonForSuccess => {
         snackbars.reportedIssueSent.update(
-          `${label} ${ref}${link}`,
+          successText,
           [dismissButtonForSuccess],
         );
       });
@@ -248,10 +257,6 @@ export async function flushPendingOfflineRsiDecisions(): Promise<void> {
       }
 
       const reviewKey = getRsiReviewKey();
-      if (!reviewKey) {
-        console.warn("Skipping offline RSI decision retry due to missing review key");
-        break;
-      }
 
       // Sequentially flush queued decisions so knownPrNumber chains into subsequent requests
       // eslint-disable-next-line no-await-in-loop

@@ -150,7 +150,13 @@ describe("openReviewDecisionPr", () => {
       "Zevachim 2a": {"Zevachim 2a:1": {hebrew: "א", english: "a", status: "pending"}},
     });
     const result = await openReviewDecisionPr(
-      {page: "Zevachim 2a", ref: "Zevachim 2a:1", decision: "approve", reviewerIdentity: "ron"},
+      {
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        reviewerIdentity: "ron",
+        recognizedReviewer: true,
+      },
       "token",
       github.fetchImpl);
 
@@ -165,7 +171,12 @@ describe("openReviewDecisionPr", () => {
       "Zevachim 2a": {"Zevachim 2a:1": {hebrew: "א", english: "a", status: "pending"}},
     });
     await openReviewDecisionPr(
-      {page: "Zevachim 2a", ref: "Zevachim 2a:1", decision: "approve"}, "token",
+      {
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        recognizedReviewer: true,
+      }, "token",
       github.fetchImpl);
 
     const branch = github.allPrs()[0].head.ref;
@@ -183,6 +194,7 @@ describe("openReviewDecisionPr", () => {
       hebrew: "ב",
       english: "b",
       username: "ronsh",
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     const branch = github.allPrs()[0].head.ref;
@@ -209,6 +221,7 @@ describe("openReviewDecisionPr", () => {
       hebrew: "ב",
       english: "b",
       reviewerIdentity: "ron",
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     const branch = github.allPrs()[0].head.ref;
@@ -221,7 +234,12 @@ describe("openReviewDecisionPr", () => {
       "Zevachim 2a": {"Zevachim 2a:1": {hebrew: "א", english: "a", status: "pending"}},
     });
     await openReviewDecisionPr(
-      {page: "Zevachim 2a", ref: "Zevachim 2a:1", decision: "approve"}, "token",
+      {
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        recognizedReviewer: true,
+      }, "token",
       github.fetchImpl);
 
     const branch = github.allPrs()[0].head.ref;
@@ -245,6 +263,7 @@ describe("openReviewDecisionPr", () => {
       ref: "Zevachim 2a:1",
       decision: "approve",
       reviewerIdentity: "reviewer_username",
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     const branch = github.allPrs()[0].head.ref;
@@ -294,6 +313,7 @@ describe("openReviewDecisionPr", () => {
       ref: "Zevachim 2a:1",
       decision: "approve",
       reviewerIdentity: "ron@example.com",
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     expect(github.commentsForPr(1)).toEqual([
@@ -310,6 +330,7 @@ describe("openReviewDecisionPr", () => {
       ref: "Rashi on Berakhot 2a:5:1",
       decision: "approve",
       reviewerIdentity: "test@gmail.com",
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     expect(github.commentsForPr(1)).toEqual([
@@ -341,6 +362,7 @@ describe("openReviewDecisionPr", () => {
       ref: "Zevachim 2a:1",
       decision: "approve",
       knownPrNumber: rejectResult.prNumber,
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     expect(approveResult.prNumber).toEqual(rejectResult.prNumber);
@@ -367,6 +389,7 @@ describe("openReviewDecisionPr", () => {
       hebrew: "ב",
       english: "b",
       knownPrNumber: rejectResult.prNumber,
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     expect(approveResult.prNumber).toEqual(rejectResult.prNumber);
@@ -383,6 +406,7 @@ describe("openReviewDecisionPr", () => {
       decision: "approve",
       fallbackHebrew: "היברו",
       fallbackEnglish: "english",
+      recognizedReviewer: true,
     }, "token", github.fetchImpl);
 
     expect(result.prNumber).toEqual(1);
@@ -406,6 +430,7 @@ describe("openReviewDecisionPr", () => {
           ref: "Zevachim 2a:1",
           decision: "approve",
           reviewerIdentity: "ron",
+          recognizedReviewer: true,
         },
         "token",
         github.fetchImpl);
@@ -416,6 +441,7 @@ describe("openReviewDecisionPr", () => {
           decision: "approve",
           knownPrNumber: first.prNumber,
           reviewerIdentity: "ron",
+          recognizedReviewer: true,
         },
         "token",
         github.fetchImpl);
@@ -466,6 +492,162 @@ describe("openReviewDecisionPr", () => {
 
       expect(result.prNumber).not.toEqual(staleNumber);
       expect(github.allPrs().find(pr => pr.number === result.prNumber)!.state).toEqual("open");
+    });
+  });
+
+  describe("unrecognized reviewer 3-approval flow", () => {
+    test("requires 3 distinct approvals to formally approve, deduplicating repeat approvers", async () => {
+      const github = new FakeGitHub({
+        "Zevachim 2a": {
+          "Zevachim 2a:1": {
+            hebrew: "א",
+            english: "a",
+            status: "pending",
+            model: "claude-sonnet-5",
+          },
+        },
+      });
+
+      const first = await openReviewDecisionPr({
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        reviewerIdentity: "alice@example.com",
+      }, "token", github.fetchImpl);
+
+      expect(first.approvalCount).toBe(1);
+      expect(first.requiredApprovals).toBe(3);
+      const branch = github.allPrs()[0].head.ref;
+      expect(github.contentOf(branch, "Zevachim 2a")["Zevachim 2a:1"]).toEqual({
+        hebrew: "א",
+        english: "a",
+        status: "pending",
+        pendingApprovals: ["alice@example.com"],
+        model: "claude-sonnet-5",
+      });
+      expect(github.commentsForPr(first.prNumber)).toEqual([
+        "Approve (1/3) — RSI translation for `Zevachim 2a:1` by alice@example.com",
+      ]);
+
+      // Duplicate approval by the same reviewer (case-insensitive) does not advance the count
+      const duplicate = await openReviewDecisionPr({
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        reviewerIdentity: " Alice@example.com ",
+        knownPrNumber: first.prNumber,
+      }, "token", github.fetchImpl);
+
+      expect(duplicate.approvalCount).toBe(1);
+      expect(github.contentOf(branch, "Zevachim 2a")["Zevachim 2a:1"]).toEqual({
+        hebrew: "א",
+        english: "a",
+        status: "pending",
+        pendingApprovals: ["alice@example.com"],
+        model: "claude-sonnet-5",
+      });
+
+      // Second distinct unrecognized reviewer
+      const second = await openReviewDecisionPr({
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        reviewerIdentity: "bob@example.com",
+        knownPrNumber: first.prNumber,
+      }, "token", github.fetchImpl);
+
+      expect(second.approvalCount).toBe(2);
+      expect(second.requiredApprovals).toBe(3);
+      expect(github.contentOf(branch, "Zevachim 2a")["Zevachim 2a:1"]).toEqual({
+        hebrew: "א",
+        english: "a",
+        status: "pending",
+        pendingApprovals: ["alice@example.com", "bob@example.com"],
+        model: "claude-sonnet-5",
+      });
+
+      // Third distinct unrecognized reviewer formally approves
+      const third = await openReviewDecisionPr({
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        reviewerIdentity: "charlie@example.com",
+        knownPrNumber: first.prNumber,
+      }, "token", github.fetchImpl);
+
+      expect(third.approvalCount).toBe(3);
+      expect(third.requiredApprovals).toBe(3);
+      expect(github.contentOf(branch, "Zevachim 2a")["Zevachim 2a:1"]).toEqual({
+        hebrew: "א",
+        english: "a",
+        approved: ["alice@example.com", "bob@example.com", "charlie@example.com"],
+        model: "claude-sonnet-5",
+      });
+      expect(github.commentsForPr(first.prNumber)[3]).toEqual(
+        "Approve (3/3) — RSI translation for `Zevachim 2a:1` by charlie@example.com",
+      );
+    });
+
+    test("editing text as an unrecognized reviewer resets prior pendingApprovals", async () => {
+      const github = new FakeGitHub({
+        "Zevachim 2a": {
+          "Zevachim 2a:1": {
+            hebrew: "א",
+            english: "a",
+            status: "pending",
+            pendingApprovals: ["alice@example.com", "bob@example.com"],
+          },
+        },
+      });
+
+      const result = await openReviewDecisionPr({
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        hebrew: "א",
+        english: "edited translation",
+        reviewerIdentity: "charlie@example.com",
+      }, "token", github.fetchImpl);
+
+      expect(result.approvalCount).toBe(1);
+      expect(result.requiredApprovals).toBe(3);
+      const branch = github.allPrs()[0].head.ref;
+      expect(github.contentOf(branch, "Zevachim 2a")["Zevachim 2a:1"]).toEqual({
+        hebrew: "א",
+        english: "edited translation",
+        status: "pending",
+        pendingApprovals: ["charlie@example.com"],
+      });
+    });
+
+    test("recognized reviewer immediately formally approves an edit with prior pendingApprovals", async () => {
+      const github = new FakeGitHub({
+        "Zevachim 2a": {
+          "Zevachim 2a:1": {
+            hebrew: "א",
+            english: "a",
+            status: "pending",
+            pendingApprovals: ["alice@example.com"],
+          },
+        },
+      });
+
+      const result = await openReviewDecisionPr({
+        page: "Zevachim 2a",
+        ref: "Zevachim 2a:1",
+        decision: "approve",
+        reviewerIdentity: "ron@talmud.page",
+        recognizedReviewer: true,
+      }, "token", github.fetchImpl);
+
+      expect(result.approvalCount).toBeUndefined();
+      expect(result.requiredApprovals).toBeUndefined();
+      const branch = github.allPrs()[0].head.ref;
+      expect(github.contentOf(branch, "Zevachim 2a")["Zevachim 2a:1"]).toEqual({
+        hebrew: "א",
+        english: "a",
+        approved: "ron@talmud.page",
+      });
     });
   });
 });

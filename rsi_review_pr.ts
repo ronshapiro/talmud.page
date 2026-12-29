@@ -1,3 +1,4 @@
+import {REQUIRED_UNRECOGNIZED_APPROVALS} from "./apiTypes";
 import {aiEditsPath, Edit} from "./precomputed/ai_edits";
 import {jsonStringify} from "./util/json_stringify";
 
@@ -31,12 +32,19 @@ export interface ReviewDecisionRequest {
   // verified. The review key only proves "a key-holder," not who.
   reviewerIdentity?: string;
   username?: string;
+  // True when the caller presented a valid RSI_REVIEW_KEY (1 approval formally approves).
+  // False/omitted for unrecognized users, who need REQUIRED_UNRECOGNIZED_APPROVALS (3) distinct
+  // approvals to formally approve a translation.
+  recognizedReviewer?: boolean;
 }
 
 export interface ReviewDecisionResult {
   url: string;
   // Returned so the caller can remember it as its own knownPrNumber for the next decision.
   prNumber: number;
+  // Set for unrecognized-user approvals to report progress toward formal approval.
+  approvalCount?: number;
+  requiredApprovals?: number;
 }
 
 type FetchFn = typeof fetch;
@@ -98,7 +106,7 @@ export async function openReviewDecisionPr(
 ): Promise<ReviewDecisionResult> {
   const {
     page, ref, decision, hebrew, english, fallbackHebrew, fallbackEnglish,
-    reason, knownPrNumber, reviewerIdentity, username,
+    reason, knownPrNumber, reviewerIdentity, username, recognizedReviewer,
   } = request;
   const path = aiEditsPath(page);
   const encodedPath = encodePath(path);
@@ -149,6 +157,8 @@ export async function openReviewDecisionPr(
   const verb = decision === "approve" ? "Approve" : "Reject";
   let commitMessage = `${verb} RSI translation for ${ref}`;
   const reviewerUsername = reviewerIdentity ?? username ?? "unknown";
+  let approvalCount: number | undefined;
+  let requiredApprovals: number | undefined;
   if (decision === "approve") {
     const resolvedHebrew = hebrew !== undefined ? hebrew : existing!.hebrew;
     const resolvedEnglish = english !== undefined ? english : existing!.english;
@@ -159,10 +169,32 @@ export async function openReviewDecisionPr(
     if (resolvedEnglish !== undefined) {
       updatedEdit.english = resolvedEnglish;
     }
+    if (recognizedReviewer) {
+      updatedEdit.approved = reviewerUsername;
+    } else {
+      const textChanged = (hebrew !== undefined && hebrew !== existing?.hebrew)
+        || (english !== undefined && english !== existing?.english);
+      const priorApprovals = textChanged ? [] : (existing?.pendingApprovals ?? []);
+      const normalizedReviewer = reviewerUsername.trim().toLowerCase();
+      const alreadyApproved = priorApprovals.some(
+        approver => approver.trim().toLowerCase() === normalizedReviewer,
+      );
+      const nextApprovals = alreadyApproved
+        ? priorApprovals
+        : [...priorApprovals, reviewerUsername];
+      approvalCount = nextApprovals.length;
+      requiredApprovals = REQUIRED_UNRECOGNIZED_APPROVALS;
+      if (nextApprovals.length >= REQUIRED_UNRECOGNIZED_APPROVALS) {
+        updatedEdit.approved = nextApprovals;
+      } else {
+        updatedEdit.status = "pending";
+        updatedEdit.pendingApprovals = nextApprovals;
+      }
+      commitMessage = `${verb} RSI translation for ${ref} (${approvalCount}/${requiredApprovals})`;
+    }
     if (existing?.model !== undefined) {
       updatedEdit.model = existing.model;
     }
-    updatedEdit.approved = reviewerUsername;
     edits[ref] = updatedEdit;
   } else {
     delete edits[ref];
@@ -193,7 +225,10 @@ export async function openReviewDecisionPr(
   const reviewer = reviewerIdentity ?? username;
   const attribution = reviewer ? ` by ${reviewer}` : "";
   const reasonSuffix = reason ? `: ${reason}` : "";
-  const commentBody = `${verb} — RSI translation for \`${ref}\`${attribution}${reasonSuffix}`;
+  const approvalProgress = approvalCount !== undefined && requiredApprovals !== undefined
+    ? ` (${approvalCount}/${requiredApprovals})`
+    : "";
+  const commentBody = `${verb}${approvalProgress} — RSI translation for \`${ref}\`${attribution}${reasonSuffix}`;
 
   let pullRequestNumber: number;
   let pullRequestUrl: string;
@@ -222,5 +257,9 @@ export async function openReviewDecisionPr(
       body: JSON.stringify({body: commentBody}),
     });
 
-  return {url: pullRequestUrl, prNumber: pullRequestNumber};
+  return {
+    url: pullRequestUrl,
+    prNumber: pullRequestNumber,
+    ...(approvalCount !== undefined ? {approvalCount, requiredApprovals} : {}),
+  };
 }

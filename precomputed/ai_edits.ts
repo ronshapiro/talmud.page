@@ -9,10 +9,15 @@ export interface Edit {
   hebrew?: string;
   english?: string;
   // Set by the RSI orchestrator on newly generated candidates; absent (the default for every
-  // pre-existing shipped edit) means live. Replaced by `approved` on approve.
+  // pre-existing shipped edit) means live. Replaced by `approved` on formal approval.
   status?: "pending";
-  // The username of the reviewer who approved this edit. Replaces `status: "pending"` on approve.
-  approved?: string;
+  // Unrecognized reviewers who have approved this pending edit so far. Once 3 distinct
+  // unrecognized reviewers approve, `status: "pending"` and `pendingApprovals` are replaced
+  // by `approved`.
+  pendingApprovals?: string[];
+  // The username of the recognized reviewer who approved this edit, or the list of unrecognized
+  // reviewers whose approvals reached the formal approval threshold. Replaces `status: "pending"`.
+  approved?: string | string[];
   model?: string;
 }
 

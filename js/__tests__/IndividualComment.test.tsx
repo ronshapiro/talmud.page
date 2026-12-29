@@ -196,11 +196,11 @@ describe("the rows path compared with the he/en path", () => {
     }
   });
 
-  test("marks text rows as pending-review for every reader, review controls only for a key-holder",
+  test("marks text rows as pending-review and shows review controls with or without a review key",
     () => {
       const withoutKey = renderComment({he: "אחד", en: "", pendingReview: "Zevachim 2a"});
       expect(classesOf(query(withoutKey, ".table-row"))).toContain("pending-review");
-      expect(queryOrNull(withoutKey, ".rsi-review-controls")).toBeNull();
+      expect(query(withoutKey, ".rsi-review-controls")).toBeTruthy();
 
       rsiReviewKeyPreference.set("secret123");
       const withKey = renderComment({he: "אחד", en: "", pendingReview: "Zevachim 2a"});

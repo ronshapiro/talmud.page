@@ -299,4 +299,40 @@ describe("offlineRsiEdits", () => {
 
     onLineSpy.mockRestore();
   });
+
+  test("flushes queued edits without a review key and omits key from the request body", async () => {
+    const onLineSpy = jest.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+
+    await submitRsiDecision({
+      page: "Berakhot 2a",
+      ref: "Berakhot 2a:1",
+      decision: "approve",
+      reviewerIdentity: "community@example.com",
+    });
+
+    (postWithRetry as jest.Mock).mockResolvedValueOnce({
+      url: "https://example.com/pull/7",
+      prNumber: 7,
+      approvalCount: 1,
+      requiredApprovals: 3,
+    });
+
+    onLineSpy.mockReturnValue(true);
+    await flushPendingOfflineRsiDecisions();
+
+    expect(postWithRetry).toHaveBeenCalledWith(
+      "/api/rsi-review-decision",
+      {
+        page: "Berakhot 2a",
+        ref: "Berakhot 2a:1",
+        decision: "approve",
+        knownPrNumber: undefined,
+        reviewerIdentity: "community@example.com",
+      },
+      expect.anything(),
+    );
+    expect(getPendingOfflineRsiDecisions()).toEqual([]);
+
+    onLineSpy.mockRestore();
+  });
 });
