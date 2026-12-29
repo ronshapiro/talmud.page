@@ -181,6 +181,30 @@ export function extractHebrewWordsForVerification(text: string): string {
     .trim();
 }
 
+function describeFirstHebrewWordMismatch(
+  sourceWords: string,
+  proposedWords: string,
+): string {
+  const sourceTokens = sourceWords ? sourceWords.split(" ") : [];
+  const proposedTokens = proposedWords ? proposedWords.split(" ") : [];
+  const minLength = Math.min(sourceTokens.length, proposedTokens.length);
+  let mismatchIndex = minLength;
+  for (let i = 0; i < minLength; i++) {
+    if (sourceTokens[i] !== proposedTokens[i]) {
+      mismatchIndex = i;
+      break;
+    }
+  }
+  const snippetStart = Math.max(0, mismatchIndex - 2);
+  const sourceSnippet = sourceTokens.slice(snippetStart, mismatchIndex + 3).join(" ");
+  const proposedSnippet = proposedTokens.slice(snippetStart, mismatchIndex + 3).join(" ");
+  return (
+    ` First mismatch at word ${mismatchIndex + 1}: `
+    + `expected "${sourceSnippet}" (${sourceTokens.length} words total) `
+    + `but got "${proposedSnippet}" (${proposedTokens.length} words total).`
+  );
+}
+
 export function verifyProposedHebrewWording(
   sourceHebrew: string,
   proposedHebrew: string,
@@ -229,7 +253,8 @@ export function verifyProposedHebrewWording(
       valid: false,
       reason: 'Proposed Hebrew modified the source text outside of <span class="explanation">. '
         + 'Original abbreviations must be preserved inside <abbr title="expansion">abbreviation</abbr>, '
-        + 'and any added explanatory words must be wrapped in <span class="explanation">...</span>.',
+        + 'and any added explanatory words must be wrapped in <span class="explanation">...</span>.'
+        + describeFirstHebrewWordMismatch(sourceWords, proposedWords),
     };
   }
 
@@ -273,6 +298,12 @@ export async function generateWithSelfCritique(
       }
       if (deps.shouldStop?.()) {
         return undefined;
+      }
+      if (!generated.edit.english || !generated.edit.english.trim()) {
+        totalCost = sumCost(totalCost, generated.costUsd);
+        lastReason = 'Missing required non-empty "english" translation field in JSON response.';
+        feedback = lastReason;
+        continue;
       }
       if (generated.edit.hebrew) {
         const hebrewVerification = verifyProposedHebrewWording(
@@ -791,7 +822,10 @@ export function isFreshTranslation(candidate: TranslationCandidate): boolean {
   if (!record) return false;
   const result = checkTextStaleness(
     record.sourceText, candidate.hebrewSource, DEFAULT_STALENESS_THRESHOLDS);
-  return result.status === StalenessStatus.Fresh;
+  if (result.status !== StalenessStatus.Fresh) return false;
+  if (record.needsHumanAttention) return true;
+  const edit = aiEditsForPage(candidate.page)?.[candidate.ref];
+  return (edit?.english?.trim().length ?? 0) > 0;
 }
 
 interface WorkedExample {

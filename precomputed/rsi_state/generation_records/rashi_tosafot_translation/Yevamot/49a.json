@@ -150,11 +150,25 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">לכתוב רחמנא או לא יקח או לא יגלה</strong> - <span class=\"rashi-quotation\">בקונטרס</span> גרס לכתוב רחמנא לא יגלה ופי' דמלא יגלה לחודיה שמעינן דיש ממזר מחייבי כריתות לרבנן או מחייבי לאוין לר' יהודה לא יקח איש את אשת אביו למה לי למכתב אלא ש\"מ מדכתביה דלא יבא ממזר עליה קאי דמיניה הוא דהוי ממזר משום דחייבי מיתות ב\"ד הוא אבל אלא יגלה לא קאי ובין לא יקח עד לא יגלה היינו אשת אב הכתובה בין לא יקח ללא יגלה וקשה חדא שמוחק הספרים ועוד דבין לא יקח עד לא יגלה לא משמע כפירושו דקאי על אשת אב הכתובה בינתים ועוד אמאי כתב לא יגלה גבי ממזרות ועוד בחייבי מיתות דקילי כמו אשת איש מנ\"ל דהוי ממזר ועוד דליליף ר' יהושע שאר חייבי כריתות מהיקישא דר' יונה ונראה לר\"י כגירסת הספרים דגרסי לכתוב רחמנא או לא יקח או לא יגלה דמלא יקח נמי שמעינן כריתות דהא דומיא דאשת אב דלא תפסי בה קידושין דהא בהא תליא כדפיר' לעיל <span class=\"parenthesized\">(יבמות ד' מד: ד\"ה עשאה)</span> או מהיקישא דרבי יונה אתו דאיתקיש כל העריות כדאמרי' בריש הבא על יבמתו <span class=\"parenthesized\">(לקמן יבמות ד' נד:)</span> ומדכתב תרוייהו ש\"מ דמלא יקח היינו חייבי סקילה עד לא יגלה דהיינו חייבי כריתות הוי ממזר ואתא לרבויי כל חייבי כריתות ומיתות קלות וסבר כרבנן דבשומרת יבם הכתוב מדבר ולא הוי לא יגלה בכלל דאי הוי בכלל לא לכתוב אלא לא יגלה ושמעון התימני נמי ה\"מ למימר דסבר כר' יהודה דאמר באנוסת אביו הכתוב מדבר ומלא יקח עד לא יגלה הוי הולד ממזר ואין לא יגלה בכלל אלא דניחא ליה למימר דסבר כרבנן ולפירוש ר\"י צ\"ל לתנא דפירקין קמא דסבר כרבי יהודה דאמר באנוסת אביו הכתוב מדבר וסבר נמי דאין ממזר מחייבי לאוין דמלא יקח עד לא יגלה הוי ממזר ואין לא יגלה בכלל:"
   },
   "Tosafot on Yevamot 49a:11:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-28T23:05:25.994Z",
+    "dependsOn": [
+      "Yevamot 49a:11",
+      "Rashi on Yevamot 49a:11:1",
+      "Rashi on Yevamot 49a:11:2",
+      "Maharsha: Chidushei Halachot on Yevamot; Alternate Version 49a:3",
+      "Maharshal: Chokhmat Shlomo on Yevamot 49a:6",
+      "Yevamot 49a:6",
+      "Yevamot 49a:7",
+      "Yevamot 49a:8",
+      "Rashi on Yevamot 49b:1:1",
+      "Rashi on Yevamot 49b:5:1",
+      "Rashi on Yevamot 49b:5:2",
+      "Rashi on Yevamot 49b:5:3",
+      "Yevamot 92a:17",
+      "Yevamot 92a:18",
+      "Rashi on Yevamot 92a:18:1"
+    ],
+    "generatedAt": "2026-12-29T07:36:25.164Z",
     "model": "gemini-4-neon-xhigh",
-    "needsHumanAttention": true,
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yevamot 49a:11:1"

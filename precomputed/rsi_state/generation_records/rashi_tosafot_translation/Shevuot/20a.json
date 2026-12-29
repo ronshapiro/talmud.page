@@ -230,9 +230,17 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">לישנא איתקל ליה</strong> - וליכא למיפרך כיון דאשמעינן שאי אוכל אמאי איצטריך למיתני ברישא שלא אוכל לך דזו ואף זו קתני וא\"ת נשייליה מה היה בדעתו ויש לומר כגון שאמר שבדעתו כל מה שיהיה משמעות לשונו אי נמי כגון ששכח מה היה בדעתו ובנדרים <span class=\"parenthesized\">(דף טז.)</span> מפרש אמאי רב אשי לא אמר כאביי:"
   },
   "Tosafot on Shevuot 20a:5:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-03T18:21:01.999Z",
-    "model": "claude-sonnet-5-5-medium",
+    "dependsOn": [
+      "Rashi on Shevuot 20a:5:1",
+      "Rashi on Shevuot 20a:5:2",
+      "Rashi on Shevuot 20a:5:3",
+      "Rashi on Shevuot 20a:5:4",
+      "Rashi on Shevuot 20a:5:5",
+      "Shevuot 20a:5",
+      "Maharsha: Chidushei Halachot on Shevuot 20a:4"
+    ],
+    "generatedAt": "2026-12-29T07:14:59.400Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 20a:5:1"

@@ -274,10 +274,27 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">וכן שעירי ע\"ז שאבדו</strong> - למאן דמפרש בפרק הוציאו לו <span class=\"parenthesized\">(יומא דף נ.)</span> דפר דקתני הכא הוא פר העלם דבר של צבור ניחא אבל למ\"ד פר כ\"ג תימה אמאי לא תני ליה פר העלם דבר בהדי שעירי ע\"ז שרגיל לשנותם יחד כדקתני להו התם אמילתא דאחרים ועוד תימה מאי שנא דלא קתני פרי העלם דבר בלשון רבים כדקתני שעירי לשון רבים דמדקתני שעירי א\"כ קסבר י\"ב שבטים מביאים י\"ב שעירים ה\"נ מייתו י\"ב פרים דשניהן שוין כדקתני פרק קמא דהוריות <span class=\"parenthesized\">(דף ד:)</span>:"
   },
   "Tosafot on Shevuot 11b:5:1": {
-    "costUsd": 0.09763459999999999,
-    "dependsOn": [],
-    "generatedAt": "2026-11-28T08:18:27.351Z",
-    "model": "claude-sonnet-5-5",
+    "dependsOn": [
+      "Shevuot 11b:5",
+      "Chidushei Halachot on Shevuot 11b:1",
+      "Chidushei Halachot on Shevuot 11b:2",
+      "Rashi on Shevuot 11b:5:1",
+      "Rashi on Shevuot 11b:5:2",
+      "Shevuot 11b:7",
+      "Shevuot 11a:9",
+      "Rashi on Shevuot 11a:9:4",
+      "Rashi on Shevuot 11b:4:2",
+      "Rashi on Shevuot 11b:4:3",
+      "Rashi on Shevuot 11b:4:4",
+      "Rashi on Shevuot 11b:4:5",
+      "Rashi on Shevuot 11b:4:6",
+      "Rashi on Shevuot 11b:4:7",
+      "Bekhorot 15a:20",
+      "Rashi on Shevuot 11b:8:1",
+      "Ritva on Shevuot 11b:5"
+    ],
+    "generatedAt": "2026-12-29T07:16:43.392Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 11b:5:1"

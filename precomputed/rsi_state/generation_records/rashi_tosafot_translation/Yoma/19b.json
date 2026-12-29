@@ -231,10 +231,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מחוטמו</strong> - שהוא ראשון לאברים ליכנס לבית לפי שהוא בולט לפניו כדאמר נמי במס' שבועות <span class=\"parenthesized\">(דף יז:)</span> הנכנס לבית המנוגע דרך אחוריו ואפילו נכנס כולו חוץ מחוטמו טהור אלמא הבא דרך אחוריו נכנס חוטמו אחרון:"
   },
   "Rashi on Yoma 19b:6:1": {
-    "costUsd": 0.19686979999999998,
-    "dependsOn": [],
-    "generatedAt": "2026-11-27T11:17:43.833Z",
-    "model": "claude-sonnet-5-5",
+    "dependsOn": [
+      "Ritva on Yoma 19b:4",
+      "Steinsaltz comment #1 on Yoma 19b:6"
+    ],
+    "generatedAt": "2026-12-29T07:16:03.519Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 19b:6:1"

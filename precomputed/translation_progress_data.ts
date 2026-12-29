@@ -17,6 +17,7 @@ import {
   PageProgress,
   PageProgressStatus,
   roundPercentage,
+  translatablePageCount,
   TranslationProgressData,
   TranslationTimelinePoint,
 } from "./translation_progress_summary";
@@ -94,6 +95,7 @@ export function computeTranslationTimeline(): TranslationTimelinePoint[] {
 
   if (fs.existsSync(recordsDirectory)) {
     for (const tractateName of fs.readdirSync(recordsDirectory)) {
+      if (!SEDER_ORDER[tractateName]) continue;
       const tractateDirectory = `${recordsDirectory}/${tractateName}`;
       if (!fs.statSync(tractateDirectory).isDirectory()) continue;
 
@@ -140,17 +142,19 @@ export function computeTranslationTimeline(): TranslationTimelinePoint[] {
 export function computeNeedsHumanComments(
   taskType = "rashi_tosafot_translation",
 ): NeedsHumanComment[] {
-  return listNeedsHumanRecords(taskType).map(({page, ref, record}) => {
-    const [book, section] = page.includes(" ") ? splitOnBookName(page) : [page, ""];
-    return {
-      book,
-      section,
-      ref,
-      ...(record.failureReason ? {failureReason: record.failureReason} : {}),
-      model: record.model,
-      generatedAt: record.generatedAt,
-    };
-  });
+  return listNeedsHumanRecords(taskType)
+    .map(({page, ref, record}) => {
+      const [book, section] = page.includes(" ") ? splitOnBookName(page) : [page, ""];
+      return {
+        book,
+        section,
+        ref,
+        ...(record.failureReason ? {failureReason: record.failureReason} : {}),
+        model: record.model,
+        generatedAt: record.generatedAt,
+      };
+    })
+    .filter(item => SEDER_ORDER[item.book] !== undefined);
 }
 
 export const RASHI_TOSAFOT_COMMENTS_PER_PAGE_PATH = (
@@ -314,7 +318,10 @@ export function computeTranslationProgress(): TranslationProgressData {
       noCommentsPages: masechetNoCommentsPages,
       totalComments: masechetTotalComments,
       translatedComments: masechetTranslatedComments,
-      percentCompletePages: roundPercentage(masechetCompletePages, masechetTotalPages),
+      percentCompletePages: roundPercentage(
+        masechetCompletePages,
+        masechetTotalPages - masechetNoCommentsPages,
+      ),
       percentTranslatedComments: roundPercentage(masechetTranslatedComments, masechetTotalComments),
       pages: pageProgressList,
     });
@@ -373,9 +380,11 @@ if (require.main === module) {
   const elapsedSeconds = Math.round((Date.now() - timerStart) / 100) / 10;
   console.log(`Saved translation progress in ${elapsedSeconds}s to ${TRANSLATION_PROGRESS_PATH}`);
   const {summary} = progressResult;
+  const translatablePages = translatablePageCount(summary);
   console.log(
-    `Complete pages: ${summary.completePages} / ${summary.totalPages} `
-    + `(${summary.percentCompletePages}%)`,
+    `Complete pages: ${summary.completePages} / ${translatablePages} `
+    + `(${summary.percentCompletePages}%)`
+    + (summary.noCommentsPages > 0 ? ` [${summary.noCommentsPages} pages with no comments]` : ""),
   );
   console.log(`Partial pages: ${summary.partialPages}`);
   console.log(`To go: ${summary.notStartedPages}`);

@@ -292,9 +292,17 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אשכחן בן צאן בן בקר מנלן</strong> - תימה דלעיל פרק כל הפסולין <span class=\"parenthesized\">(זבחים דף לב:)</span> דרשינן בן הבקר לפני ה' ואין השוחט לפני ה' ולא אמרינן בן צאן מנין ולכמה דרשות לא מצרכינן תרי קראי לבן בקר ולבן צאן ושמא אהך דרשא הוי\"ו מוסף סמיך אי נמי משום דבבן צאן כתיב אותו למעוטי איצטריך הכא לרבויי מיהו בההיא דבן הבקר לפני ה' וסמיכה והפשט ניחא דלא קאמר בן צאן מנין דפשיטא דילפינן תחתון מעליון אבל עליון מתחתון ס\"ד דלא יליף:"
   },
   "Tosafot on Zevachim 48a:8:1": {
-    "dependsOn": [],
-    "generatedAt": "2026-12-17T17:49:36.199Z",
-    "model": "claude-sonnet-5-5-medium",
+    "dependsOn": [
+      "Zevachim 48a:8",
+      "Gittin 41b:5",
+      "Gittin 41b:6",
+      "Gittin 41b:7",
+      "Gittin 41b:4",
+      "Zevachim 48a:13",
+      "Zevachim 48a:14"
+    ],
+    "generatedAt": "2026-12-29T07:21:22.527Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 48a:8:1"

@@ -16,6 +16,7 @@ import {
   NeedsHumanComment,
   PageProgress,
   roundPercentage,
+  translatablePageCount,
   TranslationProgressData,
   TranslationProgressSummary,
   TranslationTimelinePoint,
@@ -55,7 +56,8 @@ function SummaryCards({
   summary: TranslationProgressSummary;
   isHebrew: boolean;
 }): React.ReactElement {
-  const completePercentage = roundPercentage(summary.completePages, summary.totalPages);
+  const translatablePages = translatablePageCount(summary);
+  const completePercentage = roundPercentage(summary.completePages, translatablePages);
 
   return (
     <div className="metrics-grid">
@@ -71,8 +73,9 @@ function SummaryCards({
           {summary.completePages.toLocaleString()}
         </span>
         <span className="metric-subtext">
-          <span className="metric-subtext-highlight">{completePercentage}%</span>{" "}
-          {isHebrew ? "מכלל הדפים בש״ס" : "of all Talmud pages"}
+          {isHebrew ? "מתוך " : "out of "}
+          {translatablePages.toLocaleString()} (
+          <span className="metric-subtext-highlight">{completePercentage}%</span>)
         </span>
       </div>
 
@@ -635,22 +638,36 @@ function MasechetRow({
   onToggleExpand: () => void;
 }): React.ReactElement {
   const hasComments = hasTranslatableComments(masechet);
-  const completeWidth = hasComments ? (masechet.completePages / masechet.totalPages) * 100 : 0;
-  const partialWidth = hasComments ? (masechet.partialPages / masechet.totalPages) * 100 : 0;
-  const toGoWidth = hasComments ? (masechet.notStartedPages / masechet.totalPages) * 100 : 0;
+  const translatablePages = translatablePageCount(masechet);
+  const percentCompletePages = roundPercentage(masechet.completePages, translatablePages);
+  const completeWidth = (
+    hasComments && translatablePages > 0
+      ? (masechet.completePages / translatablePages) * 100
+      : 0
+  );
+  const partialWidth = (
+    hasComments && translatablePages > 0
+      ? (masechet.partialPages / translatablePages) * 100
+      : 0
+  );
+  const toGoWidth = (
+    hasComments && translatablePages > 0
+      ? (masechet.notStartedPages / translatablePages) * 100
+      : 0
+  );
 
   let badgeClass = "masechet-completion-badge badge-not-started";
-  let badgeText = `${masechet.percentCompletePages}%`;
+  let badgeText = `${percentCompletePages}%`;
 
   if (!hasComments) {
     badgeClass = "masechet-completion-badge badge-no-comments";
     badgeText = isHebrew ? "אין רש״י/תוספות" : "No Rashi/Tosafot";
-  } else if (masechet.completePages === masechet.totalPages && masechet.totalPages > 0) {
+  } else if (masechet.completePages === translatablePages && translatablePages > 0) {
     badgeClass = "masechet-completion-badge badge-complete";
     badgeText = isHebrew ? "100% הושלם" : "100% Complete";
   } else if (masechet.completePages > 0 || masechet.partialPages > 0) {
     badgeClass = "masechet-completion-badge badge-in-progress";
-    badgeText = `${masechet.percentCompletePages}%`;
+    badgeText = `${percentCompletePages}%`;
   }
 
   return (
@@ -702,6 +719,14 @@ function MasechetRow({
             <span className="page-count-to-go">
               {masechet.notStartedPages} {isHebrew ? "נותרו" : "to go"}
             </span>
+            {masechet.noCommentsPages > 0 && (
+              <>
+                <span className="page-count-divider">&bull;</span>
+                <span className="page-count-no-comments">
+                  {masechet.noCommentsPages} {isHebrew ? "ללא פירושים" : "no comments"}
+                </span>
+              </>
+            )}
             <span className="page-count-divider">&bull;</span>
             <span>
               {masechet.totalPages} {isHebrew ? "דפים סה״כ" : "pages total"}
@@ -961,9 +986,15 @@ export function TranslationProgressDashboard({
 
     switch (sortOption) {
       case "percent_descending":
-        return secondMasechet.percentCompletePages - firstMasechet.percentCompletePages;
+        return (
+          roundPercentage(secondMasechet.completePages, translatablePageCount(secondMasechet))
+          - roundPercentage(firstMasechet.completePages, translatablePageCount(firstMasechet))
+        );
       case "percent_ascending":
-        return firstMasechet.percentCompletePages - secondMasechet.percentCompletePages;
+        return (
+          roundPercentage(firstMasechet.completePages, translatablePageCount(firstMasechet))
+          - roundPercentage(secondMasechet.completePages, translatablePageCount(secondMasechet))
+        );
       case "complete_pages_descending":
         return secondMasechet.completePages - firstMasechet.completePages;
       case "total_pages_descending":

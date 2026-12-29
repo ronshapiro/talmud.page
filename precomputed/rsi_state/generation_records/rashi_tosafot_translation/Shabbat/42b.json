@@ -296,12 +296,15 @@
   },
   "Tosafot on Shabbat 42b:1:1": {
     "dependsOn": [
-      "Shabbat 42b:1",
+      "Avodah Zarah 76a:18",
       "Avodah Zarah 74b:8",
+      "Rashi on Avodah Zarah 76a:18:1",
+      "Rashi on Avodah Zarah 76a:18:2",
+      "Rashi on Avodah Zarah 74b:8:1",
       "Tosafot on Avodah Zarah 74b:8:1"
     ],
-    "generatedAt": "2026-11-13T02:13:32.491Z",
-    "model": "gemini-3.8-flash-medium",
+    "generatedAt": "2026-12-29T07:09:16.745Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shabbat 42b:1:1"

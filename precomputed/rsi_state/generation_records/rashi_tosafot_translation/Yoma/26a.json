@@ -241,10 +241,19 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">והתניא כדרך שמפייסין לו שחרית</strong> - פי' והכא לא מצי לשנויי בקטורת מדקתני לו לשון זכר אלמא לתמיד קאמר דאי בקטורת הוה ליה למיתני לה לשון נקבה:"
   },
   "Tosafot on Yoma 26a:8:2": {
-    "costUsd": 0.1901359,
-    "dependsOn": [],
-    "generatedAt": "2026-11-28T08:22:42.135Z",
-    "model": "claude-sonnet-5-5",
+    "dependsOn": [
+      "Yoma 26a:8",
+      "Rashi on Yoma 26a:12:1",
+      "Yoma 26b:2",
+      "Yoma 26b:3",
+      "Rashi on Yoma 26b:2:2",
+      "Rashi on Yoma 14b:4:1",
+      "Yoma 26a:14",
+      "Yoma 26a:15",
+      "Yoma 26b:1"
+    ],
+    "generatedAt": "2026-12-29T07:18:52.486Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 26a:8:2"
