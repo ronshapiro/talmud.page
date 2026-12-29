@@ -229,10 +229,8 @@
   },
   "Tosafot on Zevachim 36a:11:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-08T09:03:28.356Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:19:01.728Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 36a:11:1"

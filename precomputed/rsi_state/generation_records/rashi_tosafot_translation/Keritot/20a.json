@@ -230,11 +230,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">היינו ר' שמעון ור' שמעון שזורי</strong> - דעל כרחיך צריך לומר דהכי פירושו דמילתיה לא נחלקו על דבר שהוא משם אחד שחייב כגון תאנים ותאנים ובאבד מלקט מלבו או לבנות ולבנות ושחורות ושחורות ואבד מלקט מלבו כדפי' לעיל על מה נחלקו על דבר שהוא משני שמות כגון ענבים או תאנים או שחורות ולבנות ואבד מלקט מלבו כדמפרש לעיל טעמייהו דלא מצינו למימר לר' שמעון ור' שמעון שזורי על מה נחלקו על דבר משום שני שמות כגון שלקט תאנים או ענבים ואינו יודע מה לקט דמאי קמשמע לן:"
   },
   "Tosafot on Keritot 20a:3:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-02T12:57:36.539Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Keritot 20a:3",
+      "Rashi on Keritot 20a:4:1"
+    ],
+    "generatedAt": "2026-12-28T21:39:29.314Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Keritot 20a:3:1"

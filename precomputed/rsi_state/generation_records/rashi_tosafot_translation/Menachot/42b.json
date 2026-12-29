@@ -314,10 +314,8 @@
   },
   "Tosafot on Menachot 42b:15:2": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-13T19:52:07.614Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:43:40.554Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Menachot 42b:15:2"

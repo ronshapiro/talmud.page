@@ -78,3 +78,5 @@
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Moed Katan 16b:28:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-10T12:10:26.059Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Moed Katan 16b:28:1","callKind":"generate","toolUses":[],"model":"claude-sonnet-5-5-medium","timestamp":"2026-12-10T12:10:29.899Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Rashi on Moed Katan 16b:28:1","callKind":"critique","toolUses":[],"model":"gemini-4-hydrogen-medium","timestamp":"2026-12-10T12:10:38.828Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Moed Katan 16b:28:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Moed Katan 16b:28\" --before 3","command":"npm run get-neighbors \"Moed Katan 16b:28\" --before 3"}}],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T21:44:14.732Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Moed Katan 16b:28:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T21:44:23.159Z"}

@@ -251,10 +251,8 @@
   },
   "Tosafot on Moed Katan 18a:4:1": {
     "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 750 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-12-10T12:28:32.173Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:44:59.286Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 18a:4:1"
@@ -262,11 +260,15 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ואיסתייעא מילתא דהדור</strong> - תימה דלמא מדה טובה מרובה והוה ליה לאתויי הא דאמר עולא בעלמא <span class=\"parenthesized\">(ברכות דף יט. ע\"ש)</span> לעולם אל יפתח אדם פיו לשטן שנאמר שמעו דבר ה' קציני סדום כו' <span class=\"parenthesized\">(ישעיהו א׳:י׳)</span>:"
   },
   "Tosafot on Moed Katan 18a:6:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-10T12:30:41.763Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Moed Katan 18a:6",
+      "Moed Katan 18a:1",
+      "Moed Katan 18a:2",
+      "Moed Katan 18a:3",
+      "Moed Katan 18a:4"
+    ],
+    "generatedAt": "2026-12-28T21:47:33.441Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 18a:6:1"

@@ -191,10 +191,8 @@
   },
   "Tosafot on Moed Katan 20a:13:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-10T17:09:21.351Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:47:57.649Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 20a:13:1"
@@ -222,11 +220,14 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אייבו קיים</strong> - עדיין לא השיבותיך על אייבו <span class=\"rashi-quotation\">כך פי' בקונטרס</span> וקשה שהיה לר' חייא לומר אמך קיימת ולא אימא דמשמע אמו של ר' חייא ועוד דרב היה לו להשיב אבא ולא היה לו לקרות אביו בשם אייבו ונראה שר\"ח גורס א\"ל אבא קיים א\"ל אבא קיים אימא קיימת א\"ל אימא קיימת פירש ר' חייא היה שואל על אביו ואמו ורב היה משיב לו על אביו ואם שלו ואין לנו להקשות מה לנו לומר דרב בר אחוה דרבי חייא ובר אחתיה בשלמא לפירוש ראשון הביאו לומר מה היה חושש ר' חייא על אביו ועל אמו של רב כי לפירוש זה נמי י\"ל דהוצרך יפה שלא תאמר מה היה לו לרב להשיב על אביו ואמו שלו כמו כן היה לו להשיב שאר בני אדם קיימין אבל השתא קמ\"ל שהיה משיב לו לפי שהיה אחיו של ר' חייא ונוח לו להשמיעו חדשות טובות דלא לימא צא ובשר לקרובים כדאמרינן בריש פסחים <span class=\"parenthesized\">(דף ג: ושם)</span> צא ובשר לסוסים ולחמורים וי\"ג אמר . ליה אבא קיים אמר ליה אימא קיימת א\"ל אימא קיימת אמר ליה אבא קיים וכפר\"ח וכענין שפירש ר\"ח לגירסת ר\"ח ורבי חייא היה שואל על אביו ואמו שלו והוא משיב על אביו ואמו של עצמו ומה שלא היה משיב לו כמו גירסת ר\"ח שאם היה משיב לו אבא קיים כשהיה שואל על אביו שלו משום דהוה משמע שהיה משיב לו על אביו של רבי חייא שהיה רגיל לקרות אבי אביו אבא:"
   },
   "Tosafot on Moed Katan 20a:1:1": {
-    "dependsOn": [],
-    "failureReason": "Do not wrap וגו', וכו', הקב\"ה, רש\"י, or חז\"ל in <abbr> tags. Leave them untouched without <abbr> as they are recognized solely by their abbreviation.",
-    "generatedAt": "2026-12-10T17:05:31.638Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Moed Katan 20a:1:1",
+      "Rashi on Moed Katan 20a:1:2",
+      "Gilyon HaShas on Moed Katan 20a:3",
+      "Moed Katan 20a:1"
+    ],
+    "generatedAt": "2026-12-28T21:48:25.700Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Moed Katan 20a:1:1"

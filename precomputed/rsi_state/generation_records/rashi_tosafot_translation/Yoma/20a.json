@@ -75,12 +75,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אהיכא קיימי'</strong> - איני יודע לפרשה ונ\"ל דה\"ג תנן התם אברים שפקעו כו' והיא משנה במס' זבחים <span class=\"parenthesized\">(דף פו.)</span> ומתוך פקיעותן קופצין ונופלין מן המערכה:"
   },
   "Rashi on Yoma 20a:3:2": {
-    "costUsd": 0.274669,
     "dependsOn": [],
-    "failureReason": "The added word חצות is in an explanation span but is redundant/incorrect: Rashi's 'לילה' here is the gloss of 'חצות' itself (midnight = night), so the explanation duplicates the lemma rather than clarifying, and the English '[midnight of the] night' is awkward and misrepresents the Hebrew.",
-    "generatedAt": "2026-11-27T11:21:43.749Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:00:24.847Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 20a:3:2"

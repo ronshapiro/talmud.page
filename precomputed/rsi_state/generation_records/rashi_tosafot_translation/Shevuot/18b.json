@@ -170,11 +170,14 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">להבדיל ולהורות</strong> - בענינא דשתויי יין כתיב ולהבדיל בין הקדש ובין החול בין הטמא וגו' ולהורות את בני ישראל:"
   },
   "Tosafot on Shevuot 18b:2:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-03T17:54:46.316Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Shevuot 18b:2:1",
+      "Rashi on Shevuot 18b:2:2",
+      "Rashi on Shevuot 18b:3:1",
+      "Shevuot 18b:3"
+    ],
+    "generatedAt": "2026-12-28T21:53:12.240Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 18b:2:1"

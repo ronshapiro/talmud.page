@@ -157,11 +157,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">שהותרו שבטים לבא זה בזה</strong> – דרחמנא אמר וכל בת יורשת נחלה וגו' <span class=\"parenthesized\">(במדבר ל״ו:ט׳)</span> וכתיב <span class=\"parenthesized\">(שם)</span> ולא תסוב נחלה ממטה למטה אחר כי איש בנחלתו ידבקו בני ישראל ועמדו והתירו דבר זה בחמשה עשר באב:"
   },
   "Tosafot on Taanit 30b:12:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-07T00:09:08.468Z",
-    "model": "gemini-4-hydrogen-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Gilyon HaShas on Taanit 30b:2",
+      "Chidushei Halachot on Taanit 30b:2"
+    ],
+    "generatedAt": "2026-12-28T21:57:54.885Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Taanit 30b:12:1"

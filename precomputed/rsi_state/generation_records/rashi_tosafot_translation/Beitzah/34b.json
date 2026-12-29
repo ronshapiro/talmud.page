@@ -183,10 +183,8 @@
   },
   "Rashi on Beitzah 34b:6:4": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T10:43:10.266Z",
-    "model": "gemini-helium-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:19:19.923Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Beitzah 34b:6:4"
@@ -239,11 +237,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">הא בשאר שני שבוע לא</strong> - דשבת אקבעינהו וכללא דשמעתין כל היכא דר\"ל שקובע קובע בלא ראיית פני הבית כמו אם הכניסן דרך <span class=\"parenthesized\">(שערים)</span> [דרך גגות וקרפיפות]:"
   },
   "Tosafot on Beitzah 34b:6:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T10:45:22.979Z",
-    "model": "gemini-helium-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Beitzah 34b:6",
+      "Chokhmat Shlomo on Beitzah 34b:6",
+      "Maharam on Beitzah 34b:2"
+    ],
+    "generatedAt": "2026-12-28T21:22:17.488Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Beitzah 34b:6:1"

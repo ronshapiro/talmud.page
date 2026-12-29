@@ -271,10 +271,8 @@
   },
   "Tosafot on Zevachim 46b:1:1": {
     "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 1157 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-12-17T17:20:04.403Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:25:09.292Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 46b:1:1"

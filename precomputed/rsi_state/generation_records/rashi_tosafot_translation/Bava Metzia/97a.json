@@ -243,11 +243,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">שאלה חצי היום ושכרה חצי היום</strong> - לא זו אף זו קתני לא מיבעיא שאלה חצי היום ושכרה חצי היום דספק גמור דאיכא למיטעי שהכל ביום אחד וחשיב דררא דממונא ולהכי קתני בסיפא זה אומר איני יודע וזה אומר איני יודע יחלוקו אלא אפי' שאלה היום ושכרה למחר אית לן למימר יחלוקו ולא מיבעיא בפרה אחת דספיקא רבה היא אלא אפילו בשתי פרות יחלוקו:"
   },
   "Tosafot on Bava Metzia 97a:14:2": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T11:01:27.890Z",
-    "model": "gemini-helium-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Meir Lublin: Maharam on Bava Metzia 97a:2",
+      "Maharam on Bava Metzia 97a:2"
+    ],
+    "generatedAt": "2026-12-28T22:49:21.375Z",
+    "model": "gemini-4-neon-xhigh",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Bava Metzia 97a:14:2"

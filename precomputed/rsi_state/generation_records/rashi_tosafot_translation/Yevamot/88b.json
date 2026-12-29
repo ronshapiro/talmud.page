@@ -98,11 +98,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">ואיבעית אימא כל היכא דאתא עד אחד כשר מעיקרא</strong> - דאמר מת אפילו ק' נשים אתיין אחר שנשאת ואמרי לא מת כעד אחד דמיין והוו להו עד מכחיש עד ואחרון אינו כלום כדעולא ולא נפקא ולשמואל אפילו שתקה והכא דכי שתקה אמר שמואל תצא כגון שניסת על פי אשה מעיקרא הלכך כדהדרן ואתיין תרי אי שתקה איהי הוה ליה רוב דעות לאיסורא:"
   },
   "Rashi on Yevamot 88b:14:1": {
-    "dependsOn": [],
-    "failureReason": "Mistranslates 'לדרבי נחמיה' as '[the statement] of Rabbi Nehemiah' instead of 'according to [the view of] Rabbi Nehemiah' (or 'to [fit] Rabbi Nehemiah').",
-    "generatedAt": "2026-12-21T18:15:36.024Z",
-    "model": "gemini-helium-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Yevamot 88b:14",
+      "Yevamot 88b:12"
+    ],
+    "generatedAt": "2026-12-28T22:00:12.909Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yevamot 88b:14:1"

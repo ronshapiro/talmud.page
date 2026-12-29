@@ -260,12 +260,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אימורי הוא דלא מימר הא מקדש קדישי עוברין</strong> - דאי לא קדישי פשיטא דאין ממירין שלימין <span class=\"parenthesized\">(בהן)</span> דחולין [בהן] והכא לא מצי לתרוצי קדושת דמים כדלעיל דהא אין עושין תמורה:"
   },
   "Tosafot on Temurah 10b:14:1": {
-    "costUsd": 0.296485,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-28T21:43:56.781Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:57:22.525Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Temurah 10b:14:1"

@@ -33,12 +33,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">רופילא</strong> - איפרכוס של מלכא:"
   },
   "Rashi on Shevuot 6b:11:3": {
-    "costUsd": 0.19191980000000003,
-    "dependsOn": [],
-    "failureReason": "The added span 'ה' is a lone letter, not an explanatory word, and the English '[chief officer]' for 'alkafta' is an unsupported guess that the Hebrew change doesn't reflect.",
-    "generatedAt": "2026-11-27T11:29:21.241Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Shevuot 6b:11:1",
+      "Rashi on Shevuot 6b:11:2"
+    ],
+    "generatedAt": "2026-12-28T21:56:11.433Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 6b:11:3"

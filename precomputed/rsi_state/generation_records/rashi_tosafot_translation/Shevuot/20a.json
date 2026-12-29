@@ -191,10 +191,8 @@
   },
   "Tosafot on Shevuot 20a:13:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-03T18:25:00.152Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:53:26.741Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 20a:13:1"
@@ -243,10 +241,8 @@
   },
   "Tosafot on Shevuot 20a:9:1": {
     "dependsOn": [],
-    "failureReason": "The Proposed Hebrew wraps the already unabbreviated phrase \"יש לומר\" in an <abbr title=\"יש לומר\"> tag.",
-    "generatedAt": "2026-12-03T18:22:11.427Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:53:38.525Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 20a:9:1"

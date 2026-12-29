@@ -121,10 +121,8 @@
   },
   "Rashi on Shevuot 18a:3:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-03T17:42:27.589Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:52:18.276Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 18a:3:1"
@@ -262,11 +260,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">א\"ל אי תנית חסר ותני הכי</strong> - אם אתה שונה הברייתא תקן אותה בלשון חסורי מחסרא ותני הכי וזו היא מצות לא תעשה שבנדה היה משמש עם הטהורה ואמרה לו נטמאתי ופירש מיד זו מצות עשה שבנדה כל זה צריך להוסיף על משנתך:"
   },
   "Tosafot on Shevuot 18a:11:1": {
-    "dependsOn": [],
-    "failureReason": "Avoid using an <abbr> tag on the chapter number ב' in בפרק ב' דנדה.",
-    "generatedAt": "2026-12-03T17:49:25.622Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Niddah 14b:14"
+    ],
+    "generatedAt": "2026-12-28T21:52:51.512Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Shevuot 18a:11:1"

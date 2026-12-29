@@ -176,12 +176,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">חולה</strong> - אינו יכול לכבש אצבעותיו וכשמוציא אחת יוצאה חבירתה עמה:"
   },
   "Rashi on Yoma 23a:6:2": {
-    "costUsd": 0.08560179999999998,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-27T21:49:32.068Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:01:07.465Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 23a:6:2"
@@ -255,12 +252,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">שליש</strong> - אצבע שלישי אם הוציא שלישי מונין לו קא סלקא דעתיה מונין לו שנים:"
   },
   "Rashi on Yoma 23a:9:1": {
-    "costUsd": 0.1136832,
     "dependsOn": [],
-    "failureReason": "Your previous response errored rather than producing a usable result: SyntaxError: Unexpected non-whitespace character after JSON at position 428 (line 3 column 1). Respond with ONLY a JSON object with \"hebrew\" and/or \"english\" string fields — no other text.",
-    "generatedAt": "2026-11-27T21:50:52.124Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:01:04.076Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 23a:9:1"

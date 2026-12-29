@@ -11,12 +11,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">וי\"א אף רידייא</strong> - מלאך הממונה על השקות הארץ ממטר השמים ממעל ומן התהום מתחת וקורא להן שנאמר תהום אל תהום קורא כדאמרי' במס' [תענית דף כד. ודף כה:] ואמרינן התם דדמי לעגלא ולכך נקרא רידייא לשון שור החורש מתרגמינן לא תחרוש לא תירדי <span class=\"parenthesized\">(דברים כב)</span>:"
   },
   "Rashi on Yoma 21a:2:1": {
-    "costUsd": 0.27231500000000003,
     "dependsOn": [],
-    "failureReason": "The English renders \"keriat hagever\" as \"the rooster's call\" and adds \"means\", but the Hebrew has the explanation \"היינו\" twice, and the first one is misplaced and awkward; the original text is preserved. The proposed placement of the first explanation span before the quote is unnatural and the English omits any rendering of it.",
-    "generatedAt": "2026-11-27T16:32:08.300Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:00:42.628Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 21a:2:1"
@@ -123,12 +120,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">לא הפילה אשה</strong> - עוברה שנתאותה לאכול מבשר הצלי כשמעלה ריח:"
   },
   "Rashi on Yoma 21a:4:2": {
-    "costUsd": 0.201048,
     "dependsOn": [],
-    "failureReason": "The added explanation \"הוא בית הטבחים\" merely repeats the dibur hamatchil without clarifying anything, and the English doesn't reflect it.",
-    "generatedAt": "2026-11-27T16:33:43.576Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:00:39.463Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 21a:4:2"

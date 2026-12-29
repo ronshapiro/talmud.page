@@ -276,10 +276,8 @@
   },
   "Tosafot on Bava Metzia 90b:13:1": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-25T08:10:24.586Z",
-    "model": "gemini-helium-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:10:11.801Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Bava Metzia 90b:13:1"

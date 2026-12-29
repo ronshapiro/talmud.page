@@ -230,11 +230,11 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">מעדן עצמו</strong> - כופף עצמו ידיו ורגליו ביחד ויושב לארץ:"
   },
   "Rashi on Moed Katan 16b:28:1": {
-    "dependsOn": [],
-    "failureReason": "The English translation omits the added Hebrew explanation 'מן המאתים שנה שהובטח לו'.",
-    "generatedAt": "2026-12-10T12:10:38.828Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Moed Katan 16b:28"
+    ],
+    "generatedAt": "2026-12-28T21:44:23.161Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Moed Katan 16b:28:1"

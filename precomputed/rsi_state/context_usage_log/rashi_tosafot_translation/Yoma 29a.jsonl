@@ -78,3 +78,11 @@
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 29a:9:1","callKind":"generate","toolUses":[],"costUsd":0.09502970000000001,"model":"claude-sonnet-5-5","timestamp":"2026-11-28T18:55:25.496Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 29a:9:1","callKind":"critique","toolUses":[],"costUsd":0.0707433,"model":"claude-sonnet-5-5","timestamp":"2026-11-28T18:55:33.627Z"}
 {"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 29a:9:1","callKind":"generate","toolUses":[],"costUsd":0.1550933,"model":"claude-sonnet-5-5","timestamp":"2026-11-28T18:56:27.060Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 29a:2:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:03:16.096Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 29a:2:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:03:25.155Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 29a:6:1","callKind":"generate","toolUses":[{"name":"run_command","input":{"CommandLine":"npm run get-neighbors \"Yoma 29a:6\" --before 2","command":"npm run get-neighbors \"Yoma 29a:6\" --before 2"}},{"name":"run_command","input":{"CommandLine":"npm run get-refs -- '[\"Yoma 29a:3\", \"Yoma 29a:4\"]' --lang he","command":"npm run get-refs -- '[\"Yoma 29a:3\", \"Yoma 29a:4\"]' --lang he"}}],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:03:41.215Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 29a:6:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:03:49.500Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 29a:6:2","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:03:57.595Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Rashi on Yoma 29a:6:2","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:04:09.974Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 29a:9:1","callKind":"generate","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:05:42.764Z"}
+{"taskType":"rashi_tosafot_translation","ref":"Tosafot on Yoma 29a:9:1","callKind":"critique","toolUses":[],"model":"gemini-4-neon-medium","timestamp":"2026-12-28T22:06:21.469Z"}

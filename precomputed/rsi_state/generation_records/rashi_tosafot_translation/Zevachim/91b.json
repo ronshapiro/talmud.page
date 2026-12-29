@@ -260,10 +260,8 @@
   },
   "Rashi on Zevachim 91b:7:3": {
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-20T19:02:35.922Z",
-    "model": "gemini-helium-medium",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:26:21.773Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Zevachim 91b:7:3"

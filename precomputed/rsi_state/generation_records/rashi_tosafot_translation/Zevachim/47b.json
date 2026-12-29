@@ -100,11 +100,12 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">כי כחטאת האשם הוא</strong> - באשם מצורע כתיב כדין חטאת דין אשם זה בעבודת הכהן מה חטאת טעונה כלי בקבלת דמה דילפינן לקיחה לקיחה בתורת כהנים כתיב בחטאת ולקח הכהן מדם החטאת <span class=\"parenthesized\">(ויקרא ד׳:כ״ה)</span> וכתיב בעולת סיני ויקח משה חצי הדם וישם באגנות <span class=\"parenthesized\">(שמות כ״ד:ו׳)</span> אף אשם זה טעון כלי אף על פי שאמרנו בו קבלה ביד:"
   },
   "Tosafot on Zevachim 47b:1:1": {
-    "dependsOn": [],
-    "failureReason": "The proposed Hebrew wraps the already unabbreviated phrase 'תלמוד לומר' in an <abbr> tag, and the English mistranslates 'פר העלם דבר של ציבור' as two separate items ('the bull of the communal error, a communal matter').",
-    "generatedAt": "2026-12-17T17:41:54.409Z",
-    "model": "claude-sonnet-5-5-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Rashi on Zevachim 40a:15:2",
+      "Zevachim 105b:16"
+    ],
+    "generatedAt": "2026-12-28T22:26:31.780Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Zevachim 47b:1:1"

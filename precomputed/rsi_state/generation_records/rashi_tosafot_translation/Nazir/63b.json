@@ -122,11 +122,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">או דילמא כיון דידיעה לאחר מלאת הוא</strong> - שכבר הביא קרבנותיו וז' הוא דסותר ותו לא:"
   },
   "Rashi on Nazir 63b:4:1": {
-    "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-12-27T20:22:53.285Z",
-    "model": "gemini-helium-medium",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Nazir 63b:4",
+      "Nazir 63b:1",
+      "Nazir 63b:2"
+    ],
+    "generatedAt": "2026-12-28T21:50:10.437Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Nazir 63b:4:1"

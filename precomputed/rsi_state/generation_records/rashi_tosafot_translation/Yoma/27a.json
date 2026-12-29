@@ -121,12 +121,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">דלא מעכבא כפרה</strong> - דאין כפרה אלא בדם:"
   },
   "Rashi on Yoma 27a:5:1": {
-    "costUsd": 0.15894850000000002,
     "dependsOn": [],
-    "failureReason": "The English says priesthood \"is required\", but the Hebrew \"שאין צריך כהונה\" means it is not required. The inserted \"ואילך\" and \"ו'וערכו' נכתב\" also distort the meaning.",
-    "generatedAt": "2026-11-28T13:31:18.207Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T22:02:46.253Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Yoma 27a:5:1"
@@ -200,12 +197,13 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">אלא מהכא וערכו בני אהרן הכהנים</strong> - בפ' ב' דזבחים <span class=\"parenthesized\">(ד' יח.)</span> דריש הכהנים בכיהונם כהן הדיוט שלבש בגדי כ\"ג ועבד עבודה עבודתו פסולה והכא דריש מדכתיב בני אהרן ואין להקשות מאי איצטריך קרא לעריכת נתחים למילפה מדקאמר מקבלה ואילך מצות כהונה תיפוק ליה מוכי תעלה על דעתך שזר קרב אצל המזבח די\"ל דאפשר דקאי בארעא וזריק להו למזבח כדאי' לקמן בס\"פ טרף בקלפי גבי הצתת אליתא אפשר דקאי אארעא ועביד במפוחא:"
   },
   "Tosafot on Yoma 27a:8:1": {
-    "costUsd": 0.43897510000000006,
-    "dependsOn": [],
-    "failureReason": "The abbr for זצ\"ל gives the expansion \"זכרונו לברכה\", but it stands for \"זכר צדיק לברכה\". It is also a standard honorific that shouldn't get an abbr tag.",
-    "generatedAt": "2026-11-28T13:33:58.731Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "dependsOn": [
+      "Yoma 27a:8",
+      "Yoma 45a:12",
+      "Yoma 45a:13"
+    ],
+    "generatedAt": "2026-12-28T22:04:16.484Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Tosafot on Yoma 27a:8:1"

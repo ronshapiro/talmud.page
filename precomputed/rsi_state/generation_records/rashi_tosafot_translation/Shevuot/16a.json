@@ -88,12 +88,9 @@
     "sourceText": "<strong class=\"dibur-hamatchil\">למה מנו כו'</strong> - עיירות מנו חכמים בפרק בתרא דערכין שהיו מוקפות חומה מימות יהושע בן נון לענין מצות בתי ערי חומה והיה להם למנות עוד הרבה שלא מנאום:"
   },
   "Rashi on Shevuot 16a:13:2": {
-    "costUsd": 0.15453850000000002,
     "dependsOn": [],
-    "failureReason": "Proposed Hebrew modified the source text outside of <span class=\"explanation\">. Original abbreviations must be preserved inside <abbr title=\"expansion\">abbreviation</abbr>, and any added explanatory words must be wrapped in <span class=\"explanation\">...</span>.",
-    "generatedAt": "2026-11-29T03:12:22.110Z",
-    "model": "claude-sonnet-5-5",
-    "needsHumanAttention": true,
+    "generatedAt": "2026-12-28T21:51:48.876Z",
+    "model": "gemini-4-neon-medium",
     "promptVersion": "v3",
     "sourceRefs": [
       "Rashi on Shevuot 16a:13:2"
