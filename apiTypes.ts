@@ -3,7 +3,7 @@
 
 import {HighlightColor} from "./js/google_drive/types";
 
-export const REQUIRED_UNRECOGNIZED_APPROVALS = 3;
+export const REQUIRED_UNRECOGNIZED_VOTES = 3;
 
 export interface Amud {
   id: string;
@@ -67,15 +67,17 @@ export interface ApiComment extends Highlightable {
   // Set when this comment's text comes from an ai_edits.ts entry with status: "pending" — not
   // yet formally approved via /api/rsi-review-decision. Visible to every reader; the RSI key
   // requirement is temporarily disabled so any reader gets the review controls (unrecognized
-  // users need 3 approvals to formally approve).
+  // users need 3 votes to formally approve or reject).
   //
   // Carries the *page* identifier (e.g. "Zevachim 2a" — matching ai_edits.ts's page keying)
   // rather than being a plain boolean, because that's the one piece RsiReviewControls.tsx cannot
   // otherwise recover: ApiComment only has this comment's own ref (e.g. "Rashi on Zevachim
   // 2a:1:1"), and parsing a page out of a ref string client-side would be fragile.
   pendingReview?: string;
-  // Number of unrecognized-user approvals recorded so far while status is still "pending".
+  // Number of unrecognized-user approval votes recorded so far while status is still "pending".
   pendingApprovalsCount?: number;
+  // Number of unrecognized-user rejection votes recorded so far while status is still "pending".
+  pendingRejectionsCount?: number;
   // Set on the first piece produced by a local segmentation-override split
   // (precomputed/segmentation_overrides.ts). Surfaced in the UI to flag "this text was recently
   // split."

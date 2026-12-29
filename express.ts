@@ -683,7 +683,8 @@ if (fs.existsSync("mailjet_api_key")) {
 // with status: "pending" (see RsiReviewControls.tsx). Pending content is visible to every reader
 // already. The RSI_REVIEW_KEY gate is temporarily disabled to expand access (PRs are reviewed
 // manually before merge); callers who present a valid RSI_REVIEW_KEY are treated as recognized
-// reviewers (1 approval formally approves), while unrecognized users require 3 distinct approvals.
+// reviewers (changes are accepted directly), while unrecognized users require 3 distinct votes to
+// formally approve or reject.
 // Requires CREATE_ISSUE_ACCESS_TOKEN (a GitHub token with `repo` scope) in the deployment env.
 app.post("/api/rsi-review-decision", async (req, res) => {
   const {

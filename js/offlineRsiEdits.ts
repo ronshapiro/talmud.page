@@ -28,8 +28,8 @@ export interface PendingOfflineRsiDecision extends RsiDecisionInput {
 interface DecisionResponse {
   url?: string;
   prNumber?: number;
-  approvalCount?: number;
-  requiredApprovals?: number;
+  voteCount?: number;
+  requiredVotes?: number;
 }
 
 export const AUTO_DISMISS_DELAY_MILLISECONDS = 10000;
@@ -191,12 +191,12 @@ async function sendSingleDecision(
       const link = response?.url
         ? ` — <a href="${response.url}" target="_blank">view PR</a>`
         : "";
-      const isPartialApproval = decision === "approve"
-        && response?.approvalCount !== undefined
-        && response?.requiredApprovals !== undefined
-        && response.approvalCount < response.requiredApprovals;
-      const successText = isPartialApproval
-        ? `Recorded approval (${response.approvalCount}/${response.requiredApprovals}) for ${ref}${link}`
+      const isPartialVote = response?.voteCount !== undefined
+        && response?.requiredVotes !== undefined
+        && response.voteCount < response.requiredVotes;
+      const voteAction = decision === "approve" ? "approval" : "rejection";
+      const successText = isPartialVote
+        ? `Recorded ${voteAction} (${response.voteCount}/${response.requiredVotes}) for ${ref}${link}`
         : `${label} ${ref}${link}`;
       showSnackbarWithAutoDismiss(dismissButtonForSuccess => {
         snackbars.reportedIssueSent.update(

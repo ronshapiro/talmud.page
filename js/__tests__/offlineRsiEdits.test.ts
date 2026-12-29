@@ -313,8 +313,8 @@ describe("offlineRsiEdits", () => {
     (postWithRetry as jest.Mock).mockResolvedValueOnce({
       url: "https://example.com/pull/7",
       prNumber: 7,
-      approvalCount: 1,
-      requiredApprovals: 3,
+      voteCount: 1,
+      requiredVotes: 3,
     });
 
     onLineSpy.mockReturnValue(true);

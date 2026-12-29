@@ -94,6 +94,10 @@ function promoteReplaceableAiCommentsForCommentary(commentaryMap: CommentaryMap 
           comment.pendingApprovalsCount = aiCommentCopy.pendingApprovalsCount;
           delete originalTextComment.pendingApprovalsCount;
         }
+        if (aiCommentCopy.pendingRejectionsCount) {
+          comment.pendingRejectionsCount = aiCommentCopy.pendingRejectionsCount;
+          delete originalTextComment.pendingRejectionsCount;
+        }
         if (aiCommentCopy.commentary?.Model) {
           comment.commentary = comment.commentary || {};
           comment.commentary.Model = aiCommentCopy.commentary.Model;
@@ -121,6 +125,7 @@ function promoteReplaceableAiCommentsForCommentary(commentaryMap: CommentaryMap 
           }
           delete originalTextComment.pendingReview;
           delete originalTextComment.pendingApprovalsCount;
+          delete originalTextComment.pendingRejectionsCount;
         } else {
           // Remove the AI version from Versions since it has been fully inlined and nothing is
           // displaced.
@@ -140,6 +145,9 @@ function promoteReplaceableAiCommentsForCommentary(commentaryMap: CommentaryMap 
         }
         if (aiCommentCopy.pendingApprovalsCount) {
           comment.pendingApprovalsCount = aiCommentCopy.pendingApprovalsCount;
+        }
+        if (aiCommentCopy.pendingRejectionsCount) {
+          comment.pendingRejectionsCount = aiCommentCopy.pendingRejectionsCount;
         }
         if (aiCommentCopy.commentary?.Model) {
           comment.commentary = comment.commentary || {};

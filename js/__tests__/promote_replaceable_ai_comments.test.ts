@@ -174,7 +174,11 @@ test("pendingReview is transferred from AI version to parent comment on promotio
   const target = pageWithRashi({
     commentary: {
       Versions: {
-        comments: [aiVersion({pendingReview: "Menachot 87b", pendingApprovalsCount: 2})],
+        comments: [aiVersion({
+          pendingReview: "Menachot 87b",
+          pendingApprovalsCount: 2,
+          pendingRejectionsCount: 1,
+        })],
       },
     },
   });
@@ -183,8 +187,10 @@ test("pendingReview is transferred from AI version to parent comment on promotio
 
   expect(rashiOf(target).pendingReview).toBe("Menachot 87b");
   expect(rashiOf(target).pendingApprovalsCount).toBe(2);
+  expect(rashiOf(target).pendingRejectionsCount).toBe(1);
   expect(versionsOf(target)[0].pendingReview).toBeUndefined();
   expect(versionsOf(target)[0].pendingApprovalsCount).toBeUndefined();
+  expect(versionsOf(target)[0].pendingRejectionsCount).toBeUndefined();
 });
 
 test("Model commentary is transferred from AI version to parent comment on promotion", () => {

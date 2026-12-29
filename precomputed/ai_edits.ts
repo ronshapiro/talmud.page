@@ -11,12 +11,15 @@ export interface Edit {
   // Set by the RSI orchestrator on newly generated candidates; absent (the default for every
   // pre-existing shipped edit) means live. Replaced by `approved` on formal approval.
   status?: "pending";
-  // Unrecognized reviewers who have approved this pending edit so far. Once 3 distinct
-  // unrecognized reviewers approve, `status: "pending"` and `pendingApprovals` are replaced
-  // by `approved`.
+  // Unrecognized reviewers who have voted to approve this pending edit so far. Once 3 distinct
+  // unrecognized reviewers approve, `status: "pending"`, `pendingApprovals`, and
+  // `pendingRejections` are replaced by `approved`.
   pendingApprovals?: string[];
+  // Unrecognized reviewers who have voted to reject this pending edit so far. Once 3 distinct
+  // unrecognized reviewers reject, the edit entry is deleted.
+  pendingRejections?: string[];
   // The username of the recognized reviewer who approved this edit, or the list of unrecognized
-  // reviewers whose approvals reached the formal approval threshold. Replaces `status: "pending"`.
+  // reviewers whose votes reached the formal approval threshold. Replaces `status: "pending"`.
   approved?: string | string[];
   model?: string;
 }

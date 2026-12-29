@@ -1,5 +1,5 @@
 import * as React from "react";
-import {ApiComment, REQUIRED_UNRECOGNIZED_APPROVALS} from "../apiTypes";
+import {ApiComment, REQUIRED_UNRECOGNIZED_VOTES} from "../apiTypes";
 import {flatten} from "../sefariaTextType";
 import {useHtmlRef} from "./hooks";
 import Modal from "./Modal";
@@ -100,8 +100,11 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
   }
 
   const approveLabel = comment.pendingApprovalsCount
-    ? `Approve (${comment.pendingApprovalsCount}/${REQUIRED_UNRECOGNIZED_APPROVALS})`
+    ? `Approve (${comment.pendingApprovalsCount}/${REQUIRED_UNRECOGNIZED_VOTES})`
     : "Approve";
+  const rejectLabel = comment.pendingRejectionsCount
+    ? `Reject (${comment.pendingRejectionsCount}/${REQUIRED_UNRECOGNIZED_VOTES})`
+    : "Reject";
 
   return (
     <div className="rsi-review-controls">
@@ -133,7 +136,7 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
         type="button"
         className="rsi-review-button rsi-review-reject"
         onClick={() => withIdentity(identity => setModal({kind: "reject", identity}))}>
-        Reject
+        {rejectLabel}
       </button>
       {modal?.kind === "identity" && (
         <Modal
