@@ -148,6 +148,12 @@ jobs:
         echo "  CREATE_ISSUE_ACCESS_TOKEN: '${CREATE_ISSUE_ACCESS_TOKEN}'" >> app.yaml
         echo "  SEFARIA_API_KEY: '${SEFARIA_API_KEY}'" >> app.yaml
 
+    - id: configure-production-scaling
+      if: inputs.is_base == true
+      run: |
+        awk '/^automatic_scaling:/ { print; print "  min_instances: 1"; next } { print }' app.yaml > app.yaml.tmp
+        mv app.yaml.tmp app.yaml
+
     - id: 'build'
       run: 'npm run parcel-prod'
 
@@ -172,6 +178,25 @@ jobs:
       with:
         version: ${{ inputs.version }}
         promote: ${{ inputs.promote }}
+
+    - name: Delete previous inactive versions with min_instances
+      if: inputs.is_base == true
+      run: |
+        # App Engine Standard automatic_scaling versions cannot be stopped via
+        # --stop-previous-version, so inactive versions with min_instances > 0
+        # keep running idle instances until deleted.
+        WARM_INACTIVE_VERSIONS=$(gcloud app versions list \
+          --service=default \
+          --filter="traffic_split=0 AND version.automaticScaling.standardSchedulerSettings.minInstances>0" \
+          --format="value(id)")
+
+        if [ -n "$WARM_INACTIVE_VERSIONS" ]; then
+          echo "Deleting previous inactive warm version(s):"
+          echo "$WARM_INACTIVE_VERSIONS"
+          echo "$WARM_INACTIVE_VERSIONS" | xargs -n 20 gcloud app versions delete --service=default --quiet
+        else
+          echo "No inactive warm versions found."
+        fi
 
     - name: Comment Preview URL on PR
       if: inputs.is_base == false

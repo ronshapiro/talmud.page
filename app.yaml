@@ -1,7 +1,7 @@
 runtime: nodejs24
 
 automatic_scaling:
-  max_instances: 1
+  max_instances: 5
 
 handlers:
 - url: /wp-.*
@@ -18,6 +18,53 @@ handlers:
   static_files: dist/error_page.html
   upload: dist/error_page.html
   expiration: "90d"
+
+- url: /css/[^/]+/(.+)
+  static_files: css/\1
+  upload: css/.+
+  http_headers:
+    Cache-Control: "max-age=86400, stale-while-revalidate=7776000, public"
+
+- url: /mdl/material\.min\.js
+  static_files: mdl/material.min.js
+  upload: mdl/material\.min\.js
+  http_headers:
+    Cache-Control: "max-age=86400, stale-while-revalidate=7776000, public"
+
+- url: /font
+  static_dir: fonts
+  http_headers:
+    Cache-Control: "max-age=86400, stale-while-revalidate=7776000, public"
+
+- url: /((?:android-icon|apple-icon|favicon|ms-icon)[^/]*\.(?:png|ico)|browserconfig\.xml)
+  static_files: favicon/\1
+  upload: favicon/.+
+  http_headers:
+    Cache-Control: "max-age=86400, stale-while-revalidate=7776000, public"
+
+- url: /manifest\.json
+  static_files: static/progressive_webapp_manifest.json
+  upload: static/progressive_webapp_manifest\.json
+  http_headers:
+    Cache-Control: "max-age=86400, stale-while-revalidate=7776000, public"
+
+- url: /robots\.txt
+  static_files: dist/robots.txt
+  upload: dist/robots\.txt
+  http_headers:
+    Cache-Control: "public, max-age=86400"
+
+- url: /sitemap\.xml
+  static_files: dist/sitemap.xml
+  upload: dist/sitemap\.xml
+  http_headers:
+    Cache-Control: "public, max-age=86400"
+
+- url: /([^/]+\.[0-9a-f]{8}\.(?:js|css)(?:\.map)?)
+  static_files: dist/\1
+  upload: dist/[^/]+\.[0-9a-f]{8}\.(?:js|css)(?:\.map)?
+  http_headers:
+    Cache-Control: "public, max-age=31536000, immutable"
 
 - url: /.*
   script: auto
