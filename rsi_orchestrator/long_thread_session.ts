@@ -1,16 +1,6 @@
 import {v4 as uuid} from "uuid";
-import {Edit} from "../precomputed/ai_edits";
 import {AgentBackend} from "./agent_runner";
-import {renderPrompt} from "./prompt_template";
-import {
-  extractBase64Images,
-  extractBase64ImagesForCritique,
-  formatCritiqueImagePlaceholderNote,
-  formatGenerationImagePlaceholderNote,
-} from "./base64_images";
-import {
-  CritiqueOutcome, targetComment, TranslationCandidate,
-} from "./rashi_tosafot_translation";
+import {CritiqueOutcome, LongThreadSessionController, TaskCandidate} from "./rsi_task_types";
 
 export const DEFAULT_MAX_THREAD_TOKENS = 128 * 1024;
 export const DEFAULT_MAX_THREAD_TURNS = 10;
@@ -19,41 +9,12 @@ export function isLongThreadBackend(backend?: string): boolean {
   return backend === "claude-long-thread" || backend === "agy-long-thread";
 }
 
-export function getBaseBackend(backend: AgentBackend): "claude" | "agy" | "ollama" | "gemini-api" | "t3" {
+export function getBaseBackend(
+  backend: AgentBackend,
+): "claude" | "agy" | "ollama" | "gemini-api" | "t3" {
   if (backend === "claude-long-thread") return "claude";
   if (backend === "agy-long-thread") return "agy";
   return backend;
-}
-
-export function continuationGenerationPrompt(candidate: TranslationCandidate): string {
-  const {textWithPlaceholders, images} = extractBase64Images(
-    candidate.hebrewSource,
-    {ref: candidate.ref},
-  );
-  const imageNote = formatGenerationImagePlaceholderNote(images);
-  return renderPrompt("translation_continuation.md", {
-    targetComment: targetComment(candidate, textWithPlaceholders, imageNote),
-  });
-}
-
-export function continuationCritiquePrompt(
-  candidate: TranslationCandidate,
-  edit: Edit,
-): string {
-  const {
-    originalHebrewWithPlaceholders,
-    proposedHebrewWithPlaceholders,
-    proposedEnglishWithPlaceholders,
-    images,
-  } = extractBase64ImagesForCritique(candidate.hebrewSource, edit, candidate.ref);
-  const imageNote = formatCritiqueImagePlaceholderNote(images);
-  return renderPrompt("critique_continuation.md", {
-    commentRef: candidate.ref,
-    originalHebrew: originalHebrewWithPlaceholders,
-    proposedHebrew: proposedHebrewWithPlaceholders,
-    proposedEnglish: proposedEnglishWithPlaceholders,
-    imageNote,
-  });
 }
 
 export interface LongThreadSessionOptions {
@@ -66,7 +27,11 @@ export interface SessionInvocationInfo {
   isResume: boolean;
 }
 
-export class LongThreadSessionManager {
+/**
+ * Manages reusable long-thread generate/critique conversation sessions scoped to a single page,
+ * automatically resetting on page transitions, negative critique verdicts, or turn/token limits.
+ */
+export class LongThreadSessionManager implements LongThreadSessionController {
   public currentPage?: string;
   public generateSessionId?: string;
   public critiqueSessionId?: string;
@@ -80,7 +45,7 @@ export class LongThreadSessionManager {
     this.maximumTurns = options?.maximumTurns ?? DEFAULT_MAX_THREAD_TURNS;
   }
 
-  public shouldContinue(candidate: TranslationCandidate): boolean {
+  public shouldContinue(candidate: Pick<TaskCandidate, "page">): boolean {
     return (
       this.generateSessionId !== undefined
       && this.critiqueSessionId !== undefined
@@ -91,7 +56,7 @@ export class LongThreadSessionManager {
   }
 
   public prepareGenerateSession(
-    candidate: TranslationCandidate,
+    candidate: Pick<TaskCandidate, "page">,
     backend: AgentBackend,
     hasPriorFeedback: boolean,
   ): SessionInvocationInfo {

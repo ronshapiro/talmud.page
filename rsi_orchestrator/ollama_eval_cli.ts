@@ -5,12 +5,11 @@ import {books} from "../books";
 import {Edit} from "../precomputed/ai_edits";
 import {AgentBackend} from "./agent_runner";
 import {
-  critiqueViaAgent,
-  generateViaAgent,
-  listCandidatesForAllBooks,
-  listCandidatesForBook,
-  TranslationCandidate,
-} from "./rashi_tosafot_translation";
+  CommentaryCandidate,
+  listCommentaryCandidatesForAllBooks,
+  listCommentaryCandidatesForBook,
+} from "./commentary_candidates";
+import {critiqueViaAgent, generateViaAgent} from "./rashi_tosafot_translation";
 
 /**
  * Model evaluation harness for Rashi/Tosafot translation: runs ONE generation attempt per comment
@@ -33,7 +32,9 @@ function seededRandom(seed: number): () => number {
 }
 
 function pickRandomPage(random: () => number): string {
-  const pages = Array.from(new Set(listCandidatesForAllBooks().map(candidate => candidate.page)));
+  const pages = Array.from(
+    new Set(listCommentaryCandidatesForAllBooks().map(candidate => candidate.page)),
+  );
   return pages[Math.floor(random() * pages.length)];
 }
 
@@ -71,7 +72,7 @@ async function main(): Promise<void> {
   const [bookName] = page.split(/ (?=\S+$)/);
   const book = books.byCanonicalName[bookName];
   if (!book) throw new Error(`Unknown book in page "${page}"`);
-  let candidates: TranslationCandidate[] = listCandidatesForBook(book)
+  let candidates: CommentaryCandidate[] = listCommentaryCandidatesForBook(book)
     .filter(candidate => candidate.page === page);
   if (FLAGS.limit !== undefined) candidates = candidates.slice(0, FLAGS.limit);
   console.log(
@@ -96,7 +97,7 @@ async function main(): Promise<void> {
       });
       result.generateSeconds = (Date.now() - generateStart) / 1000;
       result.ollamaSeconds = generated.durationSeconds;
-      result.edit = generated.edit;
+      result.edit = generated.output;
     } catch (e) {
       result.generateSeconds = (Date.now() - generateStart) / 1000;
       result.generateError = String(e);
