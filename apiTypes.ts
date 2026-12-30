@@ -63,8 +63,9 @@ export interface ApiComment extends Highlightable {
   aiModifiedHebrew?: boolean;
   aiModifiedEnglish?: boolean;
   // Set when this comment's text comes from an ai_edits.ts entry with status: "pending" — not
-  // yet approved via /api/rsi-review-decision. Visible to every reader (see
-  // RsiReviewControls.tsx for why), but only a key-holder gets the controls.
+  // yet formally approved via /api/rsi-review-decision. Visible to every reader; the RSI key
+  // requirement is temporarily disabled so any reader gets the review controls (unrecognized
+  // users need 3 votes to formally approve or reject).
   //
   // Carries the *page* identifier (e.g. "Zevachim 2a" — matching ai_edits.ts's page keying)
   // rather than being a plain boolean, because that's the one piece RsiReviewControls.tsx cannot

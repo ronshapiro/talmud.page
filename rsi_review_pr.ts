@@ -1,6 +1,8 @@
 import {aiEditsPath, Edit} from "./precomputed/ai_edits";
 import {jsonStringify} from "./util/json_stringify";
 
+export const REQUIRED_UNRECOGNIZED_VOTES = 3;
+
 // Opens (or adds to) a PR against ai_edits.ts entries from plain HTTPS calls to the GitHub REST
 // API — no git binary, no local checkout, so the server can remain stateless.
 const REPO = "ronshapiro/talmud.page";
@@ -31,6 +33,10 @@ export interface ReviewDecisionRequest {
   // verified. The review key only proves "a key-holder," not who.
   reviewerIdentity?: string;
   username?: string;
+  // True when the caller presented a valid RSI_REVIEW_KEY (changes are accepted directly with 1
+  // vote). False/omitted for unrecognized users, who need REQUIRED_UNRECOGNIZED_VOTES (3) distinct
+  // votes to formally approve or reject a translation.
+  recognizedReviewer?: boolean;
 }
 
 export interface ReviewDecisionResult {
@@ -43,6 +49,25 @@ type FetchFn = typeof fetch;
 
 function encodePath(path: string): string {
   return path.split("/").map(encodeURIComponent).join("/");
+}
+
+function normalizeReviewer(reviewer: string): string {
+  return reviewer.trim().toLowerCase();
+}
+
+function addUniqueReviewer(existingReviewers: string[], reviewer: string): string[] {
+  const normalized = normalizeReviewer(reviewer);
+  const alreadyPresent = existingReviewers.some(
+    existingReviewer => normalizeReviewer(existingReviewer) === normalized,
+  );
+  return alreadyPresent ? existingReviewers : [...existingReviewers, reviewer];
+}
+
+function removeReviewer(existingReviewers: string[], reviewer: string): string[] {
+  const normalized = normalizeReviewer(reviewer);
+  return existingReviewers.filter(
+    existingReviewer => normalizeReviewer(existingReviewer) !== normalized,
+  );
 }
 
 async function githubRequest<T>(
@@ -98,7 +123,7 @@ export async function openReviewDecisionPr(
 ): Promise<ReviewDecisionResult> {
   const {
     page, ref, decision, hebrew, english, fallbackHebrew, fallbackEnglish,
-    reason, knownPrNumber, reviewerIdentity, username,
+    reason, knownPrNumber, reviewerIdentity, username, recognizedReviewer,
   } = request;
   const path = aiEditsPath(page);
   const encodedPath = encodePath(path);
@@ -149,6 +174,8 @@ export async function openReviewDecisionPr(
   const verb = decision === "approve" ? "Approve" : "Reject";
   let commitMessage = `${verb} RSI translation for ${ref}`;
   const reviewerUsername = reviewerIdentity ?? username ?? "unknown";
+  let voteCount: number | undefined;
+  let requiredVotes: number | undefined;
   if (decision === "approve") {
     const resolvedHebrew = hebrew !== undefined ? hebrew : existing!.hebrew;
     const resolvedEnglish = english !== undefined ? english : existing!.english;
@@ -159,13 +186,63 @@ export async function openReviewDecisionPr(
     if (resolvedEnglish !== undefined) {
       updatedEdit.english = resolvedEnglish;
     }
+    if (recognizedReviewer) {
+      updatedEdit.approved = reviewerUsername;
+    } else {
+      const textChanged = (hebrew !== undefined && hebrew !== existing?.hebrew)
+        || (english !== undefined && english !== existing?.english);
+      const priorApprovals = textChanged ? [] : (existing?.pendingApprovals ?? []);
+      const priorRejections = textChanged ? [] : (existing?.pendingRejections ?? []);
+      const nextApprovals = addUniqueReviewer(priorApprovals, reviewerUsername);
+      const remainingRejections = removeReviewer(priorRejections, reviewerUsername);
+      voteCount = nextApprovals.length;
+      requiredVotes = REQUIRED_UNRECOGNIZED_VOTES;
+      if (nextApprovals.length >= REQUIRED_UNRECOGNIZED_VOTES) {
+        updatedEdit.approved = nextApprovals;
+      } else {
+        updatedEdit.status = "pending";
+        updatedEdit.pendingApprovals = nextApprovals;
+        if (remainingRejections.length > 0) {
+          updatedEdit.pendingRejections = remainingRejections;
+        }
+      }
+      commitMessage = `${verb} RSI translation for ${ref} (${voteCount}/${requiredVotes})`;
+    }
     if (existing?.model !== undefined) {
       updatedEdit.model = existing.model;
     }
-    updatedEdit.approved = reviewerUsername;
     edits[ref] = updatedEdit;
-  } else {
+  } else if (recognizedReviewer) {
     delete edits[ref];
+    if (reason) {
+      commitMessage += `: ${reason}`;
+    }
+  } else {
+    const nextRejections = addUniqueReviewer(existing?.pendingRejections ?? [], reviewerUsername);
+    const remainingApprovals = removeReviewer(existing?.pendingApprovals ?? [], reviewerUsername);
+    voteCount = nextRejections.length;
+    requiredVotes = REQUIRED_UNRECOGNIZED_VOTES;
+    if (nextRejections.length >= REQUIRED_UNRECOGNIZED_VOTES) {
+      delete edits[ref];
+    } else {
+      const updatedEdit: Edit = {};
+      if (existing?.hebrew !== undefined) {
+        updatedEdit.hebrew = existing.hebrew;
+      }
+      if (existing?.english !== undefined) {
+        updatedEdit.english = existing.english;
+      }
+      updatedEdit.status = "pending";
+      if (remainingApprovals.length > 0) {
+        updatedEdit.pendingApprovals = remainingApprovals;
+      }
+      updatedEdit.pendingRejections = nextRejections;
+      if (existing?.model !== undefined) {
+        updatedEdit.model = existing.model;
+      }
+      edits[ref] = updatedEdit;
+    }
+    commitMessage = `${verb} RSI translation for ${ref} (${voteCount}/${requiredVotes})`;
     if (reason) {
       commitMessage += `: ${reason}`;
     }
@@ -193,7 +270,10 @@ export async function openReviewDecisionPr(
   const reviewer = reviewerIdentity ?? username;
   const attribution = reviewer ? ` by ${reviewer}` : "";
   const reasonSuffix = reason ? `: ${reason}` : "";
-  const commentBody = `${verb} — RSI translation for \`${ref}\`${attribution}${reasonSuffix}`;
+  const voteProgress = voteCount !== undefined && requiredVotes !== undefined
+    ? ` (${voteCount}/${requiredVotes})`
+    : "";
+  const commentBody = `${verb}${voteProgress} — RSI translation for \`${ref}\`${attribution}${reasonSuffix}`;
 
   let pullRequestNumber: number;
   let pullRequestUrl: string;

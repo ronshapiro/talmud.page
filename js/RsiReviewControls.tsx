@@ -8,7 +8,6 @@ import {
   resetOfflineRsiRetriesForTesting,
   submitRsiDecision,
 } from "./offlineRsiEdits";
-import {getRsiReviewKey} from "./rsiReviewKey";
 import {rsiReviewerIdentityPreference} from "./settings";
 
 const {useState} = React;
@@ -29,8 +28,8 @@ function getUnhighlightedText(comment: ApiComment, property: "he" | "en"): strin
 
 /**
  * Approve/edit/reject controls for a single pending AI-generated comment (comment.pendingReview
- * set. Rendered inline in IndividualComment for every reader, but only shown when a review key
- * has been acquired.
+ * set). Rendered inline in IndividualComment for every reader (the RSI review key requirement is
+ * temporarily disabled to expand access).
  */
 export function RsiReviewControls({comment}: {comment: ApiComment}): React.ReactElement | null {
   const unhighlightedHebrew = getUnhighlightedText(comment, "he");
@@ -44,7 +43,7 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
   const reasonRef = useHtmlRef<HTMLTextAreaElement>();
 
   const page = comment.pendingReview;
-  if (!page || !getRsiReviewKey()) return null;
+  if (!page) return null;
 
   // Runs `onIdentity` with the reviewer's self-reported name/email, prompting for it via a modal
   // the first time (then remembered in localStorage) — every action needs one, so this is the

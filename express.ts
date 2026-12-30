@@ -708,18 +708,19 @@ if (fs.existsSync("mailjet_api_key")) {
 
 // Approve (optionally with edited text), or reject, a single precomputed/ai_additions/ entry
 // with status: "pending" (see RsiReviewControls.tsx). Pending content is visible to every reader
-// already — this endpoint is the only thing gated by RSI_REVIEW_KEY, since only the mutating
-// action needs a reviewer. Requires CREATE_ISSUE_ACCESS_TOKEN (a GitHub token with `repo` scope)
-// and RSI_REVIEW_KEY to be set in the deployment environment.
+// already. The RSI_REVIEW_KEY gate is temporarily disabled to expand access (PRs are reviewed
+// manually before merge); callers who present a valid RSI_REVIEW_KEY are treated as recognized
+// reviewers (changes are accepted directly), while unrecognized users require 3 distinct votes to
+// formally approve or reject.
+// Requires CREATE_ISSUE_ACCESS_TOKEN (a GitHub token with `repo` scope) in the deployment env.
 app.post("/api/rsi-review-decision", async (req, res) => {
   const {
     page, ref, decision, hebrew, english, fallbackHebrew, fallbackEnglish,
     reason, key, knownPrNumber, reviewerIdentity, username,
   } = req.body ?? {};
-  if (!process.env.RSI_REVIEW_KEY || key !== process.env.RSI_REVIEW_KEY) {
-    res.sendStatus(403);
-    return;
-  }
+  const recognizedReviewer = typeof key === "string"
+    && key.length > 0
+    && key === process.env.RSI_REVIEW_KEY;
 
   if (typeof page !== "string" || typeof ref !== "string"
       || (decision !== "approve" && decision !== "reject")) {
@@ -755,6 +756,7 @@ app.post("/api/rsi-review-decision", async (req, res) => {
         knownPrNumber,
         reviewerIdentity,
         username,
+        recognizedReviewer,
       },
       token,
     );

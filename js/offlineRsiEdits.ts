@@ -132,7 +132,7 @@ let flushGeneration = 0;
 
 async function sendSingleDecision(
   pendingDecision: PendingOfflineRsiDecision,
-  reviewKey: string,
+  reviewKey: string | undefined,
   currentGeneration: number,
 ): Promise<boolean> {
   const {id, ...decisionFields} = pendingDecision;
@@ -160,7 +160,7 @@ async function sendSingleDecision(
   try {
     const response = await postWithRetry("/api/rsi-review-decision", {
       ...decisionFields,
-      key: reviewKey,
+      ...(reviewKey ? {key: reviewKey} : {}),
       knownPrNumber,
     }, {
       onError: (errorText) => {
@@ -248,10 +248,6 @@ export async function flushPendingOfflineRsiDecisions(): Promise<void> {
       }
 
       const reviewKey = getRsiReviewKey();
-      if (!reviewKey) {
-        console.warn("Skipping offline RSI decision retry due to missing review key");
-        break;
-      }
 
       // Sequentially flush queued decisions so knownPrNumber chains into subsequent requests
       // eslint-disable-next-line no-await-in-loop

@@ -36,10 +36,40 @@ describe("RsiReviewControls", () => {
     expect(root.children.length).toBe(0);
   });
 
-  test("renders nothing without a review key, even if pending", () => {
+  test("shows approve/edit/reject without a review key when pending", () => {
     const root = mount(<RsiReviewControls comment={comment({pendingReview: "Zevachim 2a"})} />);
 
-    expect(root.children.length).toBe(0);
+    expect(queryAll(root, "button").map(b => b.textContent)).toEqual(
+      ["Approve", "Edit", "Reject"]);
+  });
+
+  test("submits approve without a review key", async () => {
+    rsiReviewerIdentityPreference.set(IDENTITY);
+    const updateSpy = jest.spyOn(snackbars.reportedIssueSent, "update");
+    (postWithRetry as jest.Mock).mockResolvedValue({
+      url: "https://example.com/pull/4",
+      prNumber: 4,
+    });
+    const root = mount(<RsiReviewControls comment={
+      comment({pendingReview: "Zevachim 2a", ref: "Zevachim 2a:1"})
+    } />);
+
+    await flushAsync(() => click(query(root, "button")));
+
+    expect(postWithRetry).toHaveBeenCalledWith("/api/rsi-review-decision", {
+      page: "Zevachim 2a",
+      ref: "Zevachim 2a:1",
+      decision: "approve",
+      knownPrNumber: undefined,
+      reviewerIdentity: IDENTITY,
+      fallbackHebrew: "hebrew of Zevachim 2a:1",
+      fallbackEnglish: "english of Zevachim 2a:1",
+    }, expect.anything());
+    expect(updateSpy).toHaveBeenCalledWith(
+      expect.stringContaining("Approved Zevachim 2a:1"),
+      expect.anything(),
+    );
+    updateSpy.mockRestore();
   });
 
   test("shows approve/edit/reject once a review key is present", () => {
