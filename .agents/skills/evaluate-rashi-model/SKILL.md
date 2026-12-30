@@ -47,15 +47,13 @@ Before starting any translation run:
    Write a temporary inspection script outside the repository (e.g. in your artifact scratch directory) and run it with `npx ts-node --project tsconfig.json <scratch_script.ts>`:
    ```ts
    import {books} from "<repo>/books";
-   import {
-     isFreshTranslation,
-     listCandidatesForBook,
-   } from "<repo>/rsi_orchestrator/rashi_tosafot_translation";
+   import {listCommentaryCandidatesForBook} from "<repo>/rsi_orchestrator/commentary_candidates";
+   import {isFreshTranslation} from "<repo>/rsi_orchestrator/rashi_tosafot_translation";
 
    const book = books.canonicalNameOrUndefined("<masechet>");
    if (!book) throw new Error("Unknown masechet");
    const stats = new Map<string, {total: number; fresh: number; rashi: number; tosafot: number}>();
-   for (const candidate of listCandidatesForBook(books.byCanonicalName[book])) {
+   for (const candidate of listCommentaryCandidatesForBook(books.byCanonicalName[book])) {
      const entry = stats.get(candidate.section) ?? {total: 0, fresh: 0, rashi: 0, tosafot: 0};
      entry.total++;
      if (isFreshTranslation(candidate)) {
