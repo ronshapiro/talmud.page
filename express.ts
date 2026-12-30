@@ -32,7 +32,7 @@ import {ConsoleLogger, Timer} from "./logger";
 import {PromiseChain} from "./js/promises";
 import {sendEmail} from "./mailjet";
 import {RealRequestMaker} from "./request_makers";
-import {Sitemap} from "./robots";
+import {robotsTxt, Sitemap} from "./robots";
 import {writeJson} from "./util/json_files";
 import {getWeekdayReading} from "./weekday_parshiot";
 import {registerCalendarRoutes} from "./calendars";
@@ -569,10 +569,7 @@ app.get("/draw/image/*", (req, res) => res.sendFile("draw_images/1495_300ppi.jpg
 
 app.get("/robots.txt", (req, res) => {
   res.set("Cache-control", `public, max-age=${60 * 60 * 24 * 90}`);
-  res.status(200).type("txt").send(`User-agent: *
-Allow: /
-
-Sitemap: https://${req.hostname}/sitemap.xml`);
+  res.status(200).type("txt").send(robotsTxt(`https://${req.hostname}`));
 });
 
 app.get('/sitemap.xml', (req, res) => {

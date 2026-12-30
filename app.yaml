@@ -48,6 +48,18 @@ handlers:
   http_headers:
     Cache-Control: "max-age=86400, stale-while-revalidate=7776000, public"
 
+- url: /robots\.txt
+  static_files: dist/robots.txt
+  upload: dist/robots\.txt
+  http_headers:
+    Cache-Control: "public, max-age=86400"
+
+- url: /sitemap\.xml
+  static_files: dist/sitemap.xml
+  upload: dist/sitemap\.xml
+  http_headers:
+    Cache-Control: "public, max-age=86400"
+
 - url: /([^/]+\.[0-9a-f]{8}\.(?:js|css)(?:\.map)?)
   static_files: dist/\1
   upload: dist/[^/]+\.[0-9a-f]{8}\.(?:js|css)(?:\.map)?
