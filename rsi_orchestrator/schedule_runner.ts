@@ -1,5 +1,4 @@
-import {books} from "../books";
-import {writeAiEdit} from "../precomputed/ai_edits";
+/* eslint-disable no-console */
 import {
   BudgetConfig,
   isPaused,
@@ -8,53 +7,34 @@ import {
   runnableTaskTypesByPriority,
 } from "../precomputed/rsi_state/budget";
 import {readContextUsageLog} from "../precomputed/rsi_state/context_usage_log";
-import {commitAndPushPendingCandidates, realCommitPendingDeps} from "./commit_pending";
+import {getTaskModelConfig} from "../precomputed/rsi_state/model_routing";
 import {
-  generateAndRecord,
-  isFreshTranslation,
-  listCandidatesForBook,
-  recordGenerationForCandidate,
-  TASK_TYPE as RASHI_TOSAFOT_TRANSLATION,
-  translateRashiTosafotComments,
-} from "./rashi_tosafot_translation";
+  buildManagedPathsForTask,
+  commitAndPushPendingCandidates,
+  makeRealCommitPendingDeps,
+  UpdateApiTestsMode,
+} from "./commit_pending";
+import {runRegisteredTaskOnce} from "./rsi_task_engine";
+import {TaskRunResult} from "./rsi_task_types";
+import {getRegisteredTask, listRegisteredTasks} from "./task_registry";
 
 /**
  * `npx ts-node rsi_orchestrator/schedule_runner.ts` — the cron/launchd entrypoint (see README.md's
  * "Scheduling" section for the launchd plist template; not installed by default). Each tick reads
  * budget_config.json, runs one bounded batch per enabled/under-cap/unpaused task type, then stops —
  * deliberately never an open-ended run, so a `pausedUntil` edit takes effect within one tick and a
- * rate-limit hit only costs one tick's wall-clock, not a whole session. The schedule itself is
- * human-driven: nothing here decides caps or which task types run — that's entirely
- * budget_config.json, hand-edited (see status_cli.ts for the read side of that loop).
+ * rate-limit hit stops the rest of the tick instead of burning subsequent tasks against the same
+ * wall.
  */
 
-export type TaskRunner = (maxCalls: number) => Promise<void>;
+export type TaskRunner = (maxCalls: number) => Promise<TaskRunResult | void>;
 
-async function runRashiTosafotTranslation(maxCalls: number): Promise<void> {
-  await translateRashiTosafotComments({
-    listCandidates: () => {
-      const candidates = [];
-      for (const book of books.allBooks) candidates.push(...listCandidatesForBook(book));
-      // Filter freshness before slicing to maxCalls — otherwise a small cap against a corpus with
-      // a long run of already-fresh candidates at the start could silently do nothing (the same
-      // bug rashi_tosafot_translation_cli.ts's --limit hit for real; see its comment).
-      return candidates.filter(c => !isFreshTranslation(c)).slice(0, maxCalls);
-    },
-    isFresh: isFreshTranslation,
-    generate: generateAndRecord,
-    writeEdit: (candidate, edit) => writeAiEdit(candidate.page, candidate.ref, edit),
-    recordGeneration: recordGenerationForCandidate,
-  });
-}
-
-// Known gap: if translateRashiTosafotComments stops early on a rate limit, that's swallowed
-// internally (it just returns) rather than propagated here — with only one task type registered,
-// a session-wide rate limit and "this task type is done for now" look the same. Once a second task
-// type exists, this should propagate a "stop the whole tick" signal instead of letting the loop
-// below move on to try another task type against the same wall.
-export const TASK_RUNNERS: Record<string, TaskRunner> = {
-  [RASHI_TOSAFOT_TRANSLATION]: runRashiTosafotTranslation,
-};
+export const TASK_RUNNERS: Record<string, TaskRunner> = Object.fromEntries(
+  listRegisteredTasks().map(task => [
+    task.taskType,
+    (maxCalls: number) => runRegisteredTaskOnce(task, {limit: maxCalls}),
+  ]),
+);
 
 export interface ScheduledTickDeps {
   config: BudgetConfig;
@@ -63,11 +43,17 @@ export interface ScheduledTickDeps {
   now?: Date;
 }
 
-export async function runScheduledTick(deps: ScheduledTickDeps): Promise<void> {
+export interface ScheduledTickSummary {
+  executedTasks: string[];
+  rateLimited: boolean;
+}
+
+export async function runScheduledTick(deps: ScheduledTickDeps): Promise<ScheduledTickSummary> {
   if (isPaused(deps.config, deps.now)) {
     console.log(`Paused until ${deps.config.pausedUntil ?? ""} — nothing to do this tick.`);
-    return;
+    return {executedTasks: [], rateLimited: false};
   }
+  const executedTasks: string[] = [];
   for (const taskType of runnableTaskTypesByPriority(deps.config)) {
     const taskConfig = deps.config.taskTypes[taskType];
     const callsToday = deps.callsToday(taskType);
@@ -80,10 +66,18 @@ export async function runScheduledTick(deps: ScheduledTickDeps): Promise<void> {
     const maxCalls = Math.min(taskConfig.maxCallsPerRun, taskConfig.maxCallsPerDay - callsToday);
     if (maxCalls <= 0) continue;
     console.log(`Running ${taskType}: up to ${maxCalls} call(s) this tick.`);
-    // Deliberately sequential — see the same rationale in triage_suggestions.ts.
+    executedTasks.push(taskType);
+    // Deliberately sequential — avoids contending over the same subscription's rate limits.
     // eslint-disable-next-line no-await-in-loop
-    await runner(maxCalls);
+    const result = await runner(maxCalls);
+    if (result?.rateLimited) {
+      console.error(
+        `Task "${taskType}" hit a rate limit — stopping the rest of this scheduled tick.`,
+      );
+      return {executedTasks, rateLimited: true};
+    }
   }
+  return {executedTasks, rateLimited: false};
 }
 
 function callsTodayFromLog(taskType: string): number {
@@ -98,15 +92,34 @@ function callsTodayFromLog(taskType: string): number {
 }
 
 async function main(): Promise<void> {
-  await runScheduledTick({
+  const summary = await runScheduledTick({
     config: readBudgetConfig(),
     callsToday: callsTodayFromLog,
     runners: TASK_RUNNERS,
   });
-  await commitAndPushPendingCandidates({
-    task: "rashi_tosafot_translation",
-    backend: "claude",
-  }, realCommitPendingDeps);
+
+  for (const taskType of summary.executedTasks) {
+    const task = getRegisteredTask(taskType);
+    if (!task) continue;
+    const {backend} = getTaskModelConfig(taskType);
+    const managedPaths = buildManagedPathsForTask(
+      task.managedOutputPaths,
+      task.updatesApiRequestHandlerTests !== false,
+    );
+    const updateApiTestsMode: UpdateApiTestsMode = task.updatesApiRequestHandlerTests === undefined
+      ? "if-ai-additions-changed"
+      : task.updatesApiRequestHandlerTests;
+    // eslint-disable-next-line no-await-in-loop
+    await commitAndPushPendingCandidates({
+      task: task.taskType,
+      backend,
+      prBodyDescription: task.prBodyDescription,
+      formatPrHighlights: task.formatPrHighlights,
+    }, makeRealCommitPendingDeps({
+      managedPaths,
+      updateApiTestsMode,
+    }));
+  }
 }
 
 if (require.main === module) {
