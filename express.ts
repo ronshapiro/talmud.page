@@ -17,8 +17,14 @@ import {
 } from "./books";
 import {
   ApiErrorResponse,
-  ApiResponse,
 } from "./apiTypes";
+import {
+  CachedJsonResponse,
+  gunzipJson,
+  GZIP_CACHE_MAX_BYTES,
+  gzipJson,
+  sendCachedJsonResponse,
+} from "./api_response_cache";
 import {WeightBasedLruCache} from "./cache";
 import {CorrectionPostData} from "./correctionTypes";
 import {htmlEscape} from "./html_escape";
@@ -27,7 +33,6 @@ import {PromiseChain} from "./js/promises";
 import {sendEmail} from "./mailjet";
 import {RealRequestMaker} from "./request_makers";
 import {Sitemap} from "./robots";
-import {jsonSize} from "./util/json_size";
 import {writeJson} from "./util/json_files";
 import {getWeekdayReading} from "./weekday_parshiot";
 import {registerCalendarRoutes} from "./calendars";
@@ -407,18 +412,23 @@ class CacheValue<T> {
     readonly actualValue?: T | undefined) {}
 }
 
-const apiResponseCache = new WeightBasedLruCache<
-    CacheValue<[ApiResponse | ApiErrorResponse, number]>>(
-      150 * 1e6, // 150MB,
-      v => (v.actualValue ? jsonSize(v.actualValue[0]) : 0),
-    );
+type CachedApiResult =
+  | {readonly kind: "cached"; readonly response: CachedJsonResponse}
+  | {readonly kind: "error"; readonly error: ApiErrorResponse; readonly statusCode: number};
+
+const apiResponseCache = new WeightBasedLruCache<CacheValue<CachedApiResult>>(
+  GZIP_CACHE_MAX_BYTES,
+  value => (
+    value.actualValue?.kind === "cached" ? value.actualValue.response.gzippedJson.length : 0
+  ),
+);
 
 async function getAndCacheApiResponse(
   title: string,
   page: string,
   logger: Logger,
   verb = "Requesting",
-): Promise<[ApiResponse | ApiErrorResponse, number]> {
+): Promise<CachedApiResult> {
   // Load these types lazily to defer slow JSDOM import from source_formatting/html_visitor.ts
   const {ApiException, ApiRequestHandler} = await import("./api_request_handler");
   const apiRequestHandler = new ApiRequestHandler(new RealRequestMaker(), logger);
@@ -431,28 +441,40 @@ async function getAndCacheApiResponse(
   }
 
   logger.log(verb);
-  const originalPromise = apiRequestHandler.handleRequest(title, page)
-    .then(response => {
+  const originalPromise: Promise<CachedApiResult> = apiRequestHandler.handleRequest(title, page)
+    .then(async response => {
       logger.log(`${verb} --- Done`);
-      const newValue: [ApiResponse, number] = [response, 200];
+      const gzippedJson = await gzipJson(response);
+      const newValue: CachedApiResult = {
+        kind: "cached",
+        response: {gzippedJson, statusCode: 200},
+      };
       const newPromise = Promise.resolve(newValue);
       apiResponseCache.put(cacheKey, new CacheValue(newPromise, newValue));
-      return newPromise;
+      return newValue;
     })
     .catch((e: Error) => {
       apiResponseCache.remove(cacheKey);
       if (e instanceof ApiException) {
-        return Promise.resolve<[ApiErrorResponse, number]>([{
-          error: e.message,
-          code: e.internalCode,
-        }, e.httpStatus]);
+        return {
+          kind: "error" as const,
+          error: {
+            error: e.message,
+            code: e.internalCode,
+          },
+          statusCode: e.httpStatus,
+        };
       }
       const _uuid = uuid();
       logger.error(_uuid, e);
-      return Promise.resolve<[ApiErrorResponse, number]>([{
-        error: "An unknown error occurred.",
-        id: _uuid,
-      }, 500]);
+      return {
+        kind: "error" as const,
+        error: {
+          error: "An unknown error occurred.",
+          id: _uuid,
+        },
+        statusCode: 500,
+      };
     });
   apiResponseCache.put(cacheKey, new CacheValue(originalPromise));
 
@@ -489,8 +511,10 @@ app.get("/api/:title/:page", (req, res) => {
   const promiseChain = new PromiseChain(
     getAndCacheApiResponse(title, page, req.logger)
       .then(result => {
-        const [response, code] = result;
-        return res.status(code).json(response);
+        if (result.kind === "cached") {
+          return sendCachedJsonResponse(req, res, result.response);
+        }
+        return res.status(result.statusCode).json(result.error);
       })
       .catch(e => {
         req.logger.error(e);
@@ -518,19 +542,25 @@ app.get("/api/WeekdayTorah/:year/:month/:day/:inIsrael", (req, res) => {
     range(getWeekdayReading(date)!.length).map(
       x => getAndCacheApiResponse(
         "WeekdayTorah", [year, month, day, inIsrael, x].join("/"), req.logger)),
-  ).then(responses => {
-    const codes = [];
-    const allResponses = [];
-    for (const [response, code] of responses) {
-      codes.push(code);
-      allResponses.push(response);
+  ).then(async results => {
+    const errorCodes = results
+      .filter(result => result.kind === "error")
+      .map(result => (result.kind === "error" ? result.statusCode : 200));
+    if (errorCodes.length > 0) {
+      throw new Error(errorCodes.join(", "));
     }
-    for (const code of codes) {
-      if (code !== 200) {
-        throw new Error(codes.join(", "));
-      }
-    }
+    const allResponses = await Promise.all(
+      results.map(result => {
+        if (result.kind !== "cached") {
+          throw new Error(`Unexpected response status: ${result.statusCode}`);
+        }
+        return gunzipJson(result.response.gzippedJson);
+      }),
+    );
     res.status(200).send({aliyot: allResponses});
+  }).catch(e => {
+    req.logger.error(e);
+    res.status(500).json({error: "Internal Server Error"});
   });
 });
 

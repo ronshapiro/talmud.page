@@ -40,6 +40,7 @@ export class WeightBasedLruCache<T> {
       throw new Error(
         `${t} is larger than the maximum size of this cache: ${weight} > ${this.maxSize}`);
     }
+    this.remove(key);
     while (this.currentSize + weight > this.maxSize) {
       this.expireOldest();
     }

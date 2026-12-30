@@ -1,7 +1,7 @@
 runtime: nodejs24
 
 automatic_scaling:
-  max_instances: 1
+  max_instances: 5
 
 handlers:
 - url: /wp-.*

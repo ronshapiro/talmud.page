@@ -78,3 +78,18 @@ test("non-positive max size", () => {
   expect(() => newCache(0)).toThrow();
   expect(() => newCache(-1)).toThrow();
 });
+
+test("overwrite existing key replaces weight without leaking heap entries", () => {
+  const cache = newCache(4);
+  cache.put("a", "");
+  cache.put("a", "12");
+  cache.put("b", "34");
+
+  expect(cache.get("a")).toBe("12");
+  expect(cache.get("b")).toBe("34");
+
+  cache.put("c", "56");
+  expect(cache.get("a")).toBe(undefined);
+  expect(cache.get("b")).toBe("34");
+  expect(cache.get("c")).toBe("56");
+});
