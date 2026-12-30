@@ -3,8 +3,6 @@
 
 import {HighlightColor} from "./js/google_drive/types";
 
-export const REQUIRED_UNRECOGNIZED_VOTES = 3;
-
 export interface Amud {
   id: string;
   sections: Section[];
@@ -74,10 +72,6 @@ export interface ApiComment extends Highlightable {
   // otherwise recover: ApiComment only has this comment's own ref (e.g. "Rashi on Zevachim
   // 2a:1:1"), and parsing a page out of a ref string client-side would be fragile.
   pendingReview?: string;
-  // Number of unrecognized-user approval votes recorded so far while status is still "pending".
-  pendingApprovalsCount?: number;
-  // Number of unrecognized-user rejection votes recorded so far while status is still "pending".
-  pendingRejectionsCount?: number;
   // Set on the first piece produced by a local segmentation-override split
   // (precomputed/segmentation_overrides.ts). Surfaced in the UI to flag "this text was recently
   // split."

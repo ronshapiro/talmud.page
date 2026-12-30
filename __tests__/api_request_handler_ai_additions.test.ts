@@ -211,7 +211,7 @@ test("approved AI comment with approved username does not get pendingReview or M
   expect(aiVersion.commentary?.Model).toBeUndefined();
 });
 
-test("pending AI comment with pendingApprovals and pendingRejections exposes vote counts", () => {
+test("pending AI comment with pendingApprovals and pendingRejections stays pending without exposing votes", () => {
   const commentRef = "Rashi on __Test_Ai_Page__ 2a:1:1";
   writeAiEdit(TEST_PAGE, commentRef, {
     hebrew: "עברית חדשה",
@@ -243,8 +243,6 @@ test("pending AI comment with pendingApprovals and pendingRejections exposes vot
   const json = segment.toJson();
   const aiVersion = json.commentary!.Rashi.comments[0].commentary!.Versions.comments[0];
   expect(aiVersion.pendingReview).toBe(TEST_PAGE);
-  expect(aiVersion.pendingApprovalsCount).toBe(2);
-  expect(aiVersion.pendingRejectionsCount).toBe(1);
   expect(aiVersion.commentary?.Model).toBeDefined();
 });
 
@@ -278,7 +276,6 @@ test("approved AI comment with multiple approvers does not get pendingReview or 
   const json = segment.toJson();
   const aiVersion = json.commentary!.Rashi.comments[0].commentary!.Versions.comments[0];
   expect(aiVersion.pendingReview).toBeUndefined();
-  expect(aiVersion.pendingApprovalsCount).toBeUndefined();
   expect(aiVersion.commentary?.Model).toBeUndefined();
 });
 

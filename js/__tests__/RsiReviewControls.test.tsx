@@ -43,28 +43,12 @@ describe("RsiReviewControls", () => {
       ["Approve", "Edit", "Reject"]);
   });
 
-  test("shows pending vote progress on approve and reject buttons when votes exist", () => {
-    const root = mount(
-      <RsiReviewControls
-        comment={comment({
-          pendingReview: "Zevachim 2a",
-          pendingApprovalsCount: 2,
-          pendingRejectionsCount: 1,
-        })} />,
-    );
-
-    expect(queryAll(root, "button").map(b => b.textContent)).toEqual(
-      ["Approve (2/3)", "Edit", "Reject (1/3)"]);
-  });
-
-  test("submits approve without a review key and shows partial approval progress", async () => {
+  test("submits approve without a review key", async () => {
     rsiReviewerIdentityPreference.set(IDENTITY);
     const updateSpy = jest.spyOn(snackbars.reportedIssueSent, "update");
     (postWithRetry as jest.Mock).mockResolvedValue({
       url: "https://example.com/pull/4",
       prNumber: 4,
-      voteCount: 1,
-      requiredVotes: 3,
     });
     const root = mount(<RsiReviewControls comment={
       comment({pendingReview: "Zevachim 2a", ref: "Zevachim 2a:1"})
@@ -82,30 +66,7 @@ describe("RsiReviewControls", () => {
       fallbackEnglish: "english of Zevachim 2a:1",
     }, expect.anything());
     expect(updateSpy).toHaveBeenCalledWith(
-      expect.stringContaining("Recorded approval (1/3) for Zevachim 2a:1"),
-      expect.anything(),
-    );
-    updateSpy.mockRestore();
-  });
-
-  test("submits reject without a review key and shows partial rejection progress", async () => {
-    rsiReviewerIdentityPreference.set(IDENTITY);
-    const updateSpy = jest.spyOn(snackbars.reportedIssueSent, "update");
-    (postWithRetry as jest.Mock).mockResolvedValue({
-      url: "https://example.com/pull/5",
-      prNumber: 5,
-      voteCount: 2,
-      requiredVotes: 3,
-    });
-    const root = mount(<RsiReviewControls comment={
-      comment({pendingReview: "Zevachim 2a", ref: "Zevachim 2a:1"})
-    } />);
-
-    click(queryAll(root, "button")[2]); // Reject
-    await flushAsync(() => click(query(root, ".modal-content .mdl-button--accent")));
-
-    expect(updateSpy).toHaveBeenCalledWith(
-      expect.stringContaining("Recorded rejection (2/3) for Zevachim 2a:1"),
+      expect.stringContaining("Approved Zevachim 2a:1"),
       expect.anything(),
     );
     updateSpy.mockRestore();

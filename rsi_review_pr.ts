@@ -1,6 +1,7 @@
-import {REQUIRED_UNRECOGNIZED_VOTES} from "./apiTypes";
 import {aiEditsPath, Edit} from "./precomputed/ai_edits";
 import {jsonStringify} from "./util/json_stringify";
+
+export const REQUIRED_UNRECOGNIZED_VOTES = 3;
 
 // Opens (or adds to) a PR against ai_edits.ts entries from plain HTTPS calls to the GitHub REST
 // API — no git binary, no local checkout, so the server can remain stateless.
@@ -42,9 +43,6 @@ export interface ReviewDecisionResult {
   url: string;
   // Returned so the caller can remember it as its own knownPrNumber for the next decision.
   prNumber: number;
-  // Set for unrecognized-user votes to report progress toward formal approval or rejection.
-  voteCount?: number;
-  requiredVotes?: number;
 }
 
 type FetchFn = typeof fetch;
@@ -304,9 +302,5 @@ export async function openReviewDecisionPr(
       body: JSON.stringify({body: commentBody}),
     });
 
-  return {
-    url: pullRequestUrl,
-    prNumber: pullRequestNumber,
-    ...(voteCount !== undefined ? {voteCount, requiredVotes} : {}),
-  };
+  return {url: pullRequestUrl, prNumber: pullRequestNumber};
 }

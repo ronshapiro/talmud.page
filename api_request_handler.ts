@@ -213,8 +213,6 @@ export class Comment {
   rows: Row[] = [];
   recentlySplit?: true;
   pendingReview?: string;
-  pendingApprovalsCount?: number;
-  pendingRejectionsCount?: number;
 
   constructor(
     readonly englishName: string,
@@ -437,12 +435,6 @@ export class Comment {
     }
     if (this.pendingReview) {
       result.pendingReview = this.pendingReview;
-    }
-    if (this.pendingApprovalsCount) {
-      result.pendingApprovalsCount = this.pendingApprovalsCount;
-    }
-    if (this.pendingRejectionsCount) {
-      result.pendingRejectionsCount = this.pendingRejectionsCount;
     }
 
     if (!this.originalRefsBeforeRewriting) {
@@ -1078,13 +1070,6 @@ export abstract class AbstractApiRequestHandler {
       }
       if (additions[ref].status === "pending") {
         comment.pendingReview = this.pageRef();
-        const {pendingApprovals, pendingRejections} = additions[ref];
-        if (pendingApprovals && pendingApprovals.length > 0) {
-          comment.pendingApprovalsCount = pendingApprovals.length;
-        }
-        if (pendingRejections && pendingRejections.length > 0) {
-          comment.pendingRejectionsCount = pendingRejections.length;
-        }
       }
 
       return comment;
