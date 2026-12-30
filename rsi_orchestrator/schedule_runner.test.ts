@@ -19,8 +19,9 @@ function deps(overrides: Partial<ScheduledTickDeps> = {}): ScheduledTickDeps {
   };
 }
 
-test("registers translation task automatically from task registry", () => {
+test("registers both translation and modern Hebrew tasks automatically", () => {
   expect(typeof TASK_RUNNERS.rashi_tosafot_translation).toBe("function");
+  expect(typeof TASK_RUNNERS.rashi_tosafot_modern_hebrew).toBe("function");
 });
 
 test("does nothing when globally paused", async () => {
