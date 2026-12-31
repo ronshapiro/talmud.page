@@ -344,6 +344,31 @@ app.get("/BirkatHamazon", (req, res) => {
     "birkat_hamazon_page.html", {title: "Birkat Hamazon", bookTitle: "BirkatHamazon"});
 });
 
+app.get("/MinchaShort", (request, response) => {
+  return response.redirectWithQueryParameters("/MinchaShortSefard");
+});
+
+app.get("/MinchaShortAshkenaz", (request, response) => {
+  return response.render("mincha_short_page.html", {
+    title: "Mincha Short - Ashkenaz",
+    bookTitle: "MinchaShortAshkenaz",
+  });
+});
+
+app.get("/MinchaShortSefard", (request, response) => {
+  return response.render("mincha_short_page.html", {
+    title: "Mincha Short - Sefard",
+    bookTitle: "MinchaShortSefard",
+  });
+});
+
+app.get("/MinchaShortEdotHaMizrach", (request, response) => {
+  return response.render("mincha_short_page.html", {
+    title: "Mincha Short - Edot HaMizrach",
+    bookTitle: "MinchaShortEdotHaMizrach",
+  });
+});
+
 function template(book: Book): string {
   if (book.isTalmud()) {
     return "talmud_page.html";
@@ -621,7 +646,9 @@ if (fs.existsSync("mailjet_api_key")) {
       return text && EscapeHtmlHighlightCorrections.process(text);
     };
     const url = `https://www.sefaria.org/${ref.replace(/ /g, "_")}`;
-    const isSiddur = pathname.startsWith("/Siddur") || pathname.startsWith("/BirkatHamazon");
+    const isSiddur = pathname.startsWith("/Siddur")
+      || pathname.startsWith("/BirkatHamazon")
+      || pathname.startsWith("/MinchaShort");
     const {to, subject, cc} = (() => {
       if (isAiEdit) return {to: "edits@talmud.page", subject: "AI Text Correction", cc: []};
       if (isSiddur) return {to: "siddur@talmud.page", subject: "Siddur Feedback", cc: []};

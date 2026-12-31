@@ -634,6 +634,73 @@ export const BIRKAT_HAMAZON_REFS: Record<string, RefPiece[]> = {
     "Siddur Ashkenaz, Berachot, Birkat HaMazon 21-81",
   ],
 };
+
+const MINCHA_SHORT_TEHILIM_REFS: Record<string, RefPiece[]> = {
+  "Psalm 67": [
+    new MergeRefsByDefault("Psalms 67:1-8"),
+  ],
+  "Psalm 93": [
+    new MergeRefsByDefault("Psalms 93:1-5"),
+  ],
+  "Psalm 102": [
+    new MergeRefsByDefault("Psalms 102:1-29"),
+  ],
+};
+
+export const MINCHA_SHORT_REFS_ASHKENAZ: Record<string, RefPiece[]> = {
+  "Modim DeRabanan": [
+    "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 3-4",
+  ],
+  "Tachanun": [
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu 1-53",
+    SEGMENT_SEPERATOR_REF,
+    "II Samuel 24:14",
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Tachanun, Nefilat Apayim 2",
+    new MergeRefsByDefault("Psalms 6:2-11"),
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Tachanun, Shomer Yisrael 5",
+  ],
+  ...MINCHA_SHORT_TEHILIM_REFS,
+};
+
+export const MINCHA_SHORT_REFS_SEFARD: Record<string, RefPiece[]> = {
+  "Modim DeRabanan": [
+    "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 3-4",
+  ],
+  "Tachanun": [
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Vidui and 13 Middot",
+    SEGMENT_SEPERATOR_REF,
+    "II Samuel 24:14",
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Tachanun, Nefilat Apayim 2",
+    new MergeRefsByDefault("Psalms 6:2-11"),
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu 1-53",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Tachanun, Shomer Yisrael 1-3",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Tachanun, Shomer Yisrael 4",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Sefard, Weekday Shacharit, For Monday & Thursday 25",
+  ],
+  ...MINCHA_SHORT_TEHILIM_REFS,
+};
+
+export const MINCHA_SHORT_REFS_EDOT_HAMIZRACH: Record<string, RefPiece[]> = {
+  "Modim DeRabanan": [
+    "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 3",
+    "Siddur Edot HaMizrach, Weekday Mincha, Amida 45",
+  ],
+  "Tachanun": [
+    "Siddur Edot HaMizrach, Weekday Mincha, Vidui 2-6",
+    new MergeRefsByDefault("Psalms 25:1-22", true),
+    "Psalms 130:8",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu 1-53",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Edot HaMizrach, Weekday Mincha, Vidui 8-10",
+  ],
+  ...MINCHA_SHORT_TEHILIM_REFS,
+};
 /* eslint-enable quote-props, dot-notation */
 
 function mergePairs(
@@ -804,6 +871,7 @@ export const UNSMALL_REFS = new Set([
   "Siddur Sefard, Weekday Shacharit, Amidah 17",
   "Siddur Sefard, Weekday Shacharit, Amidah 68",
   "Siddur Sefard, Weekday Shacharit, Amidah 119",
+  "Siddur Edot HaMizrach, Weekday Mincha, Amida 45",
 ]);
 
 export const REALLY_BIG_TEXT_REFS = new Set([
@@ -933,15 +1001,22 @@ export const HEBREW_TEXT_REPLACEMENTS: Record<string, [string | RegExp, string][
   ],
   "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu 5": [REMOVE_SMALL_PREFIX_TEXT],
   "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu 6": [REMOVE_SMALL_PREFIX_TEXT],
+  "Siddur Edot HaMizrach, Weekday Mincha, Amida 45": [
+    [/.*<br ?\/?><small>(מוֹדִים.*)<\/small>/, "$1"],
+    ["מוֹדִים", "<b>מוֹדִים</b>"],
+  ],
 };
 
-export const ENGLISH_TEXT_REPLACEMENTS: Record<string, [string, string][]> = {
+export const ENGLISH_TEXT_REPLACEMENTS: Record<string, [string | RegExp, string][]> = {
   "Siddur Sefard, Weekday Shacharit, Yishtabach 2": [
     ["(forever,) ", ""],
   ],
   "Siddur Sefard, Weekday Shacharit, Morning Prayer 14": [
     ["that which is written: ", ""],
     ["Zephaniah, your prophet", "Zephaniah your prophet,"],
+  ],
+  "Siddur Edot HaMizrach, Weekday Mincha, Amida 45": [
+    [/^Thanks Of the rabbis[^)]*\)\s*/, ""],
   ],
 };
 
@@ -950,6 +1025,7 @@ export const KEEP_TROPE_REFS = new Set([
   ..._.range(13, 22).map(x => `Deuteronomy 11:${x}`),
   ..._.range(37, 42).map(x => `Numbers 15:${x}`),
   "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Vidui and 13 Middot 8",
+  "Siddur Edot HaMizrach, Weekday Mincha, Vidui 4",
 ]);
 
 export const SMALLIFY_REFS = new Set([
@@ -971,7 +1047,14 @@ export const BOLDIFY_REFS = new Set([
   ..._.range(17, 27).map(x => `Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu ${x}`),
 ]);
 
-for (const page of [SIDDUR_REFS_ASHKENAZ, SIDDUR_REFS_SEFARD, BIRKAT_HAMAZON_REFS]) {
+for (const page of [
+  SIDDUR_REFS_ASHKENAZ,
+  SIDDUR_REFS_SEFARD,
+  BIRKAT_HAMAZON_REFS,
+  MINCHA_SHORT_REFS_ASHKENAZ,
+  MINCHA_SHORT_REFS_SEFARD,
+  MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
+]) {
   for (const section of Object.keys(page)) {
     if (!(section in HEBREW_SECTION_NAMES)) {
       throw new Error(section);

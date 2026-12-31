@@ -21,6 +21,7 @@ const entryFiles = [
   // "./templates/draw.html",
   "./templates/homepage.html",
   "./templates/last_redirecter.html",
+  "./templates/mincha_short_page.html",
   "./templates/mishna.html",
   "./templates/mishneh_torah.html",
   "./templates/notes_redirecter.html",
