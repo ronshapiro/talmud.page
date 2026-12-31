@@ -37,6 +37,7 @@ import {writeJson} from "./util/json_files";
 import {getWeekdayReading} from "./weekday_parshiot";
 import {registerCalendarRoutes} from "./calendars";
 import {formatListEnglish, formatListHebrew} from "./util/formatting";
+import {isValidEmail} from "./util/email";
 import {openReviewDecisionPr} from "./rsi_review_pr";
 import {getTranslationProgress} from "./precomputed/translation_progress_data";
 
@@ -798,6 +799,15 @@ app.post("/api/rsi-review-decision", async (req, res) => {
     return;
   }
 
+  const rawReviewerEmail = typeof reviewerIdentity === "string"
+    ? reviewerIdentity
+    : (typeof username === "string" ? username : "");
+  const reviewerEmail = rawReviewerEmail.trim();
+  if (!isValidEmail(reviewerEmail)) {
+    res.status(400).send({error: "A valid email address is required."});
+    return;
+  }
+
   const token = process.env.CREATE_ISSUE_ACCESS_TOKEN;
   if (!token) {
     req.logger.error(
@@ -824,8 +834,8 @@ app.post("/api/rsi-review-decision", async (req, res) => {
         fallbackEnglish,
         reason,
         knownPrNumber,
-        reviewerIdentity,
-        username,
+        reviewerIdentity: reviewerEmail,
+        username: reviewerEmail,
         recognizedReviewer,
       },
       token,
