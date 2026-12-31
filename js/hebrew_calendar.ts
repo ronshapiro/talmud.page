@@ -1,7 +1,7 @@
 import {JewishCalendar} from "kosher-zmanim";
 import {range} from "underscore";
 
-export const IS_NATIONAL_TRAGEDY = true;
+export const IS_NATIONAL_TRAGEDY = false;
 
 const FRIDAY_DAY_OF_WEEK = 6;
 const AVINU_MALKENU_PREFIX = "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu ";

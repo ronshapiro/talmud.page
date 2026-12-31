@@ -132,18 +132,20 @@ describe("ignoredAvinuMalkenuRefs", () => {
     expect(ignored).not.toContain(`${prefix}22`);
   });
 
-  test("uses fast-day version on fast days and during IS_NATIONAL_TRAGEDY", () => {
-    for (const date of [
-      hebrewDate(5786, JewishCalendar.TEVES, 10),
-      hebrewDate(5786, JewishCalendar.CHESHVAN, 11),
-    ]) {
-      const ignored = ignoredAvinuMalkenuRefs(date);
-      expect(ignored).toContain(`${prefix}5`);
-      expect(ignored).toContain(`${prefix}22`);
-      expect(ignored).toContain(`${prefix}27`);
-      expect(ignored).not.toContain(`${prefix}6`);
-      expect(ignored).not.toContain(`${prefix}28`);
-    }
+  test("uses fast-day version on fast days", () => {
+    const ignored = ignoredAvinuMalkenuRefs(hebrewDate(5786, JewishCalendar.TEVES, 10));
+    expect(ignored).toContain(`${prefix}5`);
+    expect(ignored).toContain(`${prefix}22`);
+    expect(ignored).toContain(`${prefix}27`);
+    expect(ignored).not.toContain(`${prefix}6`);
+    expect(ignored).not.toContain(`${prefix}28`);
+  });
+
+  test("omits all Avinu Malkenu refs on an ordinary weekday", () => {
+    const ignored = ignoredAvinuMalkenuRefs(hebrewDate(5786, JewishCalendar.CHESHVAN, 11));
+    expect(ignored).toHaveLength(53);
+    expect(ignored).toContain(`${prefix}1`);
+    expect(ignored).toContain(`${prefix}53`);
   });
 });
 

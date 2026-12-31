@@ -213,6 +213,35 @@ export function restoreBase64ImagesInEdit(edit: Edit, images: DecodedImage[]): E
   return restoredEdit;
 }
 
+export interface ExtractedFieldsImages<TKeys extends string> {
+  textsWithPlaceholders: Record<TKeys, string | undefined>;
+  images: DecodedImage[];
+}
+
+/**
+ * Extracts base64 images across an arbitrary map of named string fields, sharing a single
+ * placeholder numbering so identical images receive the same `IMAGE_PLACEHOLDER_N` token across
+ * all fields.
+ */
+export function extractBase64ImagesForFields<TKeys extends string>(
+  fields: Partial<Record<TKeys, string>>,
+  ref?: string,
+): ExtractedFieldsImages<TKeys> {
+  const textsWithPlaceholders = {} as Record<TKeys, string | undefined>;
+  let sharedImages: DecodedImage[] = [];
+  for (const key of Object.keys(fields) as TKeys[]) {
+    const value = fields[key];
+    if (value === undefined) {
+      textsWithPlaceholders[key] = undefined;
+      continue;
+    }
+    const extraction = extractBase64Images(value, {ref, existingImages: sharedImages});
+    textsWithPlaceholders[key] = extraction.textWithPlaceholders;
+    sharedImages = extraction.images;
+  }
+  return {textsWithPlaceholders, images: sharedImages};
+}
+
 export interface ExtractedCritiqueImages {
   originalHebrewWithPlaceholders: string;
   proposedHebrewWithPlaceholders: string;
@@ -230,28 +259,29 @@ export function extractBase64ImagesForCritique(
   edit: Edit,
   ref?: string,
 ): ExtractedCritiqueImages {
-  const sourceResult = extractBase64Images(hebrewSource, {ref});
-  const hebrewResult = edit.hebrew !== undefined
-    ? extractBase64Images(edit.hebrew, {ref, existingImages: sourceResult.images})
-    : {textWithPlaceholders: "(unchanged)", images: sourceResult.images};
-  const englishResult = edit.english !== undefined
-    ? extractBase64Images(edit.english, {ref, existingImages: hebrewResult.images})
-    : {textWithPlaceholders: "(none)", images: hebrewResult.images};
+  const {textsWithPlaceholders, images} = extractBase64ImagesForFields({
+    originalHebrew: hebrewSource,
+    proposedHebrew: edit.hebrew,
+    proposedEnglish: edit.english,
+  }, ref);
   return {
-    originalHebrewWithPlaceholders: sourceResult.textWithPlaceholders,
-    proposedHebrewWithPlaceholders: hebrewResult.textWithPlaceholders,
-    proposedEnglishWithPlaceholders: englishResult.textWithPlaceholders,
-    images: englishResult.images,
+    originalHebrewWithPlaceholders: textsWithPlaceholders.originalHebrew ?? "",
+    proposedHebrewWithPlaceholders: textsWithPlaceholders.proposedHebrew ?? "(unchanged)",
+    proposedEnglishWithPlaceholders: textsWithPlaceholders.proposedEnglish ?? "(none)",
+    images,
   };
 }
 
-export function formatGenerationImagePlaceholderNote(images: DecodedImage[]): string {
+export function formatGenerationImagePlaceholderNote(
+  images: DecodedImage[],
+  outputContextNote = " (and in the English translation where appropriate)",
+): string {
   if (images.length === 0) return "";
   const placeholderList = images.map(image => image.placeholder).join(", ");
   return "Note: Base64-encoded images in the source text have been decoded and attached as real "
     + `images with placeholders (${placeholderList}). Preserve each `
-    + '<img src="IMAGE_PLACEHOLDER_..."> tag verbatim in your output (and in the English '
-    + "translation where appropriate) — do not attempt to write base64 data.";
+    + `<img src="IMAGE_PLACEHOLDER_..."> tag verbatim in your output${outputContextNote}`
+    + " — do not attempt to write base64 data.";
 }
 
 export function formatCritiqueImagePlaceholderNote(images: DecodedImage[]): string {
