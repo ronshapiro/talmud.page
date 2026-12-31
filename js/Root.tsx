@@ -11,6 +11,7 @@ import {Keybindings} from "./Keybindings";
 import {SnackbarHost} from "./SnackbarReact";
 import {Page, UiPage} from "./Page";
 import {useIncrementer, useUpdateDisplayTheme} from "./hooks";
+import {$} from "./jquery";
 import componentHandler from "./componentHandler";
 import {NavigationExtension} from "./NavigationExtension";
 
@@ -54,6 +55,10 @@ export function Root({
 
   if (!isFake && localStorage.showFeedbackForm === "true") {
     return <FeedbackView hide={() => setFeedbackTrigger(!feedbackTrigger)} />;
+  }
+
+  if (!isFake) {
+    context.mainContentsWidth = $("#main-contents").width();
   }
 
   const baseAmudim = allAmudim();

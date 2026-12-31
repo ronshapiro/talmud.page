@@ -29,6 +29,7 @@ export interface Configuration {
   highlightedIds: LocalStorageLru;
   toggleHighlightedId: (newState: boolean, sectionId: string) => void;
   searchQueryRegex?: Record<string, string | undefined>;
+  mainContentsWidth?: number;
   isFake?: boolean;
   selectedView?: HTMLElement;
   selectedCommentaryView?: HTMLElement;
