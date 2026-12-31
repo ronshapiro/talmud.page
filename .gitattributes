@@ -1,4 +1,10 @@
-precomputed/all_topics.json binary
 js/books.ts binary
 js/BrowseIndex.ts binary
-precomputed/rsi_state/context_usage_log/** -diff
+
+precomputed/**/*.json -diff
+precomputed/**/*.jsonl -diff
+precomputed/**/*.gz binary
+precomputed/all_topics.json binary
+
+precomputed/rsi_state/budget_config.json !diff
+precomputed/rsi_state/model_routing_config.json !diff

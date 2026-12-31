@@ -70,4 +70,23 @@ describe("amudMetadata", () => {
     expect(actual.amudEnd).toBeUndefined();
     expect(actual.range()).toEqual([]);
   });
+
+  test.each([
+    ["MinchaShortAshkenaz", "Mincha Short - Ashkenaz"],
+    ["MinchaShortSefard", "Mincha Short - Sefard"],
+    ["MinchaShortEdotHaMizrach", "Mincha Short - Edot HaMizrach"],
+  ])("Mincha short liturgy metadata for %s", (bookName, expectedTitle) => {
+    const actual = amudMetadata(`/${bookName}`);
+    expect(actual.masechet).toBe(bookName);
+    expect(actual.isTalmud).toBe(false);
+    expect(actual.documentTitleOverride).toBe(expectedTitle);
+    expect(actual.databaseTitleOverride).toBe("Siddur");
+    expect(actual.range()).toEqual([
+      "Modim_DeRabanan",
+      "Tachanun",
+      "Psalm_67",
+      "Psalm_93",
+      "Psalm_102",
+    ]);
+  });
 });

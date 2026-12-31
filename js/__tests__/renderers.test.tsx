@@ -15,11 +15,14 @@
  * FrontendTestabilitySuggestions.md.
  */
 import * as React from "react";
+import {JewishCalendar} from "kosher-zmanim";
 import {Renderer, numericalNavigationExtension} from "../Renderer";
 import {Segment} from "../Segment";
 // @ts-ignore -- liturgy_renderer is still plain JS; see "page_runner.js / *_renderer.js are
 // still untyped JS" in FrontendTestabilitySuggestions.md.
 import {LiturgyRenderer} from "../liturgy_renderer";
+// @ts-ignore -- mincha_short_renderer is still plain JS alongside liturgy_renderer.
+import {MinchaShortRenderer} from "../mincha_short_renderer";
 import {getCommentaryTypes} from "../commentaryTypes";
 import {UiPage} from "../Page";
 import {books} from "../books";
@@ -427,5 +430,77 @@ describe("renderer-specific section filtering", () => {
 
     expect(app.all(".segment-container")).toHaveLength(0);
     expect(app.all(".amudContainer")).toHaveLength(1);
+  });
+});
+
+describe("MinchaShortRenderer", () => {
+  function populateMinchaSections(renderer: any) {
+    for (const sectionId of ["Modim_DeRabanan", "Tachanun", "Psalm_67", "Psalm_93", "Psalm_102"]) {
+      renderer.allAmudim[sectionId] = page({id: sectionId});
+    }
+  }
+
+  function hebrewDate(year: number, month: number, day: number) {
+    const date = new JewishCalendar(year, month, day, true);
+    date.setUseModernHolidays(true);
+    return date;
+  }
+
+  test("shows Modim DeRabanan, Tachanun, and Psalm 67 on an ordinary weekday", () => {
+    const renderer = new MinchaShortRenderer(
+      () => hebrewDate(5786, JewishCalendar.CHESHVAN, 11));
+    populateMinchaSections(renderer);
+
+    expect(renderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual([
+      "Modim_DeRabanan",
+      "Tachanun",
+      "Psalm_67",
+    ]);
+  });
+
+  test("omits Tachanun and switches to Psalm 93 on Friday", () => {
+    const friday = hebrewDate(5786, JewishCalendar.CHESHVAN, 16);
+    expect(friday.getDayOfWeek()).toBe(6);
+    const renderer = new MinchaShortRenderer(() => friday);
+    populateMinchaSections(renderer);
+
+    expect(renderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual([
+      "Modim_DeRabanan",
+      "Psalm_93",
+    ]);
+  });
+
+  test("includes Tachanun and switches to Psalm 102 on a non-Friday fast day", () => {
+    const renderer = new MinchaShortRenderer(
+      () => hebrewDate(5786, JewishCalendar.TEVES, 10));
+    populateMinchaSections(renderer);
+
+    expect(renderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual([
+      "Modim_DeRabanan",
+      "Tachanun",
+      "Psalm_102",
+    ]);
+  });
+
+  test("omits Tachanun and keeps Psalm 67 on Erev Rosh Chodesh", () => {
+    const renderer = new MinchaShortRenderer(
+      () => hebrewDate(5786, JewishCalendar.TEVES, 29));
+    populateMinchaSections(renderer);
+
+    expect(renderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual([
+      "Modim_DeRabanan",
+      "Psalm_67",
+    ]);
+  });
+
+  test("maps English and Hebrew section titles for MinchaShort sections", () => {
+    const renderer = new MinchaShortRenderer();
+
+    expect(renderer.newPageTitle("Modim_DeRabanan")).toBe("Modim DeRabanan");
+    expect(renderer.newPageTitleHebrew("Modim_DeRabanan")).toBe("מודים דרבנן");
+    expect(renderer.newPageTitleHebrew("Tachanun")).toBe("תחנון");
+    expect(renderer.newPageTitleHebrew("Psalm_67")).toBe("תהילים סז");
+    expect(renderer.newPageTitleHebrew("Psalm_93")).toBe("תהילים צג");
+    expect(renderer.newPageTitleHebrew("Psalm_102")).toBe("תהילים קב");
   });
 });

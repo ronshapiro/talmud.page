@@ -552,8 +552,10 @@ async function getCurrentHeadShaViaCli(debug = false): Promise<string> {
 async function getDiffStatsViaCli(
   fromRef: string, toRef: string, managedPaths: string[], debug = false,
 ): Promise<{diff: string; numstat: string; nameStatus: string}> {
+  // Pass -a (--text) so line-level hunks are still computed for precomputed JSON/JSONL files
+  // marked `-diff` in .gitattributes.
   const {stdout: diff} = await runSubcommand(
-    "git", ["diff", "-U0", fromRef, toRef, "--", ...managedPaths], debug);
+    "git", ["diff", "-a", "-U0", fromRef, toRef, "--", ...managedPaths], debug);
   const {stdout: numstat} = await runSubcommand(
     "git", ["diff", "--numstat", fromRef, toRef, "--", ...managedPaths], debug);
   const {stdout: nameStatus} = await runSubcommand(
