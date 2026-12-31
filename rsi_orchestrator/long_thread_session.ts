@@ -11,6 +11,7 @@ import {
 import {
   CritiqueOutcome, targetComment, TranslationCandidate,
 } from "./rashi_tosafot_translation";
+import {LongThreadSessionController, TaskCandidate} from "./rsi_task_types";
 
 export const DEFAULT_MAX_THREAD_TOKENS = 128 * 1024;
 export const DEFAULT_MAX_THREAD_TURNS = 10;
@@ -66,7 +67,7 @@ export interface SessionInvocationInfo {
   isResume: boolean;
 }
 
-export class LongThreadSessionManager {
+export class LongThreadSessionManager implements LongThreadSessionController {
   public currentPage?: string;
   public generateSessionId?: string;
   public critiqueSessionId?: string;
@@ -80,7 +81,7 @@ export class LongThreadSessionManager {
     this.maximumTurns = options?.maximumTurns ?? DEFAULT_MAX_THREAD_TURNS;
   }
 
-  public shouldContinue(candidate: TranslationCandidate): boolean {
+  public shouldContinue(candidate: Pick<TaskCandidate, "page">): boolean {
     return (
       this.generateSessionId !== undefined
       && this.critiqueSessionId !== undefined
@@ -91,7 +92,7 @@ export class LongThreadSessionManager {
   }
 
   public prepareGenerateSession(
-    candidate: TranslationCandidate,
+    candidate: Pick<TaskCandidate, "page">,
     backend: AgentBackend,
     hasPriorFeedback: boolean,
   ): SessionInvocationInfo {
