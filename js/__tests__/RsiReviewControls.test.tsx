@@ -89,7 +89,7 @@ describe("RsiReviewControls", () => {
       } />);
 
       click(query(root, "button")); // Approve
-      const identityInput = query(root, "input[type=text]") as HTMLInputElement;
+      const identityInput = query(root, "input[type=email]") as HTMLInputElement;
       identityInput.value = IDENTITY;
       await flushAsync(() => click(query(root, ".modal-content .mdl-button--accent")));
 
@@ -110,6 +110,42 @@ describe("RsiReviewControls", () => {
       await flushAsync(() => click(query(root, "button"))); // Approve
 
       expect(query(root, ".rsi-review-controls")).toBeTruthy();
+      expect(postWithRetry).toHaveBeenCalledWith("/api/rsi-review-decision", expect.objectContaining({
+        reviewerIdentity: IDENTITY,
+      }), expect.anything());
+    });
+
+    test("rejects an invalid email and keeps the modal open with an error", async () => {
+      const root = mount(<RsiReviewControls comment={
+        comment({pendingReview: "Zevachim 2a", ref: "Zevachim 2a:1"})
+      } />);
+
+      click(query(root, "button")); // Approve
+      const identityInput = query(root, "input[type=email]") as HTMLInputElement;
+      identityInput.value = "not-an-email";
+      await flushAsync(() => click(query(root, ".modal-content .mdl-button--accent")));
+
+      expect(rsiReviewerIdentityPreference.get()).toBeUndefined();
+      expect(postWithRetry).not.toHaveBeenCalled();
+      expect(query(root, ".rsi-review-identity-error").textContent).toBe(
+        "Please enter a valid email address.");
+    });
+
+    test("prompts again when stored identity is not a valid email", async () => {
+      rsiReviewerIdentityPreference.set("Ron");
+      (postWithRetry as jest.Mock).mockResolvedValue({url: "https://example.com/pull/1"});
+      const root = mount(<RsiReviewControls comment={
+        comment({pendingReview: "Zevachim 2a", ref: "Zevachim 2a:1"})
+      } />);
+
+      click(query(root, "button")); // Approve
+      const identityInput = query(root, "input[type=email]") as HTMLInputElement;
+      expect(identityInput.value).toBe("Ron");
+
+      identityInput.value = IDENTITY;
+      await flushAsync(() => click(query(root, ".modal-content .mdl-button--accent")));
+
+      expect(rsiReviewerIdentityPreference.get()).toEqual(IDENTITY);
       expect(postWithRetry).toHaveBeenCalledWith("/api/rsi-review-decision", expect.objectContaining({
         reviewerIdentity: IDENTITY,
       }), expect.anything());

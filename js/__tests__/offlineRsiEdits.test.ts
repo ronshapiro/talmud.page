@@ -333,4 +333,16 @@ describe("offlineRsiEdits", () => {
 
     onLineSpy.mockRestore();
   });
+
+  test("rejects an invalid reviewer email without enqueueing or posting", async () => {
+    await submitRsiDecision({
+      page: "Berakhot 2a",
+      ref: "Berakhot 2a:1",
+      decision: "approve",
+      reviewerIdentity: "not-an-email",
+    });
+
+    expect(getPendingOfflineRsiDecisions()).toEqual([]);
+    expect(postWithRetry).not.toHaveBeenCalled();
+  });
 });

@@ -1,6 +1,7 @@
 import * as React from "react";
 import {ApiComment} from "../apiTypes";
 import {flatten} from "../sefariaTextType";
+import {isValidEmail} from "../util/email";
 import {useHtmlRef} from "./hooks";
 import Modal from "./Modal";
 import {
@@ -39,22 +40,24 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
   const [hebrew, setHebrew] = useState(unhighlightedHebrew ?? "");
   const [english, setEnglish] = useState(unhighlightedEnglish ?? "");
   const [modal, setModal] = useState<ModalState | null>(null);
+  const [identityError, setIdentityError] = useState<string | null>(null);
   const identityInputRef = useHtmlRef<HTMLInputElement>();
   const reasonRef = useHtmlRef<HTMLTextAreaElement>();
 
   const page = comment.pendingReview;
   if (!page) return null;
 
-  // Runs `onIdentity` with the reviewer's self-reported name/email, prompting for it via a modal
-  // the first time (then remembered in localStorage) — every action needs one, so this is the
-  // single gate all three buttons go through rather than duplicating the prompt-then-proceed
+  // Runs `onIdentity` with the reviewer's self-reported email, prompting for it via a modal
+  // the first time (then remembered in localStorage) — every action needs a valid email, so this
+  // is the single gate all three buttons go through rather than duplicating the prompt-then-proceed
   // logic per button.
   const withIdentity = (onIdentity: (identity: string) => void): void => {
-    const existing = rsiReviewerIdentityPreference.get();
-    if (existing) {
+    const existing = rsiReviewerIdentityPreference.get()?.trim();
+    if (existing && isValidEmail(existing)) {
       onIdentity(existing);
       return;
     }
+    setIdentityError(null);
     setModal({kind: "identity", onIdentity});
   };
 
@@ -135,18 +138,41 @@ export function RsiReviewControls({comment}: {comment: ApiComment}): React.React
         <Modal
           content={(
             <div>
-              <p>Your name or email, so your changes can be attributed:</p>
-              <input ref={identityInputRef} type="text" className="mdl-textfield__input" />
+              <p>Your email, so your changes can be attributed:</p>
+              <input
+                ref={identityInputRef}
+                type="email"
+                className="mdl-textfield__input"
+                defaultValue={rsiReviewerIdentityPreference.get() ?? ""}
+                onChange={() => {
+                  if (identityError) {
+                    setIdentityError(null);
+                  }
+                }} />
+              {identityError && (
+                <p
+                  className="rsi-review-identity-error"
+                  style={{color: "#c62828", marginTop: "8px", marginBottom: 0}}>
+                  {identityError}
+                </p>
+              )}
             </div>
           )}
           cancelText="Cancel"
           cancelTextHebrew="בטל"
-          onCancel={() => setModal(null)}
+          onCancel={() => {
+            setIdentityError(null);
+            setModal(null);
+          }}
           acceptText="Save"
           acceptTextHebrew="שמור"
           onAccept={() => {
-            const identity = identityInputRef.current?.value.trim();
-            if (!identity) return;
+            const identity = identityInputRef.current?.value.trim() ?? "";
+            if (!isValidEmail(identity)) {
+              setIdentityError("Please enter a valid email address.");
+              return;
+            }
+            setIdentityError(null);
             rsiReviewerIdentityPreference.set(identity);
             const {onIdentity} = modal;
             setModal(null);

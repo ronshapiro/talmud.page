@@ -1,4 +1,5 @@
 import {v4 as uuid} from "uuid";
+import {isValidEmail} from "../util/email";
 import {extractErrorMessage, postWithRetry} from "./post";
 import {getRsiReviewKey} from "./rsiReviewKey";
 import {
@@ -283,8 +284,19 @@ export function initializeOfflineRsiRetries(): void {
 }
 
 export function submitRsiDecision(decisionData: RsiDecisionInput): Promise<void> {
+  const reviewerEmail = decisionData.reviewerIdentity?.trim() ?? "";
+  if (!isValidEmail(reviewerEmail)) {
+    showSnackbarWithAutoDismiss(dismissButton => {
+      snackbars.reportedIssueSent.show(
+        "A valid email address is required to submit an RSI review.",
+        [dismissButton],
+      );
+    });
+    return Promise.resolve();
+  }
+
   initializeOfflineRsiRetries();
-  enqueueDecision(decisionData);
+  enqueueDecision({...decisionData, reviewerIdentity: reviewerEmail});
 
   if (isOffline()) {
     showSnackbarWithAutoDismiss(dismissButton => {
