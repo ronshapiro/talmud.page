@@ -1,7 +1,15 @@
 import * as fs from "fs";
 import {QueryGuesses} from "./apiTypes";
 import {numericLiteralAsInt} from "./hebrew";
-import {SIDDUR_REFS_ASHKENAZ, SIDDUR_REFS_SEFARD, BIRKAT_HAMAZON_REFS, RefPiece} from "./siddur";
+import {
+  BIRKAT_HAMAZON_REFS,
+  MINCHA_SHORT_REFS_ASHKENAZ,
+  MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
+  MINCHA_SHORT_REFS_SEFARD,
+  RefPiece,
+  SIDDUR_REFS_ASHKENAZ,
+  SIDDUR_REFS_SEFARD,
+} from "./siddur";
 import {readUtf8} from "./files";
 import {splitOnBookName} from "./refs";
 import {jsonStringifyOld as jsonStringify} from "./util/json_stringify";
@@ -1930,6 +1938,30 @@ export const books = new BookIndex([
     sections: BIRKAT_HAMAZON_REFS,
     bookType: "Siddur",
     bookNameForRef: "Siddur Ashkenaz, Berachot, Birkat HaMazon,",
+  }),
+  new LiturgicalBook({
+    canonicalName: "MinchaShortAshkenaz",
+    hebrewName: "מנחה קצרה - אשכנז",
+    aliases: [],
+    sections: MINCHA_SHORT_REFS_ASHKENAZ,
+    bookType: "Siddur",
+    bookNameForRef: "Siddur Ashkenaz, Weekday, Minchah,",
+  }),
+  new LiturgicalBook({
+    canonicalName: "MinchaShortSefard",
+    hebrewName: "מנחה קצרה - ספרד",
+    aliases: ["MinchaShort"],
+    sections: MINCHA_SHORT_REFS_SEFARD,
+    bookType: "Siddur",
+    bookNameForRef: "Siddur Sefard, Weekday Mincha,",
+  }),
+  new LiturgicalBook({
+    canonicalName: "MinchaShortEdotHaMizrach",
+    hebrewName: "מנחה קצרה - עדות המזרח",
+    aliases: [],
+    sections: MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
+    bookType: "Siddur",
+    bookNameForRef: "Siddur Edot HaMizrach, Weekday Mincha,",
   }),
   ...(
     (JSON.parse(readUtf8("precomputed/mishneh_torah_books_cached.json")) as any[])

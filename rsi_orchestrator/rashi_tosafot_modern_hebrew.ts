@@ -1,4 +1,3 @@
-import {books} from "../books";
 import {stripHebrewNonletters} from "../hebrew";
 import {
   aiEditsForPage,
@@ -9,52 +8,17 @@ import {
 import {
   MODERN_HEBREW_OUTPUT_DIR,
   ModernHebrewEdit,
-  ModernHebrewEnglishCorrection,
   modernHebrewEditsForPage,
   writeModernHebrewEdit,
 } from "../precomputed/modern_hebrew_edits";
+import {CommentaryCandidate, Commentator} from "./commentary_candidates";
 import {
-  listPagesWithGenerationRecords,
-  readGenerationRecordsForPage,
-} from "../precomputed/rsi_state/generation_record";
-import {formatPageSkeleton} from "../precomputed/rsi_state/page_skeleton";
-import {splitOnBookName} from "../refs";
-import {
-  DecodedImage,
-  extractBase64ImagesForFields,
-  formatCritiqueImagePlaceholderNote,
-  formatGenerationImagePlaceholderNote,
-  replaceBase64ImagesWithTempFileLocations,
-  restoreBase64Images,
-} from "./base64_images";
-import {
-  buildPageSkeletonOrThrow,
-  CommentaryCandidate,
-  Commentator,
-  listCommentaryCandidates,
-  listNeedsHumanCommentaryCandidates,
-  renderTargetComment,
-} from "./commentary_candidates";
-import {renderPrompt} from "./prompt_template";
-import {
-  checkGenerationRecordFreshness,
-  CONTEXT_FETCH_ALLOWED_TOOLS,
-  generateTaskCandidate,
-  parseJsonResponse,
-  recordTaskGeneration,
-  recordTaskNeedsHuman,
-  runCritiqueAgentCall,
-  runGenerateAgentCall,
-} from "./rsi_task_engine";
-import {
-  CritiqueOutcome,
-  ExhaustedAttemptsInfo,
-  GeneratedOutput,
-  RsiTaskDefinition,
-  TaskExecutionOptions,
-  TaskPrHighlights,
-  ValidationResult,
-} from "./rsi_task_types";
+  checkBalancedHtmlTag,
+  createCommentaryTask,
+  WorkedExampleField,
+} from "./commentary_task";
+import {formatEnglishChangePrHighlights} from "./modern_hebrew_pr_highlights";
+import {GeneratedOutput, ValidationResult} from "./rsi_task_types";
 
 /**
  * Translates Rashi and Tosafot comments into Steinsaltz-style interwoven modern Hebrew:
@@ -81,11 +45,10 @@ const MIN_EXPLANATION_WORDS_FOR_OVER_VOCALIZATION_CHECK = 4;
 const MAX_EXPLANATION_VOCALIZED_RATIO = 0.5;
 
 function extractHebrewWordTokens(htmlFragment: string): string[] {
-  const withoutPlaceholders = htmlFragment
+  return htmlFragment
     .replace(/IMAGE_PLACEHOLDER_\d+/g, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&[\d#a-z]+;/gi, " ");
-  return withoutPlaceholders
+    .replace(/&[\d#a-z]+;/gi, " ")
     .split(/[\s!(),.:;?[\]{}־–—-]+/)
     .map(token => token.trim())
     .filter(token => HEBREW_LETTER_PATTERN.test(token));
@@ -107,6 +70,22 @@ export function resolveExistingReferenceContext(candidate: CommentaryCandidate):
   const existingPunctuatedHebrew = aiEdit?.hebrew?.trim() || undefined;
   const existingEnglish = aiEdit?.english?.trim() || candidate.sefariaEnglish?.trim() || undefined;
   return {existingPunctuatedHebrew, existingEnglish};
+}
+
+function formatReferenceContextSection(
+  existingPunctuatedHebrew: string | undefined,
+  existingEnglish: string | undefined,
+): string | undefined {
+  const lines: string[] = [];
+  if (existingPunctuatedHebrew) {
+    lines.push(`Existing punctuated Hebrew (reference): ${existingPunctuatedHebrew}`);
+  }
+  if (existingEnglish) {
+    lines.push(
+      `Existing English translation (stay as close to this as possible; flag via "updatedEnglish" + "englishChangeReason" ONLY if genuinely wrong): ${existingEnglish}`,
+    );
+  }
+  return lines.length > 0 ? lines.join("\n") : undefined;
 }
 
 export function validateModernHebrewOutput(
@@ -140,22 +119,9 @@ export function validateModernHebrewOutput(
     };
   }
 
-  const openingBoldCount = (modernHebrew.match(/<b\b[^>]*>/gi) ?? []).length;
-  const closingBoldCount = (modernHebrew.match(/<\/b>/gi) ?? []).length;
-  if (openingBoldCount !== closingBoldCount) {
-    return {
-      valid: false,
-      reason: `Mismatched <b> tags in "modernHebrew" (${openingBoldCount} opening, ${closingBoldCount} closing).`,
-    };
-  }
-
-  const openingStrongCount = (modernHebrew.match(/<strong\b[^>]*>/gi) ?? []).length;
-  const closingStrongCount = (modernHebrew.match(/<\/strong>/gi) ?? []).length;
-  if (openingStrongCount !== closingStrongCount) {
-    return {
-      valid: false,
-      reason: `Mismatched <strong> tags in "modernHebrew" (${openingStrongCount} opening, ${closingStrongCount} closing).`,
-    };
+  for (const tagName of ["b", "strong"]) {
+    const tagCheck = checkBalancedHtmlTag(modernHebrew, tagName, '"modernHebrew"');
+    if (!tagCheck.valid) return tagCheck;
   }
 
   const sourceSpanContents: string[] = [];
@@ -176,8 +142,7 @@ export function validateModernHebrewOutput(
   let checkedSourceWords = 0;
   for (const content of sourceSpanContents) {
     for (const word of extractHebrewWordTokens(content)) {
-      if (isAbbreviationOrNumeralToken(word)) continue;
-      if (countHebrewLetters(word) < 2) continue;
+      if (isAbbreviationOrNumeralToken(word) || countHebrewLetters(word) < 2) continue;
       checkedSourceWords += 1;
       if (!HEBREW_NIKKUD_PATTERN.test(word)) {
         unvocalizedSourceWords.push(word);
@@ -203,7 +168,7 @@ export function validateModernHebrewOutput(
     if (vocalizedExplanationCount / explanationWords.length > MAX_EXPLANATION_VOCALIZED_RATIO) {
       return {
         valid: false,
-        reason: `Too many explanation/expansion words outside bold source tags are vocalized `
+        reason: "Too many explanation/expansion words outside bold source tags are vocalized "
           + `(${vocalizedExplanationCount}/${explanationWords.length}). Do NOT vocalize `
           + "expansions/explanations unless a word is ambiguous or an obscure term from the text.",
       };
@@ -242,386 +207,6 @@ export function validateModernHebrewOutput(
   }
 
   return {valid: true};
-}
-
-export function normalizeModernHebrewOutput(
-  candidate: CommentaryCandidate,
-  output: ModernHebrewGenerationOutput,
-  images?: DecodedImage[],
-): ModernHebrewGenerationOutput {
-  const effectiveImages = images ?? extractBase64ImagesForFields({
-    hebrewSource: candidate.hebrewSource,
-    ...resolveExistingReferenceContext(candidate),
-  }, candidate.ref).images;
-
-  const restoredModernHebrew = restoreBase64Images(output.modernHebrew ?? "", effectiveImages);
-  const rawUpdatedEnglish = output.updatedEnglish !== undefined
-    ? restoreBase64Images(output.updatedEnglish, effectiveImages).trim()
-    : undefined;
-  const rawReason = output.englishChangeReason?.trim();
-
-  return {
-    modernHebrew: restoredModernHebrew,
-    ...(rawUpdatedEnglish ? {updatedEnglish: rawUpdatedEnglish} : {}),
-    ...(rawReason ? {englishChangeReason: rawReason} : {}),
-  };
-}
-
-export function isFreshModernHebrewTranslation(candidate: CommentaryCandidate): boolean {
-  return checkGenerationRecordFreshness(
-    TASK_TYPE,
-    candidate.page,
-    candidate.ref,
-    candidate.hebrewSource,
-    () => {
-      const edit = modernHebrewEditsForPage(candidate.page)?.[candidate.ref];
-      return (edit?.modernHebrew?.trim().length ?? 0) > 0;
-    },
-  );
-}
-
-interface ModernHebrewWorkedExample {
-  hebrewSource: string;
-  existingEnglish?: string;
-  modernHebrew: string;
-}
-
-const MAX_WORKED_EXAMPLES = 2;
-
-const FALLBACK_WORKED_EXAMPLE: Record<Commentator, ModernHebrewWorkedExample> = {
-  Rashi: {
-    hebrewSource: "מתני' כ\"א תקיעות מפרש להו בפ' החליל",
-    existingEnglish: "<strong class=\"dibur-hamatchil\">The Mishnah:</strong> Twenty-one blasts — "
-      + "[the Gemara] explains them in the chapter [entitled] Hechalil:",
-    modernHebrew: "<strong class=\"dibur-hamatchil\">מַתְנִיתִין</strong> (המשנה) - "
-      + "<b>עֶשְׂרִים וְאַחַת תְּקִיעוֹת</b>, הגמרא <b>מְפָרֵשׁ לְהוּ</b> (מפרשת אותן) "
-      + "<b>בְּפֶרֶק הֶחָלִיל</b>:",
-  },
-  Tosafot: {
-    hebrewSource: "וכן משמע בכל דוכתא אא\"כ פירש",
-    existingEnglish: "<strong class=\"dibur-hamatchil\">And so it implies:</strong> in every place, "
-      + "unless [his teacher] explained otherwise.",
-    modernHebrew: "<strong class=\"dibur-hamatchil\">וְכֵן מַשְׁמַע</strong> - "
-      + "כך עולה <b>בְּכָל דּוּכְתָּא</b> (בכל מקום), "
-      + "<b>אֶלָּא אִם כֵּן פֵּירֵשׁ</b> רבו אחרת:",
-  },
-};
-
-function findWorkedExamples(
-  commentator: Commentator,
-  excludeRef: string,
-): ModernHebrewWorkedExample[] {
-  const examples: ModernHebrewWorkedExample[] = [];
-  for (const page of listPagesWithGenerationRecords(TASK_TYPE)) {
-    const edits = modernHebrewEditsForPage(page);
-    if (!edits) continue;
-    const aiEdits = aiEditsForPage(page);
-    const records = readGenerationRecordsForPage(TASK_TYPE, page);
-    for (const [ref, record] of Object.entries(records)) {
-      if (record.needsHumanAttention) continue;
-      if (ref === excludeRef || !ref.startsWith(`${commentator} on `)) continue;
-      const edit = edits[ref];
-      if (!edit?.modernHebrew) continue;
-      const existingEnglish = aiEdits?.[ref]?.english;
-      examples.push({
-        hebrewSource: replaceBase64ImagesWithTempFileLocations(record.sourceText, {ref}),
-        existingEnglish: existingEnglish !== undefined
-          ? replaceBase64ImagesWithTempFileLocations(existingEnglish, {ref})
-          : undefined,
-        modernHebrew: replaceBase64ImagesWithTempFileLocations(edit.modernHebrew, {ref}),
-      });
-      if (examples.length >= MAX_WORKED_EXAMPLES) return examples;
-    }
-  }
-  return examples;
-}
-
-function formatWorkedExamples(examples: ModernHebrewWorkedExample[]): string {
-  return examples.map((example, i) => [
-    `Example ${i + 1}:`,
-    `  Source Hebrew: ${example.hebrewSource}`,
-    example.existingEnglish ? `  Existing English: ${example.existingEnglish}` : undefined,
-    `  Modern Hebrew: ${example.modernHebrew}`,
-  ].filter((line): line is string => line !== undefined).join("\n")).join("\n\n");
-}
-
-function formatReferenceContextSection(
-  existingPunctuatedHebrew: string | undefined,
-  existingEnglish: string | undefined,
-): string | undefined {
-  const lines: string[] = [];
-  if (existingPunctuatedHebrew) {
-    lines.push(`Existing punctuated Hebrew (reference): ${existingPunctuatedHebrew}`);
-  }
-  if (existingEnglish) {
-    lines.push(
-      `Existing English translation (stay as close to this as possible; flag via "updatedEnglish" + "englishChangeReason" ONLY if genuinely wrong): ${existingEnglish}`,
-    );
-  }
-  return lines.length > 0 ? lines.join("\n") : undefined;
-}
-
-function extractPromptFieldsWithImages(candidate: CommentaryCandidate): {
-  hebrewSourceWithPlaceholders: string;
-  existingPunctuatedHebrewWithPlaceholders?: string;
-  existingEnglishWithPlaceholders?: string;
-  images: DecodedImage[];
-} {
-  const {existingPunctuatedHebrew, existingEnglish} = resolveExistingReferenceContext(candidate);
-  const {textsWithPlaceholders, images} = extractBase64ImagesForFields({
-    hebrewSource: candidate.hebrewSource,
-    existingPunctuatedHebrew,
-    existingEnglish,
-  }, candidate.ref);
-  return {
-    hebrewSourceWithPlaceholders: textsWithPlaceholders.hebrewSource ?? candidate.hebrewSource,
-    existingPunctuatedHebrewWithPlaceholders: textsWithPlaceholders.existingPunctuatedHebrew,
-    existingEnglishWithPlaceholders: textsWithPlaceholders.existingEnglish,
-    images,
-  };
-}
-
-export function modernHebrewGenerationPrompt(
-  candidate: CommentaryCandidate,
-  priorFeedback?: string,
-): {prompt: string; images: DecodedImage[]} {
-  const skeleton = buildPageSkeletonOrThrow(candidate);
-  const examples = findWorkedExamples(candidate.commentator, candidate.ref);
-  const workedExamples = examples.length > 0
-    ? examples
-    : [FALLBACK_WORKED_EXAMPLE[candidate.commentator]];
-  const {
-    hebrewSourceWithPlaceholders,
-    existingPunctuatedHebrewWithPlaceholders,
-    existingEnglishWithPlaceholders,
-    images,
-  } = extractPromptFieldsWithImages(candidate);
-  const imageNote = formatGenerationImagePlaceholderNote(
-    images,
-    " (and in updatedEnglish if proposed)",
-  );
-
-  const prompt = renderPrompt("modern_hebrew_generation.md", {
-    workedExamples: formatWorkedExamples(workedExamples),
-    pageIndex: formatPageSkeleton(skeleton),
-    targetComment: renderTargetComment(candidate, hebrewSourceWithPlaceholders, imageNote),
-    referenceContext: formatReferenceContextSection(
-      existingPunctuatedHebrewWithPlaceholders,
-      existingEnglishWithPlaceholders,
-    ),
-    priorFeedback: priorFeedback
-      && `Your previous attempt was rejected for this reason — fix it: ${priorFeedback}`,
-  });
-  return {prompt, images};
-}
-
-export function continuationModernHebrewGenerationPrompt(
-  candidate: CommentaryCandidate,
-): {prompt: string; images: DecodedImage[]} {
-  const {
-    hebrewSourceWithPlaceholders,
-    existingPunctuatedHebrewWithPlaceholders,
-    existingEnglishWithPlaceholders,
-    images,
-  } = extractPromptFieldsWithImages(candidate);
-  const imageNote = formatGenerationImagePlaceholderNote(
-    images,
-    " (and in updatedEnglish if proposed)",
-  );
-
-  const prompt = renderPrompt("modern_hebrew_continuation.md", {
-    targetComment: renderTargetComment(candidate, hebrewSourceWithPlaceholders, imageNote),
-    referenceContext: formatReferenceContextSection(
-      existingPunctuatedHebrewWithPlaceholders,
-      existingEnglishWithPlaceholders,
-    ),
-  });
-  return {prompt, images};
-}
-
-function buildModernHebrewCritiquePromptFields(
-  candidate: CommentaryCandidate,
-  output: ModernHebrewGenerationOutput,
-): {
-  params: Record<string, string | undefined>;
-  images: DecodedImage[];
-} {
-  const {existingEnglish} = resolveExistingReferenceContext(candidate);
-  const {textsWithPlaceholders, images} = extractBase64ImagesForFields({
-    originalHebrew: candidate.hebrewSource,
-    existingEnglish,
-    proposedModernHebrew: output.modernHebrew,
-    proposedUpdatedEnglish: output.updatedEnglish,
-  }, candidate.ref);
-  const imageNote = formatCritiqueImagePlaceholderNote(images);
-
-  return {
-    params: {
-      commentRef: candidate.ref,
-      originalHebrew: textsWithPlaceholders.originalHebrew ?? "",
-      existingEnglish: textsWithPlaceholders.existingEnglish ?? "(none)",
-      proposedModernHebrew: textsWithPlaceholders.proposedModernHebrew ?? "",
-      proposedUpdatedEnglish: textsWithPlaceholders.proposedUpdatedEnglish ?? "(unchanged)",
-      proposedEnglishChangeReason: output.englishChangeReason ?? "(none)",
-      imageNote,
-    },
-    images,
-  };
-}
-
-export function modernHebrewCritiquePrompt(
-  candidate: CommentaryCandidate,
-  output: ModernHebrewGenerationOutput,
-): {prompt: string; images: DecodedImage[]} {
-  const {params, images} = buildModernHebrewCritiquePromptFields(candidate, output);
-  return {
-    prompt: renderPrompt("modern_hebrew_critique.md", params),
-    images,
-  };
-}
-
-export function continuationModernHebrewCritiquePrompt(
-  candidate: CommentaryCandidate,
-  output: ModernHebrewGenerationOutput,
-): {prompt: string; images: DecodedImage[]} {
-  const {params, images} = buildModernHebrewCritiquePromptFields(candidate, output);
-  return {
-    prompt: renderPrompt("modern_hebrew_critique_continuation.md", params),
-    images,
-  };
-}
-
-export interface EnglishChangeReportItem {
-  page: string;
-  ref: string;
-  correction: ModernHebrewEnglishCorrection;
-}
-
-function pageFromPrecomputedPath(filePath: string, directoryPrefix: string): string | undefined {
-  const normalizedPrefix = `${directoryPrefix.replace(/\/+$/, "")}/`;
-  if (!filePath.startsWith(normalizedPrefix) || !filePath.endsWith(".json")) {
-    return undefined;
-  }
-  const relative = filePath.slice(normalizedPrefix.length, -".json".length);
-  const slashIndex = relative.lastIndexOf("/");
-  if (slashIndex === -1) return undefined;
-  const page = `${relative.slice(0, slashIndex)} ${relative.slice(slashIndex + 1)}`;
-  const [bookName] = splitOnBookName(page);
-  return books.byCanonicalName[bookName] ? page : undefined;
-}
-
-/**
- * Inspects changed file paths from a batch or branch and returns every comment whose existing
- * English translation was modified by the modern Hebrew task.
- */
-export function collectEnglishChangesFromPaths(
-  changedPaths: string[],
-  readModernHebrewPage: (
-    page: string,
-  ) => Record<string, ModernHebrewEdit> | undefined = modernHebrewEditsForPage,
-): {changes: EnglishChangeReportItem[]; unattributedAiAdditionPaths: string[]} {
-  const pagesToInspect = new Set<string>();
-  const modifiedAiAdditionPaths: string[] = [];
-
-  for (const filePath of changedPaths) {
-    const modernHebrewPage = pageFromPrecomputedPath(filePath, MODERN_HEBREW_OUTPUT_DIR);
-    if (modernHebrewPage) {
-      pagesToInspect.add(modernHebrewPage);
-    }
-    const aiAdditionPage = pageFromPrecomputedPath(filePath, AI_ADDITIONS_OUTPUT_DIR);
-    if (aiAdditionPage) {
-      pagesToInspect.add(aiAdditionPage);
-      modifiedAiAdditionPaths.push(filePath);
-    }
-  }
-
-  const changes: EnglishChangeReportItem[] = [];
-  const pagesWithRecordedChanges = new Set<string>();
-  for (const page of Array.from(pagesToInspect).sort()) {
-    const pageEdits = readModernHebrewPage(page);
-    if (!pageEdits) continue;
-    for (const ref of Object.keys(pageEdits).sort()) {
-      const correction = pageEdits[ref]?.englishCorrection;
-      if (correction) {
-        changes.push({page, ref, correction});
-        pagesWithRecordedChanges.add(page);
-      }
-    }
-  }
-
-  const unattributedAiAdditionPaths = modifiedAiAdditionPaths.filter(filePath => {
-    const page = pageFromPrecomputedPath(filePath, AI_ADDITIONS_OUTPUT_DIR);
-    return !page || !pagesWithRecordedChanges.has(page);
-  });
-
-  return {changes, unattributedAiAdditionPaths};
-}
-
-function toBlockquote(text: string): string {
-  return text
-    .split("\n")
-    .map(line => `  > ${line}`)
-    .join("\n");
-}
-
-/**
- * Formats a loud, impossible-to-miss GitHub PR review callout whenever any existing English
- * translation was changed during a modern Hebrew translation run.
- */
-export function formatEnglishChangePrHighlights(
-  changedPaths: string[],
-  readModernHebrewPage: (
-    page: string,
-  ) => Record<string, ModernHebrewEdit> | undefined = modernHebrewEditsForPage,
-): TaskPrHighlights | undefined {
-  const {changes, unattributedAiAdditionPaths} = collectEnglishChangesFromPaths(
-    changedPaths,
-    readModernHebrewPage,
-  );
-  if (changes.length === 0 && unattributedAiAdditionPaths.length === 0) {
-    return undefined;
-  }
-
-  const sections: string[] = [];
-  if (changes.length > 0) {
-    const countLabel = `${changes.length} English ${changes.length === 1 ? "change" : "changes"}`;
-    sections.push(
-      "> [!WARNING]\n"
-      + `> **EXISTING ENGLISH TRANSLATIONS WERE MODIFIED (${countLabel}).** `
-      + "Review every English change below carefully before merging!",
-    );
-    sections.push("### ⚠️ Modified English Translations");
-    for (const item of changes) {
-      const lines = [
-        `#### \`${item.ref}\` (\`${item.page}\`)`,
-        `- **Why changed:** ${item.correction.reason}`,
-        `- **Previous English:**\n${toBlockquote(item.correction.previousEnglish ?? "(none)")}`,
-        `- **Updated English:**\n${toBlockquote(item.correction.updatedEnglish)}`,
-      ];
-      sections.push(lines.join("\n"));
-    }
-    if (unattributedAiAdditionPaths.length > 0) {
-      sections.push(
-        "#### Additional modified `precomputed/ai_additions` files\n"
-        + unattributedAiAdditionPaths.map(filePath => `- \`${filePath}\``).join("\n"),
-      );
-    }
-    return {
-      titleSuffix: `[⚠️ ${countLabel}]`,
-      markdown: sections.join("\n\n"),
-    };
-  }
-
-  sections.push(
-    "> [!WARNING]\n"
-    + `> **EXISTING ENGLISH TRANSLATIONS WERE MODIFIED (${unattributedAiAdditionPaths.length} file(s) under \`${AI_ADDITIONS_OUTPUT_DIR}\`).** `
-    + "Inspect the diff carefully before merging!",
-  );
-  sections.push(unattributedAiAdditionPaths.map(filePath => `- \`${filePath}\``).join("\n"));
-  return {
-    titleSuffix: "[⚠️ English changes]",
-    markdown: sections.join("\n\n"),
-  };
 }
 
 export function saveModernHebrewOutput(
@@ -666,81 +251,106 @@ export function saveModernHebrewOutput(
   }
 }
 
-export const rashiTosafotModernHebrewTask: RsiTaskDefinition<
-  CommentaryCandidate,
-  ModernHebrewGenerationOutput
-> = {
+const FALLBACK_WORKED_EXAMPLES: Record<Commentator, ReadonlyArray<WorkedExampleField>> = {
+  Rashi: [
+    {label: "Source Hebrew", value: "מתני' כ\"א תקיעות מפרש להו בפ' החליל"},
+    {
+      label: "Existing English",
+      value: "<strong class=\"dibur-hamatchil\">The Mishnah:</strong> Twenty-one blasts — "
+        + "[the Gemara] explains them in the chapter [entitled] Hechalil:",
+    },
+    {
+      label: "Modern Hebrew",
+      value: "<strong class=\"dibur-hamatchil\">מַתְנִיתִין</strong> (המשנה) - "
+        + "<b>עֶשְׂרִים וְאַחַת תְּקִיעוֹת</b>, הגמרא <b>מְפָרֵשׁ לְהוּ</b> (מפרשת אותן) "
+        + "<b>בְּפֶרֶק הֶחָלִיל</b>:",
+    },
+  ],
+  Tosafot: [
+    {label: "Source Hebrew", value: "וכן משמע בכל דוכתא אא\"כ פירש"},
+    {
+      label: "Existing English",
+      value: "<strong class=\"dibur-hamatchil\">And so it implies:</strong> in every place, "
+        + "unless [his teacher] explained otherwise.",
+    },
+    {
+      label: "Modern Hebrew",
+      value: "<strong class=\"dibur-hamatchil\">וְכֵן מַשְׁמַע</strong> - "
+        + "כך עולה <b>בְּכָל דּוּכְתָּא</b> (בכל מקום), "
+        + "<b>אֶלָּא אִם כֵּן פֵּירֵשׁ</b> רבו אחרת:",
+    },
+  ],
+};
+
+interface ModernHebrewExamplePageData {
+  edits: Record<string, ModernHebrewEdit>;
+  aiEdits: Record<string, Edit> | undefined;
+}
+
+export const rashiTosafotModernHebrewTask = createCommentaryTask<
+  ModernHebrewGenerationOutput,
+  ModernHebrewExamplePageData
+>({
   taskType: TASK_TYPE,
   description: "Translate Rashi and Tosafot comments into Steinsaltz-style vocalized modern Hebrew",
   promptVersion: PROMPT_VERSION,
   managedOutputPaths: [MODERN_HEBREW_OUTPUT_DIR, AI_ADDITIONS_OUTPUT_DIR],
-  allowedTools: CONTEXT_FETCH_ALLOWED_TOOLS,
-  prBodyDescription: "Automated batch of newly-generated Steinsaltz-style modern Hebrew "
-    + `translations saved under \`${MODERN_HEBREW_OUTPUT_DIR}/\`.`,
-  listCandidates: scope => listCommentaryCandidates(scope),
-  listNeedsHumanCandidates: (scope, attemptedRefs) => (
-    listNeedsHumanCommentaryCandidates(TASK_TYPE, scope, attemptedRefs)
-  ),
-  isFresh: isFreshModernHebrewTranslation,
-  getSourceText: candidate => candidate.hebrewSource,
-  buildGenerationPrompt: (candidate, priorFeedback) => (
-    modernHebrewGenerationPrompt(candidate, priorFeedback)
-  ),
-  buildContinuationGenerationPrompt: candidate => (
-    continuationModernHebrewGenerationPrompt(candidate)
-  ),
-  parseGenerationOutput: (rawText, candidate, images) => {
-    const parsed = parseJsonResponse<ModernHebrewGenerationOutput>(rawText);
-    return normalizeModernHebrewOutput(candidate, parsed, images);
+  expectedJsonDescription: 'a JSON object matching {"modernHebrew": string, '
+    + '"updatedEnglish"?: string, "englishChangeReason"?: string}',
+  outputImageFields: ["modernHebrew", "updatedEnglish"],
+  imageOutputContextNote: " (and in updatedEnglish if proposed)",
+  prompts: {
+    generation: "modern_hebrew_generation.md",
+    continuationGeneration: "modern_hebrew_continuation.md",
+    critique: "modern_hebrew_critique.md",
+    continuationCritique: "modern_hebrew_critique_continuation.md",
   },
-  normalizeOutput: (candidate, output) => normalizeModernHebrewOutput(candidate, output),
-  formatParseErrorFeedback: error => (
-    `Your previous response errored rather than producing a usable result: ${error}. `
-    + 'Respond with ONLY a JSON object matching {"modernHebrew": string, '
-    + '"updatedEnglish"?: string, "englishChangeReason"?: string} — no other text.'
-  ),
+  hasExistingOutput: candidate => {
+    const edit = modernHebrewEditsForPage(candidate.page)?.[candidate.ref];
+    return (edit?.modernHebrew?.trim().length ?? 0) > 0;
+  },
+  loadWorkedExamplePageData: page => {
+    const edits = modernHebrewEditsForPage(page);
+    return edits ? {edits, aiEdits: aiEditsForPage(page)} : undefined;
+  },
+  buildWorkedExample: ({edits, aiEdits}, ref, sourceText) => {
+    const edit = edits[ref];
+    if (!edit?.modernHebrew) return undefined;
+    return [
+      {label: "Source Hebrew", value: sourceText},
+      {label: "Existing English", value: aiEdits?.[ref]?.english},
+      {label: "Modern Hebrew", value: edit.modernHebrew},
+    ];
+  },
+  fallbackWorkedExamples: FALLBACK_WORKED_EXAMPLES,
+  extraGenerationImageFields: candidate => resolveExistingReferenceContext(candidate),
+  extraGenerationPromptParams: (_candidate, textsWithPlaceholders) => ({
+    referenceContext: formatReferenceContextSection(
+      textsWithPlaceholders.existingPunctuatedHebrew,
+      textsWithPlaceholders.existingEnglish,
+    ),
+  }),
+  critiqueImageFields: (candidate, output) => ({
+    existingEnglish: resolveExistingReferenceContext(candidate).existingEnglish,
+    proposedModernHebrew: output.modernHebrew,
+    proposedUpdatedEnglish: output.updatedEnglish,
+  }),
+  critiquePromptParams: (_candidate, output, textsWithPlaceholders) => ({
+    existingEnglish: textsWithPlaceholders.existingEnglish ?? "(none)",
+    proposedModernHebrew: textsWithPlaceholders.proposedModernHebrew ?? "",
+    proposedUpdatedEnglish: textsWithPlaceholders.proposedUpdatedEnglish ?? "(unchanged)",
+    proposedEnglishChangeReason: output.englishChangeReason ?? "(none)",
+  }),
+  postProcessOutput: (_candidate, output) => {
+    const rawUpdatedEnglish = output.updatedEnglish?.trim();
+    const rawReason = output.englishChangeReason?.trim();
+    return {
+      modernHebrew: output.modernHebrew ?? "",
+      ...(rawUpdatedEnglish ? {updatedEnglish: rawUpdatedEnglish} : {}),
+      ...(rawReason ? {englishChangeReason: rawReason} : {}),
+    };
+  },
   validateOutput: (candidate, output) => validateModernHebrewOutput(candidate, output),
-  buildCritiquePrompt: (candidate, output) => modernHebrewCritiquePrompt(candidate, output),
-  buildContinuationCritiquePrompt: (candidate, output) => (
-    continuationModernHebrewCritiquePrompt(candidate, output)
-  ),
   saveOutput: saveModernHebrewOutput,
   formatPrHighlights: changedPaths => formatEnglishChangePrHighlights(changedPaths),
-};
-
-export function generateModernHebrewViaAgent(
-  candidate: CommentaryCandidate,
-  priorFeedback?: string,
-  options?: TaskExecutionOptions,
-): Promise<GeneratedOutput<ModernHebrewGenerationOutput>> {
-  return runGenerateAgentCall(rashiTosafotModernHebrewTask, candidate, priorFeedback, options);
-}
-
-export function critiqueModernHebrewViaAgent(
-  candidate: CommentaryCandidate,
-  output: ModernHebrewGenerationOutput,
-  options?: TaskExecutionOptions,
-): Promise<CritiqueOutcome> {
-  return runCritiqueAgentCall(rashiTosafotModernHebrewTask, candidate, output, options);
-}
-
-export function generateAndRecordModernHebrew(
-  candidate: CommentaryCandidate,
-  options?: TaskExecutionOptions,
-): Promise<GeneratedOutput<ModernHebrewGenerationOutput> | undefined> {
-  return generateTaskCandidate(rashiTosafotModernHebrewTask, candidate, options);
-}
-
-export function recordModernHebrewGeneration(
-  candidate: CommentaryCandidate,
-  generated: GeneratedOutput<ModernHebrewGenerationOutput>,
-): void {
-  recordTaskGeneration(rashiTosafotModernHebrewTask, candidate, generated);
-}
-
-export function recordModernHebrewNeedsHuman(
-  candidate: CommentaryCandidate,
-  failure: ExhaustedAttemptsInfo,
-): void {
-  recordTaskNeedsHuman(rashiTosafotModernHebrewTask, candidate, failure);
-}
+});

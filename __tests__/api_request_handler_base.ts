@@ -50,6 +50,15 @@ export const testPages = [
   new TestPage("BirkatHamazon", "Shir_Hama'alot"),
   new TestPage("BirkatHamazon", "Zimun"),
   new TestPage("BirkatHamazon", "Birkat_Hamazon"),
+  new TestPage("MinchaShortAshkenaz", "Modim_DeRabanan"),
+  new TestPage("MinchaShortAshkenaz", "Tachanun"),
+  new TestPage("MinchaShortAshkenaz", "Psalm_67"),
+  new TestPage("MinchaShortSefard", "Modim_DeRabanan"),
+  new TestPage("MinchaShortSefard", "Tachanun"),
+  new TestPage("MinchaShortSefard", "Psalm_93"),
+  new TestPage("MinchaShortEdotHaMizrach", "Modim_DeRabanan"),
+  new TestPage("MinchaShortEdotHaMizrach", "Tachanun"),
+  new TestPage("MinchaShortEdotHaMizrach", "Psalm_102"),
 ];
 
 // Ignore any unhandled exceptions, this should be addressed elsewhere anyway.

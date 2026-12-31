@@ -55,13 +55,13 @@ import {
   sefariaTextTypeTransformation,
   toFlatArray,
 } from "./sefariaTextType";
+import {HEBREW_SECTION_NAMES} from "./js/siddur";
 import {
   BIGIFY_REFS,
   BOLDIFY_REFS,
   DONT_MAKE_INTO_EXPLANATIONS,
   ENGLISH_TEXT_REPLACEMENTS,
   HARDCODED_TEXT,
-  HEBREW_SECTION_NAMES,
   HEBREW_TEXT_REPLACEMENTS,
   KEEP_TROPE_REFS,
   REALLY_BIG_TEXT_REFS,
@@ -79,6 +79,9 @@ import {
   SYNTHETIC_REFS,
   UNSMALL_REFS,
   BIRKAT_HAMAZON_REFS,
+  MINCHA_SHORT_REFS_ASHKENAZ,
+  MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
+  MINCHA_SHORT_REFS_SEFARD,
   MergeWithNext,
   MergeRefsByDefault,
   RefPiece,
@@ -1552,6 +1555,10 @@ export abstract class AbstractApiRequestHandler {
       .finally(() => timer.finish("fetching secondary texts"));
   }
 
+  protected includeUnvocalizedTanakh(): boolean {
+    return true;
+  }
+
   private groupRefsByCustomParameters(refs: string[]): BulkTextGroup[] {
     const indexed = new ListMultimap<string, string>();
     const kinds: Record<string, [string, Alternate]> = {
@@ -1574,7 +1581,9 @@ export abstract class AbstractApiRequestHandler {
       if (book?.isBibleBook()) {
         indexed.put("Tanakh", ref);
         indexed.put("TanakhKoren", ref);
-        indexed.put("Unvocalized", ref);
+        if (this.includeUnvocalizedTanakh()) {
+          indexed.put("Unvocalized", ref);
+        }
       } else if (book?.isTalmud()) {
         indexed.put("Standard", ref);
         indexed.put("Vilna Shas", ref);
@@ -2459,6 +2468,10 @@ class WeekdayTorahPortionHandler extends AbstractApiRequestHandler {
     return [getWeekdayReading(date)![parseInt(aliyahNumber)]];
   }
 
+  protected includeUnvocalizedTanakh(): boolean {
+    return false;
+  }
+
   protected postProcessAllSegments(segments: InternalSegment[]): InternalSegment[] {
     for (const segment of segments.slice(0, -1)) {
       segment.defaultMergeWithNext = true;
@@ -2522,7 +2535,12 @@ abstract class LiturgicalApiRequestHandler extends AbstractApiRequestHandler {
   }
 
   protected makeSubRef(mainRef: string, index: number): string {
-    if (mainRef.includes("Ashkenaz") || mainRef.includes("Sefard") || mainRef.includes("Birkat")) {
+    if (
+      mainRef.includes("Ashkenaz")
+      || mainRef.includes("Sefard")
+      || mainRef.includes("Edot HaMizrach")
+      || mainRef.includes("Birkat")
+    ) {
       return `${mainRef} ${index + 1}`;
     }
     return `${mainRef}:${index + 1}`;
@@ -2567,6 +2585,10 @@ abstract class LiturgicalApiRequestHandler extends AbstractApiRequestHandler {
     ];
   }
 
+  protected includeUnvocalizedTanakh(): boolean {
+    return false;
+  }
+
   protected postProcessSegment(segment: InternalSegment): InternalSegment {
     if (BIGIFY_REFS.has(segment.ref)) {
       segment.hebrew = `<big>${segment.hebrew}</big>`;
@@ -2590,7 +2612,9 @@ abstract class LiturgicalApiRequestHandler extends AbstractApiRequestHandler {
 
     if (ASERET_YIMEI_TESHUVA_REFS.has(segment.ref)
       // Explanation
-      && segment.ref !== "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs 5") {
+      && segment.ref !== "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs 5"
+      // Psalms 130:8 is part of daily Edot HaMizrach Tachanun, not Aseret Yimei Teshuva
+      && !(this.page === "Tachanun" && segment.ref === "Psalms 130:8")) {
       segment.hebrew = aseretYimeiTeshuvaStyle(segment.hebrew as string);
       segment.english = aseretYimeiTeshuvaStyle(segment.english as string);
     }
@@ -2967,6 +2991,51 @@ class BirkatHamazonApiRequestHandler extends LiturgicalApiRequestHandler {
   }
 }
 
+abstract class MinchaShortApiRequestHandler extends LiturgicalApiRequestHandler {
+  protected postProcessSegment(segment: InternalSegment): InternalSegment {
+    segment = super.postProcessSegment(segment);
+    if (segment.ref === "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 4") {
+      segment.hebrew = unsmall(segment.hebrew as string);
+      segment.english = unsmall(segment.english as string);
+    }
+    return segment;
+  }
+}
+
+class MinchaShortAshkenazApiRequestHandler extends MinchaShortApiRequestHandler {
+  refRewritingMap(): Record<string, RefPiece[]> {
+    return MINCHA_SHORT_REFS_ASHKENAZ;
+  }
+
+  book(): Book {
+    return books.byCanonicalName.MinchaShortAshkenaz;
+  }
+}
+
+class MinchaShortSefardApiRequestHandler extends MinchaShortApiRequestHandler {
+  refRewritingMap(): Record<string, RefPiece[]> {
+    return MINCHA_SHORT_REFS_SEFARD;
+  }
+
+  book(): Book {
+    return books.byCanonicalName.MinchaShortSefard;
+  }
+
+  protected maybeSplit(ref: string, hebrew: string, english: string): SplitType {
+    return siddurSplit(ref, hebrew, english);
+  }
+}
+
+class MinchaShortEdotHaMizrachApiRequestHandler extends MinchaShortApiRequestHandler {
+  refRewritingMap(): Record<string, RefPiece[]> {
+    return MINCHA_SHORT_REFS_EDOT_HAMIZRACH;
+  }
+
+  book(): Book {
+    return books.byCanonicalName.MinchaShortEdotHaMizrach;
+  }
+}
+
 export class ApiRequestHandler {
   constructor(
     private requestMaker: RequestMaker,
@@ -2983,6 +3052,12 @@ export class ApiRequestHandler {
         return [WeekdayTorahPortionHandler, false];
       } else if (bookName === "BirkatHamazon") {
         return [BirkatHamazonApiRequestHandler, true];
+      } else if (bookName === "MinchaShortAshkenaz") {
+        return [MinchaShortAshkenazApiRequestHandler, true];
+      } else if (bookName === "MinchaShortSefard") {
+        return [MinchaShortSefardApiRequestHandler, true];
+      } else if (bookName === "MinchaShortEdotHaMizrach") {
+        return [MinchaShortEdotHaMizrachApiRequestHandler, true];
       }
       const book = books.byCanonicalName[bookName];
       if (book.isMishna()) return [MishnaApiRequestHandler, false];

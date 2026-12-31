@@ -306,7 +306,14 @@ export abstract class Renderer {
       </>,
       document.getElementById(divId)!);
 
-    $(window).resize(throttle(() => this.forceUpdate(), 500));
+    let lastWindowWidth = window.innerWidth;
+    const throttledForceUpdate = throttle(() => this.forceUpdate(), 500);
+    $(window).resize(() => {
+      if (window.innerWidth !== lastWindowWidth) {
+        lastWindowWidth = window.innerWidth;
+        throttledForceUpdate();
+      }
+    });
 
     const pageViews = new LocalStorageInt("pageViews").getAndIncrement();
     if (pageViews === 10

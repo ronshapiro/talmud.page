@@ -63,3 +63,53 @@ export const SIDDUR_SEFARD_SECTIONS = [
 ];
 
 export const BIRKAT_HAMAZON_SECTIONS = ["Shir Hama'alot", "Zimun", "Birkat Hamazon"];
+
+export const MINCHA_SHORT_SECTIONS = [
+  "Modim DeRabanan",
+  "Tachanun",
+  "Psalm 67",
+  "Psalm 93",
+  "Psalm 102",
+];
+
+/* eslint-disable quote-props */
+export const HEBREW_SECTION_NAMES: Record<string, string> = {
+  "Morning Blessings": "ברכות השחר",
+  "Akedah": "עקידה",
+  "Sovereignty of Heaven": "עול מלכות שמים",
+  "Korbanot": "קורבנות",
+  "Pesukei Dezimra - Introductory Psalm": "מזמור שיר",
+  "Hodu": "הודו",
+  "Barukh She'amar": "ברוך שאמר",
+  "Mizmor Letoda": "מזמור לתודה",
+  "Yehi Chevod": "יהי כבוד",
+  "Ashrei": "אשרי",
+  "Psalm 67": "תהילים סז",
+  "Psalm 93": "תהילים צג",
+  "Psalm 102": "תהילים קב",
+  "Psalm 146": "תהילים קמו",
+  "Psalm 147": "תהילים קמז",
+  "Psalm 148": "תהילים קמח",
+  "Psalm 149": "תהילים קמט",
+  "Psalm 150": "תהילים קנ",
+  "Psalms - Closing Verses": "סיום תהילים",
+  "Vayevarech David": "ויברך דוד",
+  "Az Yashir": "אז ישיר",
+  "Yishtabach": "ישתבח",
+  "Birchot Kriat Shema": "קריאת שמע",
+  "Amidah - Opening": "עמידה",
+  "Amidah - Kedusha": "קדושה",
+  "Amidah - Middle": "עמידה - אמצא",
+  "Amidah - Closing": "עמידה - סיום",
+  "Modim DeRabanan": "מודים דרבנן",
+  "Tachanun": "תחנון",
+  "Torah": "קריאת התורה",
+  "Ashrei - Conclusion": "אשרי",
+  "Yehalelu": "החזרת ספר התורה",
+  "Conclusion": "סיום התפילה",
+  "Aleinu": "עלינו",
+  "Shir Hama'alot": "שיר המעלות",
+  "Zimun": "זימון",
+  "Birkat Hamazon": "ברכת המזון",
+};
+/* eslint-enable quote-props */

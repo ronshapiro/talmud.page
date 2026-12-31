@@ -1,5 +1,10 @@
 import {books} from "./books";
-import {BIRKAT_HAMAZON_SECTIONS, SIDDUR_ASHKENAZ_SECTIONS, SIDDUR_SEFARD_SECTIONS} from "./siddur";
+import {
+  BIRKAT_HAMAZON_SECTIONS,
+  MINCHA_SHORT_SECTIONS,
+  SIDDUR_ASHKENAZ_SECTIONS,
+  SIDDUR_SEFARD_SECTIONS,
+} from "./siddur";
 
 export const computePreviousAmud = (current: string): string => {
   const number = parseInt(current);
@@ -34,6 +39,9 @@ const HARD_CODED_SECTIONS: Record<string, [string[], string]> = {
   SiddurAshkenaz: [SIDDUR_ASHKENAZ_SECTIONS, "Siddur - Ashkenaz"],
   SiddurSefard: [SIDDUR_SEFARD_SECTIONS, "Siddur - Sefard"],
   BirkatHamazon: [BIRKAT_HAMAZON_SECTIONS, "Birkat Hamazon"],
+  MinchaShortAshkenaz: [MINCHA_SHORT_SECTIONS, "Mincha Short - Ashkenaz"],
+  MinchaShortSefard: [MINCHA_SHORT_SECTIONS, "Mincha Short - Sefard"],
+  MinchaShortEdotHaMizrach: [MINCHA_SHORT_SECTIONS, "Mincha Short - Edot HaMizrach"],
 };
 
 export function tryReadHardcodedSections(): string[] | undefined {

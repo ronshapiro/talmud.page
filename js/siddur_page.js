@@ -5,10 +5,14 @@ import {driveClient} from "./google_drive/singleton.ts";
 import {LiturgyRenderer} from "./liturgy_renderer.js";
 import {onceDocumentReady} from "./once_document_ready.ts";
 import {Runner} from "./page_runner.js";
-import {getHebrewDate as getJewishDate, isMaybePurim, omitTachanun} from "./hebrew_calendar";
+import {
+  getHebrewDate as getJewishDate,
+  ignoredAvinuMalkenuRefs,
+  isMaybePurim,
+  omitTachanun,
+} from "./hebrew_calendar";
 import {ASERET_YIMEI_TESHUVA_REFS} from "./aseret_yimei_teshuva.ts";
 
-const IS_NATIONAL_TRAGEDY = true;
 const INJECT_WEEKDAY_TORAH_PORTION_AFTER_REF = (
   "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading, Reading from Sefer, Birkat Hatorah 6");
 
@@ -194,19 +198,7 @@ class SiddurRenderer extends LiturgyRenderer {
       ignored.push("tp::Annenu");
     }
 
-    // Always prefer Aseret Yimei Teshuva, because if it's Tzom Gedalia, Aseret Yimei Teshuva
-    // version is still said
-    const AVINU_MALKENU_PREFIX = "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu ";
-    if (hebrewDay.isAseresYemeiTeshuva()) {
-      ignored.push(...refRanges(AVINU_MALKENU_PREFIX, 28, 33));
-      ignored.push(AVINU_MALKENU_PREFIX + 6);
-    } else if (hebrewDay.isTaanis() || IS_NATIONAL_TRAGEDY) {
-      ignored.push(...refRanges(AVINU_MALKENU_PREFIX, 22, 27));
-      ignored.push(AVINU_MALKENU_PREFIX + 5);
-    } else {
-      ignored.push(...refRanges(
-        AVINU_MALKENU_PREFIX, 1, 53));
-    }
+    ignored.push(...ignoredAvinuMalkenuRefs(hebrewDay));
 
 
     if (!hebrewDay.isRoshChodesh()
