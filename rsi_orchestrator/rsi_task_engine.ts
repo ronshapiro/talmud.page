@@ -1042,7 +1042,7 @@ export interface RunRegisteredTaskOptions extends TaskExecutionOptions {
 
 /**
  * High-level runner executing one bounded batch of any registered `RsiTaskDefinition`.
- * Used by `schedule_runner.ts` and programmatic callers.
+ * Used by programmatic callers.
  */
 export async function runRegisteredTaskOnce<TCandidate extends TaskCandidate, TOutput>(
   task: RsiTaskDefinition<TCandidate, TOutput>,

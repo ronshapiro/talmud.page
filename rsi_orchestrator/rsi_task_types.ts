@@ -125,8 +125,8 @@ export interface TaskPrHighlights {
  * New tasks only need to specify their prompts, candidate discovery/freshness, parsing, optional
  * deterministic validation and LLM self-critique, and persistence. Queueing, parallelism,
  * logging/watchdogs, model routing, long-thread sessions, retry loops, continuous quota pacing,
- * signal handling, CLI flags, scheduling, and git/PR commits are handled generically by
- * `rsi_task_engine.ts`, `task_cli.ts`, `schedule_runner.ts`, and `commit_pending.ts`.
+ * signal handling, CLI flags, and git/PR commits are handled generically by
+ * `rsi_task_engine.ts`, `task_cli.ts`, and `commit_pending.ts`.
  */
 export interface RsiTaskDefinition<TCandidate extends TaskCandidate, TOutput> {
   readonly taskType: string;
