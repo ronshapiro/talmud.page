@@ -11,6 +11,7 @@ import {
   replaceBase64ImagesWithTempFileLocations,
   restoreBase64Images,
   restoreBase64ImagesInEdit,
+  restoreBase64ImagesInFields,
 } from "./base64_images";
 
 const SAMPLE_PNG_BASE64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhg"
@@ -204,5 +205,22 @@ describe("replaceBase64ImagesWithTempFileLocations and prompt notes", () => {
     const {images} = extractBase64Images(`<img src="${dataUri}">`);
     expect(formatGenerationImagePlaceholderNote(images)).toContain("IMAGE_PLACEHOLDER_1");
     expect(formatCritiqueImagePlaceholderNote(images)).toContain("IMAGE_PLACEHOLDER_1");
+  });
+
+  test("restoreBase64ImagesInFields restores placeholders across arbitrary named string fields", () => {
+    const dataUri = `data:image/png;base64,${SAMPLE_PNG_BASE64}`;
+    const {images} = extractBase64Images(`<img src="${dataUri}">`);
+    const restored = restoreBase64ImagesInFields(
+      {
+        modernHebrew: 'לפני <img src="IMAGE_PLACEHOLDER_1"> אחרי',
+        updatedEnglish: 'Before <img src="IMAGE_PLACEHOLDER_1"> after',
+        untouched: "IMAGE_PLACEHOLDER_1",
+      },
+      ["modernHebrew", "updatedEnglish"],
+      images,
+    );
+    expect(restored.modernHebrew).toContain(dataUri);
+    expect(restored.updatedEnglish).toContain(dataUri);
+    expect(restored.untouched).toBe("IMAGE_PLACEHOLDER_1");
   });
 });

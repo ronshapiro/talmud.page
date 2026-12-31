@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
-import {pageRecordPath, PageRecordStore} from "./page_record_store";
+import {pageFromRecordPath, pageRecordPath, PageRecordStore} from "./page_record_store";
 
 interface SampleRecord {
   text: string;
@@ -28,6 +28,17 @@ describe("PageRecordStore", () => {
       .toBe("precomputed/example/Rosh Hashanah/10a.json");
     expect(pageRecordPath("precomputed/example", "Standalone"))
       .toBe("precomputed/example/Standalone.json");
+  });
+
+  test("pageFromRecordPath and store.pageFromPath parse valid book paths and reject others", () => {
+    const store = new PageRecordStore<SampleRecord>("precomputed/example/");
+    expect(pageFromRecordPath("precomputed/example", "precomputed/example/Berakhot/2a.json"))
+      .toBe("Berakhot 2a");
+    expect(store.pageFromPath("precomputed/example/Bava Batra/76b.json"))
+      .toBe("Bava Batra 76b");
+    expect(store.pageFromPath("precomputed/other/Berakhot/2a.json")).toBeUndefined();
+    expect(store.pageFromPath("precomputed/example/NotABook/2a.json")).toBeUndefined();
+    expect(store.pageFromPath("precomputed/example/Berakhot/2a.txt")).toBeUndefined();
   });
 
   test("reads undefined when file does not exist and preserves sibling entries on write", () => {
