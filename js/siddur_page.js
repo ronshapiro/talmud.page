@@ -8,7 +8,7 @@ import {Runner} from "./page_runner.js";
 import {getHebrewDate as getJewishDate, isMaybePurim, omitTachanun} from "./hebrew_calendar";
 import {ASERET_YIMEI_TESHUVA_REFS} from "./aseret_yimei_teshuva.ts";
 
-const IS_NATIONAL_TRAGEDY = true;
+const IS_NATIONAL_TRAGEDY = false;
 const INJECT_WEEKDAY_TORAH_PORTION_AFTER_REF = (
   "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading, Reading from Sefer, Birkat Hatorah 6");
 
