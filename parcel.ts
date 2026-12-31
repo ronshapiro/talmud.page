@@ -15,6 +15,7 @@ if (fs.existsSync("./dist")) {
 }
 
 const entryFiles = [
+  "./templates/bedtime_shema_page.html",
   "./templates/birkat_hamazon_page.html",
   "./templates/browse.html",
   "./templates/calendar.html",

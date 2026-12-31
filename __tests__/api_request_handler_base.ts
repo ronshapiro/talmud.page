@@ -59,6 +59,11 @@ export const testPages = [
   new TestPage("MinchaShortEdotHaMizrach", "Modim_DeRabanan"),
   new TestPage("MinchaShortEdotHaMizrach", "Tachanun"),
   new TestPage("MinchaShortEdotHaMizrach", "Psalm_102"),
+  new TestPage("BedtimeShemaAshkenaz", "Hamapil"),
+  new TestPage("BedtimeShemaSefard", "Hamapil"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Leshem_Yichud"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Psalm_91"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Ana_Bechoach"),
 ];
 
 // Ignore any unhandled exceptions, this should be addressed elsewhere anyway.

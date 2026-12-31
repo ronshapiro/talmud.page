@@ -79,6 +79,9 @@ import {
   SYNTHETIC_REFS,
   UNSMALL_REFS,
   BIRKAT_HAMAZON_REFS,
+  BEDTIME_SHEMA_REFS_ASHKENAZ,
+  BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH,
+  BEDTIME_SHEMA_REFS_SEFARD,
   MINCHA_SHORT_REFS_ASHKENAZ,
   MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
   MINCHA_SHORT_REFS_SEFARD,
@@ -2840,6 +2843,8 @@ abstract class LiturgicalApiRequestHandler extends AbstractApiRequestHandler {
     } else if (mergedSourceRefs.includes(
       "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Barukh She'amar 1")) {
       return targetRef === "Shulchan Arukh, Orach Chayim 51:1";
+    } else if (mergedSourceRefs.includes("Siddur Edot HaMizrach, Bedtime Shema 3")) {
+      return targetRef === "Shulchan Arukh, Yoreh De'ah 110";
     } else if (targetRef.startsWith("Psalms 105:")
       && mergedSourceRefs.includes("I Chronicles 16:8-26")) {
       return true;
@@ -3036,6 +3041,72 @@ class MinchaShortEdotHaMizrachApiRequestHandler extends MinchaShortApiRequestHan
   }
 }
 
+class BedtimeShemaAshkenazApiRequestHandler extends LiturgicalApiRequestHandler {
+  refRewritingMap(): Record<string, RefPiece[]> {
+    return BEDTIME_SHEMA_REFS_ASHKENAZ;
+  }
+
+  book(): Book {
+    return books.byCanonicalName.BedtimeShemaAshkenaz;
+  }
+}
+
+class BedtimeShemaSefardApiRequestHandler extends LiturgicalApiRequestHandler {
+  refRewritingMap(): Record<string, RefPiece[]> {
+    return BEDTIME_SHEMA_REFS_SEFARD;
+  }
+
+  book(): Book {
+    return books.byCanonicalName.BedtimeShemaSefard;
+  }
+}
+
+const EDOT_HAMIZRACH_ANA_BECHOACH_REF_REGEX = /^Siddur Edot HaMizrach, Bedtime Shema (2[2-8])$/;
+
+class BedtimeShemaEdotHaMizrachApiRequestHandler extends LiturgicalApiRequestHandler {
+  refRewritingMap(): Record<string, RefPiece[]> {
+    return BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH;
+  }
+
+  book(): Book {
+    return books.byCanonicalName.BedtimeShemaEdotHaMizrach;
+  }
+
+  protected postProcessSegment(segment: InternalSegment): InternalSegment {
+    segment = super.postProcessSegment(segment);
+    if (typeof segment.hebrew === "string") {
+      segment.hebrew = segment.hebrew.trim();
+    }
+    if (typeof segment.english === "string") {
+      segment.english = segment.english.trim();
+    }
+    if (segment.ref === "Song of Songs 3:8") {
+      segment.hebrew = `${segment.hebrew} <small>(ג׳ פעמים)</small>`;
+      segment.english = `${(segment.english as string).replace(/<br\s*\/?>\s*$/, "")} <small>(3 times)</small>`;
+    } else if (segment.ref === "Psalms 91:9") {
+      segment.hebrew = (segment.hebrew as string).replace(/(מַחְסִי)[\S\s]*/, "$1׃");
+      segment.english = (segment.english as string)
+        .replace(/<br\s*\/?>[\S\s]*/, "")
+        .replace(/,\s*(<\/span>)?$/, ".$1");
+      segment.commentary.removeCommentWithRef("Rashi on Psalms 91:9:2");
+    } else {
+      const anaBechoachMatch = segment.ref.match(EDOT_HAMIZRACH_ANA_BECHOACH_REF_REGEX);
+      if (anaBechoachMatch) {
+        const nightNumber = parseInt(anaBechoachMatch[1]) - 21;
+        const repeatHintClass = (
+          `ana-bechoach-repeat-hint ana-bechoach-repeat-night-${nightNumber}`);
+        segment.hebrew = (
+          `<span class="ana-bechoach-night-${nightNumber}">${segment.hebrew}`
+          + `<span class="${repeatHintClass}"> (ג׳ פעמים)</span></span>`);
+        segment.english = (
+          `<span class="ana-bechoach-night-${nightNumber}">${segment.english}`
+          + `<span class="${repeatHintClass}"> (3×)</span></span>`);
+      }
+    }
+    return segment;
+  }
+}
+
 export class ApiRequestHandler {
   constructor(
     private requestMaker: RequestMaker,
@@ -3058,6 +3129,12 @@ export class ApiRequestHandler {
         return [MinchaShortSefardApiRequestHandler, true];
       } else if (bookName === "MinchaShortEdotHaMizrach") {
         return [MinchaShortEdotHaMizrachApiRequestHandler, true];
+      } else if (bookName === "BedtimeShemaAshkenaz") {
+        return [BedtimeShemaAshkenazApiRequestHandler, true];
+      } else if (bookName === "BedtimeShemaSefard") {
+        return [BedtimeShemaSefardApiRequestHandler, true];
+      } else if (bookName === "BedtimeShemaEdotHaMizrach") {
+        return [BedtimeShemaEdotHaMizrachApiRequestHandler, true];
       }
       const book = books.byCanonicalName[bookName];
       if (book.isMishna()) return [MishnaApiRequestHandler, false];

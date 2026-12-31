@@ -16,6 +16,7 @@
  */
 import * as React from "react";
 import {JewishCalendar} from "kosher-zmanim";
+import {DateTime} from "luxon";
 import {Renderer, numericalNavigationExtension} from "../Renderer";
 import {Segment} from "../Segment";
 // @ts-ignore -- liturgy_renderer is still plain JS; see "page_runner.js / *_renderer.js are
@@ -23,6 +24,9 @@ import {Segment} from "../Segment";
 import {LiturgyRenderer} from "../liturgy_renderer";
 // @ts-ignore -- mincha_short_renderer is still plain JS alongside liturgy_renderer.
 import {MinchaShortRenderer} from "../mincha_short_renderer";
+// @ts-ignore -- bedtime_shema_renderer is still plain JS alongside liturgy_renderer.
+import {BedtimeShemaRenderer} from "../bedtime_shema_renderer";
+import {getBedtimeHebrewNight} from "../hebrew_calendar";
 import {getCommentaryTypes} from "../commentaryTypes";
 import {UiPage} from "../Page";
 import {books} from "../books";
@@ -502,5 +506,102 @@ describe("MinchaShortRenderer", () => {
     expect(renderer.newPageTitleHebrew("Psalm_67")).toBe("תהילים סז");
     expect(renderer.newPageTitleHebrew("Psalm_93")).toBe("תהילים צג");
     expect(renderer.newPageTitleHebrew("Psalm_102")).toBe("תהילים קב");
+  });
+});
+
+describe("BedtimeShemaRenderer", () => {
+  const edotHaMizrachSections = [
+    "Leshem_Yichud",
+    "Ribono_Shel_Olam",
+    "Hamapil",
+    "Shema",
+    "Verses_of_Protection",
+    "Psalm_91",
+    "Vidui",
+    "Ana_Bechoach",
+    "Closing_Verses",
+  ];
+
+  const ashkenazSefardSections = [
+    "Ribono_Shel_Olam",
+    "Hamapil",
+    "Shema",
+    "Psalm_91",
+    "Psalm_3",
+    "Hashkivenu",
+    "Verses_of_Protection",
+    "Adon_Olam",
+  ];
+
+  function populateSections(renderer: any, sectionIds: string[]) {
+    for (const sectionId of sectionIds) {
+      renderer.allAmudim[sectionId] = page({id: sectionId});
+    }
+  }
+
+  function nightAt(year: number, month: number, day: number, hour: number, minute = 0) {
+    return getBedtimeHebrewNight(
+      DateTime.fromObject({year, month, day, hour, minute}, {zone: "Asia/Jerusalem"}),
+      true,
+    );
+  }
+
+  test("includes Vidui on an ordinary weekday night for Edot HaMizrach", () => {
+    // Tuesday 2026-01-20 22:30 -> Wednesday night (3 Shevat, night 4)
+    const renderer = new BedtimeShemaRenderer(() => nightAt(2026, 1, 20, 22, 30));
+    populateSections(renderer, edotHaMizrachSections);
+
+    expect(renderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual(edotHaMizrachSections);
+    expect(renderer.anaBechoachNightOfWeek()).toBe(4);
+  });
+
+  test("omits Vidui on Rosh Chodesh night and Motzaei Shabbat before midnight", () => {
+    // Sunday 2026-01-18 22:30 -> Rosh Chodesh Shevat night (night 2)
+    const roshChodeshRenderer = new BedtimeShemaRenderer(() => nightAt(2026, 1, 18, 22, 30));
+    populateSections(roshChodeshRenderer, edotHaMizrachSections);
+    expect(roshChodeshRenderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual(
+      edotHaMizrachSections.filter(sectionId => sectionId !== "Vidui"));
+    expect(roshChodeshRenderer.anaBechoachNightOfWeek()).toBe(2);
+
+    // Saturday 2026-01-17 22:30 -> Motzaei Shabbat before midnight (night 1)
+    const motzaeiShabbatRenderer = new BedtimeShemaRenderer(() => nightAt(2026, 1, 17, 22, 30));
+    populateSections(motzaeiShabbatRenderer, edotHaMizrachSections);
+    expect(motzaeiShabbatRenderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual(
+      edotHaMizrachSections.filter(sectionId => sectionId !== "Vidui"));
+    expect(motzaeiShabbatRenderer.anaBechoachNightOfWeek()).toBe(1);
+  });
+
+  test("includes Vidui on Motzaei Shabbat after midnight", () => {
+    // Sunday 2026-01-18 00:30 -> Motzaei Shabbat after midnight (night 1)
+    const renderer = new BedtimeShemaRenderer(() => nightAt(2026, 1, 18, 0, 30));
+    populateSections(renderer, edotHaMizrachSections);
+
+    expect(renderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual(edotHaMizrachSections);
+    expect(renderer.anaBechoachNightOfWeek()).toBe(1);
+  });
+
+  test("keeps all Ashkenaz and Sefard sections on Rosh Chodesh night", () => {
+    const renderer = new BedtimeShemaRenderer(() => nightAt(2026, 1, 18, 22, 30));
+    populateSections(renderer, ashkenazSefardSections);
+
+    expect(renderer.sortedAmudim().map((amud: UiPage) => amud.id)).toEqual(ashkenazSefardSections);
+  });
+
+  test("maps English and Hebrew section titles for BedtimeShema sections", () => {
+    const renderer = new BedtimeShemaRenderer();
+
+    expect(renderer.newPageTitle("Ribono_Shel_Olam")).toBe("Ribono Shel Olam");
+    expect(renderer.newPageTitleHebrew("Ribono_Shel_Olam")).toBe("ריבונו של עולם");
+    expect(renderer.newPageTitleHebrew("Hamapil")).toBe("ברכת המפיל");
+    expect(renderer.newPageTitleHebrew("Shema")).toBe("קריאת שמע");
+    expect(renderer.newPageTitleHebrew("Psalm_91")).toBe("תהילים צא");
+    expect(renderer.newPageTitleHebrew("Psalm_3")).toBe("תהילים ג");
+    expect(renderer.newPageTitleHebrew("Hashkivenu")).toBe("השכיבנו");
+    expect(renderer.newPageTitleHebrew("Verses_of_Protection")).toBe("פסוקי שמירה");
+    expect(renderer.newPageTitleHebrew("Adon_Olam")).toBe("אדון עולם");
+    expect(renderer.newPageTitleHebrew("Leshem_Yichud")).toBe("לשם יחוד");
+    expect(renderer.newPageTitleHebrew("Vidui")).toBe("וידוי");
+    expect(renderer.newPageTitleHebrew("Ana_Bechoach")).toBe("אנא בכח");
+    expect(renderer.newPageTitleHebrew("Closing_Verses")).toBe("פסוקי סיום");
   });
 });

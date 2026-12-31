@@ -1,4 +1,7 @@
 import {
+  BEDTIME_SHEMA_REFS_ASHKENAZ,
+  BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH,
+  BEDTIME_SHEMA_REFS_SEFARD,
   BIRKAT_HAMAZON_REFS,
   MINCHA_SHORT_REFS_ASHKENAZ,
   MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
@@ -7,6 +10,8 @@ import {
   SIDDUR_REFS_SEFARD,
 } from "../siddur";
 import {
+  BEDTIME_SHEMA_ASHKENAZ_SEFARD_SECTIONS,
+  BEDTIME_SHEMA_EDOT_HAMIZRACH_SECTIONS,
   BIRKAT_HAMAZON_SECTIONS,
   MINCHA_SHORT_SECTIONS,
   SIDDUR_ASHKENAZ_SECTIONS,
@@ -35,4 +40,17 @@ test("[MinchaShortSefard] Section names in sync", () => {
 
 test("[MinchaShortEdotHaMizrach] Section names in sync", () => {
   expect(MINCHA_SHORT_SECTIONS).toEqual(Object.keys(MINCHA_SHORT_REFS_EDOT_HAMIZRACH));
+});
+
+test("[BedtimeShemaAshkenaz] Section names in sync", () => {
+  expect(BEDTIME_SHEMA_ASHKENAZ_SEFARD_SECTIONS).toEqual(Object.keys(BEDTIME_SHEMA_REFS_ASHKENAZ));
+});
+
+test("[BedtimeShemaSefard] Section names in sync", () => {
+  expect(BEDTIME_SHEMA_ASHKENAZ_SEFARD_SECTIONS).toEqual(Object.keys(BEDTIME_SHEMA_REFS_SEFARD));
+});
+
+test("[BedtimeShemaEdotHaMizrach] Section names in sync", () => {
+  expect(BEDTIME_SHEMA_EDOT_HAMIZRACH_SECTIONS).toEqual(
+    Object.keys(BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH));
 });
