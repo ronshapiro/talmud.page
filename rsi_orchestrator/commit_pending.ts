@@ -20,13 +20,14 @@ export const DEFAULT_MANAGED_PATHS = [
 ];
 
 export function buildManagedPathsForTask(
+  taskType: string,
   outputPaths: string[],
   includeApiRequestHandlerTests = true,
 ): string[] {
   const paths = new Set<string>([
     ...outputPaths,
-    "precomputed/rsi_state/generation_records",
-    "precomputed/rsi_state/context_usage_log",
+    `precomputed/rsi_state/generation_records/${taskType}`,
+    `precomputed/rsi_state/context_usage_log/${taskType}`,
   ]);
   if (includeApiRequestHandlerTests || paths.has(AI_ADDITIONS_PATH)) {
     paths.add(API_REQUEST_HANDLER_TEST_DATA_PATH);
