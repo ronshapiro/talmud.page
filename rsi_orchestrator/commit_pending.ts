@@ -4,26 +4,48 @@ import {promisify} from "util";
 import {books} from "../books";
 import {mergeRefs} from "../ref_merging";
 import {splitOnBookName} from "../refs";
+import {TaskPrHighlights} from "./rsi_task_types";
 
 const execFileAsync = promisify(execFile);
 const REPO = "ronshapiro/talmud.page";
 const BASE_BRANCH = "base";
+const AI_ADDITIONS_PATH = "precomputed/ai_additions";
+const API_REQUEST_HANDLER_TEST_DATA_PATH = "test_data/api_request_handler";
 
-const MANAGED_PATHS = [
-  "precomputed/ai_additions",
+export const DEFAULT_MANAGED_PATHS = [
+  AI_ADDITIONS_PATH,
   "precomputed/rsi_state/generation_records",
   "precomputed/rsi_state/context_usage_log",
-  "test_data/api_request_handler",
+  API_REQUEST_HANDLER_TEST_DATA_PATH,
 ];
+
+export function buildManagedPathsForTask(
+  taskType: string,
+  outputPaths: string[],
+  includeApiRequestHandlerTests = true,
+): string[] {
+  const paths = new Set<string>([
+    ...outputPaths,
+    `precomputed/rsi_state/generation_records/${taskType}`,
+    `precomputed/rsi_state/context_usage_log/${taskType}`,
+  ]);
+  if (includeApiRequestHandlerTests || paths.has(AI_ADDITIONS_PATH)) {
+    paths.add(API_REQUEST_HANDLER_TEST_DATA_PATH);
+  }
+  return Array.from(paths);
+}
 
 export interface CommitPendingDeps {
   gitStatusPorcelain: () => Promise<string>;
   currentBranch: () => Promise<string>;
-  findOpenPr: (branch: string) => Promise<{number: number; title?: string} | undefined>;
+  findOpenPr: (
+    branch: string,
+  ) => Promise<{number: number; title?: string; body?: string} | undefined>;
   commitPendingState: (message: string) => Promise<boolean>;
   push: () => Promise<void>;
   openPr: (branch: string, title: string, body: string) => Promise<number | undefined | void>;
   updatePrTitle?: (prNumber: number, title: string) => Promise<void>;
+  updatePrBody?: (prNumber: number, body: string) => Promise<void>;
   addPrComment?: (prNumber: number, comment: string) => Promise<void>;
   getCurrentHeadSha?: () => Promise<string>;
   getDiffStats?: (fromRef: string, toRef: string) => Promise<{
@@ -38,8 +60,8 @@ export function parseStatusPaths(statusOut: string): string[] {
   return statusOut
     .split("\n")
     .map(line => line.slice(3).trim())
-    .filter(Boolean)
-    .map(p => (p.startsWith("\"") ? JSON.parse(p) as string : p));
+    .filter(line => line.length > 0)
+    .map(filePath => (filePath.startsWith("\"") ? JSON.parse(filePath) as string : filePath));
 }
 
 /**
@@ -47,14 +69,13 @@ export function parseStatusPaths(statusOut: string): string[] {
  * undefined if the target branch doesn't have this file at all). `.jsonl` files (the
  * append-only context-usage log) merge by line union — keep the remote's lines, then append any
  * local line not already present. Everything else is treated as a ref-keyed JSON object
- * (ai_additions entries, generation records) and merges by key union, local winning on a
- * duplicate ref — harmless, since a duplicate is just a re-attempt at the same source.
+ * (task outputs, generation records) and merges by key union, local winning on a duplicate ref.
  */
 export function mergeFileContent(
   pathStr: string, remoteRaw: string | undefined, localRaw: string,
 ): string {
   if (pathStr.endsWith(".jsonl")) {
-    const remoteLines = remoteRaw ? remoteRaw.split("\n").filter(Boolean) : [];
+    const remoteLines = remoteRaw ? remoteRaw.split("\n").filter(line => line.length > 0) : [];
     const remoteSet = new Set(remoteLines);
     const newLocalLines = localRaw.split("\n").filter(line => line && !remoteSet.has(line));
     return [...remoteLines, ...newLocalLines].map(line => `${line}\n`).join("");
@@ -68,19 +89,21 @@ export function extractPagesFromPaths(paths: string[]): string[] {
   const pages = new Set<string>();
   for (const filePath of paths) {
     let candidate: string | undefined;
-    const aiMatch = filePath.match(/^precomputed\/ai_additions\/([^/]+)\/([^/]+)\.json$/);
-    if (aiMatch) {
-      candidate = `${aiMatch[1]} ${aiMatch[2]}`;
+    const generationMatch = filePath.match(
+      /^precomputed\/rsi_state\/generation_records\/[^/]+\/([^/]+)\/([^/]+)\.json$/,
+    );
+    if (generationMatch) {
+      candidate = `${generationMatch[1]} ${generationMatch[2]}`;
     } else {
-      const generationMatch = filePath.match(
-        /^precomputed\/rsi_state\/generation_records\/[^/]+\/([^/]+)\/([^/]+)\.json$/,
+      const logMatch = filePath.match(
+        /^precomputed\/rsi_state\/context_usage_log\/[^/]+\/(.+)\.jsonl$/,
       );
-      if (generationMatch) {
-        candidate = `${generationMatch[1]} ${generationMatch[2]}`;
-      } else {
-        const logMatch = filePath.match(/^precomputed\/rsi_state\/context_usage_log\/[^/]+\/(.+)\.jsonl$/);
-        if (logMatch) {
-          [, candidate] = logMatch;
+      if (logMatch) {
+        [, candidate] = logMatch;
+      } else if (!filePath.startsWith("precomputed/rsi_state/")) {
+        const outputMatch = filePath.match(/^precomputed\/[^/]+\/([^/]+)\/([^/]+)\.json$/);
+        if (outputMatch) {
+          candidate = `${outputMatch[1]} ${outputMatch[2]}`;
         }
       }
     }
@@ -93,10 +116,16 @@ export function extractPagesFromPaths(paths: string[]): string[] {
   return Array.from(pages);
 }
 
-export function formatPrTitle(task: string, backend: string, pages: string[]): string {
+export function formatPrTitle(
+  task: string,
+  backend: string,
+  pages: string[],
+  titleSuffix?: string,
+): string {
   const prefix = `${task} | ${backend}`;
+  const suffix = titleSuffix ? ` ${titleSuffix}` : "";
   if (pages.length === 0) {
-    return prefix;
+    return `${prefix}${suffix}`;
   }
   const mergedPages = Array.from(mergeRefs(pages, {requireContiguity: true}).keys());
   const groupedByBook = new Map<string, string[]>();
@@ -127,9 +156,9 @@ export function formatPrTitle(task: string, backend: string, pages: string[]): s
   const pagesList = formattedTractates.join(", ");
   if (pagesList.length > 150) {
     const truncated = formattedTractates.slice(0, 5).join(", ");
-    return `${prefix}: ${truncated} (+${formattedTractates.length - 5} more)`;
+    return `${prefix}: ${truncated} (+${formattedTractates.length - 5} more)${suffix}`;
   }
-  return `${prefix}: ${pagesList}`;
+  return `${prefix}: ${pagesList}${suffix}`;
 }
 
 export interface FileEditStat {
@@ -182,13 +211,13 @@ export function parseDiffStats(diffOrNumstatOut: string, nameStatusOut: string):
           if (!statsByPath.has(currentFile)) {
             statsByPath.set(currentFile, {addedLines: 0, modifiedLines: 0, deletedLines: 0});
           }
-          const del = match[2] === undefined ? 1 : parseInt(match[2], 10);
-          const add = match[4] === undefined ? 1 : parseInt(match[4], 10);
-          const mod = Math.min(del, add);
+          const deletedCount = match[2] === undefined ? 1 : parseInt(match[2], 10);
+          const addedCount = match[4] === undefined ? 1 : parseInt(match[4], 10);
+          const modifiedCount = Math.min(deletedCount, addedCount);
           const stat = statsByPath.get(currentFile)!;
-          stat.modifiedLines += mod;
-          stat.addedLines += (add - mod);
-          stat.deletedLines += (del - mod);
+          stat.modifiedLines += modifiedCount;
+          stat.addedLines += (addedCount - modifiedCount);
+          stat.deletedLines += (deletedCount - modifiedCount);
         }
       }
     }
@@ -213,11 +242,11 @@ export function parseDiffStats(diffOrNumstatOut: string, nameStatusOut: string):
   const stats: FileEditStat[] = [];
   const seenPaths = new Set<string>();
 
-  for (const [p, lineStats] of statsByPath.entries()) {
-    seenPaths.add(p);
-    const mode = modeByPath.get(p) ?? "modify";
+  for (const [filePath, lineStats] of statsByPath.entries()) {
+    seenPaths.add(filePath);
+    const mode = modeByPath.get(filePath) ?? "modify";
     stats.push({
-      path: p,
+      path: filePath,
       mode,
       addedLines: lineStats.addedLines,
       modifiedLines: lineStats.modifiedLines,
@@ -225,13 +254,13 @@ export function parseDiffStats(diffOrNumstatOut: string, nameStatusOut: string):
     });
   }
 
-  for (const [p, mode] of modeByPath.entries()) {
-    if (!seenPaths.has(p)) {
-      stats.push({path: p, mode, addedLines: 0, modifiedLines: 0, deletedLines: 0});
+  for (const [filePath, mode] of modeByPath.entries()) {
+    if (!seenPaths.has(filePath)) {
+      stats.push({path: filePath, mode, addedLines: 0, modifiedLines: 0, deletedLines: 0});
     }
   }
 
-  stats.sort((a, b) => a.path.localeCompare(b.path));
+  stats.sort((left, right) => left.path.localeCompare(right.path));
   return stats;
 }
 
@@ -266,14 +295,27 @@ export interface CommitPendingOptions {
   backend?: string;
   pages?: string[];
   message?: string;
+  prBodyDescription?: string;
+  formatPrHighlights?: (changedPaths: string[]) => TaskPrHighlights | undefined;
+}
+
+function buildPrBody(
+  baseDescription: string,
+  highlightsMarkdown?: string,
+): string {
+  if (!highlightsMarkdown) {
+    return baseDescription;
+  }
+  if (!baseDescription) {
+    return highlightsMarkdown;
+  }
+  return `${highlightsMarkdown}\n\n---\n\n${baseDescription}`;
 }
 
 /**
- * Commits + pushes any locally-modified files under the managed paths (status: "pending"
- * candidates a task type just wrote, plus its generation-record/context-usage audit trail)
- * directly in the current worktree onto its branch, opening a PR if none is currently open.
- * Assumes worktrees and branches are externally managed per translation task (Option A),
- * so multiple tasks in parallel operate in separate worktrees without collisions.
+ * Commits + pushes any locally-modified files under the managed paths (generated candidates a task
+ * type just wrote, plus its generation-record/context-usage audit trail) directly in the current
+ * worktree onto its branch, opening a PR if none is currently open.
  * No-ops if nothing changed this run.
  */
 export async function commitAndPushPendingCandidates(
@@ -294,11 +336,14 @@ export async function commitAndPushPendingCandidates(
       + "Run translation in a dedicated feature branch or worktree.");
   }
 
-  const runPages = extractPagesFromPaths(parseStatusPaths(status));
+  const runPaths = parseStatusPaths(status);
+  const runPages = extractPagesFromPaths(runPaths);
   const task = options.task ?? "rashi_tosafot_translation";
   const backend = options.backend ?? "claude";
   const commitPages = (options.pages && options.pages.length > 0) ? options.pages : runPages;
-  const commitMessage = options.message ?? formatPrTitle(task, backend, commitPages);
+  const batchHighlights = options.formatPrHighlights?.(runPaths);
+  const commitMessage = options.message
+    ?? formatPrTitle(task, backend, commitPages, batchHighlights?.titleSuffix);
 
   const preCommitSha = deps.getCurrentHeadSha ? await deps.getCurrentHeadSha() : undefined;
 
@@ -310,31 +355,31 @@ export async function commitAndPushPendingCandidates(
   const postCommitSha = deps.getCurrentHeadSha ? await deps.getCurrentHeadSha() : undefined;
 
   let prPages = commitPages;
+  let branchPaths = runPaths;
   if (deps.getBranchChangedPaths) {
     try {
-      const branchPaths = await deps.getBranchChangedPaths(BASE_BRANCH, branch);
-      const allPages = extractPagesFromPaths(branchPaths);
+      const changedOnBranch = await deps.getBranchChangedPaths(BASE_BRANCH, branch);
+      if (changedOnBranch.length > 0) {
+        branchPaths = changedOnBranch;
+      }
+      const allPages = extractPagesFromPaths(changedOnBranch);
       if (allPages.length > 0) {
         prPages = allPages;
       }
     } catch {
-      // Keep prPages
+      // Keep runPaths / prPages
     }
   }
 
-  const title = formatPrTitle(task, backend, prPages);
+  const branchHighlights = options.formatPrHighlights?.(branchPaths);
+  const title = formatPrTitle(task, backend, prPages, branchHighlights?.titleSuffix);
+  const prBody = buildPrBody(options.prBodyDescription ?? "", branchHighlights?.markdown);
 
   const openPr = await deps.findOpenPr(branch);
   let targetPrNumber: number | undefined;
 
   if (!openPr) {
-    const prNumber = await deps.openPr(
-      branch,
-      title,
-      "Automated batch of newly-generated `status: \"pending\"` translation candidates. Review "
-      + "them on their live page (once deployed) with `?rsiReviewKey=<secret>` — this PR itself "
-      + "isn't the review surface, just what makes the candidates visible at all.",
-    );
+    const prNumber = await deps.openPr(branch, title, prBody);
     if (typeof prNumber === "number") {
       targetPrNumber = prNumber;
     } else {
@@ -346,14 +391,25 @@ export async function commitAndPushPendingCandidates(
     if (openPr.title !== title && deps.updatePrTitle) {
       await deps.updatePrTitle(openPr.number, title);
     }
+    if (branchHighlights?.markdown && openPr.body !== prBody && deps.updatePrBody) {
+      await deps.updatePrBody(openPr.number, prBody);
+    }
   }
 
-  if (targetPrNumber && deps.getDiffStats && deps.addPrComment && preCommitSha && postCommitSha) {
-    const diffStats = await deps.getDiffStats(preCommitSha, postCommitSha);
-    const stats = parseDiffStats(diffStats.diff ?? diffStats.numstat ?? "", diffStats.nameStatus);
-    if (stats.length > 0) {
-      const comment = formatDiffStatsTable(stats);
-      await deps.addPrComment(targetPrNumber, comment);
+  if (targetPrNumber && deps.addPrComment) {
+    const commentSections: string[] = [];
+    if (batchHighlights?.markdown) {
+      commentSections.push(batchHighlights.markdown);
+    }
+    if (deps.getDiffStats && preCommitSha && postCommitSha) {
+      const diffStats = await deps.getDiffStats(preCommitSha, postCommitSha);
+      const stats = parseDiffStats(diffStats.diff ?? diffStats.numstat ?? "", diffStats.nameStatus);
+      if (stats.length > 0) {
+        commentSections.push(formatDiffStatsTable(stats));
+      }
+    }
+    if (commentSections.length > 0) {
+      await deps.addPrComment(targetPrNumber, commentSections.join("\n\n"));
     }
   }
 }
@@ -370,9 +426,12 @@ async function runSubcommand(
   return execFileAsync(file, args, {maxBuffer: 50 * 1024 * 1024});
 }
 
-async function gitStatusPorcelainViaCli(debug = false): Promise<string> {
+async function gitStatusPorcelainViaCli(
+  managedPaths: string[],
+  debug = false,
+): Promise<string> {
   const {stdout} = await runSubcommand(
-    "git", ["status", "--porcelain", "--untracked-files=all", "--", ...MANAGED_PATHS], debug);
+    "git", ["status", "--porcelain", "--untracked-files=all", "--", ...managedPaths], debug);
   return stdout;
 }
 
@@ -383,11 +442,12 @@ async function currentBranchViaCli(debug = false): Promise<string> {
 
 async function findOpenPrViaGh(
   branch: string, debug = false,
-): Promise<{number: number; title?: string} | undefined> {
+): Promise<{number: number; title?: string; body?: string} | undefined> {
   const {stdout} = await runSubcommand("gh", [
-    "pr", "list", "--repo", REPO, "--head", branch, "--state", "open", "--json", "number,title",
+    "pr", "list", "--repo", REPO, "--head", branch, "--state", "open",
+    "--json", "number,title,body",
   ], debug);
-  const prs = JSON.parse(stdout) as Array<{number: number; title: string}>;
+  const prs = JSON.parse(stdout) as Array<{number: number; title: string; body?: string}>;
   return prs[0];
 }
 
@@ -407,18 +467,34 @@ export async function updateApiRequestHandlerTestsViaCli(debug = false): Promise
   }
 }
 
+export type UpdateApiTestsMode = boolean | "if-ai-additions-changed";
+
+async function shouldRunApiRequestHandlerTestUpdate(
+  mode: UpdateApiTestsMode,
+  debug: boolean,
+): Promise<boolean> {
+  if (mode === true) return true;
+  if (mode === false) return false;
+  const aiAdditionsStatus = await gitStatusPorcelainViaCli([AI_ADDITIONS_PATH], debug);
+  return aiAdditionsStatus.trim().length > 0;
+}
+
 export async function commitPendingStateViaCli(
   message: string,
   debug = false,
   updateTests: (debug?: boolean) => Promise<void> = updateApiRequestHandlerTestsViaCli,
+  managedPaths: string[] = DEFAULT_MANAGED_PATHS,
+  updateApiTestsMode: UpdateApiTestsMode = true,
 ): Promise<boolean> {
-  await updateTests(debug);
-  const existingManagedPaths = MANAGED_PATHS.filter(managedPath => fs.existsSync(managedPath));
+  if (await shouldRunApiRequestHandlerTestUpdate(updateApiTestsMode, debug)) {
+    await updateTests(debug);
+  }
+  const existingManagedPaths = managedPaths.filter(managedPath => fs.existsSync(managedPath));
   if (existingManagedPaths.length > 0) {
     await runSubcommand("git", ["add", ...existingManagedPaths], debug);
   }
   const {stdout: statusOutput} = await runSubcommand(
-    "git", ["status", "--porcelain", "--", ...MANAGED_PATHS], debug);
+    "git", ["status", "--porcelain", "--", ...managedPaths], debug);
   if (!statusOutput.trim()) {
     if (debug) {
       // eslint-disable-next-line no-console
@@ -453,6 +529,14 @@ async function updatePrTitleViaGh(
   ], debug);
 }
 
+async function updatePrBodyViaGh(
+  prNumber: number, body: string, debug = false,
+): Promise<void> {
+  await runSubcommand("gh", [
+    "api", `repos/${REPO}/pulls/${prNumber}`, "-X", "PATCH", "-f", `body=${body}`,
+  ], debug);
+}
+
 async function addPrCommentViaGh(
   prNumber: number, comment: string, debug = false,
 ): Promise<void> {
@@ -467,47 +551,54 @@ async function getCurrentHeadShaViaCli(debug = false): Promise<string> {
 }
 
 async function getDiffStatsViaCli(
-  fromRef: string, toRef: string, debug = false,
+  fromRef: string, toRef: string, managedPaths: string[], debug = false,
 ): Promise<{diff: string; numstat: string; nameStatus: string}> {
   // Pass -a (--text) so line-level hunks are still computed for precomputed JSON/JSONL files
   // marked `-diff` in .gitattributes.
   const {stdout: diff} = await runSubcommand(
-    "git", ["diff", "-a", "-U0", fromRef, toRef, "--", ...MANAGED_PATHS], debug);
+    "git", ["diff", "-a", "-U0", fromRef, toRef, "--", ...managedPaths], debug);
   const {stdout: numstat} = await runSubcommand(
-    "git", ["diff", "--numstat", fromRef, toRef, "--", ...MANAGED_PATHS], debug);
+    "git", ["diff", "--numstat", fromRef, toRef, "--", ...managedPaths], debug);
   const {stdout: nameStatus} = await runSubcommand(
-    "git", ["diff", "--name-status", fromRef, toRef, "--", ...MANAGED_PATHS], debug);
+    "git", ["diff", "--name-status", fromRef, toRef, "--", ...managedPaths], debug);
   return {diff, numstat, nameStatus};
 }
 
 async function getBranchChangedPathsViaCli(
-  baseBranch: string, _branch: string, debug = false,
+  baseBranch: string, _branch: string, managedPaths: string[], debug = false,
 ): Promise<string[]> {
   const {stdout} = await runSubcommand(
-    "git", ["diff", "--name-only", `origin/${baseBranch}...HEAD`, "--", ...MANAGED_PATHS], debug);
-  return stdout.split("\n").map(l => l.trim()).filter(Boolean);
+    "git", ["diff", "--name-only", `origin/${baseBranch}...HEAD`, "--", ...managedPaths], debug);
+  return stdout.split("\n").map(line => line.trim()).filter(line => line.length > 0);
 }
 
 export function makeRealCommitPendingDeps(options?: {
   debug?: boolean;
+  managedPaths?: string[];
+  updateApiTestsMode?: UpdateApiTestsMode;
   updateApiRequestHandlerTests?: (debug?: boolean) => Promise<void>;
 }): CommitPendingDeps {
   const debug = options?.debug ?? false;
+  const managedPaths = options?.managedPaths ?? DEFAULT_MANAGED_PATHS;
+  const updateApiTestsMode = options?.updateApiTestsMode ?? true;
   const updateTestsFunction = options?.updateApiRequestHandlerTests
     ?? updateApiRequestHandlerTestsViaCli;
   return {
-    gitStatusPorcelain: () => gitStatusPorcelainViaCli(debug),
+    gitStatusPorcelain: () => gitStatusPorcelainViaCli(managedPaths, debug),
     currentBranch: () => currentBranchViaCli(debug),
     findOpenPr: branch => findOpenPrViaGh(branch, debug),
-    commitPendingState: message => commitPendingStateViaCli(message, debug, updateTestsFunction),
+    commitPendingState: message => commitPendingStateViaCli(
+      message, debug, updateTestsFunction, managedPaths, updateApiTestsMode,
+    ),
     push: () => pushViaCli(debug),
     openPr: (branch, title, body) => openPrViaGh(branch, title, body, debug),
     updatePrTitle: (prNumber, title) => updatePrTitleViaGh(prNumber, title, debug),
+    updatePrBody: (prNumber, body) => updatePrBodyViaGh(prNumber, body, debug),
     addPrComment: (prNumber, comment) => addPrCommentViaGh(prNumber, comment, debug),
     getCurrentHeadSha: () => getCurrentHeadShaViaCli(debug),
-    getDiffStats: (fromRef, toRef) => getDiffStatsViaCli(fromRef, toRef, debug),
+    getDiffStats: (fromRef, toRef) => getDiffStatsViaCli(fromRef, toRef, managedPaths, debug),
     getBranchChangedPaths: (baseBranch, branch) => getBranchChangedPathsViaCli(
-      baseBranch, branch, debug),
+      baseBranch, branch, managedPaths, debug),
   };
 }
 

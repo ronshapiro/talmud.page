@@ -1,4 +1,5 @@
 import {
+  buildManagedPathsForTask,
   commitAndPushPendingCandidates,
   CommitPendingDeps,
   extractPagesFromPaths,
@@ -82,10 +83,11 @@ describe("mergeFileContent", () => {
 });
 
 describe("extractPagesFromPaths", () => {
-  test("extracts unique pages from ai_additions, generation_records, and context_usage_log", () => {
+  test("extracts unique pages from ai_additions, task output dirs, generation_records, and context_usage_log", () => {
     const paths = [
       "precomputed/ai_additions/Menachot/90a.json",
       "precomputed/ai_additions/Rosh Hashanah/10a.json",
+      "precomputed/rashi_tosafot_modern_hebrew/Zevachim/3a.json",
       "precomputed/rsi_state/generation_records/rashi_tosafot_translation/Berakhot/2a.json",
       "precomputed/rsi_state/context_usage_log/rashi_tosafot_translation/Chullin 2b.jsonl",
       "precomputed/rsi_state/context_usage_log.jsonl",
@@ -96,6 +98,7 @@ describe("extractPagesFromPaths", () => {
     expect(extractPagesFromPaths(paths)).toEqual([
       "Menachot 90a",
       "Rosh Hashanah 10a",
+      "Zevachim 3a",
       "Berakhot 2a",
       "Chullin 2b",
     ]);
@@ -449,7 +452,7 @@ describe("commitAndPushPendingCandidates", () => {
     expect(openPr).toHaveBeenCalledWith(
       "rsi-zevachim",
       "rashi_tosafot_translation | claude: Zevachim 16a",
-      expect.any(String),
+      "",
     );
     expect(addPrComment).toHaveBeenCalledWith(
       123,
@@ -521,7 +524,7 @@ describe("commitAndPushPendingCandidates", () => {
     expect(openPr).toHaveBeenCalledWith(
       "rsi-pesachim",
       "rashi_tosafot_translation | agy: Pesachim 3b-4a",
-      expect.any(String),
+      "",
     );
   });
 
@@ -579,6 +582,146 @@ describe("commitAndPushPendingCandidates", () => {
     expect(push).not.toHaveBeenCalled();
     expect(openPr).not.toHaveBeenCalled();
   });
+
+  test("includes task PR highlights loudly in PR title, body, and batch comment", async () => {
+    const commitPendingState = jest.fn(async (_message: string) => true);
+    const openPr = jest.fn(async (_branch: string, _title: string, _body: string) => 77);
+    const addPrComment = jest.fn();
+    const getCurrentHeadSha = jest.fn()
+      .mockResolvedValueOnce("sha1")
+      .mockResolvedValueOnce("sha2");
+    const getDiffStats = jest.fn(async () => ({
+      numstat: "10\t2\tprecomputed/rashi_tosafot_modern_hebrew/Berakhot/2a.json\n",
+      nameStatus: "M\tprecomputed/rashi_tosafot_modern_hebrew/Berakhot/2a.json\n",
+    }));
+
+    await commitAndPushPendingCandidates({
+      task: "rashi_tosafot_modern_hebrew",
+      backend: "agy",
+      prBodyDescription: "Modern Hebrew batch",
+      formatPrHighlights: () => ({
+        titleSuffix: "[⚠️ 1 English change]",
+        markdown: "> [!WARNING]\n> English changed on Rashi on Berakhot 2a:1:1",
+      }),
+    }, fakeDeps({
+      gitStatusPorcelain: async () => " M precomputed/rashi_tosafot_modern_hebrew/Berakhot/2a.json",
+      commitPendingState,
+      openPr,
+      addPrComment,
+      getCurrentHeadSha,
+      getDiffStats,
+    }));
+
+    expect(commitPendingState).toHaveBeenCalledWith(
+      "rashi_tosafot_modern_hebrew | agy: Berakhot 2a [⚠️ 1 English change]",
+    );
+    expect(openPr).toHaveBeenCalledWith(
+      "rsi-feature-branch",
+      "rashi_tosafot_modern_hebrew | agy: Berakhot 2a [⚠️ 1 English change]",
+      expect.stringContaining("> [!WARNING]\n> English changed on Rashi on Berakhot 2a:1:1"),
+    );
+    expect(addPrComment).toHaveBeenCalledWith(
+      77,
+      expect.stringContaining("> [!WARNING]\n> English changed on Rashi on Berakhot 2a:1:1"),
+    );
+    expect(addPrComment).toHaveBeenCalledWith(
+      77,
+      expect.stringContaining("### File Changes"),
+    );
+  });
+
+  test("updates existing PR body when branch highlights change", async () => {
+    const updatePrTitle = jest.fn();
+    const updatePrBody = jest.fn();
+    const addPrComment = jest.fn();
+
+    await commitAndPushPendingCandidates({
+      task: "rashi_tosafot_modern_hebrew",
+      backend: "agy",
+      prBodyDescription: "Modern Hebrew batch",
+      formatPrHighlights: () => ({
+        titleSuffix: "[⚠️ 2 English changes]",
+        markdown: "> [!WARNING]\n> 2 English translations modified",
+      }),
+    }, fakeDeps({
+      gitStatusPorcelain: async () => " M precomputed/rashi_tosafot_modern_hebrew/Berakhot/2b.json",
+      findOpenPr: async () => ({
+        number: 88,
+        title: "rashi_tosafot_modern_hebrew | agy: Berakhot 2a",
+        body: "Modern Hebrew batch",
+      }),
+      getBranchChangedPaths: async () => [
+        "precomputed/rashi_tosafot_modern_hebrew/Berakhot/2a.json",
+        "precomputed/rashi_tosafot_modern_hebrew/Berakhot/2b.json",
+      ],
+      updatePrTitle,
+      updatePrBody,
+      addPrComment,
+    }));
+
+    expect(updatePrTitle).toHaveBeenCalledWith(
+      88,
+      "rashi_tosafot_modern_hebrew | agy: Berakhot 2a-2b [⚠️ 2 English changes]",
+    );
+    expect(updatePrBody).toHaveBeenCalledWith(
+      88,
+      expect.stringContaining("> [!WARNING]\n> 2 English translations modified"),
+    );
+    expect(addPrComment).toHaveBeenCalledWith(
+      88,
+      "> [!WARNING]\n> 2 English translations modified",
+    );
+  });
+
+  test("omits separator when PR highlights are present without a base description", async () => {
+    const openPr = jest.fn(async (_branch: string, _title: string, _body: string) => 99);
+
+    await commitAndPushPendingCandidates({
+      task: "rashi_tosafot_modern_hebrew",
+      backend: "agy",
+      formatPrHighlights: () => ({
+        titleSuffix: "[⚠️ 1 English change]",
+        markdown: "> [!WARNING]\n> English changed",
+      }),
+    }, fakeDeps({
+      gitStatusPorcelain: async () => " M precomputed/rashi_tosafot_modern_hebrew/Berakhot/2a.json",
+      openPr,
+    }));
+
+    expect(openPr).toHaveBeenCalledWith(
+      "rsi-feature-branch",
+      "rashi_tosafot_modern_hebrew | agy: Berakhot 2a [⚠️ 1 English change]",
+      "> [!WARNING]\n> English changed",
+    );
+  });
+});
+
+describe("buildManagedPathsForTask", () => {
+  test("namespaces generation_records and context_usage_log by taskType", () => {
+    expect(buildManagedPathsForTask(
+      "rashi_tosafot_modern_hebrew",
+      ["precomputed/rashi_tosafot_modern_hebrew"],
+      false,
+    )).toEqual([
+      "precomputed/rashi_tosafot_modern_hebrew",
+      "precomputed/rsi_state/generation_records/rashi_tosafot_modern_hebrew",
+      "precomputed/rsi_state/context_usage_log/rashi_tosafot_modern_hebrew",
+    ]);
+  });
+
+  test("includes api_request_handler test data when ai_additions is managed", () => {
+    expect(buildManagedPathsForTask(
+      "rashi_tosafot_modern_hebrew",
+      ["precomputed/rashi_tosafot_modern_hebrew", "precomputed/ai_additions"],
+      false,
+    )).toEqual([
+      "precomputed/rashi_tosafot_modern_hebrew",
+      "precomputed/ai_additions",
+      "precomputed/rsi_state/generation_records/rashi_tosafot_modern_hebrew",
+      "precomputed/rsi_state/context_usage_log/rashi_tosafot_modern_hebrew",
+      "test_data/api_request_handler",
+    ]);
+  });
 });
 
 describe("makeRealCommitPendingDeps", () => {
@@ -596,15 +739,11 @@ describe("makeRealCommitPendingDeps", () => {
     const updateApiRequestHandlerTests = jest.fn(async () => {});
     const commitPendingDependencies = makeRealCommitPendingDeps({
       debug: false,
+      managedPaths: ["__nonexistent_test_managed_path__"],
       updateApiRequestHandlerTests,
     });
-    // We expect commitPendingState to invoke the update tests function first
-    try {
-      await commitPendingDependencies.commitPendingState("Test commit message");
-    } catch {
-      // Git commit may fail or succeed depending on repo state,
-      // but updateApiRequestHandlerTests should run
-    }
+    const committed = await commitPendingDependencies.commitPendingState("Test commit message");
+    expect(committed).toBe(false);
     expect(updateApiRequestHandlerTests).toHaveBeenCalledTimes(1);
   });
 
