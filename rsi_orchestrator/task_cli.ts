@@ -264,6 +264,7 @@ export async function runTaskCli<TCandidate extends TaskCandidate, TOutput>(
   }
 
   const managedPaths = buildManagedPathsForTask(
+    task.taskType,
     task.managedOutputPaths,
     task.updatesApiRequestHandlerTests !== false,
   );
