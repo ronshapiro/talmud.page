@@ -18,15 +18,16 @@ billing.
   scaffold a new task type or open a PR. That auto-implement step needs a settled task-type config
   format across more than one task type first; building it now would have nothing real to
   scaffold against. Until then, this gives you a triaged, annotated backlog to act on manually.
-- `rsi_task_types.ts` + `rsi_task_engine.ts` + `commentary_candidates.ts` + `precomputed/page_record_store.ts` — the
-  generic RSI task framework. Orchestrates queueing, sequential/parallel execution (`work_queue.ts`),
-  isolated temp-file logging and stuck/slow watchdogs (`parallel_logger.ts`), model routing,
-  long-thread sessions (`long_thread_session.ts`), bounded generate → validate → optional self-critique
-  retry loops, continuous 24h quota pacing, two-phase signal handling (`signal_handler.ts`),
-  generation-record staleness/needs-human tracking, context usage logging, and PR commits/highlights
-  (`commit_pending.ts`). Adding a new task of this shape only requires defining an
-  `RsiTaskDefinition<TCandidate, TOutput>` (prompts, parsing, optional deterministic validator /
-  critique, candidate discovery, and persistence) and registering it in `task_registry.ts`.
+- `rsi_task_types.ts` + `rsi_task_engine.ts` + `commentary_candidates.ts` + `commentary_task.ts` +
+  `precomputed/page_record_store.ts` — the generic RSI task framework. Orchestrates queueing,
+  sequential/parallel execution (`work_queue.ts`), isolated temp-file logging and stuck/slow
+  watchdogs (`parallel_logger.ts`), model routing, long-thread sessions (`long_thread_session.ts`),
+  worked-example retrieval and image placeholder handling (`commentary_task.ts`), bounded generate
+  → validate → optional self-critique retry loops, continuous 24h quota pacing, two-phase signal
+  handling (`signal_handler.ts`), generation-record staleness/needs-human tracking, context usage
+  logging, and task-scoped PR commits/highlights (`commit_pending.ts`). Adding a new commentary
+  task only requires calling `createCommentaryTask(...)` (prompts, validation, worked examples,
+  and persistence) and registering it in `task_registry.ts`.
 - `task_registry.ts` + `task_cli.ts` + `run_task_cli.ts` — central registry and shared CLI runner
   for every registered RSI task (`npx ts-node rsi_orchestrator/run_task_cli.ts --list-tasks` or
   `npx ts-node rsi_orchestrator/run_task_cli.ts <taskType> <BookName|all> [flags...]`). Kept
@@ -122,11 +123,9 @@ npx ts-node rsi_orchestrator/status_cli.ts needs-human --task rashi_tosafot_mode
 
 1. Create a storage helper with `new PageRecordStore<MyRecord>("precomputed/my_task")` (or reuse an
    existing store) and add prompt template(s) under `rsi_orchestrator/prompts/`.
-2. Define an `RsiTaskDefinition<TCandidate, TOutput>` in `rsi_orchestrator/<my_task>.ts`:
-   - `taskType`, `description`, `promptVersion`, `managedOutputPaths`
-   - `listCandidates`, `isFresh` (via `checkGenerationRecordFreshness`), `getSourceText`
-   - `buildGenerationPrompt`, `parseGenerationOutput`, optional `validateOutput`, optional
-     `buildCritiquePrompt`, `saveOutput`, and optional `formatPrHighlights`
+2. Define the task in `rsi_orchestrator/<my_task>.ts` via `createCommentaryTask(...)` (for
+   Rashi/Tosafot tasks) or `RsiTaskDefinition<TCandidate, TOutput>` (for other candidate shapes),
+   providing prompts, validation, persistence, and optional PR highlights.
 3. Register the task in `rsi_orchestrator/task_registry.ts` (and ignore its output directory in
    `.gcloudignore` / `.github/workflows/deploy-gcp.yml`). It immediately works with
    `run_task_cli.ts`, `status_cli.ts`, parallel execution, continuous quota pacing, signal

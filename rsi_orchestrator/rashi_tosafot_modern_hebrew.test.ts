@@ -7,20 +7,16 @@ import * as agentRunner from "./agent_runner";
 import {CommentaryCandidate} from "./commentary_candidates";
 import {
   collectEnglishChangesFromPaths,
-  continuationModernHebrewCritiquePrompt,
-  continuationModernHebrewGenerationPrompt,
-  critiqueModernHebrewViaAgent,
   formatEnglishChangePrHighlights,
-  generateModernHebrewViaAgent,
-  isFreshModernHebrewTranslation,
-  modernHebrewCritiquePrompt,
-  modernHebrewGenerationPrompt,
+} from "./modern_hebrew_pr_highlights";
+import {
   ModernHebrewGenerationOutput,
   rashiTosafotModernHebrewTask,
   saveModernHebrewOutput,
   TASK_TYPE,
   validateModernHebrewOutput,
 } from "./rashi_tosafot_modern_hebrew";
+import {runCritiqueAgentCall, runGenerateAgentCall} from "./rsi_task_engine";
 
 function makeCandidate(overrides: Partial<CommentaryCandidate> = {}): CommentaryCandidate {
   return {
@@ -187,7 +183,10 @@ describe("modern Hebrew prompts and reference context", () => {
       .mockReturnValue([]);
 
     try {
-      const {prompt} = modernHebrewGenerationPrompt(makeCandidate(), "Fix vocalization");
+      const {prompt} = rashiTosafotModernHebrewTask.buildGenerationPrompt(
+        makeCandidate(),
+        "Fix vocalization",
+      );
       const tasksIndex = prompt.indexOf("## Tasks");
       const examplesIndex = prompt.indexOf("## Worked examples");
       const targetIndex = prompt.indexOf("## Target commentary comment to translate into modern Hebrew");
@@ -202,7 +201,9 @@ describe("modern Hebrew prompts and reference context", () => {
       expect(prompt).toContain('Existing punctuated Hebrew (reference): <strong class="dibur-hamatchil">מתני\'</strong>');
       expect(prompt).toContain("Twenty-one blasts.");
 
-      const continuation = continuationModernHebrewGenerationPrompt(makeCandidate());
+      const continuation = rashiTosafotModernHebrewTask.buildContinuationGenerationPrompt!(
+        makeCandidate(),
+      );
       expect(continuation.prompt).toContain("Twenty-one blasts.");
     } finally {
       skeletonSpy.mockRestore();
@@ -223,12 +224,15 @@ describe("modern Hebrew prompts and reference context", () => {
         updatedEnglish: "New English.",
         englishChangeReason: "Fixed mistranslation of דוכתא.",
       };
-      const {prompt} = modernHebrewCritiquePrompt(makeCandidate(), output);
+      const {prompt} = rashiTosafotModernHebrewTask.buildCritiquePrompt!(makeCandidate(), output);
       expect(prompt).toContain("Existing English: Old English.");
       expect(prompt).toContain("Proposed updated English: New English.");
       expect(prompt).toContain("English change reason: Fixed mistranslation of דוכתא.");
 
-      const continuation = continuationModernHebrewCritiquePrompt(makeCandidate(), output);
+      const continuation = rashiTosafotModernHebrewTask.buildContinuationCritiquePrompt!(
+        makeCandidate(),
+        output,
+      );
       expect(continuation.prompt).toContain("Proposed updated English: New English.");
     } finally {
       aiEditsSpy.mockRestore();
@@ -401,16 +405,16 @@ describe("modern Hebrew agent flow and freshness", () => {
       });
 
     try {
-      expect(isFreshModernHebrewTranslation(makeCandidate())).toBe(true);
+      expect(rashiTosafotModernHebrewTask.isFresh(makeCandidate())).toBe(true);
       readModernSpy.mockReturnValue(undefined);
-      expect(isFreshModernHebrewTranslation(makeCandidate())).toBe(false);
+      expect(rashiTosafotModernHebrewTask.isFresh(makeCandidate())).toBe(false);
     } finally {
       readRecordSpy.mockRestore();
       readModernSpy.mockRestore();
     }
   });
 
-  test("generateModernHebrewViaAgent and critiqueModernHebrewViaAgent restore base64 images", async () => {
+  test("runGenerateAgentCall and runCritiqueAgentCall restore base64 images", async () => {
     const sampleBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhg"
       + "GAWjR9awAAAABJRU5ErkJggg==";
     const sampleDataUri = `data:image/png;base64,${sampleBase64}`;
@@ -443,15 +447,21 @@ describe("modern Hebrew agent flow and freshness", () => {
       const imageCandidate = makeCandidate({
         hebrewSource: `הגה"ה <img src="${sampleDataUri}"> ע"כ`,
       });
-      const generated = await generateModernHebrewViaAgent(imageCandidate, undefined, {
-        backend: "agy",
-      });
+      const generated = await runGenerateAgentCall(
+        rashiTosafotModernHebrewTask,
+        imageCandidate,
+        undefined,
+        {backend: "agy"},
+      );
       expect(mockRunner.mock.calls[0][0]).not.toContain(sampleBase64);
       expect(generated.output.modernHebrew).toContain(sampleDataUri);
 
-      const critique = await critiqueModernHebrewViaAgent(imageCandidate, generated.output, {
-        backend: "agy",
-      });
+      const critique = await runCritiqueAgentCall(
+        rashiTosafotModernHebrewTask,
+        imageCandidate,
+        generated.output,
+        {backend: "agy"},
+      );
       expect(critique.verdict.valid).toBe(true);
       expect(mockRunner.mock.calls[1][0]).not.toContain(sampleBase64);
     } finally {
