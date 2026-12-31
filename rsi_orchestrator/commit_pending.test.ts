@@ -451,7 +451,7 @@ describe("commitAndPushPendingCandidates", () => {
     expect(openPr).toHaveBeenCalledWith(
       "rsi-zevachim",
       "rashi_tosafot_translation | claude: Zevachim 16a",
-      expect.any(String),
+      "",
     );
     expect(addPrComment).toHaveBeenCalledWith(
       123,
@@ -523,7 +523,7 @@ describe("commitAndPushPendingCandidates", () => {
     expect(openPr).toHaveBeenCalledWith(
       "rsi-pesachim",
       "rashi_tosafot_translation | agy: Pesachim 3b-4a",
-      expect.any(String),
+      "",
     );
   });
 
@@ -669,6 +669,28 @@ describe("commitAndPushPendingCandidates", () => {
     expect(addPrComment).toHaveBeenCalledWith(
       88,
       "> [!WARNING]\n> 2 English translations modified",
+    );
+  });
+
+  test("omits separator when PR highlights are present without a base description", async () => {
+    const openPr = jest.fn(async (_branch: string, _title: string, _body: string) => 99);
+
+    await commitAndPushPendingCandidates({
+      task: "rashi_tosafot_modern_hebrew",
+      backend: "agy",
+      formatPrHighlights: () => ({
+        titleSuffix: "[⚠️ 1 English change]",
+        markdown: "> [!WARNING]\n> English changed",
+      }),
+    }, fakeDeps({
+      gitStatusPorcelain: async () => " M precomputed/rashi_tosafot_modern_hebrew/Berakhot/2a.json",
+      openPr,
+    }));
+
+    expect(openPr).toHaveBeenCalledWith(
+      "rsi-feature-branch",
+      "rashi_tosafot_modern_hebrew | agy: Berakhot 2a [⚠️ 1 English change]",
+      "> [!WARNING]\n> English changed",
     );
   });
 });
