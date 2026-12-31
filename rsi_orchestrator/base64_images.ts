@@ -198,19 +198,34 @@ export function restoreBase64Images(text: string, images: DecodedImage[]): strin
 }
 
 /**
+ * Restores any `IMAGE_PLACEHOLDER_N` tokens across the specified string fields of `record` back
+ * to their original `data:image/...;base64,...` strings.
+ */
+export function restoreBase64ImagesInFields<TRecord extends Record<never, unknown>>(
+  record: TRecord,
+  fieldNames: ReadonlyArray<keyof TRecord>,
+  images: DecodedImage[],
+): TRecord {
+  if (images.length === 0) return record;
+  const restoredRecord: TRecord = {...record};
+  for (const fieldName of fieldNames) {
+    const value = restoredRecord[fieldName];
+    if (typeof value === "string") {
+      (restoredRecord as Record<keyof TRecord, unknown>)[fieldName] = restoreBase64Images(
+        value,
+        images,
+      );
+    }
+  }
+  return restoredRecord;
+}
+
+/**
  * Restores any `IMAGE_PLACEHOLDER_N` tokens in `edit.hebrew` and `edit.english` back to their
  * original `data:image/...;base64,...` strings.
  */
 export function restoreBase64ImagesInEdit(edit: Edit, images: DecodedImage[]): Edit {
-  if (images.length === 0) return edit;
-  const restoredEdit: Edit = {...edit};
-  if (restoredEdit.hebrew !== undefined) {
-    restoredEdit.hebrew = restoreBase64Images(restoredEdit.hebrew, images);
-  }
-  if (restoredEdit.english !== undefined) {
-    restoredEdit.english = restoreBase64Images(restoredEdit.english, images);
-  }
-  return restoredEdit;
+  return restoreBase64ImagesInFields(edit, ["hebrew", "english"], images);
 }
 
 export interface ExtractedFieldsImages<TKeys extends string> {
