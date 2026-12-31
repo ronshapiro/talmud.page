@@ -1,33 +1,19 @@
 import {stripHebrewNonletters} from "../hebrew";
 import {stripAbbreviationMarkup, stripExplanations} from "../js/rashi_tosafot_formatting";
-import {aiEditsForPage, Edit, OUTPUT_DIR as AI_ADDITIONS_OUTPUT_DIR, writeAiEdit} from "../precomputed/ai_edits";
 import {
-  listPagesWithGenerationRecords,
-  readGenerationRecordsForPage,
-} from "../precomputed/rsi_state/generation_record";
-import {formatPageSkeleton} from "../precomputed/rsi_state/page_skeleton";
+  aiEditsForPage,
+  Edit,
+  OUTPUT_DIR as AI_ADDITIONS_OUTPUT_DIR,
+  writeAiEdit,
+} from "../precomputed/ai_edits";
+import {CommentaryCandidate, Commentator} from "./commentary_candidates";
 import {
-  extractBase64Images,
-  extractBase64ImagesForCritique,
-  formatCritiqueImagePlaceholderNote,
-  formatGenerationImagePlaceholderNote,
-  replaceBase64ImagesWithTempFileLocations,
-  restoreBase64ImagesInEdit,
-} from "./base64_images";
+  checkBalancedHtmlTag,
+  createCommentaryTask,
+  WorkedExampleField,
+} from "./commentary_task";
 import {
-  buildPageSkeletonOrThrow,
-  CommentaryCandidate,
-  Commentator,
-  listCommentaryCandidates,
-  listNeedsHumanCommentaryCandidates,
-  renderTargetComment,
-} from "./commentary_candidates";
-import {renderPrompt} from "./prompt_template";
-import {
-  checkGenerationRecordFreshness,
-  CONTEXT_FETCH_ALLOWED_TOOLS,
   generateTaskCandidate,
-  parseJsonResponse,
   recordTaskGeneration,
   recordTaskNeedsHuman,
   runCritiqueAgentCall,
@@ -37,16 +23,15 @@ import {
   CritiqueOutcome,
   ExhaustedAttemptsInfo,
   GeneratedOutput,
-  RsiTaskDefinition,
   TaskExecutionOptions,
   ValidationResult,
 } from "./rsi_task_types";
 
 /**
  * Translates and punctuates Rashi/Tosafot comments into English and punctuated Hebrew.
- * Built on the generic `RsiTaskDefinition` contract in `rsi_task_engine.ts` so all queueing,
- * parallelism, model routing, long-thread sessions, retries, continuous quota pacing, signal
- * handling, CLI flags, scheduling, and git/PR workflows are shared across tasks.
+ * Built on `createCommentaryTask` (`commentary_task.ts`) and `rsi_task_engine.ts` so all queueing,
+ * parallelism, model routing, long-thread sessions, worked-example retrieval, image placeholders,
+ * retries, continuous quota pacing, signal handling, CLI flags, and git/PR workflows are shared.
  */
 
 export const TASK_TYPE = "rashi_tosafot_translation";
@@ -120,13 +105,9 @@ export function verifyProposedHebrewWording(
     };
   }
 
-  const openingAbbreviationCount = (proposedHebrew.match(/<abbr\b[^>]*>/gi) ?? []).length;
-  const closingAbbreviationCount = (proposedHebrew.match(/<\/abbr>/gi) ?? []).length;
-  if (openingAbbreviationCount !== closingAbbreviationCount) {
-    return {
-      valid: false,
-      reason: `Mismatched <abbr> tags in proposed Hebrew (${openingAbbreviationCount} opening, ${closingAbbreviationCount} closing).`,
-    };
+  const balancedAbbreviationCheck = checkBalancedHtmlTag(proposedHebrew, "abbr", "proposed Hebrew");
+  if (!balancedAbbreviationCheck.valid) {
+    return balancedAbbreviationCheck;
   }
 
   const abbreviationWithoutTitleMatch = proposedHebrew.match(/<abbr(?!\s+title=)[^>]*>/gi);
@@ -179,202 +160,74 @@ export function validateTranslationEdit(
   return {valid: true};
 }
 
-export function isFreshTranslation(candidate: CommentaryCandidate): boolean {
-  return checkGenerationRecordFreshness(
-    TASK_TYPE,
-    candidate.page,
-    candidate.ref,
-    candidate.hebrewSource,
-    () => {
-      const edit = aiEditsForPage(candidate.page)?.[candidate.ref];
-      return (edit?.english?.trim().length ?? 0) > 0;
+const FALLBACK_WORKED_EXAMPLES: Record<Commentator, ReadonlyArray<WorkedExampleField>> = {
+  Rashi: [
+    {label: "Source Hebrew", value: "מתני' כ\"א תקיעות מפרש להו בפ' החליל"},
+    {
+      label: "Punctuated Hebrew",
+      value: "<strong class=\"dibur-hamatchil\">מתני'</strong> - "
+        + "<abbr title=\"עשרים ואחת\">כ\"א</abbr> תקיעות, <span class=\"explanation\">הגמרא</span> "
+        + "מפרש להו <abbr title=\"בפרק\">בפ'</abbr> החליל:",
     },
-  );
-}
-
-interface WorkedExample {
-  hebrewSource: string;
-  hebrew?: string;
-  english?: string;
-}
-
-const MAX_WORKED_EXAMPLES = 2;
-
-const FALLBACK_WORKED_EXAMPLE: Record<Commentator, WorkedExample> = {
-  Rashi: {
-    hebrewSource: "מתני' כ\"א תקיעות מפרש להו בפ' החליל",
-    hebrew: "<strong class=\"dibur-hamatchil\">מתני'</strong> - "
-      + "<abbr title=\"עשרים ואחת\">כ\"א</abbr> תקיעות, <span class=\"explanation\">הגמרא</span> "
-      + "מפרש להו <abbr title=\"בפרק\">בפ'</abbr> החליל:",
-    english: "<strong class=\"dibur-hamatchil\">The Mishnah:</strong> Twenty-one blasts — "
-      + "[the Gemara] explains them in the chapter [entitled] Hechalil:",
-  },
-  Tosafot: {
-    hebrewSource: "וכן משמע בכל דוכתא אא\"כ פירש",
-    hebrew: "<strong class=\"dibur-hamatchil\">וכן משמע</strong> - בכל דוכתא, "
-      + "<abbr title=\"אלא אם כן\">אא\"כ</abbr> פירש <span class=\"explanation\">רבו</span>:",
-    english: "<strong class=\"dibur-hamatchil\">And so it implies:</strong> in every place, "
-      + "unless [his teacher] explained otherwise.",
-  },
+    {
+      label: "English translation",
+      value: "<strong class=\"dibur-hamatchil\">The Mishnah:</strong> Twenty-one blasts — "
+        + "[the Gemara] explains them in the chapter [entitled] Hechalil:",
+    },
+  ],
+  Tosafot: [
+    {label: "Source Hebrew", value: "וכן משמע בכל דוכתא אא\"כ פירש"},
+    {
+      label: "Punctuated Hebrew",
+      value: "<strong class=\"dibur-hamatchil\">וכן משמע</strong> - בכל דוכתא, "
+        + "<abbr title=\"אלא אם כן\">אא\"כ</abbr> פירש <span class=\"explanation\">רבו</span>:",
+    },
+    {
+      label: "English translation",
+      value: "<strong class=\"dibur-hamatchil\">And so it implies:</strong> in every place, "
+        + "unless [his teacher] explained otherwise.",
+    },
+  ],
 };
 
-function findWorkedExamples(commentator: Commentator, excludeRef: string): WorkedExample[] {
-  const examples: WorkedExample[] = [];
-  for (const page of listPagesWithGenerationRecords(TASK_TYPE)) {
-    const edits = aiEditsForPage(page);
-    if (!edits) continue;
-    const records = readGenerationRecordsForPage(TASK_TYPE, page);
-    for (const [ref, record] of Object.entries(records)) {
-      if (record.needsHumanAttention) continue;
-      if (ref === excludeRef || !ref.startsWith(`${commentator} on `)) continue;
-      const edit = edits[ref];
-      if (!edit) continue;
-      examples.push({
-        hebrewSource: replaceBase64ImagesWithTempFileLocations(record.sourceText, {ref}),
-        hebrew: edit.hebrew !== undefined
-          ? replaceBase64ImagesWithTempFileLocations(edit.hebrew, {ref})
-          : undefined,
-        english: edit.english !== undefined
-          ? replaceBase64ImagesWithTempFileLocations(edit.english, {ref})
-          : undefined,
-      });
-      if (examples.length >= MAX_WORKED_EXAMPLES) return examples;
-    }
-  }
-  return examples;
-}
-
-function formatWorkedExamples(examples: WorkedExample[]): string {
-  return examples.map((example, i) => [
-    `Example ${i + 1}:`,
-    `  Source Hebrew: ${example.hebrewSource}`,
-    example.hebrew ? `  Punctuated Hebrew: ${example.hebrew}` : undefined,
-    example.english ? `  English translation: ${example.english}` : undefined,
-  ].filter((line): line is string => line !== undefined).join("\n")).join("\n\n");
-}
-
-export function generationPrompt(
-  candidate: CommentaryCandidate,
-  priorFeedback?: string,
-): string {
-  const skeleton = buildPageSkeletonOrThrow(candidate);
-  const examples = findWorkedExamples(candidate.commentator, candidate.ref);
-  const workedExamples = examples.length > 0
-    ? examples
-    : [FALLBACK_WORKED_EXAMPLE[candidate.commentator]];
-  const extractedImages = extractBase64Images(candidate.hebrewSource, {ref: candidate.ref});
-  const imageNote = formatGenerationImagePlaceholderNote(extractedImages.images);
-
-  return renderPrompt("translation_generation.md", {
-    workedExamples: formatWorkedExamples(workedExamples),
-    pageIndex: formatPageSkeleton(skeleton),
-    targetComment: renderTargetComment(candidate, extractedImages.textWithPlaceholders, imageNote),
-    priorFeedback: priorFeedback
-      && `Your previous attempt was rejected for this reason — fix it: ${priorFeedback}`,
-  });
-}
-
-export function continuationGenerationPrompt(candidate: CommentaryCandidate): string {
-  const {textWithPlaceholders, images} = extractBase64Images(
-    candidate.hebrewSource,
-    {ref: candidate.ref},
-  );
-  const imageNote = formatGenerationImagePlaceholderNote(images);
-  return renderPrompt("translation_continuation.md", {
-    targetComment: renderTargetComment(candidate, textWithPlaceholders, imageNote),
-  });
-}
-
-export function critiquePrompt(candidate: CommentaryCandidate, edit: Edit): string {
-  const {
-    originalHebrewWithPlaceholders,
-    proposedHebrewWithPlaceholders,
-    proposedEnglishWithPlaceholders,
-    images,
-  } = extractBase64ImagesForCritique(candidate.hebrewSource, edit, candidate.ref);
-  const imageNote = formatCritiqueImagePlaceholderNote(images);
-
-  return renderPrompt("translation_critique.md", {
-    commentRef: candidate.ref,
-    originalHebrew: originalHebrewWithPlaceholders,
-    proposedHebrew: proposedHebrewWithPlaceholders,
-    proposedEnglish: proposedEnglishWithPlaceholders,
-    imageNote,
-  });
-}
-
-export function continuationCritiquePrompt(candidate: CommentaryCandidate, edit: Edit): string {
-  const {
-    originalHebrewWithPlaceholders,
-    proposedHebrewWithPlaceholders,
-    proposedEnglishWithPlaceholders,
-    images,
-  } = extractBase64ImagesForCritique(candidate.hebrewSource, edit, candidate.ref);
-  const imageNote = formatCritiqueImagePlaceholderNote(images);
-  return renderPrompt("critique_continuation.md", {
-    commentRef: candidate.ref,
-    originalHebrew: originalHebrewWithPlaceholders,
-    proposedHebrew: proposedHebrewWithPlaceholders,
-    proposedEnglish: proposedEnglishWithPlaceholders,
-    imageNote,
-  });
-}
-
-export const rashiTosafotTranslationTask: RsiTaskDefinition<CommentaryCandidate, Edit> = {
+export const rashiTosafotTranslationTask = createCommentaryTask<Edit, Record<string, Edit>>({
   taskType: TASK_TYPE,
   description: "Translate and punctuate Rashi and Tosafot comments into English",
   promptVersion: PROMPT_VERSION,
   managedOutputPaths: [AI_ADDITIONS_OUTPUT_DIR],
   updatesApiRequestHandlerTests: true,
-  allowedTools: CONTEXT_FETCH_ALLOWED_TOOLS,
-  listCandidates: scope => listCommentaryCandidates(scope),
-  listNeedsHumanCandidates: (scope, attemptedRefs) => (
-    listNeedsHumanCommentaryCandidates(TASK_TYPE, scope, attemptedRefs)
-  ),
-  isFresh: isFreshTranslation,
-  getSourceText: candidate => candidate.hebrewSource,
-  buildGenerationPrompt: (candidate, priorFeedback) => {
-    const {images} = extractBase64Images(candidate.hebrewSource, {ref: candidate.ref});
-    return {
-      prompt: generationPrompt(candidate, priorFeedback),
-      images,
-    };
+  expectedJsonDescription: 'a JSON object with "hebrew" and/or "english" string fields',
+  outputImageFields: ["hebrew", "english"],
+  prompts: {
+    generation: "translation_generation.md",
+    continuationGeneration: "translation_continuation.md",
+    critique: "translation_critique.md",
+    continuationCritique: "critique_continuation.md",
   },
-  buildContinuationGenerationPrompt: candidate => {
-    const {images} = extractBase64Images(candidate.hebrewSource, {ref: candidate.ref});
-    return {
-      prompt: continuationGenerationPrompt(candidate),
-      images,
-    };
+  hasExistingOutput: candidate => {
+    const edit = aiEditsForPage(candidate.page)?.[candidate.ref];
+    return (edit?.english?.trim().length ?? 0) > 0;
   },
-  parseGenerationOutput: (rawText, _candidate, images) => {
-    const parsedEdit = parseJsonResponse<Edit>(rawText);
-    return restoreBase64ImagesInEdit(parsedEdit, images);
+  loadWorkedExamplePageData: aiEditsForPage,
+  buildWorkedExample: (edits, ref, sourceText) => {
+    const edit = edits[ref];
+    if (!edit) return undefined;
+    return [
+      {label: "Source Hebrew", value: sourceText},
+      {label: "Punctuated Hebrew", value: edit.hebrew},
+      {label: "English translation", value: edit.english},
+    ];
   },
-  normalizeOutput: (candidate, edit) => {
-    const {images} = extractBase64Images(candidate.hebrewSource, {ref: candidate.ref});
-    return images.length > 0 ? restoreBase64ImagesInEdit(edit, images) : edit;
-  },
-  formatParseErrorFeedback: error => (
-    `Your previous response errored rather than producing a usable result: ${error}. `
-    + 'Respond with ONLY a JSON object with "hebrew" and/or "english" string fields — '
-    + "no other text."
-  ),
+  fallbackWorkedExamples: FALLBACK_WORKED_EXAMPLES,
+  critiqueImageFields: (_candidate, edit) => ({
+    proposedHebrew: edit.hebrew,
+    proposedEnglish: edit.english,
+  }),
+  critiquePromptParams: (_candidate, _edit, textsWithPlaceholders) => ({
+    proposedHebrew: textsWithPlaceholders.proposedHebrew ?? "(unchanged)",
+    proposedEnglish: textsWithPlaceholders.proposedEnglish ?? "(none)",
+  }),
   validateOutput: validateTranslationEdit,
-  buildCritiquePrompt: (candidate, edit) => {
-    const {images} = extractBase64ImagesForCritique(candidate.hebrewSource, edit, candidate.ref);
-    return {
-      prompt: critiquePrompt(candidate, edit),
-      images,
-    };
-  },
-  buildContinuationCritiquePrompt: (candidate, edit) => {
-    const {images} = extractBase64ImagesForCritique(candidate.hebrewSource, edit, candidate.ref);
-    return {
-      prompt: continuationCritiquePrompt(candidate, edit),
-      images,
-    };
-  },
   saveOutput: (candidate, generated) => {
     const pendingEdit: Edit = {
       ...generated.output,
@@ -383,7 +236,30 @@ export const rashiTosafotTranslationTask: RsiTaskDefinition<CommentaryCandidate,
     };
     writeAiEdit(candidate.page, candidate.ref, pendingEdit);
   },
-};
+});
+
+export function isFreshTranslation(candidate: CommentaryCandidate): boolean {
+  return rashiTosafotTranslationTask.isFresh(candidate);
+}
+
+export function generationPrompt(
+  candidate: CommentaryCandidate,
+  priorFeedback?: string,
+): string {
+  return rashiTosafotTranslationTask.buildGenerationPrompt(candidate, priorFeedback).prompt;
+}
+
+export function continuationGenerationPrompt(candidate: CommentaryCandidate): string {
+  return rashiTosafotTranslationTask.buildContinuationGenerationPrompt!(candidate).prompt;
+}
+
+export function critiquePrompt(candidate: CommentaryCandidate, edit: Edit): string {
+  return rashiTosafotTranslationTask.buildCritiquePrompt!(candidate, edit).prompt;
+}
+
+export function continuationCritiquePrompt(candidate: CommentaryCandidate, edit: Edit): string {
+  return rashiTosafotTranslationTask.buildContinuationCritiquePrompt!(candidate, edit).prompt;
+}
 
 export function generateViaAgent(
   candidate: CommentaryCandidate,

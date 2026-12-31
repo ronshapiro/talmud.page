@@ -103,6 +103,7 @@ async function main(): Promise<void> {
     if (!task) continue;
     const {backend} = getTaskModelConfig(taskType);
     const managedPaths = buildManagedPathsForTask(
+      task.taskType,
       task.managedOutputPaths,
       task.updatesApiRequestHandlerTests !== false,
     );
