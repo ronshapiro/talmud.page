@@ -43,6 +43,24 @@ export const books: Record<string, Book> = {
     "isMasechet": true,
     "start": "2a"
   },
+  "BedtimeShemaAshkenaz": {
+    "end": "Adon Olam",
+    "hebrewName": "קריאת שמע על המיטה - אשכנז",
+    "isMasechet": false,
+    "start": "Ribono Shel Olam"
+  },
+  "BedtimeShemaEdotHaMizrach": {
+    "end": "Closing Verses",
+    "hebrewName": "קריאת שמע על המיטה - עדות המזרח",
+    "isMasechet": false,
+    "start": "Leshem Yichud"
+  },
+  "BedtimeShemaSefard": {
+    "end": "Adon Olam",
+    "hebrewName": "קריאת שמע על המיטה - ספרד",
+    "isMasechet": false,
+    "start": "Ribono Shel Olam"
+  },
   "Beitzah": {
     "end": "40b",
     "hebrewName": "ביצה",

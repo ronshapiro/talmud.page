@@ -428,6 +428,7 @@ const onSelectionChange = () => {
       window.location.pathname.startsWith("/Siddur")
         || window.location.pathname.startsWith("/BirkatHamazon")
         || window.location.pathname.startsWith("/MinchaShort")
+        || window.location.pathname.startsWith("/BedtimeShema")
     );
   })();
   // TODO(language): localizeRef

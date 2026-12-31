@@ -1,18 +1,31 @@
 import {JewishCalendar} from "kosher-zmanim";
+import {DateTime} from "luxon";
 import {range} from "underscore";
 
 export const IS_NATIONAL_TRAGEDY = false;
 
 const FRIDAY_DAY_OF_WEEK = 6;
+const NOON_HOUR = 12;
 const AVINU_MALKENU_PREFIX = "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu ";
 
 function refRange(prefix: string, startIndex: number, endIndex: number): string[] {
   return range(startIndex, endIndex + 1).map(index => prefix + index);
 }
 
+function isIsraelTimeZone(): boolean {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Jerusalem";
+}
+
+function createHebrewDate(civilDate: DateTime, inIsrael: boolean): JewishCalendar {
+  const date = new JewishCalendar(civilDate);
+  date.setInIsrael(inIsrael);
+  date.setUseModernHolidays(true);
+  return date;
+}
+
 export function getHebrewDate(): JewishCalendar {
   const date = new JewishCalendar();
-  date.setInIsrael(Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Jerusalem");
+  date.setInIsrael(isIsraelTimeZone());
   date.setUseModernHolidays(true);
   return date;
 }
@@ -98,4 +111,42 @@ export function minchaTehilimSection(
     return "Psalm_102";
   }
   return "Psalm_67";
+}
+
+export interface BedtimeHebrewNight {
+  nightDate: JewishCalendar;
+  precedingDayDate: JewishCalendar;
+  beforeMidnight: boolean;
+}
+
+export function getBedtimeHebrewNight(
+  now: DateTime = DateTime.local(),
+  inIsrael: boolean = isIsraelTimeZone(),
+): BedtimeHebrewNight {
+  const beforeMidnight = now.hour >= NOON_HOUR;
+  if (beforeMidnight) {
+    return {
+      nightDate: createHebrewDate(now.plus({days: 1}), inIsrael),
+      precedingDayDate: createHebrewDate(now, inIsrael),
+      beforeMidnight: true,
+    };
+  }
+  return {
+    nightDate: createHebrewDate(now, inIsrael),
+    precedingDayDate: createHebrewDate(now.minus({days: 1}), inIsrael),
+    beforeMidnight: false,
+  };
+}
+
+export function omitViduiAtBedtime(
+  night: BedtimeHebrewNight = getBedtimeHebrewNight(),
+): boolean {
+  return omitTachanun(night.nightDate)
+    || (night.beforeMidnight && omitTachanun(night.precedingDayDate));
+}
+
+export function anaBechoachNightOfWeek(
+  night: BedtimeHebrewNight = getBedtimeHebrewNight(),
+): number {
+  return night.nightDate.getDayOfWeek();
 }

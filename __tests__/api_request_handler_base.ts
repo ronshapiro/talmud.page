@@ -59,6 +59,22 @@ export const testPages = [
   new TestPage("MinchaShortEdotHaMizrach", "Modim_DeRabanan"),
   new TestPage("MinchaShortEdotHaMizrach", "Tachanun"),
   new TestPage("MinchaShortEdotHaMizrach", "Psalm_102"),
+  new TestPage("BedtimeShemaAshkenaz", "Ribono_Shel_Olam"),
+  new TestPage("BedtimeShemaAshkenaz", "Hamapil"),
+  new TestPage("BedtimeShemaAshkenaz", "Psalm_91"),
+  new TestPage("BedtimeShemaAshkenaz", "Hashkivenu"),
+  new TestPage("BedtimeShemaAshkenaz", "Adon_Olam"),
+  new TestPage("BedtimeShemaSefard", "Ribono_Shel_Olam"),
+  new TestPage("BedtimeShemaSefard", "Hamapil"),
+  new TestPage("BedtimeShemaSefard", "Shema"),
+  new TestPage("BedtimeShemaSefard", "Hashkivenu"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Leshem_Yichud"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Hamapil"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Verses_of_Protection"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Psalm_91"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Vidui"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Ana_Bechoach"),
+  new TestPage("BedtimeShemaEdotHaMizrach", "Closing_Verses"),
 ];
 
 // Ignore any unhandled exceptions, this should be addressed elsewhere anyway.

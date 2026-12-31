@@ -1154,6 +1154,58 @@ export const browseIndex: BrowseIndex = {
         "119a"
       ]
     },
+    "BedtimeShemaAshkenaz": {
+      "canonicalName": "BedtimeShemaAshkenaz",
+      "hebrewName": "קריאת שמע על המיטה - אשכנז",
+      "indexCategory": "Prayer",
+      "indexSubcategoryHebrewTitle": "קריאת שמע על המיטה - אשכנז",
+      "indexSubcategoryTitle": "BedtimeShemaAshkenaz",
+      "sections": [
+        "Ribono Shel Olam",
+        "Hamapil",
+        "Shema",
+        "Psalm 91",
+        "Psalm 3",
+        "Hashkivenu",
+        "Verses of Protection",
+        "Adon Olam"
+      ]
+    },
+    "BedtimeShemaEdotHaMizrach": {
+      "canonicalName": "BedtimeShemaEdotHaMizrach",
+      "hebrewName": "קריאת שמע על המיטה - עדות המזרח",
+      "indexCategory": "Prayer",
+      "indexSubcategoryHebrewTitle": "קריאת שמע על המיטה - עדות המזרח",
+      "indexSubcategoryTitle": "BedtimeShemaEdotHaMizrach",
+      "sections": [
+        "Leshem Yichud",
+        "Ribono Shel Olam",
+        "Hamapil",
+        "Shema",
+        "Verses of Protection",
+        "Psalm 91",
+        "Vidui",
+        "Ana Bechoach",
+        "Closing Verses"
+      ]
+    },
+    "BedtimeShemaSefard": {
+      "canonicalName": "BedtimeShemaSefard",
+      "hebrewName": "קריאת שמע על המיטה - ספרד",
+      "indexCategory": "Prayer",
+      "indexSubcategoryHebrewTitle": "קריאת שמע על המיטה - ספרד",
+      "indexSubcategoryTitle": "BedtimeShemaSefard",
+      "sections": [
+        "Ribono Shel Olam",
+        "Hamapil",
+        "Shema",
+        "Psalm 91",
+        "Psalm 3",
+        "Hashkivenu",
+        "Verses of Protection",
+        "Adon Olam"
+      ]
+    },
     "Beitzah": {
       "canonicalName": "Beitzah",
       "hebrewName": "ביצה",
@@ -12132,7 +12184,10 @@ export const browseIndex: BrowseIndex = {
         "BirkatHamazon",
         "MinchaShortAshkenaz",
         "MinchaShortSefard",
-        "MinchaShortEdotHaMizrach"
+        "MinchaShortEdotHaMizrach",
+        "BedtimeShemaAshkenaz",
+        "BedtimeShemaSefard",
+        "BedtimeShemaEdotHaMizrach"
       ]
     },
     "Proverbs": {

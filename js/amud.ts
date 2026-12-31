@@ -1,5 +1,7 @@
 import {books} from "./books";
 import {
+  BEDTIME_SHEMA_ASHKENAZ_SEFARD_SECTIONS,
+  BEDTIME_SHEMA_EDOT_HAMIZRACH_SECTIONS,
   BIRKAT_HAMAZON_SECTIONS,
   MINCHA_SHORT_SECTIONS,
   SIDDUR_ASHKENAZ_SECTIONS,
@@ -42,6 +44,12 @@ const HARD_CODED_SECTIONS: Record<string, [string[], string]> = {
   MinchaShortAshkenaz: [MINCHA_SHORT_SECTIONS, "Mincha Short - Ashkenaz"],
   MinchaShortSefard: [MINCHA_SHORT_SECTIONS, "Mincha Short - Sefard"],
   MinchaShortEdotHaMizrach: [MINCHA_SHORT_SECTIONS, "Mincha Short - Edot HaMizrach"],
+  BedtimeShemaAshkenaz: [BEDTIME_SHEMA_ASHKENAZ_SEFARD_SECTIONS, "Bedtime Shema - Ashkenaz"],
+  BedtimeShemaSefard: [BEDTIME_SHEMA_ASHKENAZ_SEFARD_SECTIONS, "Bedtime Shema - Sefard"],
+  BedtimeShemaEdotHaMizrach: [
+    BEDTIME_SHEMA_EDOT_HAMIZRACH_SECTIONS,
+    "Bedtime Shema - Edot HaMizrach",
+  ],
 };
 
 export function tryReadHardcodedSections(): string[] | undefined {

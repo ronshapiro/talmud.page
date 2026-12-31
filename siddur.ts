@@ -63,6 +63,12 @@ export const DONT_MAKE_INTO_EXPLANATIONS = new Set([
   "Siddur Ashkenaz, Berachot, Birkat HaMazon 59",
   "Siddur Ashkenaz, Berachot, Birkat HaMazon 62",
   "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Healing 3",
+  "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 20",
+  "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 26",
+  "Siddur Edot HaMizrach, Bedtime Shema 10",
+  "Siddur Edot HaMizrach, Bedtime Shema 21",
+  ..._.range(22, 29).map(index => `Siddur Edot HaMizrach, Bedtime Shema ${index}`),
+  "Siddur Edot HaMizrach, Bedtime Shema 29",
 ].concat(Array.from(SIDDUR_DEFAULT_MERGE_WITH_NEXT)));
 
 function akedah(ashkenaz: boolean): RefPiece[] {
@@ -701,6 +707,156 @@ export const MINCHA_SHORT_REFS_EDOT_HAMIZRACH: Record<string, RefPiece[]> = {
   ],
   ...MINCHA_SHORT_TEHILIM_REFS,
 };
+
+const BEDTIME_SHEMA_SHARED_ASHKENAZ_SEFARD_VERSES: Record<string, RefPiece[]> = {
+  "Psalm 91": [
+    "Psalms 90:17",
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Psalms 91:1-16", true),
+    "Psalms 91:16",
+  ],
+  "Psalm 3": [
+    new MergeRefsByDefault("Psalms 3:2-9"),
+  ],
+};
+
+const BEDTIME_SHEMA_VERSES_OF_PROTECTION_ASHKENAZ_SEFARD: RefPiece[] = [
+  "Genesis 48:16",
+  SEGMENT_SEPERATOR_REF,
+  "Exodus 15:26",
+  SEGMENT_SEPERATOR_REF,
+  "Zechariah 3:2",
+  SEGMENT_SEPERATOR_REF,
+  new MergeRefsByDefault("Song of Songs 3:7-8"),
+  SEGMENT_SEPERATOR_REF,
+  "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 20",
+  new MergeRefsByDefault("Numbers 6:24-26"),
+  SEGMENT_SEPERATOR_REF,
+  "Psalms 121:4",
+  SEGMENT_SEPERATOR_REF,
+  "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 23",
+  SEGMENT_SEPERATOR_REF,
+  "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 24",
+  SEGMENT_SEPERATOR_REF,
+  new MergeRefsByDefault("Psalms 128:1-6"),
+  SEGMENT_SEPERATOR_REF,
+  "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 26",
+  "Psalms 4:5",
+];
+
+export const BEDTIME_SHEMA_REFS_ASHKENAZ: Record<string, RefPiece[]> = {
+  "Ribono Shel Olam": [
+    "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 1",
+  ],
+  "Hamapil": [
+    "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 2",
+  ],
+  "Shema": [
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 2",
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 4",
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 3",
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 5",
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Deuteronomy 6:5-9"),
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Deuteronomy 11:13-21"),
+    SEGMENT_SEPERATOR_REF,
+    ..._.range(37, 42).map(x => new MergeWithNext(`Numbers 15:${x}`)),
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 9-10",
+  ],
+  ...BEDTIME_SHEMA_SHARED_ASHKENAZ_SEFARD_VERSES,
+  "Hashkivenu": [
+    "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 13",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 14",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 15",
+  ],
+  "Verses of Protection": BEDTIME_SHEMA_VERSES_OF_PROTECTION_ASHKENAZ_SEFARD,
+  "Adon Olam": [
+    "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita 28-37",
+  ],
+};
+
+export const BEDTIME_SHEMA_REFS_SEFARD: Record<string, RefPiece[]> = {
+  "Ribono Shel Olam": [
+    "Siddur Sefard, Bedtime Shema 1",
+  ],
+  "Hamapil": [
+    "Siddur Sefard, Bedtime Shema 2",
+  ],
+  "Shema": [
+    "Siddur Sefard, Bedtime Shema 3",
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 2",
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 4",
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 3",
+    "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 5",
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Deuteronomy 6:5-9"),
+  ],
+  ...BEDTIME_SHEMA_SHARED_ASHKENAZ_SEFARD_VERSES,
+  "Hashkivenu": [
+    "Siddur Sefard, Bedtime Shema 12",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Sefard, Bedtime Shema 13",
+    SEGMENT_SEPERATOR_REF,
+    "Siddur Sefard, Bedtime Shema 14",
+  ],
+  "Verses of Protection": BEDTIME_SHEMA_VERSES_OF_PROTECTION_ASHKENAZ_SEFARD,
+  "Adon Olam": [
+    "Siddur Sefard, Bedtime Shema 27-36",
+  ],
+};
+
+export const BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH: Record<string, RefPiece[]> = {
+  "Leshem Yichud": [
+    "Siddur Edot HaMizrach, Bedtime Shema 2",
+    "Siddur Edot HaMizrach, Bedtime Shema 3",
+  ],
+  "Ribono Shel Olam": [
+    "Siddur Edot HaMizrach, Bedtime Shema 5",
+  ],
+  "Hamapil": [
+    "Siddur Edot HaMizrach, Bedtime Shema 6",
+    "Siddur Edot HaMizrach, Bedtime Shema 7",
+  ],
+  "Shema": [
+    "Siddur Edot HaMizrach, Bedtime Shema 8",
+    "Siddur Edot HaMizrach, Bedtime Shema 9",
+    "Siddur Edot HaMizrach, Bedtime Shema 10",
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Deuteronomy 6:5-9"),
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Deuteronomy 11:13-21"),
+    SEGMENT_SEPERATOR_REF,
+    ..._.range(37, 42).map(x => new MergeWithNext(`Numbers 15:${x}`)),
+    "Siddur Edot HaMizrach, Bedtime Shema 14",
+  ],
+  "Verses of Protection": [
+    new MergeRefsByDefault("Psalms 149:5-6"),
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Song of Songs 3:7-8"),
+    SEGMENT_SEPERATOR_REF,
+    new MergeRefsByDefault("Numbers 6:24-26"),
+  ],
+  "Psalm 91": [
+    new MergeRefsByDefault("Psalms 91:1-8", true),
+    "Psalms 91:9",
+  ],
+  "Vidui": [
+    "Siddur Edot HaMizrach, Bedtime Shema 19",
+    "Siddur Edot HaMizrach, Weekday Mincha, Vidui 2",
+  ],
+  "Ana Bechoach": [
+    "Siddur Edot HaMizrach, Bedtime Shema 21",
+    "Siddur Edot HaMizrach, Bedtime Shema 22-28",
+    "Siddur Edot HaMizrach, Bedtime Shema 29",
+  ],
+  "Closing Verses": [
+    new MergeWithNext("Psalms 102:14"),
+    "Psalms 31:6",
+  ],
+};
 /* eslint-enable quote-props, dot-notation */
 
 function mergePairs(
@@ -865,6 +1021,9 @@ export const SIDDUR_IGNORED_COMMENTARIES: Record<string, string[]> = {
   "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 5": [
     "Numbers 15:35-41",
   ],
+  "Siddur Edot HaMizrach, Bedtime Shema 9": [
+    "Deuteronomy 6:4",
+  ],
 };
 
 export const UNSMALL_REFS = new Set([
@@ -872,12 +1031,14 @@ export const UNSMALL_REFS = new Set([
   "Siddur Sefard, Weekday Shacharit, Amidah 68",
   "Siddur Sefard, Weekday Shacharit, Amidah 119",
   "Siddur Edot HaMizrach, Weekday Mincha, Amida 45",
+  "Siddur Edot HaMizrach, Bedtime Shema 3",
 ]);
 
 export const REALLY_BIG_TEXT_REFS = new Set([
   "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Barchu 3",
   "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema 3",
   "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Sovereignty of Heaven 5",
+  "Siddur Edot HaMizrach, Bedtime Shema 9",
 ]);
 
 
@@ -1018,6 +1179,54 @@ export const ENGLISH_TEXT_REPLACEMENTS: Record<string, [string | RegExp, string]
   "Siddur Edot HaMizrach, Weekday Mincha, Amida 45": [
     [/^Thanks Of the rabbis[^)]*\)\s*/, ""],
   ],
+  "Siddur Edot HaMizrach, Bedtime Shema 2": [
+    [
+      /^[\S\s]*$/,
+      "If one stays awake past midnight, one should recite the Bedtime Shema half an hour before midnight; if one forgot to recite it before midnight, one may still recite the entire Bedtime Shema after midnight (Rav Pe'alim Part 2, Section 2).",
+    ],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 6": [
+    [
+      /^[\S\s]*$/,
+      "In this blessing, one does not pronounce God's Name and Kingship aloud, but rather meditates on them in one's heart.",
+    ],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 19": [
+    [
+      /^[\S\s]*$/,
+      "Stand and recite Vidui (confession), bowing one's head and striking one's chest with each word. It is omitted on Shabbat night and other days when Tachanun is not said, as well as on Motzaei Shabbat, Motzaei Yom Tov, and Motzaei Rosh Chodesh until midnight.",
+    ],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 21": [
+    [
+      /^[\S\s]*$/,
+      'Afterwards recite all of "Ana Bechoach" every night, and upon finishing it repeat the verse corresponding to that night three times:',
+    ],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 22": [
+    [/^[\S\s]*$/, "<small>Night 1:</small> Please, by the force of Your great right hand, release the bound one."],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 23": [
+    [/^[\S\s]*$/, "<small>Night 2:</small> Accept the prayer of Your people; strengthen us, purify us, Awesome One!"],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 24": [
+    [/^[\S\s]*$/, "<small>Night 3:</small> Please, Mighty One, those who seek Your Unity, preserve them like the pupil of Your eye."],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 25": [
+    [/^[\S\s]*$/, "<small>Night 4:</small> Bless them, purify them, have compassion on them; Your righteousness may You always bestow upon them."],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 26": [
+    [/^[\S\s]*$/, "<small>Night 5:</small> Mighty, Holy One, in Your abundant goodness, lead Your community."],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 27": [
+    [/^[\S\s]*$/, "<small>Night 6:</small> Unique One, Exalted, turn to Your people who are mindful of Your holiness."],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 28": [
+    [/^[\S\s]*$/, "<small>Shabbat Night:</small> Accept our prayer and hear our cry, You Who knows hidden thoughts."],
+  ],
+  "Siddur Edot HaMizrach, Bedtime Shema 29": [
+    [/^[\S\s]*$/, "(Silently) Blessed is His Name, Whose glorious kingdom is forever and ever."],
+  ],
 };
 
 export const KEEP_TROPE_REFS = new Set([
@@ -1026,6 +1235,7 @@ export const KEEP_TROPE_REFS = new Set([
   ..._.range(37, 42).map(x => `Numbers 15:${x}`),
   "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Vidui and 13 Middot 8",
   "Siddur Edot HaMizrach, Weekday Mincha, Vidui 4",
+  "Siddur Edot HaMizrach, Bedtime Shema 9",
 ]);
 
 export const SMALLIFY_REFS = new Set([
@@ -1054,6 +1264,9 @@ for (const page of [
   MINCHA_SHORT_REFS_ASHKENAZ,
   MINCHA_SHORT_REFS_SEFARD,
   MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
+  BEDTIME_SHEMA_REFS_ASHKENAZ,
+  BEDTIME_SHEMA_REFS_SEFARD,
+  BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH,
 ]) {
   for (const section of Object.keys(page)) {
     if (!(section in HEBREW_SECTION_NAMES)) {

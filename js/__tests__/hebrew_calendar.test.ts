@@ -1,9 +1,13 @@
 import {JewishCalendar} from "kosher-zmanim";
+import {DateTime} from "luxon";
 import {
+  anaBechoachNightOfWeek,
+  getBedtimeHebrewNight,
   ignoredAvinuMalkenuRefs,
   minchaTehilimSection,
   omitTachanun,
   omitTachanunAtMincha,
+  omitViduiAtBedtime,
 } from "../hebrew_calendar";
 
 function hebrewDate(
@@ -169,5 +173,91 @@ describe("minchaTehilimSection", () => {
     const fastOnFriday = hebrewDate(5785, JewishCalendar.TEVES, 10);
     expect(fastOnFriday.isTaanis()).toBe(true);
     expect(minchaTehilimSection(fastOnFriday)).toBe("Psalm_93");
+  });
+});
+
+describe("getBedtimeHebrewNight, omitViduiAtBedtime, and anaBechoachNightOfWeek", () => {
+  function localTime(year: number, month: number, day: number, hour: number, minute = 0): DateTime {
+    return DateTime.fromObject({year, month, day, hour, minute}, {zone: "Asia/Jerusalem"});
+  }
+
+  test("resolves evening before midnight to the upcoming Hebrew day", () => {
+    // Sunday evening 2026-01-18 (29 Tevet) -> night of Monday, 1 Shevat (Rosh Chodesh)
+    const night = getBedtimeHebrewNight(localTime(2026, 1, 18, 22, 30), true);
+    expect(night.beforeMidnight).toBe(true);
+    expect(night.nightDate.getJewishMonth()).toBe(JewishCalendar.SHEVAT);
+    expect(night.nightDate.getJewishDayOfMonth()).toBe(1);
+    expect(night.precedingDayDate.getJewishMonth()).toBe(JewishCalendar.TEVES);
+    expect(night.precedingDayDate.getJewishDayOfMonth()).toBe(29);
+    expect(anaBechoachNightOfWeek(night)).toBe(2);
+    expect(omitViduiAtBedtime(night)).toBe(true);
+  });
+
+  test("resolves early morning after midnight to the current Hebrew day", () => {
+    // Monday early morning 2026-01-19 01:00 -> still night of Monday, 1 Shevat (Rosh Chodesh)
+    const night = getBedtimeHebrewNight(localTime(2026, 1, 19, 1, 0), true);
+    expect(night.beforeMidnight).toBe(false);
+    expect(night.nightDate.getJewishMonth()).toBe(JewishCalendar.SHEVAT);
+    expect(night.nightDate.getJewishDayOfMonth()).toBe(1);
+    expect(anaBechoachNightOfWeek(night)).toBe(2);
+    expect(omitViduiAtBedtime(night)).toBe(true);
+  });
+
+  test("omits Vidui on Motzaei Shabbat before midnight, but says it after midnight", () => {
+    // Saturday 2026-01-17 22:30 -> Motzaei Shabbat (Sunday night = night 1), before midnight
+    const beforeMidnight = getBedtimeHebrewNight(localTime(2026, 1, 17, 22, 30), true);
+    expect(anaBechoachNightOfWeek(beforeMidnight)).toBe(1);
+    expect(omitViduiAtBedtime(beforeMidnight)).toBe(true);
+
+    // Sunday 2026-01-18 00:30 -> Motzaei Shabbat (Sunday night = night 1), after midnight
+    const afterMidnight = getBedtimeHebrewNight(localTime(2026, 1, 18, 0, 30), true);
+    expect(anaBechoachNightOfWeek(afterMidnight)).toBe(1);
+    expect(omitViduiAtBedtime(afterMidnight)).toBe(false);
+  });
+
+  test("omits Vidui on Motzaei Rosh Chodesh before midnight, but says it after midnight", () => {
+    // Monday 2026-01-19 (1 Shevat) 22:30 -> night of Tuesday 2 Shevat, before midnight
+    const beforeMidnight = getBedtimeHebrewNight(localTime(2026, 1, 19, 22, 30), true);
+    expect(anaBechoachNightOfWeek(beforeMidnight)).toBe(3);
+    expect(omitViduiAtBedtime(beforeMidnight)).toBe(true);
+
+    // Tuesday 2026-01-20 (2 Shevat) 00:30 -> after midnight
+    const afterMidnight = getBedtimeHebrewNight(localTime(2026, 1, 20, 0, 30), true);
+    expect(anaBechoachNightOfWeek(afterMidnight)).toBe(3);
+    expect(omitViduiAtBedtime(afterMidnight)).toBe(false);
+  });
+
+  test("includes Vidui on ordinary weekday nights and maps nights of week", () => {
+    // Tuesday 2026-01-20 (2 Shevat) 22:30 -> Wednesday night (night 4)
+    const tuesdayEvening = getBedtimeHebrewNight(localTime(2026, 1, 20, 22, 30), true);
+    expect(anaBechoachNightOfWeek(tuesdayEvening)).toBe(4);
+    expect(omitViduiAtBedtime(tuesdayEvening)).toBe(false);
+
+    // Thursday 2026-01-22 (4 Shevat) 22:30 -> Friday night / Leil Shishi (night 6)
+    const thursdayEvening = getBedtimeHebrewNight(localTime(2026, 1, 22, 22, 30), true);
+    expect(anaBechoachNightOfWeek(thursdayEvening)).toBe(6);
+    expect(omitViduiAtBedtime(thursdayEvening)).toBe(false);
+  });
+
+  test("omits Vidui on Chanukah, Purim, Chol HaMoed, and Tisha B'Av nights", () => {
+    // Erev Chanukah evening (24 Kislev 5786 = 1st night of Chanukah)
+    const firstNightChanukah = getBedtimeHebrewNight(
+      hebrewDate(5786, JewishCalendar.KISLEV, 24).getDate().set({hour: 22}), true);
+    expect(omitViduiAtBedtime(firstNightChanukah)).toBe(true);
+
+    // Ta'anit Esther evening (13 Adar 5785 = Purim night)
+    const purimNight = getBedtimeHebrewNight(
+      hebrewDate(5785, JewishCalendar.ADAR, 13).getDate().set({hour: 22}), true);
+    expect(omitViduiAtBedtime(purimNight)).toBe(true);
+
+    // Chol HaMoed Pesach night (16 Nissan 5786 evening -> 17 Nissan)
+    const cholHamoedNight = getBedtimeHebrewNight(
+      hebrewDate(5786, JewishCalendar.NISSAN, 16).getDate().set({hour: 22}), true);
+    expect(omitViduiAtBedtime(cholHamoedNight)).toBe(true);
+
+    // Tisha B'Av night (8 Av 5786 evening -> 9 Av)
+    const tishaBavNight = getBedtimeHebrewNight(
+      hebrewDate(5786, JewishCalendar.AV, 8).getDate().set({hour: 22}), true);
+    expect(omitViduiAtBedtime(tishaBavNight)).toBe(true);
   });
 });

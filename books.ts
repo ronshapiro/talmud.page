@@ -2,6 +2,9 @@ import * as fs from "fs";
 import {QueryGuesses} from "./apiTypes";
 import {numericLiteralAsInt} from "./hebrew";
 import {
+  BEDTIME_SHEMA_REFS_ASHKENAZ,
+  BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH,
+  BEDTIME_SHEMA_REFS_SEFARD,
   BIRKAT_HAMAZON_REFS,
   MINCHA_SHORT_REFS_ASHKENAZ,
   MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
@@ -1962,6 +1965,30 @@ export const books = new BookIndex([
     sections: MINCHA_SHORT_REFS_EDOT_HAMIZRACH,
     bookType: "Siddur",
     bookNameForRef: "Siddur Edot HaMizrach, Weekday Mincha,",
+  }),
+  new LiturgicalBook({
+    canonicalName: "BedtimeShemaAshkenaz",
+    hebrewName: "קריאת שמע על המיטה - אשכנז",
+    aliases: [],
+    sections: BEDTIME_SHEMA_REFS_ASHKENAZ,
+    bookType: "Siddur",
+    bookNameForRef: "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita,",
+  }),
+  new LiturgicalBook({
+    canonicalName: "BedtimeShemaSefard",
+    hebrewName: "קריאת שמע על המיטה - ספרד",
+    aliases: ["BedtimeShema"],
+    sections: BEDTIME_SHEMA_REFS_SEFARD,
+    bookType: "Siddur",
+    bookNameForRef: "Siddur Sefard, Bedtime Shema,",
+  }),
+  new LiturgicalBook({
+    canonicalName: "BedtimeShemaEdotHaMizrach",
+    hebrewName: "קריאת שמע על המיטה - עדות המזרח",
+    aliases: [],
+    sections: BEDTIME_SHEMA_REFS_EDOT_HAMIZRACH,
+    bookType: "Siddur",
+    bookNameForRef: "Siddur Edot HaMizrach, Bedtime Shema,",
   }),
   ...(
     (JSON.parse(readUtf8("precomputed/mishneh_torah_books_cached.json")) as any[])
