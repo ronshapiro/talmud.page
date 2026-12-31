@@ -103,6 +103,15 @@ describe("title", () => {
     expect(query(root, ".segmentCount").textContent).toBe("(1, 2)");
   });
 
+  test("segment counts are hidden on liturgy renderers even when the metadata setting is on", () => {
+    localStorage.showPageMetadata = "true";
+    const root = render(page({
+      sections: [segment(), segment({steinsaltz_start_of_sugya: true}), segment()],
+    }), {context: {rendererType: "Liturgy"}});
+
+    expect(queryOrNull(root, ".segmentCount")).toBeNull();
+  });
+
   test("segment counts are hidden by default", () => {
     const root = render(page());
 

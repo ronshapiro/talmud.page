@@ -72,6 +72,29 @@ export const MINCHA_SHORT_SECTIONS = [
   "Psalm 102",
 ];
 
+export const BEDTIME_SHEMA_ASHKENAZ_SEFARD_SECTIONS = [
+  "Ribono Shel Olam",
+  "Hamapil",
+  "Shema",
+  "Psalm 91",
+  "Psalm 3",
+  "Hashkivenu",
+  "Verses of Protection",
+  "Adon Olam",
+];
+
+export const BEDTIME_SHEMA_EDOT_HAMIZRACH_SECTIONS = [
+  "Leshem Yichud",
+  "Ribono Shel Olam",
+  "Hamapil",
+  "Shema",
+  "Verses of Protection",
+  "Psalm 91",
+  "Vidui",
+  "Ana Bechoach",
+  "Closing Verses",
+];
+
 /* eslint-disable quote-props */
 export const HEBREW_SECTION_NAMES: Record<string, string> = {
   "Morning Blessings": "ברכות השחר",
@@ -84,7 +107,9 @@ export const HEBREW_SECTION_NAMES: Record<string, string> = {
   "Mizmor Letoda": "מזמור לתודה",
   "Yehi Chevod": "יהי כבוד",
   "Ashrei": "אשרי",
+  "Psalm 3": "תהילים ג",
   "Psalm 67": "תהילים סז",
+  "Psalm 91": "תהילים צא",
   "Psalm 93": "תהילים צג",
   "Psalm 102": "תהילים קב",
   "Psalm 146": "תהילים קמו",
@@ -111,5 +136,15 @@ export const HEBREW_SECTION_NAMES: Record<string, string> = {
   "Shir Hama'alot": "שיר המעלות",
   "Zimun": "זימון",
   "Birkat Hamazon": "ברכת המזון",
+  "Leshem Yichud": "לשם יחוד",
+  "Ribono Shel Olam": "ריבונו של עולם",
+  "Hamapil": "ברכת המפיל",
+  "Shema": "קריאת שמע",
+  "Hashkivenu": "השכיבנו",
+  "Verses of Protection": "פסוקי שמירה",
+  "Adon Olam": "אדון עולם",
+  "Vidui": "וידוי",
+  "Ana Bechoach": "אנא בכח",
+  "Closing Verses": "פסוקי סיום",
 };
 /* eslint-enable quote-props */

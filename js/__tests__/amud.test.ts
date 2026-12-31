@@ -89,4 +89,57 @@ describe("amudMetadata", () => {
       "Psalm_102",
     ]);
   });
+
+  test.each([
+    [
+      "BedtimeShemaAshkenaz",
+      "Bedtime Shema - Ashkenaz",
+      [
+        "Ribono_Shel_Olam",
+        "Hamapil",
+        "Shema",
+        "Psalm_91",
+        "Psalm_3",
+        "Hashkivenu",
+        "Verses_of_Protection",
+        "Adon_Olam",
+      ],
+    ],
+    [
+      "BedtimeShemaSefard",
+      "Bedtime Shema - Sefard",
+      [
+        "Ribono_Shel_Olam",
+        "Hamapil",
+        "Shema",
+        "Psalm_91",
+        "Psalm_3",
+        "Hashkivenu",
+        "Verses_of_Protection",
+        "Adon_Olam",
+      ],
+    ],
+    [
+      "BedtimeShemaEdotHaMizrach",
+      "Bedtime Shema - Edot HaMizrach",
+      [
+        "Leshem_Yichud",
+        "Ribono_Shel_Olam",
+        "Hamapil",
+        "Shema",
+        "Verses_of_Protection",
+        "Psalm_91",
+        "Vidui",
+        "Ana_Bechoach",
+        "Closing_Verses",
+      ],
+    ],
+  ])("Bedtime Shema liturgy metadata for %s", (bookName, expectedTitle, expectedSections) => {
+    const actual = amudMetadata(`/${bookName}`);
+    expect(actual.masechet).toBe(bookName);
+    expect(actual.isTalmud).toBe(false);
+    expect(actual.documentTitleOverride).toBe(expectedTitle);
+    expect(actual.databaseTitleOverride).toBe("Siddur");
+    expect(actual.range()).toEqual(expectedSections);
+  });
 });
