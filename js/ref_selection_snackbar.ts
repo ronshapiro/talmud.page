@@ -427,6 +427,7 @@ const onSelectionChange = () => {
     return window.location.hostname !== "localhost" && (
       window.location.pathname.startsWith("/Siddur")
         || window.location.pathname.startsWith("/BirkatHamazon")
+        || window.location.pathname.startsWith("/MinchaShort")
     );
   })();
   // TODO(language): localizeRef

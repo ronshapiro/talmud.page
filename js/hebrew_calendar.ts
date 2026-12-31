@@ -1,8 +1,19 @@
 import {JewishCalendar} from "kosher-zmanim";
+import {range} from "underscore";
+
+export const IS_NATIONAL_TRAGEDY = false;
+
+const FRIDAY_DAY_OF_WEEK = 6;
+const AVINU_MALKENU_PREFIX = "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu ";
+
+function refRange(prefix: string, startIndex: number, endIndex: number): string[] {
+  return range(startIndex, endIndex + 1).map(index => prefix + index);
+}
 
 export function getHebrewDate(): JewishCalendar {
   const date = new JewishCalendar();
   date.setInIsrael(Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Jerusalem");
+  date.setUseModernHolidays(true);
   return date;
 }
 
@@ -28,9 +39,21 @@ if (NO_TACHANUN_DAYS.has(undefined)) {
   throw new Error("undefined in NO_TACHANUN_DAYS");
 }
 
-export function omitTachanun(): boolean {
-  const today = getHebrewDate();
-  return today.isRoshChodesh()
+const OMIT_TACHANUN_AT_PRECEDING_MINCHA_EXCEPTIONS = new Set<number>([
+  JewishCalendar.EREV_ROSH_HASHANA,
+  JewishCalendar.EREV_YOM_KIPPUR,
+]);
+
+function getNextHebrewDate(date: JewishCalendar): JewishCalendar {
+  const nextDate = new JewishCalendar(date.getDate().plus({days: 1}));
+  nextDate.setInIsrael(date.getInIsrael());
+  nextDate.setUseModernHolidays(date.isUseModernHolidays());
+  return nextDate;
+}
+
+export function omitTachanun(today: JewishCalendar = getHebrewDate()): boolean {
+  return today.isAssurBemelacha()
+    || today.isRoshChodesh()
     || today.getJewishMonth() === 1
     || (today.getJewishMonth() === 3 && today.getJewishDayOfMonth() <= 12)
     || (today.getJewishMonth() === 7 && today.getJewishDayOfMonth() >= 9)
@@ -38,4 +61,41 @@ export function omitTachanun(): boolean {
     || (today.getJewishMonth() === JewishCalendar.ADAR && ( // Adar Aleph
       today.getJewishDayOfMonth() === 14 || today.getJewishDayOfMonth() === 15))
     || NO_TACHANUN_DAYS.has(today.getYomTovIndex());
+}
+
+export function omitTachanunAtMincha(today: JewishCalendar = getHebrewDate()): boolean {
+  if (omitTachanun(today) || today.isTomorrowShabbosOrYomTov()) {
+    return true;
+  }
+  const tomorrow = getNextHebrewDate(today);
+  if (OMIT_TACHANUN_AT_PRECEDING_MINCHA_EXCEPTIONS.has(tomorrow.getYomTovIndex())) {
+    return false;
+  }
+  return omitTachanun(tomorrow);
+}
+
+export function ignoredAvinuMalkenuRefs(today: JewishCalendar = getHebrewDate()): string[] {
+  // Always prefer Aseret Yimei Teshuva, because if it's Tzom Gedalia, Aseret Yimei Teshuva
+  // version is still said
+  if (today.isAseresYemeiTeshuva()) {
+    return [...refRange(AVINU_MALKENU_PREFIX, 28, 33), AVINU_MALKENU_PREFIX + 6];
+  } else if (today.isTaanis() || IS_NATIONAL_TRAGEDY) {
+    return [...refRange(AVINU_MALKENU_PREFIX, 22, 27), AVINU_MALKENU_PREFIX + 5];
+  } else {
+    return refRange(AVINU_MALKENU_PREFIX, 1, 53);
+  }
+}
+
+export type MinchaTehilimSection = "Psalm_67" | "Psalm_93" | "Psalm_102";
+
+export function minchaTehilimSection(
+  today: JewishCalendar = getHebrewDate(),
+): MinchaTehilimSection {
+  if (today.getDayOfWeek() === FRIDAY_DAY_OF_WEEK) {
+    return "Psalm_93";
+  }
+  if (today.isTaanis()) {
+    return "Psalm_102";
+  }
+  return "Psalm_67";
 }

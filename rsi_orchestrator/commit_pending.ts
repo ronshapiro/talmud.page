@@ -20,13 +20,14 @@ export const DEFAULT_MANAGED_PATHS = [
 ];
 
 export function buildManagedPathsForTask(
+  taskType: string,
   outputPaths: string[],
   includeApiRequestHandlerTests = true,
 ): string[] {
   const paths = new Set<string>([
     ...outputPaths,
-    "precomputed/rsi_state/generation_records",
-    "precomputed/rsi_state/context_usage_log",
+    `precomputed/rsi_state/generation_records/${taskType}`,
+    `precomputed/rsi_state/context_usage_log/${taskType}`,
   ]);
   if (includeApiRequestHandlerTests || paths.has(AI_ADDITIONS_PATH)) {
     paths.add(API_REQUEST_HANDLER_TEST_DATA_PATH);
@@ -552,8 +553,10 @@ async function getCurrentHeadShaViaCli(debug = false): Promise<string> {
 async function getDiffStatsViaCli(
   fromRef: string, toRef: string, managedPaths: string[], debug = false,
 ): Promise<{diff: string; numstat: string; nameStatus: string}> {
+  // Pass -a (--text) so line-level hunks are still computed for precomputed JSON/JSONL files
+  // marked `-diff` in .gitattributes.
   const {stdout: diff} = await runSubcommand(
-    "git", ["diff", "-U0", fromRef, toRef, "--", ...managedPaths], debug);
+    "git", ["diff", "-a", "-U0", fromRef, toRef, "--", ...managedPaths], debug);
   const {stdout: numstat} = await runSubcommand(
     "git", ["diff", "--numstat", fromRef, toRef, "--", ...managedPaths], debug);
   const {stdout: nameStatus} = await runSubcommand(
