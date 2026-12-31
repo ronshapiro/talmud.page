@@ -19,12 +19,6 @@ export const DEFAULT_MANAGED_PATHS = [
   API_REQUEST_HANDLER_TEST_DATA_PATH,
 ];
 
-const DEFAULT_PR_BODY_DESCRIPTION = (
-  "Automated batch of newly-generated `status: \"pending\"` translation candidates. Review "
-  + "them on their live page (once deployed) with `?rsiReviewKey=<secret>` — this PR itself "
-  + "isn't the review surface, just what makes the candidates visible at all."
-);
-
 export function buildManagedPathsForTask(
   outputPaths: string[],
   includeApiRequestHandlerTests = true,
@@ -311,6 +305,9 @@ function buildPrBody(
   if (!highlightsMarkdown) {
     return baseDescription;
   }
+  if (!baseDescription) {
+    return highlightsMarkdown;
+  }
   return `${highlightsMarkdown}\n\n---\n\n${baseDescription}`;
 }
 
@@ -375,8 +372,7 @@ export async function commitAndPushPendingCandidates(
 
   const branchHighlights = options.formatPrHighlights?.(branchPaths);
   const title = formatPrTitle(task, backend, prPages, branchHighlights?.titleSuffix);
-  const baseBodyDescription = options.prBodyDescription ?? DEFAULT_PR_BODY_DESCRIPTION;
-  const prBody = buildPrBody(baseBodyDescription, branchHighlights?.markdown);
+  const prBody = buildPrBody(options.prBodyDescription ?? "", branchHighlights?.markdown);
 
   const openPr = await deps.findOpenPr(branch);
   let targetPrNumber: number | undefined;
