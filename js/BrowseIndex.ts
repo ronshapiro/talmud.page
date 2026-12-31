@@ -4077,6 +4077,48 @@ export const browseIndex: BrowseIndex = {
         "7"
       ]
     },
+    "MinchaShortAshkenaz": {
+      "canonicalName": "MinchaShortAshkenaz",
+      "hebrewName": "מנחה קצרה - אשכנז",
+      "indexCategory": "Prayer",
+      "indexSubcategoryHebrewTitle": "מנחה קצרה - אשכנז",
+      "indexSubcategoryTitle": "MinchaShortAshkenaz",
+      "sections": [
+        "Modim DeRabanan",
+        "Tachanun",
+        "Psalm 67",
+        "Psalm 93",
+        "Psalm 102"
+      ]
+    },
+    "MinchaShortEdotHaMizrach": {
+      "canonicalName": "MinchaShortEdotHaMizrach",
+      "hebrewName": "מנחה קצרה - עדות המזרח",
+      "indexCategory": "Prayer",
+      "indexSubcategoryHebrewTitle": "מנחה קצרה - עדות המזרח",
+      "indexSubcategoryTitle": "MinchaShortEdotHaMizrach",
+      "sections": [
+        "Modim DeRabanan",
+        "Tachanun",
+        "Psalm 67",
+        "Psalm 93",
+        "Psalm 102"
+      ]
+    },
+    "MinchaShortSefard": {
+      "canonicalName": "MinchaShortSefard",
+      "hebrewName": "מנחה קצרה - ספרד",
+      "indexCategory": "Prayer",
+      "indexSubcategoryHebrewTitle": "מנחה קצרה - ספרד",
+      "indexSubcategoryTitle": "MinchaShortSefard",
+      "sections": [
+        "Modim DeRabanan",
+        "Tachanun",
+        "Psalm 67",
+        "Psalm 93",
+        "Psalm 102"
+      ]
+    },
     "Mishna": {
       "contents": [
         "Mishnah Berakhot",
@@ -12087,7 +12129,10 @@ export const browseIndex: BrowseIndex = {
       "contents": [
         "SiddurAshkenaz",
         "SiddurSefard",
-        "BirkatHamazon"
+        "BirkatHamazon",
+        "MinchaShortAshkenaz",
+        "MinchaShortSefard",
+        "MinchaShortEdotHaMizrach"
       ]
     },
     "Proverbs": {

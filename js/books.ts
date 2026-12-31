@@ -307,6 +307,24 @@ export const books: Record<string, Book> = {
     "isMasechet": false,
     "start": "1"
   },
+  "MinchaShortAshkenaz": {
+    "end": "Psalm 102",
+    "hebrewName": "מנחה קצרה - אשכנז",
+    "isMasechet": false,
+    "start": "Modim DeRabanan"
+  },
+  "MinchaShortEdotHaMizrach": {
+    "end": "Psalm 102",
+    "hebrewName": "מנחה קצרה - עדות המזרח",
+    "isMasechet": false,
+    "start": "Modim DeRabanan"
+  },
+  "MinchaShortSefard": {
+    "end": "Psalm 102",
+    "hebrewName": "מנחה קצרה - ספרד",
+    "isMasechet": false,
+    "start": "Modim DeRabanan"
+  },
   "Mishnah Arakhin": {
     "end": "9",
     "hebrewName": "משנה ערכין",
