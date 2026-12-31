@@ -327,9 +327,6 @@ export const rashiTosafotTranslationTask: RsiTaskDefinition<CommentaryCandidate,
   managedOutputPaths: [AI_ADDITIONS_OUTPUT_DIR],
   updatesApiRequestHandlerTests: true,
   allowedTools: CONTEXT_FETCH_ALLOWED_TOOLS,
-  prBodyDescription: "Automated batch of newly-generated `status: \"pending\"` translation "
-    + "candidates. Review them on their live page (once deployed) with `?rsiReviewKey=<secret>` "
-    + "— this PR itself isn't the review surface, just what makes the candidates visible at all.",
   listCandidates: scope => listCommentaryCandidates(scope),
   listNeedsHumanCandidates: (scope, attemptedRefs) => (
     listNeedsHumanCommentaryCandidates(TASK_TYPE, scope, attemptedRefs)
