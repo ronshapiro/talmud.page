@@ -787,7 +787,7 @@ h2, .title, .titleHebrew {
     }
 }
 
-.animateSwipeableBackground {
+.animateSwipeableBackground.is-active {
     animation: gradient-shift 20s ease infinite;
     background-size: 400% 400% !important;
 }

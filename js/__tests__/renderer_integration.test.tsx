@@ -6,7 +6,8 @@
  * they interact, not the structure of the markup.
  */
 import {MountedRenderer, mountRenderer} from "./testing/renderer_harness";
-import {click, doubleClick, queryAll, unmountAll} from "./testing/dom";
+import {click, doubleClick, flush, queryAll, unmountAll} from "./testing/dom";
+import {$} from "../jquery";
 import {clearPageEnvironment, installPageEnvironment} from "./testing/page_environment";
 import {commentaries, page, resetFixtureCounter, segment} from "./testing/fixtures";
 
@@ -430,5 +431,37 @@ describe("the feedback form", () => {
     const app = mountRenderer([simplePage()]);
 
     expect(app.all(".amudContainer")).toHaveLength(0);
+  });
+});
+
+describe("window resize handling", () => {
+  beforeEach(() => {
+    $(window).off("resize");
+  });
+  afterEach(() => {
+    $(window).off("resize");
+  });
+
+  test("ignores height-only resize events and rerenders when width changes", () => {
+    const app = mountRenderer([simplePage()]);
+    const forceUpdateSpy = jest.spyOn(app.renderer, "forceUpdate");
+    const originalWidth = window.innerWidth;
+
+    try {
+      flush(() => window.dispatchEvent(new Event("resize")));
+      expect(forceUpdateSpy).not.toHaveBeenCalled();
+
+      Object.defineProperty(window, "innerWidth", {
+        configurable: true,
+        value: originalWidth + 100,
+      });
+      flush(() => window.dispatchEvent(new Event("resize")));
+      expect(forceUpdateSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(window, "innerWidth", {
+        configurable: true,
+        value: originalWidth,
+      });
+    }
   });
 });

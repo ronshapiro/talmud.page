@@ -55,13 +55,13 @@ import {
   sefariaTextTypeTransformation,
   toFlatArray,
 } from "./sefariaTextType";
+import {HEBREW_SECTION_NAMES} from "./js/siddur";
 import {
   BIGIFY_REFS,
   BOLDIFY_REFS,
   DONT_MAKE_INTO_EXPLANATIONS,
   ENGLISH_TEXT_REPLACEMENTS,
   HARDCODED_TEXT,
-  HEBREW_SECTION_NAMES,
   HEBREW_TEXT_REPLACEMENTS,
   KEEP_TROPE_REFS,
   REALLY_BIG_TEXT_REFS,
@@ -1552,6 +1552,10 @@ export abstract class AbstractApiRequestHandler {
       .finally(() => timer.finish("fetching secondary texts"));
   }
 
+  protected includeUnvocalizedTanakh(): boolean {
+    return true;
+  }
+
   private groupRefsByCustomParameters(refs: string[]): BulkTextGroup[] {
     const indexed = new ListMultimap<string, string>();
     const kinds: Record<string, [string, Alternate]> = {
@@ -1574,7 +1578,9 @@ export abstract class AbstractApiRequestHandler {
       if (book?.isBibleBook()) {
         indexed.put("Tanakh", ref);
         indexed.put("TanakhKoren", ref);
-        indexed.put("Unvocalized", ref);
+        if (this.includeUnvocalizedTanakh()) {
+          indexed.put("Unvocalized", ref);
+        }
       } else if (book?.isTalmud()) {
         indexed.put("Standard", ref);
         indexed.put("Vilna Shas", ref);
@@ -2459,6 +2465,10 @@ class WeekdayTorahPortionHandler extends AbstractApiRequestHandler {
     return [getWeekdayReading(date)![parseInt(aliyahNumber)]];
   }
 
+  protected includeUnvocalizedTanakh(): boolean {
+    return false;
+  }
+
   protected postProcessAllSegments(segments: InternalSegment[]): InternalSegment[] {
     for (const segment of segments.slice(0, -1)) {
       segment.defaultMergeWithNext = true;
@@ -2565,6 +2575,10 @@ abstract class LiturgicalApiRequestHandler extends AbstractApiRequestHandler {
       "Torah Temima",
       "Verses",
     ];
+  }
+
+  protected includeUnvocalizedTanakh(): boolean {
+    return false;
   }
 
   protected postProcessSegment(segment: InternalSegment): InternalSegment {

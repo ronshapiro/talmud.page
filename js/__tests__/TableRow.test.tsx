@@ -1,6 +1,6 @@
 import * as React from "react";
 import TableRow from "../TableRow";
-import {TestContext, testConfiguration} from "./testing/configuration";
+import {TestContext, testConfiguration, testHiddenHost} from "./testing/configuration";
 import {
   classesOf,
   doubleClick,
@@ -223,5 +223,81 @@ describe("highlighting affordance", () => {
       {isFake: true});
 
     expect(queryAll(root, ".animateSwipeableBackground")).toHaveLength(0);
+  });
+
+  test("unhighlighted swipeable rows do not activate the gradient animation", () => {
+    const root = renderRow({
+      hebrew: "שלום", english: "hello", segmentIdForHighlighting: "Berakhot 2a:1",
+    });
+
+    const wrapper = query(root, ".animateSwipeableBackground");
+    expect(classesOf(wrapper)).not.toContain("is-active");
+    expect(wrapper.getAttribute("style")).toBeNull();
+  });
+
+  test("pre-highlighted swipeable rows activate the gradient animation", () => {
+    const configuration = testConfiguration();
+    configuration.highlightedIds.add("Berakhot 2a:1");
+    const root = mount(
+      <TestContext configuration={configuration}>
+        <TableRow
+          classes={[]}
+          hebrew="שלום"
+          english="hello"
+          segmentIdForHighlighting="Berakhot 2a:1"
+        />
+      </TestContext>,
+    );
+
+    const wrapper = query(root, ".animateSwipeableBackground");
+    expect(classesOf(wrapper)).toContain("is-active");
+  });
+});
+
+describe("wrapping measurement short-circuit", () => {
+  test("skips hidden-host DOM probing when english is empty", () => {
+    const hiddenHost = testHiddenHost();
+    const hebrewHtmlSpy = jest.spyOn(hiddenHost.hebrew, "html");
+    const englishHtmlSpy = jest.spyOn(hiddenHost.english, "html");
+
+    mount(
+      <TestContext hiddenHost={hiddenHost}>
+        <TableRow classes={[]} hebrew="שלום" english="" />
+      </TestContext>,
+    );
+
+    expect(hebrewHtmlSpy).not.toHaveBeenCalled();
+    expect(englishHtmlSpy).not.toHaveBeenCalled();
+  });
+
+  test("skips hidden-host DOM probing in hebrew-only mode", () => {
+    localStorage.languageOption = "hebrew";
+    const hiddenHost = testHiddenHost();
+    const hebrewHtmlSpy = jest.spyOn(hiddenHost.hebrew, "html");
+    const englishHtmlSpy = jest.spyOn(hiddenHost.english, "html");
+
+    mount(
+      <TestContext hiddenHost={hiddenHost}>
+        <TableRow classes={[]} hebrew="שלום" english="hello" />
+      </TestContext>,
+    );
+
+    expect(hebrewHtmlSpy).not.toHaveBeenCalled();
+    expect(englishHtmlSpy).not.toHaveBeenCalled();
+  });
+
+  test("probes hidden-host DOM when both hebrew and english are present", () => {
+    const hiddenHost = testHiddenHost();
+    const hebrewHtmlSpy = jest.spyOn(hiddenHost.hebrew, "html");
+    const englishHtmlSpy = jest.spyOn(hiddenHost.english, "html");
+
+    mount(
+      <TestContext hiddenHost={hiddenHost}>
+        <TableRow classes={[]} hebrew="שלום" english="hello" />
+      </TestContext>,
+    );
+
+    expect(hebrewHtmlSpy).toHaveBeenCalled();
+    expect(englishHtmlSpy).toHaveBeenCalled();
   });
 });

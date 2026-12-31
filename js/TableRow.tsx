@@ -49,15 +49,20 @@ function searchTermWrapper(color: string): Wrapper {
   };
 }
 
+const EMPTY_REGEX_ENTRIES: [string, string | undefined][] = [];
+
 function useSearchableText(text: string): string {
   const context = useConfiguration();
-  const regexes = context.searchQueryRegex ? Object.entries(context.searchQueryRegex) : [];
+  const regexEntries = context.searchQueryRegex
+    ? Object.entries(context.searchQueryRegex)
+    : EMPTY_REGEX_ENTRIES;
   return useMemo(() => {
-    for (const [color, regex] of regexes) {
-      if (regex) text = htmlWrapMatches(text, regex as string, searchTermWrapper(color));
+    let result = text;
+    for (const [color, regex] of regexEntries) {
+      if (regex) result = htmlWrapMatches(result, regex, searchTermWrapper(color));
     }
-    return text;
-  }, [text, regexes]);
+    return result;
+  }, [text, regexEntries]);
 }
 
 interface CellTextProps {
@@ -412,8 +417,11 @@ function TableRow(props: TableRowProps): React.ReactElement {
     }
   };
 
+  const isHebrewOnly = hiddenHost && isSiteLanguageHebrew();
+  const hasEmptySide = isEmptyText(hebrew) || isEmptyText(english);
+
   const shouldTranslationWrap = () => {
-    if (context.isFake) {
+    if (context.isFake || isHebrewOnly || hasEmptySide) {
       return {shouldWrap: false, englishLineClampLines: 1000000};
     }
 
@@ -442,13 +450,14 @@ function TableRow(props: TableRowProps): React.ReactElement {
   };
 
   const {shouldWrap, englishLineClampLines} = useMemo(shouldTranslationWrap, [
-    $("#main-contents").width(), // recalculate only when there are changes in width
+    context.mainContentsWidth, // recalculate only when there are changes in width
+    isHebrewOnly,
+    hasEmptySide,
   ]);
 
-  const isHebrewOnly = hiddenHost && isSiteLanguageHebrew();
   const cellClasses = (() => {
     if (isHebrewOnly) return ["fullRow"];
-    if ((isEmptyText(hebrew) || isEmptyText(english)) && !overrideFullRow) {
+    if (hasEmptySide && !overrideFullRow) {
       return ["fullRow"];
     }
     return [];

@@ -368,6 +368,16 @@ function templateArgs(book: Book): Record<string, any> {
   };
 }
 
+function redirectToSiddurSection(
+  request: express.Request,
+  response: express.Response,
+  title: string,
+  section: string,
+) {
+  const search = urlParse(request.originalUrl).search ?? "";
+  return response.redirect(`/${title}${search}#amud-${section.replace(/ /g, "_")}`);
+}
+
 app.get("/:title/:section", (req, res) => {
   const {title, section} = req.params;
   const canonicalName = books.canonicalUrlName(title);
@@ -379,6 +389,9 @@ app.get("/:title/:section", (req, res) => {
     return res.redirectWithQueryParameters(fullDafUrl(book, section, section));
   }
   validatePages(book, section);
+  if (book.bookType() === "Siddur") {
+    return redirectToSiddurSection(req, res, title, section);
+  }
   return res.render(template(book), {title: `${title} ${section}`, ...templateArgs(book)});
 });
 
@@ -398,6 +411,10 @@ app.get("/:title/:start/to/:end", (req, res) => {
   }
 
   validatePages(book, start, end);
+
+  if (book.bookType() === "Siddur") {
+    return redirectToSiddurSection(req, res, title, start);
+  }
 
   if (book.arePagesInReverseOrder(start, end)) {
     return res.redirectWithQueryParameters(`/${title}/${end}/to/${start}`);

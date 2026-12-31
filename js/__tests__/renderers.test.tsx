@@ -292,6 +292,14 @@ describe("the liturgy renderer", () => {
     expect(renderer.newPageTitle("Birkat_Hamazon")).toBe("Birkat Hamazon");
   });
 
+  test("its hebrew title looks up Hebrew section names and falls back to normalized English", () => {
+    const renderer = new LiturgyRenderer();
+
+    expect(renderer.newPageTitleHebrew("Morning_Blessings")).toBe("ברכות השחר");
+    expect(renderer.newPageTitleHebrew("Birkat_Hamazon")).toBe("ברכת המזון");
+    expect(renderer.newPageTitleHebrew("Unknown_Section")).toBe("Unknown Section");
+  });
+
   test("it identifies itself as Liturgy, so its version key is its own", () => {
     expect(new LiturgyRenderer().rendererType()).toBe("Liturgy");
   });

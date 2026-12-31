@@ -4,8 +4,9 @@ import {animated, useSpring} from "@react-spring/web";
 import {useDrag} from "@use-gesture/react";
 
 const {
-  useState,
   useMemo,
+  useRef,
+  useState,
 } = React;
 
 interface SwipeableBackgroundParams {
@@ -24,7 +25,7 @@ export function SwipeableBackground({
   children,
   inline,
 }: SwipeableBackgroundParams): React.ReactElement {
-  const angle = useMemo(() => Math.trunc(Math.random() * 360), undefined);
+  const angle = useMemo(() => Math.trunc(Math.random() * 360), []);
   const color = (ratio: number) => {
     const color1 = `rgba(140, 219, 250, ${ratio})`;
     const color2 = `rgba(213, 170, 255, ${ratio})`;
@@ -34,7 +35,9 @@ export function SwipeableBackground({
   };
   const [styles, api] = useSpring(() => color(initiallyOn ? MAX_OPACITY : 0));
   const [isOn, setIsOn] = useState(initiallyOn);
-  const setBackground = (ratio: number) => { api.start(color(ratio)); };
+  const [isAnimating, setIsAnimating] = useState(initiallyOn);
+  const isDraggingRef = useRef(false);
+  const setBackground = (ratio: number) => api.start(color(ratio));
 
   const bind = useDrag(({offset, lastOffset, last}) => {
     let offsetX = lastOffset[0] - offset[0];
@@ -46,14 +49,26 @@ export function SwipeableBackground({
     const ratio = Math.min((offsetX / MAX_DISTANCE_PIXELS) * MAX_OPACITY, MAX_OPACITY);
     const opacity = Math.max(ratio, 0);
     if (last) {
+      isDraggingRef.current = false;
       const didChange = (isOn && ratio < 0) || (!isOn && ratio === MAX_OPACITY);
       const newState = didChange ? !isOn : isOn;
-      setBackground(newState ? MAX_OPACITY : 0);
+      const animations = setBackground(newState ? MAX_OPACITY : 0);
+      if (!newState) {
+        Promise.all(animations).then(results => {
+          if (!isDraggingRef.current && results.every(result => result.finished)) {
+            setIsAnimating(false);
+          }
+        });
+      }
       setIsOn(newState);
       if (didChange) {
         onChange(newState);
       }
     } else {
+      isDraggingRef.current = true;
+      if (!isAnimating) {
+        setIsAnimating(true);
+      }
       setBackground(opacity);
     }
   }, {
@@ -63,10 +78,14 @@ export function SwipeableBackground({
     pointer: {touch: true},
   });
 
+  const isActive = isOn || isAnimating;
+  const className = isActive
+    ? "animateSwipeableBackground is-active"
+    : "animateSwipeableBackground";
   const ElementType = inline ? animated.span : animated.div;
   return (
     // eslint-disable-next-line react/jsx-props-no-spreading
-    <ElementType {...bind()} style={styles} className="animateSwipeableBackground">
+    <ElementType {...bind()} style={isActive ? styles : undefined} className={className}>
       {children}
     </ElementType>
   );
