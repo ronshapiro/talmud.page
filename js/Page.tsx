@@ -130,6 +130,7 @@ export function Page({
           {titleElement}
           {showPageMetadataPreference.get() === "true"
            && !amudData.loading
+           && context.rendererType !== "Liturgy"
            && <> <PageTitleMetadata segments={amudData.sections} /></>}
         </span>
         {removeSectionButton}
