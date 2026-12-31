@@ -1,4 +1,5 @@
 import {
+  buildManagedPathsForTask,
   commitAndPushPendingCandidates,
   CommitPendingDeps,
   extractPagesFromPaths,
@@ -695,6 +696,34 @@ describe("commitAndPushPendingCandidates", () => {
   });
 });
 
+describe("buildManagedPathsForTask", () => {
+  test("namespaces generation_records and context_usage_log by taskType", () => {
+    expect(buildManagedPathsForTask(
+      "rashi_tosafot_modern_hebrew",
+      ["precomputed/rashi_tosafot_modern_hebrew"],
+      false,
+    )).toEqual([
+      "precomputed/rashi_tosafot_modern_hebrew",
+      "precomputed/rsi_state/generation_records/rashi_tosafot_modern_hebrew",
+      "precomputed/rsi_state/context_usage_log/rashi_tosafot_modern_hebrew",
+    ]);
+  });
+
+  test("includes api_request_handler test data when ai_additions is managed", () => {
+    expect(buildManagedPathsForTask(
+      "rashi_tosafot_modern_hebrew",
+      ["precomputed/rashi_tosafot_modern_hebrew", "precomputed/ai_additions"],
+      false,
+    )).toEqual([
+      "precomputed/rashi_tosafot_modern_hebrew",
+      "precomputed/ai_additions",
+      "precomputed/rsi_state/generation_records/rashi_tosafot_modern_hebrew",
+      "precomputed/rsi_state/context_usage_log/rashi_tosafot_modern_hebrew",
+      "test_data/api_request_handler",
+    ]);
+  });
+});
+
 describe("makeRealCommitPendingDeps", () => {
   test("constructs an object satisfying CommitPendingDeps", () => {
     const deps = makeRealCommitPendingDeps({debug: true});
@@ -710,15 +739,11 @@ describe("makeRealCommitPendingDeps", () => {
     const updateApiRequestHandlerTests = jest.fn(async () => {});
     const commitPendingDependencies = makeRealCommitPendingDeps({
       debug: false,
+      managedPaths: ["__nonexistent_test_managed_path__"],
       updateApiRequestHandlerTests,
     });
-    // We expect commitPendingState to invoke the update tests function first
-    try {
-      await commitPendingDependencies.commitPendingState("Test commit message");
-    } catch {
-      // Git commit may fail or succeed depending on repo state,
-      // but updateApiRequestHandlerTests should run
-    }
+    const committed = await commitPendingDependencies.commitPendingState("Test commit message");
+    expect(committed).toBe(false);
     expect(updateApiRequestHandlerTests).toHaveBeenCalledTimes(1);
   });
 
