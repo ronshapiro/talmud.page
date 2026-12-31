@@ -18,15 +18,35 @@ billing.
   scaffold a new task type or open a PR. That auto-implement step needs a settled task-type config
   format across more than one task type first; building it now would have nothing real to
   scaffold against. Until then, this gives you a triaged, annotated backlog to act on manually.
-- `rashi_tosafot_translation.ts` — the first content-generation task type, replacing
-  `precomputed/sugya_prompt_client.ts` (Gemini-based; left in place, unused, not deleted). For a
-  given book, finds Rashi/Tosafot comments that are missing a translation or whose source text has
-  drifted (via `precomputed/rsi_state/staleness.ts` + `generation_record.ts`), and for each one:
-  asks Claude to punctuate and translate it, then runs a bounded self-critique pass (generate →
-  critique → at most one retry with feedback → give up) before writing to
-  `precomputed/ai_additions/<Book>/<Page>.json` and recording a generation record. Requires
+- `rsi_task_types.ts` + `rsi_task_engine.ts` + `commentary_candidates.ts` + `commentary_task.ts` +
+  `precomputed/page_record_store.ts` — the generic RSI task framework. Orchestrates queueing,
+  sequential/parallel execution (`work_queue.ts`), isolated temp-file logging and stuck/slow
+  watchdogs (`parallel_logger.ts`), model routing, long-thread sessions (`long_thread_session.ts`),
+  worked-example retrieval and image placeholder handling (`commentary_task.ts`), bounded generate
+  → validate → optional self-critique retry loops, continuous 24h quota pacing, two-phase signal
+  handling (`signal_handler.ts`), generation-record staleness/needs-human tracking, context usage
+  logging, and task-scoped PR commits/highlights (`commit_pending.ts`). Adding a new commentary
+  task only requires calling `createCommentaryTask(...)` (prompts, validation, worked examples,
+  and persistence) and registering it in `task_registry.ts`.
+- `task_registry.ts` + `task_cli.ts` + `run_task_cli.ts` — central registry and shared CLI runner
+  for every registered RSI task (`npx ts-node rsi_orchestrator/run_task_cli.ts --list-tasks` or
+  `npx ts-node rsi_orchestrator/run_task_cli.ts <taskType> <BookName|all> [flags...]`). Kept
+  separate from core task modules because `yargs` is ESM-only and breaks under Jest.
+- `rashi_tosafot_translation.ts` + `rashi_tosafot_translation_cli.ts` — the first content-generation
+  task type (`rashi_tosafot_translation`), replacing `precomputed/sugya_prompt_client.ts`
+  (Gemini-based; left in place, unused). Translates and punctuates Rashi/Tosafot comments into
+  English + punctuated Hebrew (`precomputed/ai_additions/<Book>/<Page>.json`). Requires
   `cached_outputs/api_request_handler/` to be populated for that book first
   (`npx ts-node cache_all_api_requests.ts`).
+- `rashi_tosafot_modern_hebrew.ts` + `rashi_tosafot_modern_hebrew_cli.ts` — secondary Rashi/Tosafot
+  task (`rashi_tosafot_modern_hebrew`) generating Steinsaltz-style interwoven modern Hebrew
+  translations saved to `precomputed/rashi_tosafot_modern_hebrew/<Book>/<Page>.json` (vocalizing
+  every source word with expanded ראשי תיבות, while leaving expansions/explanations unvocalized
+  unless ambiguous or an obscure term from the text). Receives the existing punctuated Hebrew and
+  English from `precomputed/ai_additions/` as reference context and stays close to the English; when
+  it detects a genuine error in the existing English, it records `englishCorrection`, updates
+  `precomputed/ai_additions/` as `status: "pending"`, and calls out every modified English
+  translation loudly in the PR title, PR description, and batch comment.
 - `context_fetch.ts` + `context_fetch_cli.ts` — the only tool a task-type headless call may use
   beyond its initial prompt (a compact page skeleton — see `page_skeleton.ts` — plus the target
   text and worked examples). Narrow and ref-addressed on purpose: an earlier version pointed
@@ -36,21 +56,6 @@ billing.
   `get-neighbors <ref>` / `get-prior-sugyot <ref>` are size-capped and log exactly which refs were
   requested — that log is what auto-populates a generation record's `dependsOn` (see
   `extractRequestedRefs`), rather than relying on the model to self-report it.
-- `rashi_tosafot_translation_cli.ts` — the CLI entrypoint for the above, kept in a separate file
-  because `yargs` is ESM-only and breaks under jest; the core module stays importable by its test
-  file this way. `--section`/`--limit` bound a run to one page / a handful of candidates. Supports
-  parallel comment conversations via `--parallel <N>` / `--concurrency <N>` (backed by the generic
-  `WorkQueue` + `SequentialQueueWorker` / `ParallelQueueWorker` strategies in `work_queue.ts`),
-  where each active conversation writes to its own temporary log file, flushes the full log
-  atomically under a lock when the conversation finishes, and is monitored by a watchdog
-  (`parallel_logger.ts`) that warns on signs of stuck or overly long conversations (inactivity,
-  long total duration, excessive tool calls, or repeated subcommands, tunable via
-  `--stuck-threshold-seconds` and `--slow-threshold-seconds`). Supports a continuous mode
-  (`--continuous`, `--duration-hours 24`) that runs as much as possible, pausing and checking hourly
-  when quota is exhausted and resuming when available. Listens for termination signals (`SIGINT`,
-  `SIGTERM`, `SIGUSR1`, `SIGUSR2`): a first `SIGINT` finishes translating the active comment(s),
-  commits and pushes pending candidates, creates or updates the PR, and exits cleanly; a second
-  `SIGINT` (or `SIGTERM`/`SIGUSR1`/`SIGUSR2`) cancels active agents immediately.
 - `signal_handler.ts` — graceful process shutdown coordinator for RSI runners. Intercepts OS signals,
   draining the active comment on first `SIGINT` before committing/pushing PR work and exiting cleanly,
   and immediately cancelling active agent child processes via `agent_runner.ts` and forcing exit
@@ -66,27 +71,16 @@ billing.
   `model_routing.json` — sharing a basename with the `.ts` module makes Node's extensionless
   `require`/`import` resolve to the `.json` file instead of the module, silently shadowing every
   export (hit this for real while building it).
-- `precomputed/rsi_state/budget.ts` + `budget_config.json` — the human-driven schedule: per task
-  type, `enabled`/`maxCallsPerRun`/`maxCallsPerDay`/`priority`, plus a top-level `pausedUntil`
-  kill switch. Hand-edit this file to turn a task type on/off or change its caps — no code change
-  needed. Ships with every task type `enabled: false`, matching the "not wired in on purpose until
-  you deliberately turn it on" stance below.
-- `status_cli.ts` (`npx ts-node rsi_orchestrator/status_cli.ts`) — the read side of the budget
-  loop: today's/this week's call counts and cost per task type against `budget_config.json`'s
-  caps, and whether anything is currently paused. Check this before enabling a task type, raising
-  a cap, or pausing everything ahead of unrelated Claude Code work. `status_cli.ts context
-  [--since YYYY-MM-DD] [--task <taskType>]` instead prints per-model context_fetch usage for
-  generate calls (`context_usage_report.ts`): how often calls fetch, refs per fetch, and how many
-  refs land off the target's page, off its book, or on the tractate's first pages. Run it with
-  `--since` set to the date of a prompt change to see whether the change reduced wasted fetches.
+- `status_cli.ts` (`npx ts-node rsi_orchestrator/status_cli.ts context [--since YYYY-MM-DD] [--task <taskType>]`) —
+  prints per-model context_fetch usage for generate calls (`context_usage_report.ts`): how often
+  calls fetch, refs per fetch, and how many refs land off the target's page, off its book, or on
+  the tractate's first pages. Run it with `--since` set to the date of a prompt change to see
+  whether the change reduced wasted fetches. Also supports `status_cli.ts needs-human [--task
+  <taskType>]` to list comments that exhausted automated retries.
 - `prompts/*.md` — the translation task's prompts, as markdown templates rendered by
   `prompt_template.ts`. Each line break in a file is a line break in the prompt, `{{param}}` is
   filled in by the caller, and a line holding only an empty param is dropped. Edit these to change
   what the agent is told; the leading `<!-- -->` comment in each lists its params.
-- `schedule_runner.ts` — the actual scheduled-run entrypoint. Each invocation ("tick") reads
-  `budget_config.json`, and for every enabled/under-cap/unpaused task type runs one bounded batch
-  (capped by `maxCallsPerRun` and the remaining daily budget), then stops — never an open-ended
-  run. See "Scheduling" below for wiring this into launchd.
 
 - **In-page review (Phase 3, translation only)** — `rashi_tosafot_translation.ts` now writes every
   generated candidate with `status: "pending"` (see `precomputed/ai_edits.ts`) instead of shipping
@@ -115,14 +109,27 @@ billing.
 
 ```sh
 npx ts-node rsi_orchestrator/triage_suggestions.ts
+npx ts-node rsi_orchestrator/run_task_cli.ts --list-tasks
 npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts Zevachim --section 2a --limit 2
 npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts Zevachim --section 2a --parallel 4
 npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts Zevachim --start-page 10b --continuous --duration-hours 24 --concurrency 4
-npx ts-node rsi_orchestrator/status_cli.ts
+npx ts-node rsi_orchestrator/rashi_tosafot_modern_hebrew_cli.ts Berakhot --section 2a --limit 2
+npx ts-node rsi_orchestrator/run_task_cli.ts rashi_tosafot_modern_hebrew Berakhot --section 2a --parallel 4
 npx ts-node rsi_orchestrator/status_cli.ts context --since 2026-10-21
-npx ts-node rsi_orchestrator/schedule_runner.ts   # honors budget_config.json — no-ops if nothing
-                                                   # is enabled/unpaused/under its daily cap
+npx ts-node rsi_orchestrator/status_cli.ts needs-human --task rashi_tosafot_modern_hebrew
 ```
+
+## Adding a new RSI task
+
+1. Create a storage helper with `new PageRecordStore<MyRecord>("precomputed/my_task")` (or reuse an
+   existing store) and add prompt template(s) under `rsi_orchestrator/prompts/`.
+2. Define the task in `rsi_orchestrator/<my_task>.ts` via `createCommentaryTask(...)` (for
+   Rashi/Tosafot tasks) or `RsiTaskDefinition<TCandidate, TOutput>` (for other candidate shapes),
+   providing prompts, validation, persistence, and optional PR highlights.
+3. Register the task in `rsi_orchestrator/task_registry.ts` (and ignore its output directory in
+   `.gcloudignore` / `.github/workflows/deploy-gcp.yml`). It immediately works with
+   `run_task_cli.ts`, `status_cli.ts`, parallel execution, continuous quota pacing, signal
+   handling, and automated PRs.
 
 Requires the `gh` CLI authenticated with access to `ronshapiro/talmud.page` (already true on this
 machine) and the `claude` CLI logged in (already true, since this reuses that login).
@@ -174,10 +181,3 @@ To install: save as `~/Library/LaunchAgents/page.talmud.rsi-triage.plist`, then
 `launchctl load ~/Library/LaunchAgents/page.talmud.rsi-triage.plist`. `WorkingDirectory` and the
 `node`/`npx` path should point at wherever the real (non-worktree) checkout of this repo lives on
 this machine — adjust before installing.
-
-For content generation, the equivalent plist would point `ProgramArguments` at
-`rsi_orchestrator/schedule_runner.ts` instead, on a more frequent interval (e.g. every 30–60
-minutes, not once a day — see `schedule_runner.ts`'s module doc for why short ticks are
-deliberate). Unlike the triage plist, this one is safe to install even before you're ready to use
-it: `budget_config.json` ships with every task type `enabled: false`, so a scheduled tick is a
-no-op until you hand-edit that file to turn one on.
