@@ -70,27 +70,16 @@ billing.
   `model_routing.json` — sharing a basename with the `.ts` module makes Node's extensionless
   `require`/`import` resolve to the `.json` file instead of the module, silently shadowing every
   export (hit this for real while building it).
-- `precomputed/rsi_state/budget.ts` + `budget_config.json` — the human-driven schedule: per task
-  type, `enabled`/`maxCallsPerRun`/`maxCallsPerDay`/`priority`, plus a top-level `pausedUntil`
-  kill switch. Hand-edit this file to turn a task type on/off or change its caps — no code change
-  needed. Ships with every task type `enabled: false`, matching the "not wired in on purpose until
-  you deliberately turn it on" stance below.
-- `status_cli.ts` (`npx ts-node rsi_orchestrator/status_cli.ts`) — the read side of the budget
-  loop: today's/this week's call counts and cost per task type against `budget_config.json`'s
-  caps, and whether anything is currently paused. Check this before enabling a task type, raising
-  a cap, or pausing everything ahead of unrelated Claude Code work. `status_cli.ts context
-  [--since YYYY-MM-DD] [--task <taskType>]` instead prints per-model context_fetch usage for
-  generate calls (`context_usage_report.ts`): how often calls fetch, refs per fetch, and how many
-  refs land off the target's page, off its book, or on the tractate's first pages. Run it with
-  `--since` set to the date of a prompt change to see whether the change reduced wasted fetches.
+- `status_cli.ts` (`npx ts-node rsi_orchestrator/status_cli.ts context [--since YYYY-MM-DD] [--task <taskType>]`) —
+  prints per-model context_fetch usage for generate calls (`context_usage_report.ts`): how often
+  calls fetch, refs per fetch, and how many refs land off the target's page, off its book, or on
+  the tractate's first pages. Run it with `--since` set to the date of a prompt change to see
+  whether the change reduced wasted fetches. Also supports `status_cli.ts needs-human [--task
+  <taskType>]` to list comments that exhausted automated retries.
 - `prompts/*.md` — the translation task's prompts, as markdown templates rendered by
   `prompt_template.ts`. Each line break in a file is a line break in the prompt, `{{param}}` is
   filled in by the caller, and a line holding only an empty param is dropped. Edit these to change
   what the agent is told; the leading `<!-- -->` comment in each lists its params.
-- `schedule_runner.ts` — the actual scheduled-run entrypoint. Each invocation ("tick") reads
-  `budget_config.json`, and for every enabled/under-cap/unpaused task type runs one bounded batch
-  (capped by `maxCallsPerRun` and the remaining daily budget), then stops — never an open-ended
-  run. See "Scheduling" below for wiring this into launchd.
 
 - **In-page review (Phase 3, translation only)** — `rashi_tosafot_translation.ts` now writes every
   generated candidate with `status: "pending"` (see `precomputed/ai_edits.ts`) instead of shipping
@@ -125,10 +114,8 @@ npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts Zevachim --section
 npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts Zevachim --start-page 10b --continuous --duration-hours 24 --concurrency 4
 npx ts-node rsi_orchestrator/rashi_tosafot_modern_hebrew_cli.ts Berakhot --section 2a --limit 2
 npx ts-node rsi_orchestrator/run_task_cli.ts rashi_tosafot_modern_hebrew Berakhot --section 2a --parallel 4
-npx ts-node rsi_orchestrator/status_cli.ts
 npx ts-node rsi_orchestrator/status_cli.ts context --since 2026-10-21
-npx ts-node rsi_orchestrator/schedule_runner.ts   # honors budget_config.json — no-ops if nothing
-                                                   # is enabled/unpaused/under its daily cap
+npx ts-node rsi_orchestrator/status_cli.ts needs-human --task rashi_tosafot_modern_hebrew
 ```
 
 ## Adding a new RSI task
@@ -140,10 +127,9 @@ npx ts-node rsi_orchestrator/schedule_runner.ts   # honors budget_config.json �
    - `listCandidates`, `isFresh` (via `checkGenerationRecordFreshness`), `getSourceText`
    - `buildGenerationPrompt`, `parseGenerationOutput`, optional `validateOutput`, optional
      `buildCritiquePrompt`, `saveOutput`, and optional `formatPrHighlights`
-3. Register the task in `rsi_orchestrator/task_registry.ts` (and optionally add a disabled entry in
-   `precomputed/rsi_state/budget_config.json` and ignore its output directory in `.gcloudignore` /
-   `.github/workflows/deploy-gcp.yml`). It immediately works with `run_task_cli.ts`,
-   `schedule_runner.ts`, `status_cli.ts`, parallel execution, continuous quota pacing, signal
+3. Register the task in `rsi_orchestrator/task_registry.ts` (and ignore its output directory in
+   `.gcloudignore` / `.github/workflows/deploy-gcp.yml`). It immediately works with
+   `run_task_cli.ts`, `status_cli.ts`, parallel execution, continuous quota pacing, signal
    handling, and automated PRs.
 
 Requires the `gh` CLI authenticated with access to `ronshapiro/talmud.page` (already true on this
@@ -196,10 +182,3 @@ To install: save as `~/Library/LaunchAgents/page.talmud.rsi-triage.plist`, then
 `launchctl load ~/Library/LaunchAgents/page.talmud.rsi-triage.plist`. `WorkingDirectory` and the
 `node`/`npx` path should point at wherever the real (non-worktree) checkout of this repo lives on
 this machine — adjust before installing.
-
-For content generation, the equivalent plist would point `ProgramArguments` at
-`rsi_orchestrator/schedule_runner.ts` instead, on a more frequent interval (e.g. every 30–60
-minutes, not once a day — see `schedule_runner.ts`'s module doc for why short ticks are
-deliberate). Unlike the triage plist, this one is safe to install even before you're ready to use
-it: `budget_config.json` ships with every task type `enabled: false`, so a scheduled tick is a
-no-op until you hand-edit that file to turn one on.

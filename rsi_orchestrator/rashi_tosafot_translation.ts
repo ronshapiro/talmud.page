@@ -46,7 +46,7 @@ import {
  * Translates and punctuates Rashi/Tosafot comments into English and punctuated Hebrew.
  * Built on the generic `RsiTaskDefinition` contract in `rsi_task_engine.ts` so all queueing,
  * parallelism, model routing, long-thread sessions, retries, continuous quota pacing, signal
- * handling, CLI flags, scheduling, and git/PR workflows are shared across tasks.
+ * handling, CLI flags, and git/PR workflows are shared across tasks.
  */
 
 export const TASK_TYPE = "rashi_tosafot_translation";
