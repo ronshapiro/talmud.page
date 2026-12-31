@@ -9,7 +9,7 @@ metadata:
 
 Use this skill when preparing and launching agentic runs in new environments.
 
-Once the environment is cloned and dependencies are set up, see the default RSI skill [continuous-rsi-agent](../continuous-rsi-agent/SKILL.md) for detailed invocation flags, runtime options, and graceful shutdown controls.
+Once the environment is cloned and dependencies are set up, see the default RSI skill [modern-rashi](../modern-rashi/SKILL.md) for detailed invocation flags, runtime options, and graceful shutdown controls.
 
 ---
 
@@ -55,7 +55,7 @@ Launch the continuous translation runner using the CLI:
 ### Running with Antigravity (`agy`) Cloud Backend
 
 ```bash
-npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts all \
+npx ts-node rsi_orchestrator/rashi_tosafot_modern_hebrew_cli.ts all \
   --backend agy \
   --continuous \
   --duration-hours 24
@@ -64,7 +64,7 @@ npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts all \
 ### Running with Claude Backend
 
 ```bash
-npx ts-node rsi_orchestrator/rashi_tosafot_translation_cli.ts all \
+npx ts-node rsi_orchestrator/rashi_tosafot_modern_hebrew_cli.ts all \
   --backend claude \
   --model-config sonnet-5.5 \
   --continuous \
@@ -82,4 +82,4 @@ For comprehensive details on:
 - Graceful shutdown signals (`SIGINT`, `SIGTERM`, `SIGUSR1`) and automatic GitHub PR creation
 
 Refer to the default RSI runbook:
-👉 **[continuous-rsi-agent](../continuous-rsi-agent/SKILL.md)**
+👉 **[modern-rashi](../modern-rashi/SKILL.md)**
